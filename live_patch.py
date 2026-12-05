@@ -168,6 +168,107 @@ JS = r"""(function () {
 """
 
 
+LEGAL_HEAD = (
+    '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+    '<meta name="viewport" content="width=device-width,initial-scale=1">'
+    '<meta name="robots" content="noindex,follow">'
+    '<title>__T__</title>'
+    '<style>body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;'
+    'max-width:760px;margin:0 auto;padding:28px 20px;line-height:1.85;color:#111;background:#fff}'
+    'h1{font-size:26px;margin:0 0 6px}h2{font-size:19px;margin:26px 0 8px}'
+    'p,li{font-size:16px}small{color:#555}a{color:#0a7d43}'
+    '.en{direction:ltr;text-align:left;border-top:1px solid #e5e5e5;margin-top:34px;padding-top:22px}</style>'
+    '</head><body>'
+)
+
+PRIVACY = LEGAL_HEAD.replace('__T__', 'سياسة الخصوصية | Privacy Policy') + """
+<h1>سياسة الخصوصية</h1>
+<small>آخر تحديث: 5 ديسمبر 2026</small>
+<p>هذا التطبيق (Goalzy Upload) أداة داخلية يستخدمها فريق موقع Goalzy (goalzy.kw4s.com) لرفع فيديوهات ملخصات المباريات التي ينتجها الموقع إلى قناة Goalzy على يوتيوب.</p>
+<h2>البيانات التي نصل إليها</h2>
+<ul>
+<li>إذن رفع الفيديوهات فقط (youtube.upload) على القناة التي يوافق عليها صاحب الحساب.</li>
+<li>لا نقرأ المشتركين أو التعليقات أو الإحصاءات أو أي بيانات أخرى من الحساب.</li>
+<li>لا نجمع بيانات زوار الموقع ولا نستخدمها في هذا التطبيق.</li>
+</ul>
+<h2>كيف نستخدم البيانات</h2>
+<p>يُستخدم الإذن لرفع الفيديو فقط. كل فيديو يُرفع بحالة «خاص» (Private) في البداية، ولا يُنشر علنًا إلا بقرار يدوي من صاحب القناة.</p>
+<h2>التخزين والمشاركة</h2>
+<p>رمز التفويض (refresh token) يُخزَّن في حساب Cloudflare الخاص بمالك الموقع، ولا يُشارك مع أي طرف ثالث. لا نبيع أي بيانات.</p>
+<h2>الإلغاء</h2>
+<p>يمكن لصاحب الحساب إلغاء الوصول في أي وقت من صفحة أذونات حساب Google، أو بطلب على البريد أدناه.</p>
+<h2>التواصل</h2>
+<p><a href="mailto:kw4s.com@gmail.com">kw4s.com@gmail.com</a></p>
+<div class="en" lang="en" dir="ltr">
+<h1>Privacy Policy</h1>
+<small>Last updated: 5 December 2026</small>
+<p>Goalzy Upload is an internal tool used by the Goalzy team (goalzy.kw4s.com) to upload match-summary videos produced by the site to the Goalzy YouTube channel.</p>
+<h2>What it accesses</h2>
+<ul>
+<li>Only the upload permission (youtube.upload) on the channel the account owner approves.</li>
+<li>It does not read subscribers, comments, analytics or any other account data.</li>
+<li>It does not collect visitor data from the website.</li>
+</ul>
+<h2>How the data is used</h2>
+<p>The permission is used to upload a video only. Every upload starts as Private and is published only by a manual decision of the channel owner.</p>
+<h2>Storage and sharing</h2>
+<p>The OAuth refresh token is stored in the site owner's own Cloudflare account and is not shared with any third party. No data is sold.</p>
+<h2>Revoking access</h2>
+<p>The account owner can revoke access at any time from their Google Account permissions page, or by emailing the address below.</p>
+<h2>Contact</h2>
+<p><a href="mailto:kw4s.com@gmail.com">kw4s.com@gmail.com</a></p>
+</div>
+</body></html>
+"""
+
+TERMS = LEGAL_HEAD.replace('__T__', 'الشروط والأحكام | Terms of Service') + """
+<h1>الشروط والأحكام</h1>
+<small>آخر تحديث: 5 ديسمبر 2026</small>
+<p>Goalzy Upload أداة داخلية تابعة لموقع Goalzy (goalzy.kw4s.com) تُستخدم لرفع فيديوهات من إنتاج الموقع إلى قناة Goalzy على يوتيوب.</p>
+<h2>الاستخدام المسموح</h2>
+<ul>
+<li>الرفع مقتصر على الحساب والقناة اللذين يفوّضهما صاحب الحساب.</li>
+<li>المحتوى المرفوع من إنتاج Goalzy وحده: رسوم ومعلومات من مصادر بيانات عامة، بدون أي مواد بث أو حقوق ملكية لجهات أخرى.</li>
+<li>لا يجوز استخدام الأداة لرفع محتوى لا يملك المستخدم حقوقه.</li>
+</ul>
+<h2>المسؤولية</h2>
+<p>الأداة تُقدَّم كما هي للاستخدام الداخلي. صاحب الحساب مسؤول عن المحتوى الذي يرفعه وعن الالتزام بسياسات يوتيوب.</p>
+<h2>التعديلات</h2>
+<p>قد نحدّث هذه الشروط عند تغيّر طريقة عمل الأداة، وسيظهر تاريخ التحديث أعلى الصفحة.</p>
+<h2>التواصل</h2>
+<p><a href="mailto:kw4s.com@gmail.com">kw4s.com@gmail.com</a></p>
+<div class="en" lang="en" dir="ltr">
+<h1>Terms of Service</h1>
+<small>Last updated: 5 December 2026</small>
+<p>Goalzy Upload is an internal tool of the Goalzy site (goalzy.kw4s.com) used to upload videos produced by the site to the Goalzy YouTube channel.</p>
+<h2>Permitted use</h2>
+<ul>
+<li>Uploads are limited to the account and channel the owner authorises.</li>
+<li>Uploaded content is produced by Goalzy itself: original graphics and information from public data sources, with no broadcast footage or third-party rights material.</li>
+<li>The tool must not be used to upload content the user does not own.</li>
+</ul>
+<h2>Liability</h2>
+<p>The tool is provided as-is for internal use. The account owner is responsible for the content uploaded and for complying with YouTube policies.</p>
+<h2>Changes</h2>
+<p>These terms may be updated when the tool changes; the date above shows the latest revision.</p>
+<h2>Contact</h2>
+<p><a href="mailto:kw4s.com@gmail.com">kw4s.com@gmail.com</a></p>
+</div>
+</body></html>
+"""
+
+
+def write_legal(site):
+    pages = 0
+    for slug, html in (("privacy", PRIVACY), ("terms", TERMS)):
+        d = os.path.join(site, slug)
+        os.makedirs(d, exist_ok=True)
+        with io.open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+            f.write(html)
+        pages += 1
+    return pages
+
+
 def main():
     site = "site"
     if not os.path.isdir(site):
@@ -200,7 +301,8 @@ def main():
             with io.open(p, "w", encoding="utf-8") as f:
                 f.write(s.replace("</body>", tag + "\n</body>", 1))
             pages += 1
-    print("live_patch: live-rows.js written, injected into %d pages" % pages)
+    legal = write_legal(site)
+    print("live_patch: live-rows.js written, injected into %d pages, %d legal pages" % (pages, legal))
 
 
 try:
