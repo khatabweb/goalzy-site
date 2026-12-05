@@ -272,6 +272,63 @@ def write_legal(site):
 HL_RE = re.compile(
     r'<section[^>]*>\s*<h2[^>]*>([^<]*ملخص المباراة[^<]*|[^<]*[Hh]ighlights?[^<]*)</h2>(.*?)</section>',
     re.S)
+VID_RE = re.compile(r'youtube(?:-nocookie)?\.com/embed/([A-Za-z0-9_-]{11})')
+CH_RE = re.compile(r'المصدر:\s*قناة\s*(.+?)\s*الرسمية')
+META_RE = re.compile(r'<p class="meta">.*?</p>', re.S)
+CREDIT_AR = ('<p class="meta" style="margin:8px 0 0;font-size:13px;line-height:1.8;color:#8a93a6">'
+             'ملخص المباراة من القناة الرسمية: <a href="%s" target="_blank" rel="noopener nofollow">%s</a>، '
+             'جميع الحقوق محفوظة لأصحابها.</p>')
+CREDIT_EN = ('<p class="meta" style="margin:8px 0 0;font-size:13px;line-height:1.8;color:#8a93a6">'
+             'Match highlights from the official channel: <a href="%s" target="_blank" rel="noopener nofollow">%s</a>. '
+             'All rights belong to their owners.</p>')
+NOTICE_AR = ('<p class="rights-note" style="margin:14px 0 0;font-size:12px;line-height:1.8;color:#8a93a6">'
+             'جميع مقاطع ملخصات المباريات على جولزي مضمّنة من القنوات الرسمية لأصحاب الحقوق عبر مشغّل يوتيوب الرسمي، '
+             'وجميع الحقوق محفوظة لأصحابها. الموقع لا يستضيف أي مقاطع فيديو.</p>')
+NOTICE_EN = ('<p class="rights-note" style="margin:14px 0 0;font-size:12px;line-height:1.8;color:#8a93a6">'
+             'Every match-highlights clip on Goalzy is embedded from the official rights-holder channel through the official '
+             'YouTube player. All rights belong to their owners. Goalzy does not host any video.</p>')
+
+
+def credit_block(block, is_en):
+    """يستبدل سطر المصدر القديم بسطر حقوق واضح يحمل اسم القناة الرسمية ورابط الفيديو."""
+    mv = VID_RE.search(block)
+    mc = CH_RE.search(block)
+    if not mv or not mc:
+        return block
+    line = (CREDIT_EN if is_en else CREDIT_AR) % (
+        "https://www.youtube.com/watch?v=" + mv.group(1), mc.group(1).strip())
+    if META_RE.search(block):
+        return META_RE.sub(lambda _m: line, block, count=1)
+    return block.replace("</section>", line + "</section>", 1)
+
+
+def add_rights_notice(site):
+    """يضيف إشعار حقوق قصير في تذييل كل صفحة (أو قبل نهاية الصفحة لو لا يوجد تذييل)."""
+    pages = 0
+    for root, _dirs, files in os.walk(site):
+        for fn in files:
+            if not fn.endswith(".html"):
+                continue
+            p = os.path.join(root, fn)
+            try:
+                with io.open(p, encoding="utf-8") as f:
+                    s = f.read()
+            except Exception:
+                continue
+            if "rights-note" in s:
+                continue
+            is_en = "/en/" in p.replace(os.sep, "/")
+            note = NOTICE_EN if is_en else NOTICE_AR
+            anchor = "</footer>" if "</footer>" in s else "</body>"
+            if anchor not in s:
+                continue
+            try:
+                with io.open(p, "w", encoding="utf-8") as f:
+                    f.write(s.replace(anchor, note + "\n" + anchor, 1))
+                pages += 1
+            except Exception:
+                continue
+    return pages
 
 
 def move_highlights(site):
@@ -279,15 +336,16 @@ def move_highlights(site):
 
     لا يلمس الصفحات التي لا تحتوي على مقطع رسمي. لا يرفع استثناء أبدًا.
     """
-    base = os.path.join(site, "matches")
-    if not os.path.isdir(base):
+    if not os.path.isdir(site):
         return 0
     moved = 0
-    for root, _dirs, files in os.walk(base):
+    for root, _dirs, files in os.walk(site):
         for fn in files:
             if not fn.endswith(".html"):
                 continue
             p = os.path.join(root, fn)
+            if "/matches/" not in p.replace(os.sep, "/"):
+                continue
             try:
                 with io.open(p, encoding="utf-8") as f:
                     s = f.read()
@@ -302,6 +360,7 @@ def move_highlights(site):
             head = m.group(1)
             new_head = "ملخص المباراة" if "ملخص" in head else "Match highlights"
             clean = block.replace(head, new_head, 1)
+            clean = credit_block(clean, "/en/" in p.replace(os.sep, "/"))
             anchor = '<div class="grid"'
             if anchor not in s:
                 continue
@@ -350,7 +409,9 @@ def main():
             pages += 1
     legal = write_legal(site)
     hl = move_highlights(site)
-    print("live_patch: live-rows.js written, injected into %d pages, %d legal pages, %d highlights moved to top" % (pages, legal, hl))
+    note = add_rights_notice(site)
+    print("live_patch: live-rows.js written, injected into %d pages, %d legal pages, %d highlights moved to top, %d rights notices"
+          % (pages, legal, hl, note))
 
 
 try:
