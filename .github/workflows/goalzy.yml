@@ -40,6 +40,9 @@ jobs:
       - name: Live rows patch
         working-directory: work
         run: python3 ../live_patch.py
+      - name: Arab country pages
+        working-directory: work
+        run: python3 ../arab.py || true
       - name: YouTube upload (private)
         working-directory: work
         env:
