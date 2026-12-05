@@ -1,0 +1,39 @@
+name: deploy-goalzy-oauth-worker
+on:
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write worker source
+        run: |
+          mkdir -p worker/src
+          echo 'Y29uc3QgU0NPUEU9Imh0dHBzOi8vd3d3Lmdvb2dsZWFwaXMuY29tL2F1dGgveW91dHViZS51cGxvYWQiOwpjb25zdCBSSUQ9Imh0dHBzOi8va3c0cy5jb20vZ29hbHp5LW9hdXRoL2NhbGxiYWNrIjsKZnVuY3Rpb24gcGFnZSh0LGIpe3JldHVybiBuZXcgUmVzcG9uc2UoJzwhZG9jdHlwZSBodG1sPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48bWV0YSBuYW1lPSJyb2JvdHMiIGNvbnRlbnQ9Im5vaW5kZXgiPjx0aXRsZT5Hb2FsenkgT0F1dGg8L3RpdGxlPjxib2R5IHN0eWxlPSJmb250LWZhbWlseTpzeXN0ZW0tdWk7cGFkZGluZzozNnB4Ij48aDI+Jyt0Kyc8L2gyPjxwcmUgc3R5bGU9IndoaXRlLXNwYWNlOnByZS13cmFwO3dvcmQtYnJlYWs6YnJlYWstYWxsO2JhY2tncm91bmQ6I2Y0ZjRmNDtwYWRkaW5nOjE0cHg7Ym9yZGVyLXJhZGl1czo4cHgiPicrKGJ8fCcnKSsnPC9wcmU+PC9ib2R5Picse2hlYWRlcnM6eyJjb250ZW50LXR5cGUiOiJ0ZXh0L2h0bWw7IGNoYXJzZXQ9dXRmLTgifX0pO30KZXhwb3J0IGRlZmF1bHR7YXN5bmMgZmV0Y2gocmVxLGVudil7CiBjb25zdCB1PW5ldyBVUkwocmVxLnVybCk7IGNvbnN0IHA9dS5wYXRobmFtZS5yZXBsYWNlKC9cLyskLywiIik7CiBpZihwPT09Ii9nb2Fsenktb2F1dGgvc3RhcnQiKXsKICBjb25zdCBzPWNyeXB0by5yYW5kb21VVUlEKCkucmVwbGFjZSgvLS9nLCIiKTsKICBjb25zdCBhPW5ldyBVUkwoImh0dHBzOi8vYWNjb3VudHMuZ29vZ2xlLmNvbS9vL29hdXRoMi92Mi9hdXRoIik7CiAgYS5zZWFyY2hQYXJhbXMuc2V0KCJjbGllbnRfaWQiLGVudi5HT09HTEVfQ0xJRU5UX0lEKTsKICBhLnNlYXJjaFBhcmFtcy5zZXQoInJlZGlyZWN0X3VyaSIsUklEKTsKICBhLnNlYXJjaFBhcmFtcy5zZXQoInJlc3BvbnNlX3R5cGUiLCJjb2RlIik7CiAgYS5zZWFyY2hQYXJhbXMuc2V0KCJzY29wZSIsU0NPUEUpOwogIGEuc2VhcmNoUGFyYW1zLnNldCgiYWNjZXNzX3R5cGUiLCJvZmZsaW5lIik7CiAgYS5zZWFyY2hQYXJhbXMuc2V0KCJwcm9tcHQiLCJjb25zZW50Iik7CiAgYS5zZWFyY2hQYXJhbXMuc2V0KCJzdGF0ZSIscyk7CiAgcmV0dXJuIFJlc3BvbnNlLnJlZGlyZWN0KGEudG9TdHJpbmcoKSwzMDIpOwogfQogaWYocD09PSIvZ29hbHp5LW9hdXRoL2NhbGxiYWNrIil7CiAgY29uc3QgZT11LnNlYXJjaFBhcmFtcy5nZXQoImVycm9yIik7CiAgaWYoZSlyZXR1cm4gcGFnZSgiQXV0aG9yaXphdGlvbiBkZW5pZWQ6ICIrZSk7CiAgY29uc3QgYz11LnNlYXJjaFBhcmFtcy5nZXQoImNvZGUiKTsKICBpZighYylyZXR1cm4gcGFnZSgiTm8gYXV0aG9yaXphdGlvbiBjb2RlIHJlY2VpdmVkIik7CiAgY29uc3QgYm9keT1uZXcgVVJMU2VhcmNoUGFyYW1zKHtjb2RlOmMsY2xpZW50X2lkOmVudi5HT09HTEVfQ0xJRU5UX0lELGNsaWVudF9zZWNyZXQ6ZW52LkdPT0dMRV9DTElFTlRfU0VDUkVULHJlZGlyZWN0X3VyaTpSSUQsZ3JhbnRfdHlwZToiYXV0aG9yaXphdGlvbl9jb2RlIn0pOwogIGNvbnN0IHI9YXdhaXQgZmV0Y2goImh0dHBzOi8vb2F1dGgyLmdvb2dsZWFwaXMuY29tL3Rva2VuIix7bWV0aG9kOiJQT1NUIixib2R5OmJvZHl9KTsKICBjb25zdCBqPWF3YWl0IHIuanNvbigpOwogIGlmKCFqLnJlZnJlc2hfdG9rZW4pcmV0dXJuIHBhZ2UoIk5vIHJlZnJlc2hfdG9rZW4iLChqLmVycm9yfHwiIikrIiAiKyhqLmVycm9yX2Rlc2NyaXB0aW9ufHwiIikpOwogIHJldHVybiBwYWdlKCJBdXRob3JpemVkLiBSZWZyZXNoIHRva2VuOiIsai5yZWZyZXNoX3Rva2VuKTsKIH0KIHJldHVybiBuZXcgUmVzcG9uc2UoIm5vdCBmb3VuZCIse3N0YXR1czo0MDR9KTsKfX07Cg==' | base64 -d > worker/src/index.js
+          node --check worker/src/index.js && wc -c worker/src/index.js
+      - name: Write wrangler config
+        working-directory: worker
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+        run: |
+          {
+            printf 'name = "goalzy-oauth"\n'
+            printf 'main = "src/index.js"\n'
+            printf 'compatibility_date = "2026-12-01"\n'
+            printf '\n[vars]\n'
+            printf 'GOOGLE_CLIENT_ID = "%s"\n' "$GOOGLE_CLIENT_ID"
+            printf '\n[[routes]]\n'
+            printf 'pattern = "kw4s.com/goalzy-oauth/*"\n'
+            printf 'zone_name = "kw4s.com"\n'
+          } > wrangler.toml
+          cat wrangler.toml
+      - name: Deploy worker
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+        run: |
+          npx --yes wrangler@3 deploy
+          printf '%s' "$GOOGLE_CLIENT_SECRET" | npx --yes wrangler@3 secret put GOOGLE_CLIENT_SECRET
