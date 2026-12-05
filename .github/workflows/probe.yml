@@ -1,28 +1,26 @@
 name: probe
 on:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   probe:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Inspect project
+      - name: Copy sources into repo
         run: |
           mkdir -p work && cd work && tar xzf ../code.tgz && tar xzf ../state.tgz
-          echo "===DATA LS"
-          ls data
-          echo "===VIDS"
-          ls data/vids 2>/dev/null | tail -3
-          echo "===JSON SAMPLE"
-          for f in $(ls -t data/*.json | head -3); do
-            echo "FILE $f $(stat -c%s "$f")"
-            jq -c 'if type=="array" then {kind:"list",n:length,first:.[0]} else {kind:"dict",keys:(keys|.[0:12])} end' "$f" | head -c 1100
-            echo
-          done
-          echo "===MKVIDEO HEAD"
-          sed -n '1,28p' mkvideo.py
-          echo "===MKVIDEO DEFS"
-          grep -n "^def \|^if __name__\|sys.argv\|json.load" mkvideo.py | head -20
-          echo "===GOALZY CALLS"
-          grep -n "mkvideo\|videos\.\|subprocess.*python" goalzy.py | head -12
+          cd ..
+          mkdir -p _probe
+          cp work/mkvideo.py _probe/mkvideo.py || true
+          cp work/videos.py _probe/videos.py || true
+          cp work/data/videos.json _probe/videos_data.json || true
+          cp work/data/build.json _probe/build.json || true
+          ls -la _probe
+          git config user.name goalzy-bot
+          git config user.email goalzy-bot@users.noreply.github.com
+          git add _probe
+          git commit -m "probe: copy video sources" || true
+          git push origin HEAD:main || true
