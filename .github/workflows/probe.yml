@@ -1,0 +1,22 @@
+name: probe
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect project
+        run: |
+          echo "== repo root"; ls -la
+          mkdir -p work && cd work && tar xzf ../code.tgz && tar xzf ../state.tgz
+          echo "== work root"; ls -la | head -40
+          echo "== py files"; ls *.py 2>/dev/null
+          echo "== data dir"; ls data 2>/dev/null | head -30
+          echo "== data vids"; ls data/vids 2>/dev/null | head -10
+          echo "== json files"; find . -maxdepth 2 -name '*.json' | head -30
+          for f in $(find data -maxdepth 1 -name '*.json' | head -6); do echo "== FILE $f"; head -c 800 "$f"; echo; done
+          echo "== vids refs"; grep -n "vids" *.py 2>/dev/null | head -20
+          echo "== espn refs"; grep -n "espn\|summary?event\|scoreboard" *.py 2>/dev/null | head -20
+          echo "== site dir"; ls site 2>/dev/null | head -20
