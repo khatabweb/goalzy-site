@@ -7,11 +7,13 @@ in the browser (ESPN public JSON) instead of waiting for the next 3-hour build.
 
 Idempotent and safe: never raises, so a build can never fail because of it.
 """
+import hashlib
 import io
 import os
+import re
 import sys
 
-TAG = '<script src="/assets/live-rows.js" defer></script>'
+TAG = '<script src="/assets/live-rows.js?v=__V__" defer></script>'
 
 JS = r"""(function () {
   var G = window.GZ || {}, LG = G.leagues || {};
@@ -178,6 +180,8 @@ def main():
     out = os.path.join(assets, "live-rows.js")
     with io.open(out, "w", encoding="utf-8") as f:
         f.write(JS)
+    ver = hashlib.sha1(JS.encode("utf-8")).hexdigest()[:8]
+    tag = TAG.replace("__V__", ver)
     pages = 0
     for root, _dirs, files in os.walk(site):
         for fn in files:
@@ -189,12 +193,12 @@ def main():
                     s = f.read()
             except Exception:
                 continue
-            if TAG in s or "</body>" not in s:
+            if "live-rows.js" in s or "</body>" not in s:
                 continue
             if 'class="match"' not in s and 'id="lv-match"' not in s and 'id="live-root"' not in s:
                 continue
             with io.open(p, "w", encoding="utf-8") as f:
-                f.write(s.replace("</body>", TAG + "\n</body>", 1))
+                f.write(s.replace("</body>", tag + "\n</body>", 1))
             pages += 1
     print("live_patch: live-rows.js written, injected into %d pages" % pages)
 
