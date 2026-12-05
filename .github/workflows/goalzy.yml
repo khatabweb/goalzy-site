@@ -52,10 +52,13 @@ jobs:
           cd ..
           git config user.name "goalzy-bot"
           git config user.email "goalzy-bot@users.noreply.github.com"
-          git add state.tgz
-          if [ "$(git log -1 --format=%an)" = "goalzy-bot" ]; then
-            git commit --amend -m "state $(date -u +%F-%H%M)"
-            git push --force-with-lease
-          else
-            git commit -m "state $(date -u +%F-%H%M)" && git push
-          fi
+          for i in 1 2 3; do
+            git fetch -q origin main
+            git reset --soft origin/main
+            git add state.tgz
+            git commit -q -m "state $(date -u +%F-%H%M)" || exit 0
+            if git push -q origin main; then exit 0; fi
+            sleep 5
+          done
+          echo "state push failed after 3 tries"
+          exit 1
