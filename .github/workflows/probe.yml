@@ -9,18 +9,12 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Copy sources into repo
+      - name: Remove probe artifacts
         run: |
-          mkdir -p work && cd work && tar xzf ../code.tgz && tar xzf ../state.tgz
-          cd ..
-          mkdir -p _probe
-          cp work/mkvideo.py _probe/mkvideo.py || true
-          cp work/videos.py _probe/videos.py || true
-          cp work/data/videos.json _probe/videos_data.json || true
-          cp work/data/build.json _probe/build.json || true
-          ls -la _probe
           git config user.name goalzy-bot
           git config user.email goalzy-bot@users.noreply.github.com
-          git add _probe
-          git commit -m "probe: copy video sources" || true
+          git rm -r --quiet _probe || true
+          git rm --quiet .github/workflows/probe.yml || true
+          git commit -m "cleanup: remove probe artifacts" || true
           git push origin HEAD:main || true
+          ls
