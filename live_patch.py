@@ -269,6 +269,53 @@ def write_legal(site):
     return pages
 
 
+HL_RE = re.compile(
+    r'<section[^>]*>\s*<h2[^>]*>([^<]*ملخص المباراة[^<]*|[^<]*[Hh]ighlights?[^<]*)</h2>(.*?)</section>',
+    re.S)
+
+
+def move_highlights(site):
+    """يرفع ملخص المباراة الرسمي (يوتيوب) إلى أعلى صفحة المباراة، فوق قائمة الأحداث.
+
+    لا يلمس الصفحات التي لا تحتوي على مقطع رسمي. لا يرفع استثناء أبدًا.
+    """
+    base = os.path.join(site, "matches")
+    if not os.path.isdir(base):
+        return 0
+    moved = 0
+    for root, _dirs, files in os.walk(base):
+        for fn in files:
+            if not fn.endswith(".html"):
+                continue
+            p = os.path.join(root, fn)
+            try:
+                with io.open(p, encoding="utf-8") as f:
+                    s = f.read()
+            except Exception:
+                continue
+            m = HL_RE.search(s)
+            if not m:
+                continue
+            block = m.group(0)
+            if "youtube" not in block:
+                continue
+            head = m.group(1)
+            new_head = "ملخص المباراة" if "ملخص" in head else "Match highlights"
+            clean = block.replace(head, new_head, 1)
+            anchor = '<div class="grid"'
+            if anchor not in s:
+                continue
+            s = s.replace(block, "", 1)
+            s = s.replace(anchor, clean + anchor, 1)
+            try:
+                with io.open(p, "w", encoding="utf-8") as f:
+                    f.write(s)
+                moved += 1
+            except Exception:
+                continue
+    return moved
+
+
 def main():
     site = "site"
     if not os.path.isdir(site):
@@ -302,7 +349,8 @@ def main():
                 f.write(s.replace("</body>", tag + "\n</body>", 1))
             pages += 1
     legal = write_legal(site)
-    print("live_patch: live-rows.js written, injected into %d pages, %d legal pages" % (pages, legal))
+    hl = move_highlights(site)
+    print("live_patch: live-rows.js written, injected into %d pages, %d legal pages, %d highlights moved to top" % (pages, legal, hl))
 
 
 try:
