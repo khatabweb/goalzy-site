@@ -274,6 +274,7 @@ HL_RE = re.compile(
     re.S)
 VID_RE = re.compile(r'youtube(?:-nocookie)?\.com/embed/([A-Za-z0-9_-]{11})')
 CH_RE = re.compile(r'المصدر:\s*قناة\s*(.+?)\s*الرسمية')
+EN_CH_RE = re.compile(r'Source:\s*the official\s+(.+?)\s+YouTube channel')
 META_RE = re.compile(r'<p class="meta"[^>]*>.*?</p>', re.S)
 CREDIT_AR = ('<p class="meta" style="margin:8px 0 0;font-size:13px;line-height:1.8;color:#8a93a6">'
              'ملخص المباراة من القناة الرسمية: <a href="%s" target="_blank" rel="noopener nofollow">%s</a>، '
@@ -292,7 +293,7 @@ NOTICE_EN = ('<p class="rights-note" style="margin:14px 0 0;font-size:12px;line-
 def credit_block(block, is_en):
     """يستبدل سطر المصدر القديم بسطر حقوق واضح يحمل اسم القناة الرسمية ورابط الفيديو."""
     mv = VID_RE.search(block)
-    mc = CH_RE.search(block)
+    mc = CH_RE.search(block) or EN_CH_RE.search(block)
     if not mv or not mc:
         return block
     line = (CREDIT_EN if is_en else CREDIT_AR) % (
