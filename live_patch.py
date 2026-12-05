@@ -274,7 +274,7 @@ HL_RE = re.compile(
     re.S)
 VID_RE = re.compile(r'youtube(?:-nocookie)?\.com/embed/([A-Za-z0-9_-]{11})')
 CH_RE = re.compile(r'المصدر:\s*قناة\s*(.+?)\s*الرسمية')
-META_RE = re.compile(r'<p class="meta">.*?</p>', re.S)
+META_RE = re.compile(r'<p class="meta"[^>]*>.*?</p>', re.S)
 CREDIT_AR = ('<p class="meta" style="margin:8px 0 0;font-size:13px;line-height:1.8;color:#8a93a6">'
              'ملخص المباراة من القناة الرسمية: <a href="%s" target="_blank" rel="noopener nofollow">%s</a>، '
              'جميع الحقوق محفوظة لأصحابها.</p>')
