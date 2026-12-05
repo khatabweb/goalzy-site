@@ -26,6 +26,9 @@ jobs:
           mkdir -p work && cd work
           tar xzf ../code.tgz
           tar xzf ../state.tgz
+      - name: SEO patch
+        working-directory: work
+        run: python3 ../seo_patch.py
       - name: Build
         working-directory: work
         env:
