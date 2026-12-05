@@ -290,6 +290,14 @@ NOTICE_EN = ('<p class="rights-note" style="margin:14px 0 0;font-size:12px;line-
              'YouTube player. All rights belong to their owners. Goalzy does not host any video.</p>')
 
 
+def watch_link(vid, is_en):
+    """رابط مشاهدة ظاهر أسفل المقطع."""
+    label = "Watch on YouTube" if is_en else u'▶ شاهد على يوتيوب'
+    return ('<p class="meta" style="margin:6px 0 0;font-size:13px">'
+            '<a href="https://www.youtube.com/watch?v=%s" target="_blank" rel="noopener nofollow" '
+            'style="color:#1a73e8;font-weight:600">%s</a></p>') % (vid, label)
+
+
 def credit_block(block, is_en):
     """يستبدل سطر المصدر القديم بسطر حقوق واضح يحمل اسم القناة الرسمية ورابط الفيديو."""
     mv = VID_RE.search(block)
@@ -298,6 +306,8 @@ def credit_block(block, is_en):
         return block
     line = (CREDIT_EN if is_en else CREDIT_AR) % (
         "https://www.youtube.com/watch?v=" + mv.group(1), mc.group(1).strip())
+    if u'شاهد على يوتيوب' not in block and "Watch on YouTube" not in block:
+        line = line + watch_link(mv.group(1), is_en)
     if META_RE.search(block):
         return META_RE.sub(lambda _m: line, block, count=1)
     return block.replace("</section>", line + "</section>", 1)
@@ -408,7 +418,7 @@ def highlight_section(vid, is_en, ch_name):
             '<iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s" loading="lazy" '
             'style="position:absolute;inset:0;width:100%%;height:100%%;border:0" '
             'allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen '
-            'referrerpolicy="strict-origin-when-cross-origin"></iframe></div>%s</section>') % (head, vid, head, credit)
+            'referrerpolicy="strict-origin-when-cross-origin"></iframe></div>%s%s</section>') % (head, vid, head, credit, watch_link(vid, is_en))
 
 
 def apply_bein(site):
