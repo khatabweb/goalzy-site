@@ -22,8 +22,9 @@ import urllib.request
 TSDB = "https://www.thesportsdb.com/api/v1/json/123/"
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
       "Accept": "application/json", "Accept-Language": "ar,en"}
+WIKI_UA = {"User-Agent": "GoalzyBot/1.0 (https://goalzy.kw4s.com; kw4s.com@gmail.com)"}
 PAUSE = 2.5
-BUDGET = 360  # seconds for the whole module; remaining countries are skipped, never published empty
+BUDGET = 900  # seconds for the whole module; remaining countries are skipped, never published empty
 
 # priority order: Kuwait, UAE, Qatar, Bahrain, Oman, Jordan, Iraq, Algeria, Morocco, Tunisia, then the rest
 COUNTRIES = [
@@ -110,11 +111,11 @@ TEAM_AR = {
 }
 
 
-def fetch(url, tries=3):
+def fetch(url, tries=3, ua=None):
     """GET JSON with backoff on rate limiting. Returns (data, status)."""
     for i in range(tries):
         try:
-            req = urllib.request.Request(url, headers=UA)
+            req = urllib.request.Request(url, headers=(ua or UA))
             with urllib.request.urlopen(req, timeout=25) as r:
                 return json.loads(r.read()), "ok"
         except urllib.error.HTTPError as exc:
@@ -130,11 +131,11 @@ def fetch(url, tries=3):
     return None, "rate_limited"
 
 
-def fetch_raw(url, tries=3):
+def fetch_raw(url, tries=3, ua=None):
     """GET text (non-JSON) with backoff. Returns (text, status)."""
     for i in range(tries):
         try:
-            req = urllib.request.Request(url, headers=UA)
+            req = urllib.request.Request(url, headers=(ua or UA))
             with urllib.request.urlopen(req, timeout=25) as r:
                 return r.read().decode("utf-8", "replace"), "ok"
         except urllib.error.HTTPError as exc:
@@ -355,19 +356,21 @@ WIKI_API = "https://%s.wikipedia.org/w/api.php"
 
 
 def wiki_html(lang, page):
+    """Wikipedia page HTML: REST endpoint first (less throttled), API as fallback."""
+    txt, st = fetch_raw("https://%s.wikipedia.org/api/rest_v1/page/html/%s"
+                        % (lang, urllib.parse.quote(page.replace(" ", "_"), safe="")),
+                        ua=WIKI_UA)
+    if st == "ok" and txt and "<table" in txt:
+        return txt, "ok"
     q = urllib.parse.urlencode({"action": "parse", "page": page, "prop": "text",
                                 "format": "json", "formatversion": "2"})
-    data, st = fetch(WIKI_API % lang + "?" + q)
-    if st != "ok" or not isinstance(data, dict):
-        txt, st2 = fetch_raw("https://%s.wikipedia.org/api/rest_v1/page/html/%s"
-                             % (lang, urllib.parse.quote(page.replace(" ", "_"), safe="")))
-        if st2 == "ok" and txt and "<table" in txt:
-            return txt, "ok"
-        return None, st if st != "ok" else st2
-    try:
-        return data["parse"]["text"], "ok"
-    except Exception:
-        return None, "no_page"
+    data, st2 = fetch(WIKI_API % lang + "?" + q, ua=WIKI_UA)
+    if st2 == "ok" and isinstance(data, dict):
+        try:
+            return data["parse"]["text"], "ok"
+        except Exception:
+            return None, "no_page"
+    return None, st if st != "ok" else st2
 
 
 def wiki_standings(lang, page):
@@ -660,7 +663,7 @@ def main():
             continue
         if cfg.get("wiki"):
             lang, page = cfg["wiki"].split("|", 1)
-            time.sleep(2)
+            time.sleep(7)
             trows, s1 = wiki_standings(lang, page)
             if s1 != "ok" or len(trows) < 6:
                 status[cfg["slug"]] = {"state": "no_data", "source": "wikipedia", "table": len(trows), "s1": s1}
@@ -698,6 +701,24 @@ def main():
         status[cfg["slug"]] = {"state": "live", "teams": len(trows), "past": len(prows),
                                "next": len(nrows), "untranslated": untranslated[:20]}
         print("arab: %s live (teams=%d past=%d next=%d)" % (cfg["slug"], len(trows), len(prows), len(nrows)))
+    retry = [c for c in COUNTRIES
+             if status.get(c["slug"], {}).get("state") == "no_data" and c.get("wiki")]
+    if retry:
+        time.sleep(20)
+        for cfg in retry:
+            lang, page = cfg["wiki"].split("|", 1)
+            trows, s1 = wiki_standings(lang, page)
+            if s1 == "ok" and len(trows) >= 6:
+                untranslated = sorted(set(r.get("strTeam") for r in trows
+                                          if team_ar(r.get("strTeam")) == r.get("strTeam")))
+                pending.append((cfg, trows, [], [], (lang, page)))
+                live.append(cfg)
+                status[cfg["slug"]] = {"state": "live", "source": "wikipedia", "teams": len(trows),
+                                       "page": page, "untranslated": untranslated[:20],
+                                       "pass": 2}
+                print("arab: %s live via Wikipedia on retry (teams=%d)" % (cfg["slug"], len(trows)))
+            time.sleep(8)
+
     if pending:
         for cfg, trows, prows, nrows, wiki in pending:
             build_country(site, head, tail, cfg, trows, prows, nrows, wiki=wiki, live=live)
