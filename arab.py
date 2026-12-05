@@ -14,7 +14,6 @@ import os
 import re
 import time
 import urllib.error
-import urllib.parse
 import urllib.request
 
 TSDB = "https://www.thesportsdb.com/api/v1/json/123/"
@@ -26,8 +25,8 @@ BUDGET = 360  # seconds for the whole module; remaining countries are skipped, n
 # priority order: Kuwait, UAE, Qatar, Bahrain, Oman, Jordan, Iraq, Algeria, Morocco, Tunisia, then the rest
 COUNTRIES = [
     {"slug": "saudi", "ar": u"السعودية", "league_ar": u"دوري روشن السعودي", "espn": "ksa.1", "season": "2026-2027"},
-    {"slug": "kuwait", "ar": u"الكويت", "league_ar": u"الدوري الكويتي الممتاز", "tsdb": "", "season": "2026-2027", "wiki": "en|2026–27 Kuwaiti Premier League"},
-    {"slug": "uae", "ar": u"الإمارات", "league_ar": u"دوري أدنوك للمحترفين", "tsdb": "", "season": "2026-2027", "wiki": "en|2026–27 UAE Pro League"},
+    {"slug": "kuwait", "ar": u"الكويت", "league_ar": u"الدوري الكويتي الممتاز", "tsdb": "", "season": "2026-2027"},
+    {"slug": "uae", "ar": u"الإمارات", "league_ar": u"دوري أدنوك للمحترفين", "tsdb": "", "season": "2026-2027"},
     {"slug": "qatar", "ar": u"قطر", "league_ar": u"دوري نجوم قطر", "tsdb": "", "season": "2026-2027"},
     {"slug": "bahrain", "ar": u"البحرين", "league_ar": u"الدوري البحريني الممتاز", "tsdb": "", "season": "2026-2027"},
     {"slug": "oman", "ar": u"عُمان", "league_ar": u"الدوري العماني للمحترفين", "tsdb": "", "season": "2026-2027"},
@@ -64,7 +63,6 @@ TEAM_AR = {
     "Al Nasr": u"النصر", "Sharjah": u"الشارقة", "Al Wahda": u"الوحدة", "Baniyas": u"بني ياس",
     "Ittihad Kalba": u"اتحاد كلباء", "Khor Fakkan": u"خورفكان", "Ajman": u"عجمان", "Al Bataeh": u"البطائح",
     "Dibba Al Hisn": u"دبا الحصن", "Emirates Club": u"الإمارات", "Al Orooba": u"العروبة",
-    "Al Dhafra": u"الظفرة", "Hatta": u"حتا", "Kalba": u"كلباء",
     # Qatar Stars League
     "Al Sadd": u"السد", "Al Duhail": u"الدحيل", "Al Rayyan": u"الريان", "Al Gharafa": u"الغرافة",
     "Al Ahli Doha": u"الأهلي", "Umm Salal": u"أم صلال", "Al Arabi Doha": u"العربي", "Qatar SC": u"قطر",
@@ -138,22 +136,15 @@ def first_list(data):
     return []
 
 
-def _key(s):
-    return re.sub(r"[^0-9a-z\u0600-\u06FF]+", "", (s or "").lower())
-
-
-TEAM_AR_KEY = {}
-
-
 def team_ar(name):
     n = (name or "").strip()
     if n in TEAM_AR:
         return TEAM_AR[n]
-    k = _key(n)
-    if not TEAM_AR_KEY:
-        for kk, vv in TEAM_AR.items():
-            TEAM_AR_KEY.setdefault(_key(kk), vv)
-    return TEAM_AR_KEY.get(k, n)
+    low = n.lower()
+    for k, v in TEAM_AR.items():
+        if k.lower() == low:
+            return v
+    return n
 
 
 def esc(s):
@@ -270,56 +261,13 @@ def espn_events(slug, back=10, fwd=5):
     return past, nxt
 
 
-WIKI_API = "https://%s.wikipedia.org/w/api.php"
-
-
-def wiki_html(lang, page):
-    q = urllib.parse.urlencode({"action": "parse", "page": page, "prop": "text",
-                                "format": "json", "formatversion": "2"})
-    data, st = fetch(WIKI_API % lang + "?" + q)
-    if st != "ok" or not isinstance(data, dict):
-        return None, st
-    try:
-        return data["parse"]["text"], "ok"
-    except Exception:
-        return None, "no_page"
-
-
-def wiki_standings(lang, page):
-    html, st = wiki_html(lang, page)
-    if not html:
-        return [], st
-    tables = re.findall(r"<table[^>]*wikitable[^>]*>.*?</table>", html, re.S)
-    for t in tables:
-        heads = [re.sub(r"<[^>]+>", "", h).strip() for h in re.findall(r"<th[^>]*>(.*?)</th>", t, re.S)]
-        if not any(h == "Pld" for h in heads) or not any(h == "Pts" for h in heads):
-            continue
-        rows = []
-        for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", t, re.S):
-            cells = re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", tr, re.S)
-            if len(cells) < 9:
-                continue
-            txt = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", c)).strip() for c in cells]
-            if not txt[0].isdigit():
-                continue
-            rows.append({"intRank": txt[0], "strTeam": txt[1], "intPlayed": txt[2], "intWin": txt[3],
-                         "intDraw": txt[4], "intLoss": txt[5], "intGoalsFor": txt[6],
-                         "intGoalsAgainst": txt[7], "intGoalDifference": txt[8], "intPoints": txt[9]})
-        if len(rows) >= 6:
-            return rows, "ok"
-    return [], "no_table"
-
-
-def build_country(site, head, tail, cfg, table, past, nxt, wiki=None):
+def build_country(site, head, tail, cfg, table, past, nxt):
     slug = cfg["slug"]
     body = []
     body.append('<div class="section-head"><h1 style="margin:0;font-size:22px">%s — %s</h1></div>'
                 % (esc(cfg["league_ar"]), esc(cfg["ar"])))
-    if past or nxt:
-        body.append('<p class="meta">%s · جدول الدوري وآخر النتائج والمباريات القادمة، تُحدَّث تلقائيًا.</p>'
-                    % esc(cfg["league_ar"]))
-    else:
-        body.append('<p class="meta">%s · جدول الترتيب، يُحدَّث تلقائيًا.</p>' % esc(cfg["league_ar"]))
+    body.append('<p class="meta">%s · جدول الدوري وآخر النتائج والمباريات القادمة، تُحدَّث تلقائيًا.</p>'
+                % esc(cfg["league_ar"]))
     body.append('<section class="panel"><h2>ترتيب %s</h2>%s</section>'
                 % (esc(cfg["league_ar"]), standings_table(table)))
     if past:
@@ -328,14 +276,8 @@ def build_country(site, head, tail, cfg, table, past, nxt, wiki=None):
     if nxt:
         body.append('<section class="panel"><h2>المباريات القادمة</h2><ul class="evlist">%s</ul></section>'
                     % "".join(event_row(e) for e in nxt[:12]))
-    if wiki:
-        lang, page = wiki
-        body.append('<p class="meta">المصدر: <a href="https://%s.wikipedia.org/wiki/%s" target="_blank" rel="noopener nofollow">ويكيبيديا</a> '
-                    '(رخصة CC BY-SA). تُعرض أسماء الأندية بالعربية.</p>'
-                    % (lang, urllib.parse.quote(page.replace(" ", "_"))))
-    else:
-        body.append('<p class="meta">المصدر: بيانات مفتوحة (TheSportsDB). تُعرض أسماء الأندية بالعربية، '
-                    'وأي فريق بلا اسم عربي معتمد يظهر باسمه الأصلي حتى يُضاف.</p>')
+    body.append('<p class="meta">المصدر: بيانات مفتوحة (TheSportsDB). تُعرض أسماء الأندية بالعربية، '
+                'وأي فريق بلا اسم عربي معتمد يظهر باسمه الأصلي حتى يُضاف.</p>')
     crumbs = '<a href="/">الرئيسية</a> / <a href="/countries/">الدول العربية</a> / %s' % esc(cfg["ar"])
     html = page_html(head, tail, u"%s — %s | Goalzy جولزي" % (cfg["league_ar"], cfg["ar"]), crumbs, "".join(body))
     d = os.path.join(site, "countries", slug)
@@ -409,20 +351,6 @@ def main():
             status[cfg["slug"]] = {"state": "live", "source": "espn", "teams": len(trows),
                                    "past": len(prows), "next": len(nrows), "untranslated": untranslated[:20]}
             print("arab: %s live via ESPN (teams=%d past=%d next=%d)" % (cfg["slug"], len(trows), len(prows), len(nrows)))
-            continue
-        if cfg.get("wiki"):
-            lang, page = cfg["wiki"].split("|", 1)
-            time.sleep(2)
-            trows, s1 = wiki_standings(lang, page)
-            if s1 != "ok" or len(trows) < 6:
-                status[cfg["slug"]] = {"state": "no_data", "source": "wikipedia", "table": len(trows), "s1": s1}
-                continue
-            untranslated = sorted(set(r.get("strTeam") for r in trows if team_ar(r.get("strTeam")) == r.get("strTeam")))
-            build_country(site, head, tail, cfg, trows, [], [], wiki=(lang, page))
-            live.append(cfg)
-            status[cfg["slug"]] = {"state": "live", "source": "wikipedia", "teams": len(trows),
-                                   "page": page, "untranslated": untranslated[:20]}
-            print("arab: %s live via Wikipedia (teams=%d)" % (cfg["slug"], len(trows)))
             continue
         if not cfg.get("tsdb"):
             status[cfg["slug"]] = {"state": "no_source", "note": "no free source with full data"}
