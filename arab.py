@@ -14,6 +14,7 @@ import json
 import os
 import re
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -29,14 +30,14 @@ COUNTRIES = [
     {"slug": "saudi", "ar": u"السعودية", "league_ar": u"دوري روشن السعودي", "espn": "ksa.1", "season": "2026-2027"},
     {"slug": "kuwait", "ar": u"الكويت", "league_ar": u"الدوري الكويتي الممتاز", "tsdb": "", "season": "2026-2027", "wiki": "en|2026–27 Kuwaiti Premier League"},
     {"slug": "uae", "ar": u"الإمارات", "league_ar": u"دوري أدنوك للمحترفين", "tsdb": "", "season": "2026-2027", "wiki": "en|2026–27 UAE Pro League"},
-    {"slug": "qatar", "ar": u"قطر", "league_ar": u"دوري نجوم قطر", "tsdb": "", "season": "2026-2027"},
+    {"slug": "qatar", "ar": u"قطر", "league_ar": u"دوري نجوم قطر", "tsdb": "", "season": "2026-2027", "wiki": "en|2026–27 Qatar Stars League"},
     {"slug": "bahrain", "ar": u"البحرين", "league_ar": u"الدوري البحريني الممتاز", "tsdb": "", "season": "2026-2027"},
     {"slug": "oman", "ar": u"عُمان", "league_ar": u"الدوري العماني للمحترفين", "tsdb": "", "season": "2026-2027"},
-    {"slug": "jordan", "ar": u"الأردن", "league_ar": u"الدوري الأردني للمحترفين", "tsdb": "", "season": "2026-2027"},
-    {"slug": "iraq", "ar": u"العراق", "league_ar": u"الدوري العراقي الممتاز", "tsdb": "", "season": "2026-2027"},
-    {"slug": "algeria", "ar": u"الجزائر", "league_ar": u"الدوري الجزائري المحترف الأول", "tsdb": "", "season": "2026-2027"},
-    {"slug": "morocco", "ar": u"المغرب", "league_ar": u"البطولة الوطنية المغربية", "tsdb": "", "season": "2026-2027"},
-    {"slug": "tunisia", "ar": u"تونس", "league_ar": u"الرابطة التونسية المحترفة الأولى", "tsdb": "", "season": "2026-2027"},
+    {"slug": "jordan", "ar": u"الأردن", "league_ar": u"الدوري الأردني للمحترفين", "tsdb": "", "season": "2026-2027", "wiki": "en|2026–27 Jordanian Pro League"},
+    {"slug": "iraq", "ar": u"العراق", "league_ar": u"الدوري العراقي الممتاز", "tsdb": "", "season": "2026-2027", "wiki": "en|2026–27 Iraq Stars League"},
+    {"slug": "algeria", "ar": u"الجزائر", "league_ar": u"الدوري الجزائري المحترف الأول", "tsdb": "", "season": "2026-2027", "wiki": "en|2026–27 Algerian Ligue Professionnelle 1"},
+    {"slug": "morocco", "ar": u"المغرب", "league_ar": u"البطولة الوطنية المغربية", "tsdb": "", "season": "2026-2027", "wiki": "en|2026–27 Botola Pro"},
+    {"slug": "tunisia", "ar": u"تونس", "league_ar": u"الرابطة التونسية المحترفة الأولى", "tsdb": "", "season": "2026-2027", "wiki": "en|2026–27 Tunisian Ligue Professionnelle 1"},
     {"slug": "sudan", "ar": u"السودان", "league_ar": u"الدوري السوداني الممتاز", "tsdb": "", "season": "2026-2027"},
     {"slug": "libya", "ar": u"ليبيا", "league_ar": u"الدوري الليبي الممتاز", "tsdb": "", "season": "2026-2027"},
     {"slug": "lebanon", "ar": u"لبنان", "league_ar": u"الدوري اللبناني", "tsdb": "", "season": "2026-2027"},
@@ -158,8 +159,52 @@ def first_list(data):
     return []
 
 
+TEAM_AR.update({
+    # Qatar
+    "Al Duhail": u"الدحيل", "Al-Rayyan": u"الريان", "Al Sadd": u"السد", "Al-Shamal": u"الشمال",
+    "Lusail": u"لوسيل", "Al-Gharafa": u"الغرافة", "Al-Ahli": u"الأهلي", "Al-Wakrah": u"الوكرة",
+    "Al Shahaniya": u"الشحانية", "Qatar SC": u"قطر", "Al-Sailiya": u"السيلية",
+    # Jordan
+    "Al-Hussein": u"الحسين", "Al-Faisaly": u"الفيصلي", "Al-Ramtha": u"الرمثا", "Al-Wehdat": u"الوحدات",
+    "Al-Jazeera": u"الجزيرة", "Al-Baqa'a": u"البقعة", "Al-Salt": u"السلط", "Shabab Al-Ordon": u"شباب الأردن",
+    "Doqara": u"دوقرة",
+    # Iraq
+    "Al-Karma": u"الكرمة", "Newroz": u"نيروز", "Al-Zawraa": u"الزوراء", "Al-Naft": u"النفط",
+    "Al-Jolan": u"الجولان", "Al-Shorta": u"الشرطة", "Duhok": u"دهوك", "Erbil": u"أربيل",
+    "Al-Minaa": u"الميناء", "Al-Mosul": u"الموصل", "Al-Quwa Al-Jawiya": u"القوة الجوية",
+    "Ghaz Al-Shamal": u"غاز الشمال", "Zakho": u"زاخو", "Al-Talaba": u"الطلبة", "Diyala": u"ديالى",
+    "Al-Gharraf": u"الغراف", "Al-Karkh": u"الكرخ", "Al-Kahrabaa": u"الكهرباء",
+    "Naft Maysan": u"نفط ميسان", "Karbala": u"كربلاء",
+    # Algeria
+    "JS Kabylie": u"شبيبة القبائل", "Olympique Akbou": u"أولمبيك أقبو", "CR Belouizdad": u"شباب بلوزداد",
+    "MC Oran": u"مولودية وهران", "MC Alger": u"مولودية الجزائر", "USM Alger": u"اتحاد الجزائر",
+    "JS El Biar": u"شبيبة الأبيار", "CS Constantine": u"شباب قسنطينة", "ES Setif": u"وفاق سطيف",
+    "ES Ben Aknoun": u"وفاق بن عكنون", "CR Temouchent": u"شباب تموشنت", "JS Saoura": u"شبيبة الساورة",
+    "USM Khenchela": u"اتحاد خنشلة", "ASO Chlef": u"جمعية الشلف", "US Biskra": u"اتحاد بسكرة",
+    # Morocco
+    "KAC Marrakech": u"الكوكب المراكشي", "Wydad AC": u"الوداد الرياضي", "IR Tanger": u"اتحاد طنجة",
+    "Raja CA": u"الرجاء الرياضي", "AS FAR": u"الجيش الملكي", "MAS Fez": u"المغرب الفاسي",
+    "FUS Rabat": u"الفتح الرباطي", "DH El Jadida": u"الدفاع الجديدي", "MA Tetouan": u"المغرب التطواني",
+    "RCA Zemamra": u"نهضة الزمامرة", "RS Berkane": u"نهضة بركان", "HUS Agadir": u"حسنية أكادير",
+    # Tunisia
+    "Esperance de Tunis": u"الترجي التونسي", "Club Africain": u"النادي الإفريقي",
+    "Etoile du Sahel": u"النجم الساحلي", "CS Sfaxien": u"النادي الصفاقسي",
+    "US Monastir": u"الاتحاد المنستيري", "CA Bizertin": u"النادي البنزرتي",
+    "Stade Tunisien": u"الملعب التونسي", "US Ben Guerdane": u"اتحاد بن قردان",
+    "CS Hammam-Lif": u"النادي الرياضي بحمام الأنف", "Olympique Beja": u"الأولمبي الباجي",
+    "ES Hammam Sousse": u"المستقبل الرياضي بحمام سوسة", "ES Zarzis": u"المستقبل الرياضي بجرجيس",
+    "ES Metlaoui": u"المستقبل الرياضي بالمتلوي", "JS El Omrane": u"شبيبة العمران",
+    "AS Marsa": u"المستقبل الرياضي بالمرسى",
+    # Algeria / Morocco extras
+    "MB Rouissat": u"مولودية رويسات", "COD Meknes": u"النادي المكناسي",
+    "UTS Rabat": u"اتحاد تواركة", "US Amal Tiznit": u"أمل تزنيت",
+})
+
+
 def _key(s):
-    return re.sub(r"[^0-9a-z\u0600-\u06FF]+", "", (s or "").lower())
+    t = unicodedata.normalize("NFKD", (s or "").lower())
+    t = "".join(c for c in t if not unicodedata.combining(c))
+    return re.sub(r"[^0-9a-z\u0600-\u06FF]+", "", t)
 
 
 TEAM_AR_KEY = {}
