@@ -35,6 +35,9 @@ jobs:
           GOALZY_BASE_URL: https://goalzy.kw4s.com
           OPENFOOT_KEY: ${{ secrets.OPENFOOT_KEY }}
         run: python3 goalzy.py --limit 5
+      - name: Live rows patch
+        working-directory: work
+        run: python3 ../live_patch.py
       - name: Deploy to Cloudflare Pages
         working-directory: work
         env:
