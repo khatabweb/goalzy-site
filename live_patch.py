@@ -332,6 +332,145 @@ def add_rights_notice(site):
     return pages
 
 
+BEIN_CHANNEL = "UCJUCcJUeh0Cz2xyKwkw5Q1w"
+BEIN_NAME = "beIN SPORTS"
+BEIN_FEED = "https://www.youtube.com/feeds/videos.xml?channel_id=" + BEIN_CHANNEL
+_TASHKEEL = re.compile(u'[\u0617-\u061A\u064B-\u0652\u0670\u06D6-\u06ED]')
+
+
+def _norm_ar(s):
+    """تطبيع بسيط للنص العربي للمقارنة (همزات، تاء مربوطة، تشكيل)."""
+    s = _TASHKEEL.sub("", s or "")
+    s = re.sub(u'[أإآٱ]', u'ا', s)
+    s = s.replace(u'ى', u'ي').replace(u'ة', u'ه').replace(u'ؤ', u'و').replace(u'ئ', u'ي')
+    s = re.sub(u'[^\\w\\u0600-\\u06FF ]+', ' ', s)
+    return re.sub(r'\s+', ' ', s).strip()
+
+
+def fetch_feed(url):
+    """يقرأ خلاصة يوتيوب (RSS) لقناة رسمية ويعيد [{id,title,pub}]."""
+    import urllib.request
+    import xml.etree.ElementTree as ET
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Goalzy build)"})
+    with urllib.request.urlopen(req, timeout=25) as r:
+        raw = r.read()
+    ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
+    root = ET.fromstring(raw)
+    out = []
+    for e in root.findall("a:entry", ns):
+        out.append({"id": e.findtext("yt:videoId", default="", namespaces=ns),
+                    "title": e.findtext("a:title", default="", namespaces=ns),
+                    "pub": e.findtext("a:published", default="", namespaces=ns)})
+    return out
+
+
+def page_teams(html):
+    """أسماء الفريقين من عنوان الصفحة: «فريق أ ضد فريق ب — الدوري | Goalzy»."""
+    m = re.search(r"<title>([^<]*)</title>", html)
+    if not m:
+        return None
+    t = re.split(u'\\s+[—–]\\s+', m.group(1))[0]
+    for sep in (u' ضد ', u' vs ', u' VS ', u' Vs '):
+        if sep in t:
+            a, b = t.split(sep, 1)
+            return a.strip(), b.strip()
+    return None
+
+
+def _team_hit(name, title_norm):
+    n = _norm_ar(name)
+    if not n:
+        return False
+    cands = set([n])
+    words = [w for w in n.split(" ") if len(w) >= 3]
+    if words:
+        cands.add(words[0])
+        cands.add(max(words, key=len))
+    return any(len(c) >= 4 and c in title_norm for c in cands)
+
+
+def bein_pick(entries, a, b):
+    for e in entries:
+        if u'ملخص' not in e["title"]:
+            continue
+        t = _norm_ar(e["title"])
+        if _team_hit(a, t) and _team_hit(b, t):
+            return e
+    return None
+
+
+def highlight_section(vid, is_en, ch_name):
+    head = "Match highlights" if is_en else u'ملخص المباراة'
+    credit = (CREDIT_EN if is_en else CREDIT_AR) % ("https://www.youtube.com/watch?v=" + vid, ch_name)
+    return ('<section class="panel" style="margin:16px 0">'
+            '<h2 style="margin:0 0 10px;font-size:18px">%s</h2>'
+            '<div style="position:relative;padding-top:56.25%%">'
+            '<iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s" loading="lazy" '
+            'style="position:absolute;inset:0;width:100%%;height:100%%;border:0" '
+            'allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen '
+            'referrerpolicy="strict-origin-when-cross-origin"></iframe></div>%s</section>') % (head, vid, head, credit)
+
+
+def apply_bein(site):
+    """يفضّل ملخص beIN SPORTS العربي الرسمي على صفحة المباراة، ويبقي قناة الدوري/النادي بديلاً.
+
+    يبحث في خلاصة القناة الرسمية عن «ملخص مباراة أ و ب»؛ لا يغيّر شيئًا إن لم يجد مطابقة واضحة.
+    """
+    try:
+        entries = fetch_feed(BEIN_FEED)
+    except Exception as exc:
+        print("live_patch: beIN feed skipped (%s)" % exc)
+        return (0, 0, 0)
+    if not entries:
+        return (0, 0, 0)
+    pages = []
+    for root, _dirs, files in os.walk(site):
+        for fn in files:
+            if not fn.endswith(".html"):
+                continue
+            p = os.path.join(root, fn)
+            rel = p.replace(os.sep, "/")
+            if "/matches/" not in rel:
+                continue
+            try:
+                with io.open(p, encoding="utf-8") as f:
+                    pages.append((p, rel, f.read()))
+            except Exception:
+                continue
+    found = {}
+    for _p, rel, s in pages:
+        if "/en/" in rel:
+            continue
+        t = page_teams(s)
+        if not t:
+            continue
+        e = bein_pick(entries, t[0], t[1])
+        if e and e["id"]:
+            found[rel.split("/matches/", 1)[1]] = e["id"]
+    swapped = 0
+    for p, rel, s in pages:
+        vid = found.get(rel.split("/matches/", 1)[1])
+        if not vid:
+            continue
+        is_en = "/en/" in rel
+        sec = highlight_section(vid, is_en, BEIN_NAME)
+        m = HL_RE.search(s)
+        if m and "youtube" in m.group(0):
+            s = s[:m.start()] + sec + s[m.end():]
+        else:
+            anchor = '<div class="grid"' if '<div class="grid"' in s else '<div class="section-head"'
+            if anchor not in s:
+                continue
+            s = s.replace(anchor, sec + anchor, 1)
+        try:
+            with io.open(p, "w", encoding="utf-8") as f:
+                f.write(s)
+            swapped += 1
+        except Exception:
+            continue
+    return (len(entries), len(found), swapped)
+
+
 def move_highlights(site):
     """يرفع ملخص المباراة الرسمي (يوتيوب) إلى أعلى صفحة المباراة، فوق قائمة الأحداث.
 
@@ -409,10 +548,12 @@ def main():
                 f.write(s.replace("</body>", tag + "\n</body>", 1))
             pages += 1
     legal = write_legal(site)
+    nfeed, nmatch, nswap = apply_bein(site)
     hl = move_highlights(site)
     note = add_rights_notice(site)
     print("live_patch: live-rows.js written, injected into %d pages, %d legal pages, %d highlights moved to top, %d rights notices"
           % (pages, legal, hl, note))
+    print("live_patch: beIN feed entries %d, matches found %d, pages embedded %d" % (nfeed, nmatch, nswap))
 
 
 try:
