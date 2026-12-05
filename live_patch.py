@@ -59,19 +59,26 @@ JS = r"""(function () {
       return new Date(iso).toLocaleTimeString(EN ? "en-US" : "ar-EG", { timeZone: "Africa/Cairo", hour: "numeric", minute: "2-digit" });
     } catch (e) { return ""; }
   }
+  function leagueOf(row) {
+    var sec = row.closest ? row.closest("section.mleague, .panel") : null;
+    if (!sec) {
+      var p = row.parentNode;
+      while (p && p !== document.body && !(p.querySelector && p.querySelector(".lh"))) p = p.parentNode;
+      sec = (p && p !== document.body) ? p : null;
+    }
+    if (!sec) return null;
+    var lh = sec.querySelector(".lh"), txt = null;
+    if (lh) txt = lh.childNodes[0] ? lh.childNodes[0].nodeValue : lh.textContent;
+    if (!txt) { var h = sec.querySelector("h2, h3"); txt = h ? h.textContent : null; }
+    return codeFor(txt);
+  }
   function collect() {
     var out = [];
     [].forEach.call(document.querySelectorAll(".match"), function (row) {
       var home = row.querySelector("a.team.home"), away = row.querySelector("a.team.away");
       var sc = row.querySelector(".score .n"), st = row.querySelector(".score .st");
       if (!home || !away || !sc || !st) return;
-      var head = null, p = row.parentNode;
-      while (p && p !== document.body) {
-        var h = p.querySelector ? p.querySelector("h2, h3") : null;
-        if (h) { head = h.textContent; break; }
-        p = p.parentNode;
-      }
-      out.push({ row: row, hs: slugOf(home), as: slugOf(away), sc: sc, st: st, code: codeFor(head) });
+      out.push({ row: row, hs: slugOf(home), as: slugOf(away), sc: sc, st: st, code: leagueOf(row) });
     });
     return out;
   }
