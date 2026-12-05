@@ -17,24 +17,21 @@ import urllib.error
 import urllib.request
 
 TSDB = "https://www.thesportsdb.com/api/v1/json/123/"
-UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
-      "Accept": "application/json", "Accept-Language": "ar,en"}
-PAUSE = 2.5
-BUDGET = 360  # seconds for the whole module; remaining countries are skipped, never published empty
+UA = {"User-Agent": "Mozilla/5.0 (Goalzy build; +https://goalzy.kw4s.com)"}
+PAUSE = 3.5
 
 # priority order: Kuwait, UAE, Qatar, Bahrain, Oman, Jordan, Iraq, Algeria, Morocco, Tunisia, then the rest
 COUNTRIES = [
-    {"slug": "saudi", "ar": u"السعودية", "league_ar": u"دوري روشن السعودي", "espn": "ksa.1", "season": "2026-2027"},
-    {"slug": "kuwait", "ar": u"الكويت", "league_ar": u"الدوري الكويتي الممتاز", "tsdb": "", "season": "2026-2027"},
-    {"slug": "uae", "ar": u"الإمارات", "league_ar": u"دوري أدنوك للمحترفين", "tsdb": "", "season": "2026-2027"},
-    {"slug": "qatar", "ar": u"قطر", "league_ar": u"دوري نجوم قطر", "tsdb": "", "season": "2026-2027"},
-    {"slug": "bahrain", "ar": u"البحرين", "league_ar": u"الدوري البحريني الممتاز", "tsdb": "", "season": "2026-2027"},
-    {"slug": "oman", "ar": u"عُمان", "league_ar": u"الدوري العماني للمحترفين", "tsdb": "", "season": "2026-2027"},
-    {"slug": "jordan", "ar": u"الأردن", "league_ar": u"الدوري الأردني للمحترفين", "tsdb": "", "season": "2026-2027"},
-    {"slug": "iraq", "ar": u"العراق", "league_ar": u"الدوري العراقي الممتاز", "tsdb": "", "season": "2026-2027"},
-    {"slug": "algeria", "ar": u"الجزائر", "league_ar": u"الدوري الجزائري المحترف الأول", "tsdb": "", "season": "2026-2027"},
-    {"slug": "morocco", "ar": u"المغرب", "league_ar": u"البطولة الوطنية المغربية", "tsdb": "", "season": "2026-2027"},
-    {"slug": "tunisia", "ar": u"تونس", "league_ar": u"الرابطة التونسية المحترفة الأولى", "tsdb": "", "season": "2026-2027"},
+    {"slug": "kuwait", "ar": u"الكويت", "league_ar": u"الدوري الكويتي الممتاز", "tsdb": "4823", "season": "2026-2027"},
+    {"slug": "uae", "ar": u"الإمارات", "league_ar": u"دوري أدنوك للمحترفين", "tsdb": "4678", "season": "2026-2027"},
+    {"slug": "qatar", "ar": u"قطر", "league_ar": u"دوري نجوم قطر", "tsdb": "4663", "season": "2026-2027"},
+    {"slug": "bahrain", "ar": u"البحرين", "league_ar": u"الدوري البحريني الممتاز", "tsdb": "4826", "season": "2026-2027"},
+    {"slug": "oman", "ar": u"عُمان", "league_ar": u"الدوري العماني للمحترفين", "tsdb": "5250", "season": "2026-2027"},
+    {"slug": "jordan", "ar": u"الأردن", "league_ar": u"الدوري الأردني للمحترفين", "tsdb": "5055", "season": "2026-2027"},
+    {"slug": "iraq", "ar": u"العراق", "league_ar": u"الدوري العراقي الممتاز", "tsdb": "5056", "season": "2026-2027"},
+    {"slug": "algeria", "ar": u"الجزائر", "league_ar": u"الدوري الجزائري المحترف الأول", "tsdb": "4753", "season": "2026-2027"},
+    {"slug": "morocco", "ar": u"المغرب", "league_ar": u"البطولة الوطنية المغربية", "tsdb": "4520", "season": "2026-2027"},
+    {"slug": "tunisia", "ar": u"تونس", "league_ar": u"الرابطة التونسية المحترفة الأولى", "tsdb": "4828", "season": "2026-2027"},
     {"slug": "sudan", "ar": u"السودان", "league_ar": u"الدوري السوداني الممتاز", "tsdb": "", "season": "2026-2027"},
     {"slug": "libya", "ar": u"ليبيا", "league_ar": u"الدوري الليبي الممتاز", "tsdb": "", "season": "2026-2027"},
     {"slug": "lebanon", "ar": u"لبنان", "league_ar": u"الدوري اللبناني", "tsdb": "", "season": "2026-2027"},
@@ -46,13 +43,6 @@ COUNTRIES = [
 # English -> Arabic club names. Anything missing falls back to the source name
 # and is listed in arab-status.json so the map can be completed.
 TEAM_AR = {
-    # Saudi Pro League (ESPN)
-    "Al Hilal": u"الهلال", "Al Nassr": u"النصر", "Al Ittihad": u"الاتحاد", "Al Ahli": u"الأهلي",
-    "Al Ahli Saudi": u"الأهلي", "Al Shabab": u"الشباب", "Al Taawoun": u"التعاون", "Al Fateh": u"الفتح",
-    "Al Fayha": u"الفيحاء", "Al Ettifaq": u"الاتفاق", "Al Khaleej": u"الخليج", "Al Riyadh": u"الرياض",
-    "Al Hazem": u"الحزم", "Al Okhdood": u"الأخدود", "Al Wehda": u"الوحدة", "Al Qadsiah": u"القادسية",
-    "Al Najma": u"النجمة", "Damac": u"ضمك", "Al Kholood": u"الخلود", "Neom": u"نيوم", "Neom SC": u"نيوم",
-    "Al Orobah": u"العروبة", "Abha": u"أبها", "Al Diriyah": u"الدرعية",
     # Kuwait Premier League
     "Kuwait SC": u"الكويت", "Kuwait": u"الكويت", "Al Qadsia": u"القادسية", "Qadsia": u"القادسية",
     "Al Arabi": u"العربي", "Kazma": u"كاظمة", "Al Salmiya": u"السالمية", "Al Naser": u"النصر",
@@ -106,7 +96,7 @@ TEAM_AR = {
 }
 
 
-def fetch(url, tries=2):
+def fetch(url, tries=3):
     """GET JSON with backoff on rate limiting. Returns (data, status)."""
     for i in range(tries):
         try:
@@ -114,8 +104,8 @@ def fetch(url, tries=2):
             with urllib.request.urlopen(req, timeout=25) as r:
                 return json.loads(r.read()), "ok"
         except urllib.error.HTTPError as exc:
-            if exc.code in (403, 429, 503, 1015):
-                time.sleep(10 + i * 10)
+            if exc.code in (429, 503, 1015):
+                time.sleep(15 + i * 15)
                 continue
             return None, "http_%s" % exc.code
         except Exception as exc:
@@ -198,69 +188,6 @@ def event_row(e, is_en=False):
             % (esc(date), esc(home), esc(score), esc(away)))
 
 
-ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer/"
-ESPN2 = "https://site.api.espn.com/apis/v2/sports/soccer/"
-
-
-def espn_table(slug):
-    data, st = fetch(ESPN2 + slug + "/standings")
-    if st != "ok" or not isinstance(data, dict):
-        return [], st
-    rows = []
-    for ch in data.get("children", []):
-        for e in ch.get("standings", {}).get("entries", []):
-            stt = {x.get("name"): x.get("value") for x in e.get("stats", [])}
-            rows.append({
-                "intRank": str(int(stt.get("rank") or len(rows) + 1)),
-                "strTeam": e.get("team", {}).get("displayName") or "",
-                "intPlayed": str(int(stt.get("gamesPlayed") or 0)),
-                "intWin": str(int(stt.get("wins") or 0)),
-                "intDraw": str(int(stt.get("ties") or 0)),
-                "intLoss": str(int(stt.get("losses") or 0)),
-                "intGoalsFor": str(int(stt.get("pointsFor") or 0)),
-                "intGoalsAgainst": str(int(stt.get("pointsAgainst") or 0)),
-                "intGoalDifference": str(int(stt.get("pointDifferential") or 0)),
-                "intPoints": str(int(stt.get("points") or 0)),
-            })
-        if rows:
-            break
-    rows.sort(key=lambda r: int(r["intRank"]))
-    return rows, st
-
-
-def espn_events(slug, back=10, fwd=5):
-    import datetime
-    past, nxt = [], []
-    today = datetime.date.today()
-    for delta in range(-back, fwd + 1):
-        day = (today + datetime.timedelta(days=delta)).strftime("%Y%m%d")
-        data, st = fetch(ESPN + slug + "/scoreboard?dates=" + day, tries=1)
-        if st != "ok" or not isinstance(data, dict):
-            continue
-        for e in data.get("events", []):
-            comp = (e.get("competitions") or [{}])[0]
-            state = (comp.get("status") or {}).get("type", {}).get("state")
-            comps = comp.get("competitors") or []
-            if len(comps) < 2:
-                continue
-            home = next((c for c in comps if c.get("homeAway") == "home"), comps[0])
-            away = next((c for c in comps if c.get("homeAway") == "away"), comps[1])
-            row = {"strHomeTeam": home.get("team", {}).get("displayName") or "",
-                   "strAwayTeam": away.get("team", {}).get("displayName") or "",
-                   "dateEvent": (e.get("date") or "")[:10],
-                   "intHomeScore": home.get("score") if state == "post" else None,
-                   "intAwayScore": away.get("score") if state == "post" else None,
-                   "strTime": (e.get("date") or "")[11:16]}
-            if state == "post":
-                past.append(row)
-            elif state == "pre":
-                nxt.append(row)
-        time.sleep(0.3)
-    past.sort(key=lambda r: r["dateEvent"], reverse=True)
-    nxt.sort(key=lambda r: r["dateEvent"])
-    return past, nxt
-
-
 def build_country(site, head, tail, cfg, table, past, nxt):
     slug = cfg["slug"]
     body = []
@@ -334,29 +261,9 @@ def main():
         return
     status = {}
     live = []
-    started = time.time()
     for cfg in COUNTRIES:
-        if cfg.get("espn"):
-            trows, s1 = espn_table(cfg["espn"])
-            if s1 != "ok" or len(trows) < 6:
-                status[cfg["slug"]] = {"state": "no_data", "table": len(trows), "s1": s1}
-                continue
-            prows, nrows = espn_events(cfg["espn"])
-            if not prows and not nrows:
-                status[cfg["slug"]] = {"state": "no_fixtures", "table": len(trows)}
-                continue
-            untranslated = sorted(set(r.get("strTeam") for r in trows if team_ar(r.get("strTeam")) == r.get("strTeam")))
-            build_country(site, head, tail, cfg, trows, prows, nrows)
-            live.append(cfg)
-            status[cfg["slug"]] = {"state": "live", "source": "espn", "teams": len(trows),
-                                   "past": len(prows), "next": len(nrows), "untranslated": untranslated[:20]}
-            print("arab: %s live via ESPN (teams=%d past=%d next=%d)" % (cfg["slug"], len(trows), len(prows), len(nrows)))
-            continue
         if not cfg.get("tsdb"):
-            status[cfg["slug"]] = {"state": "no_source", "note": "no free source with full data"}
-            continue
-        if time.time() - started > BUDGET:
-            status[cfg["slug"]] = {"state": "skipped_budget"}
+            status[cfg["slug"]] = {"state": "no_source"}
             continue
         season = cfg["season"]
         table, st1 = fetch(TSDB + "lookuptable.php?l=%s&s=%s" % (cfg["tsdb"], season))
