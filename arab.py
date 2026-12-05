@@ -238,8 +238,24 @@ def shell_parts(site):
     return None, None
 
 
-def page_html(head, tail, title, crumbs, body, is_en=False):
+def page_html(head, tail, title, crumbs, body, is_en=False, url=None, desc=None, jsonld=None):
     head = re.sub(r"<title>[^<]*</title>", "<title>%s</title>" % esc(title), head, count=1)
+    if url:
+        head = re.sub(r'<link rel="canonical" href="[^"]*"\s*/?>',
+                      '<link rel="canonical" href="%s">' % url, head, count=1)
+        head = re.sub(r'(<meta property="og:url" content=")[^"]*(")',
+                      lambda m: m.group(1) + url + m.group(2), head, count=1)
+    head = re.sub(r'(<meta property="og:title" content=")[^"]*(")',
+                  lambda m: m.group(1) + esc(title) + m.group(2), head, count=1)
+    if desc:
+        head = re.sub(r'(<meta name="desc" content=")[^"]*(")',
+                      lambda m: m.group(1) + esc(desc) + m.group(2), head, count=1)
+        head = re.sub(r'(<meta name="description" content=")[^"]*(")',
+                      lambda m: m.group(1) + esc(desc) + m.group(2), head, count=1)
+        head = re.sub(r'(<meta property="og:description" content=")[^"]*(")',
+                      lambda m: m.group(1) + esc(desc) + m.group(2), head, count=1)
+    if jsonld:
+        head = head.replace("</head>", jsonld + "</head>", 1)
     return (head + '<main><div class="wrap">'
             + '<div class="crumbs">%s</div>' % crumbs + body + "</div></main>" + tail)
 
@@ -380,7 +396,89 @@ def wiki_standings(lang, page):
     return [], "no_table"
 
 
-def build_country(site, head, tail, cfg, table, past, nxt, wiki=None):
+BASE = "https://goalzy.kw4s.com"
+
+
+def _pl(n, one, two, few, many):
+    n = abs(int(n))
+    if n == 1:
+        return one
+    if n == 2:
+        return two
+    if 3 <= n <= 10:
+        return few
+    return many
+
+
+def _num(v, d=0):
+    try:
+        return int(float(str(v).replace("+", "")))
+    except Exception:
+        return d
+
+
+def country_seo(cfg, table):
+    """Unique title, description and intro derived from the real table."""
+    rows = sorted(table, key=lambda r: _num(r.get("intRank"), 99))
+    league = cfg["league_ar"]
+    season = "2026/2027"
+    title = u"ترتيب %s %s — جدول الترتيب والنتائج | Goalzy" % (league, season)
+    intro = ""
+    desc = u"جدول ترتيب %s محدَّث تلقائياً مع النقاط والمباريات، وأسماء الأندية بالعربية. Goalzy جولزي." % league
+    if len(rows) >= 2:
+        a, b = rows[0], rows[1]
+        an, bn = team_ar(a.get("strTeam")), team_ar(b.get("strTeam"))
+        ap, bp = _num(a.get("intPoints")), _num(b.get("intPoints"))
+        apl = _num(a.get("intPlayed"))
+        gap = ap - bp
+        n = len(rows)
+        pts = lambda k: _pl(k, u"نقطة", u"نقطتان", u"نقاط", u"نقطة")
+        intro = (u"يتصدر %s جدول %s برصيد %s %s بعد %s %s، "
+                 u"ويأتي %s في المركز الثاني بـ%s %s%s. يضم الدوري %s %s، "
+                 u"والجدول أدناه يُحدَّث تلقائياً بعد كل جولة."
+                 % (an, league, ap, pts(ap), apl,
+                    _pl(apl, u"مباراة", u"مباراتين", u"مباريات", u"مباراة"),
+                    bn, bp, pts(bp),
+                    (u" بفارق " + (u"نقطة واحدة" if gap == 1 else u"نقطتين" if gap == 2
+                                  else (u"%s نقاط" % gap if gap <= 10 else u"%s نقطة" % gap)))
+                    if gap > 0 else u"",
+                    n, _pl(n, u"نادياً", u"نادياً", u"أندية", u"نادياً")))
+        desc = (u"ترتيب %s %s: %s في الصدارة بـ%s %s، ويليه %s بـ%s %s. "
+                u"جدول كامل بالنقاط والمباريات وأسماء الأندية بالعربية."
+                % (league, season, an, ap, pts(ap), bn, bp, pts(bp)))
+    return title, desc, intro
+
+
+def country_jsonld(cfg, url, table):
+    rows = sorted(table, key=lambda r: _num(r.get("intRank"), 99))[:20]
+    items = [{"@type": "ListItem", "position": i + 1, "name": team_ar(r.get("strTeam"))}
+             for i, r in enumerate(rows)]
+    data = {"@context": "https://schema.org", "@graph": [
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": u"الرئيسية", "item": BASE + "/"},
+            {"@type": "ListItem", "position": 2, "name": u"الدول العربية", "item": BASE + "/countries/"},
+            {"@type": "ListItem", "position": 3, "name": cfg["ar"], "item": url}]},
+        {"@type": "SportsOrganization", "name": cfg["league_ar"], "sport": "Football",
+         "url": url, "areaServed": cfg["ar"]},
+        {"@type": "ItemList", "name": u"ترتيب " + cfg["league_ar"], "itemListElement": items}]}
+    return ('<script type="application/ld+json">%s</script>'
+            % json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
+
+
+def others_block(live, slug):
+    links = [c for c in live if c["slug"] != slug]
+    if not links:
+        return ""
+    items = "".join('<a class="card" href="/countries/%s/"><h3>%s</h3><p class="meta">%s</p></a>'
+                    % (c["slug"], esc(c["ar"]), esc(c["league_ar"])) for c in links[:8])
+    return ('<section class="panel"><h2>دوريات عربية أخرى</h2>'
+            '<div class="grid">%s</div>'
+            '<p class="meta">تابع أيضاً <a href="/standings/">ترتيب الدوريات</a> و'
+            '<a href="/matches/">مباريات اليوم</a> و<a href="/news/">أخبار الكرة</a>.</p></section>'
+            % items)
+
+
+def build_country(site, head, tail, cfg, table, past, nxt, wiki=None, live=None):
     slug = cfg["slug"]
     body = []
     body.append('<div class="section-head"><h1 style="margin:0;font-size:22px">%s — %s</h1></div>'
@@ -406,8 +504,15 @@ def build_country(site, head, tail, cfg, table, past, nxt, wiki=None):
     else:
         body.append('<p class="meta">المصدر: ESPN (بيانات مفتوحة). تُعرض أسماء الأندية بالعربية، '
                     'وأي فريق بلا اسم عربي معتمد يظهر باسمه الأصلي حتى يُضاف.</p>')
+    title, desc, intro = country_seo(cfg, table)
+    if intro:
+        body.insert(1, '<p class="meta" style="max-width:900px">%s</p>' % esc(intro))
+    if live:
+        body.append(others_block(live, slug))
     crumbs = '<a href="/">الرئيسية</a> / <a href="/countries/">الدول العربية</a> / %s' % esc(cfg["ar"])
-    html = page_html(head, tail, u"%s — %s | Goalzy جولزي" % (cfg["league_ar"], cfg["ar"]), crumbs, "".join(body))
+    url = "%s/countries/%s/" % (BASE, slug)
+    html = page_html(head, tail, title, crumbs, "".join(body), url=url, desc=desc,
+                     jsonld=country_jsonld(cfg, url, table))
     d = os.path.join(site, "countries", slug)
     os.makedirs(d, exist_ok=True)
     io.open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(html)
@@ -423,7 +528,21 @@ def build_index(site, head, tail, live):
             'الدول التي لا تتوفر بيانات مجانية لها لا تُنشر.</p>'
             '<div class="cards">%s</div>' % "".join(cards))
     crumbs = '<a href="/">الرئيسية</a> / الدول العربية'
-    html = page_html(head, tail, u"الدول العربية — Goalzy جولزي", crumbs, body)
+    url = BASE + "/countries/"
+    names = u"، ".join(c["ar"] for c in live)
+    title = u"ترتيب الدوريات العربية 2026/2027 — %s | Goalzy" % u" و".join(c["ar"] for c in live[:4])
+    desc = (u"جداول ترتيب الدوريات العربية محدَّثة تلقائياً: %s. "
+            u"ترتيب ونقاط ومباريات كل دوري بأسماء الأندية بالعربية." % names)
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": u"الرئيسية", "item": BASE + "/"},
+            {"@type": "ListItem", "position": 2, "name": u"الدول العربية", "item": url}]},
+        {"@type": "ItemList", "name": u"ترتيب الدوريات العربية", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": c["ar"],
+             "url": "%s/countries/%s/" % (BASE, c["slug"])} for i, c in enumerate(live)]}]}
+    jsonld = ('<script type="application/ld+json">%s</script>'
+              % json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"))
+    html = page_html(head, tail, title, crumbs, body, url=url, desc=desc, jsonld=jsonld)
     d = os.path.join(site, "countries")
     os.makedirs(d, exist_ok=True)
     io.open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(html)
@@ -457,6 +576,58 @@ def add_nav(site):
     return n
 
 
+INDEXNOW_KEY = "9c4b1f7a2e6d48b3a5c7e9f1d3b5a7c9"
+
+
+def add_sitemap(site, live):
+    """Appends the countries hub and every live country page to sitemap.xml."""
+    p = os.path.join(site, "sitemap.xml")
+    urls = [BASE + "/countries/"] + ["%s/countries/%s/" % (BASE, c["slug"]) for c in live]
+    if not os.path.isfile(p):
+        return urls, 0
+    try:
+        s = io.open(p, encoding="utf-8").read()
+    except Exception:
+        return urls, 0
+    today = time.strftime("%Y-%m-%d")
+    missing = [u for u in urls if u not in s]
+    add = "".join('<url><loc>%s</loc><lastmod>%s</lastmod><changefreq>daily</changefreq>'
+                  '<priority>0.8</priority></url>' % (u, today) for u in missing)
+    if add and "</urlset>" in s:
+        s = s.replace("</urlset>", add + "</urlset>", 1)
+        io.open(p, "w", encoding="utf-8").write(s)
+    rp = os.path.join(site, "robots.txt")
+    try:
+        r = io.open(rp, encoding="utf-8").read() if os.path.isfile(rp) else ""
+        if "Sitemap:" not in r:
+            io.open(rp, "w", encoding="utf-8").write(r.rstrip() + "\n\nSitemap: " + BASE + "/sitemap.xml\n")
+    except Exception:
+        pass
+    return urls, len(missing)
+
+
+def indexnow(site, urls):
+    """Publishes the IndexNow key file and pings Bing/Yandex (free, no account)."""
+    if not urls:
+        return "none"
+    try:
+        kp = os.path.join(site, INDEXNOW_KEY + ".txt")
+        io.open(kp, "w", encoding="utf-8").write(INDEXNOW_KEY)
+    except Exception as exc:
+        return "keyfile:" + str(exc)[:40]
+    body = json.dumps({"host": "goalzy.kw4s.com", "key": INDEXNOW_KEY,
+                       "keyLocation": "%s/%s.txt" % (BASE, INDEXNOW_KEY),
+                       "urlList": urls}).encode("utf-8")
+    try:
+        req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                     headers={"Content-Type": "application/json; charset=utf-8",
+                                              "User-Agent": "GoalzyBot/1.0"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return "http_%s" % r.status
+    except Exception as exc:
+        return "err:" + str(exc)[:60]
+
+
 def main():
     site = "site"
     if not os.path.isdir(site):
@@ -468,6 +639,7 @@ def main():
         return
     status = {}
     live = []
+    pending = []
     started = time.time()
     for cfg in COUNTRIES:
         if cfg.get("espn"):
@@ -480,7 +652,7 @@ def main():
                 status[cfg["slug"]] = {"state": "no_fixtures", "table": len(trows)}
                 continue
             untranslated = sorted(set(r.get("strTeam") for r in trows if team_ar(r.get("strTeam")) == r.get("strTeam")))
-            build_country(site, head, tail, cfg, trows, prows, nrows)
+            pending.append((cfg, trows, prows, nrows, None))
             live.append(cfg)
             status[cfg["slug"]] = {"state": "live", "source": "espn", "teams": len(trows),
                                    "past": len(prows), "next": len(nrows), "untranslated": untranslated[:20]}
@@ -494,7 +666,7 @@ def main():
                 status[cfg["slug"]] = {"state": "no_data", "source": "wikipedia", "table": len(trows), "s1": s1}
                 continue
             untranslated = sorted(set(r.get("strTeam") for r in trows if team_ar(r.get("strTeam")) == r.get("strTeam")))
-            build_country(site, head, tail, cfg, trows, [], [], wiki=(lang, page))
+            pending.append((cfg, trows, [], [], (lang, page)))
             live.append(cfg)
             status[cfg["slug"]] = {"state": "live", "source": "wikipedia", "teams": len(trows),
                                    "page": page, "untranslated": untranslated[:20]}
@@ -526,10 +698,15 @@ def main():
         status[cfg["slug"]] = {"state": "live", "teams": len(trows), "past": len(prows),
                                "next": len(nrows), "untranslated": untranslated[:20]}
         print("arab: %s live (teams=%d past=%d next=%d)" % (cfg["slug"], len(trows), len(prows), len(nrows)))
+    if pending:
+        for cfg, trows, prows, nrows, wiki in pending:
+            build_country(site, head, tail, cfg, trows, prows, nrows, wiki=wiki, live=live)
     if live:
         build_index(site, head, tail, live)
         navs = add_nav(site)
         print("arab: countries index built, nav added on %d pages" % navs)
+        urls, added = add_sitemap(site, live)
+        print("arab: sitemap country urls %d (added %d)" % (len(urls), added))
     os.makedirs(os.path.join(site, "assets"), exist_ok=True)
     io.open(os.path.join(site, "assets", "arab-status.json"), "w", encoding="utf-8").write(
         json.dumps({"live": [c["slug"] for c in live], "countries": status}, ensure_ascii=False, indent=1))
