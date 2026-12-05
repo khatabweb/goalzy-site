@@ -18,8 +18,7 @@ import urllib.request
 
 TSDB = "https://www.thesportsdb.com/api/v1/json/123/"
 UA = {"User-Agent": "Mozilla/5.0 (Goalzy build; +https://goalzy.kw4s.com)"}
-PAUSE = 2.5
-BUDGET = 360  # seconds for the whole module; remaining countries are skipped, never published empty
+PAUSE = 3.5
 
 # priority order: Kuwait, UAE, Qatar, Bahrain, Oman, Jordan, Iraq, Algeria, Morocco, Tunisia, then the rest
 COUNTRIES = [
@@ -97,7 +96,7 @@ TEAM_AR = {
 }
 
 
-def fetch(url, tries=2):
+def fetch(url, tries=3):
     """GET JSON with backoff on rate limiting. Returns (data, status)."""
     for i in range(tries):
         try:
@@ -106,7 +105,7 @@ def fetch(url, tries=2):
                 return json.loads(r.read()), "ok"
         except urllib.error.HTTPError as exc:
             if exc.code in (429, 503, 1015):
-                time.sleep(10 + i * 10)
+                time.sleep(15 + i * 15)
                 continue
             return None, "http_%s" % exc.code
         except Exception as exc:
@@ -262,13 +261,9 @@ def main():
         return
     status = {}
     live = []
-    started = time.time()
     for cfg in COUNTRIES:
         if not cfg.get("tsdb"):
             status[cfg["slug"]] = {"state": "no_source"}
-            continue
-        if time.time() - started > BUDGET:
-            status[cfg["slug"]] = {"state": "skipped_budget"}
             continue
         season = cfg["season"]
         table, st1 = fetch(TSDB + "lookuptable.php?l=%s&s=%s" % (cfg["tsdb"], season))
