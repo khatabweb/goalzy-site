@@ -8,6 +8,7 @@ source returns a real table and real fixtures. Never writes a placeholder page.
 Writes site/assets/arab-status.json with what each country got, so the result
 of every build is inspectable.
 """
+import html as html_mod
 import io
 import json
 import os
@@ -57,7 +58,7 @@ TEAM_AR = {
     # Kuwait Premier League
     "Kuwait SC": u"الكويت", "Kuwait": u"الكويت", "Al Qadsia": u"القادسية", "Qadsia": u"القادسية",
     "Al Arabi": u"العربي", "Kazma": u"كاظمة", "Al Salmiya": u"السالمية", "Al Naser": u"النصر",
-    "Al Tadamun": u"التضامن", "Al Shabab": u"الشباب", "Al Jahra": u"الجهراء", "Al Fahaheel": u"الفحيحيل",
+    "Al Tadamun": u"التضامن", "Al-Tadamon": u"التضامن", "Fahaheel": u"الفحيحيل", "Al-Sulaibikhat": u"الصليبخات", "Sulaibikhat": u"الصليبخات", "Al Shabab": u"الشباب", "Al Jahra": u"الجهراء", "Al Fahaheel": u"الفحيحيل",
     "Burgan": u"برقان", "Yarmouk": u"اليرموك", "Khaitan": u"خيطان", "Al Sahel": u"الساحل",
     # UAE Pro League
     "Al Ain": u"العين", "Shabab Al Ahli": u"شباب الأهلي", "Al Wasl": u"الوصل", "Al Jazira": u"الجزيرة",
@@ -108,7 +109,7 @@ TEAM_AR = {
 }
 
 
-def fetch(url, tries=2):
+def fetch(url, tries=3):
     """GET JSON with backoff on rate limiting. Returns (data, status)."""
     for i in range(tries):
         try:
@@ -117,7 +118,7 @@ def fetch(url, tries=2):
                 return json.loads(r.read()), "ok"
         except urllib.error.HTTPError as exc:
             if exc.code in (403, 429, 503, 1015):
-                time.sleep(10 + i * 10)
+                time.sleep(12 + i * 12)
                 continue
             return None, "http_%s" % exc.code
         except Exception as exc:
@@ -125,6 +126,25 @@ def fetch(url, tries=2):
             last = str(exc)[:60]
             if i == tries - 1:
                 return None, "err:" + last
+    return None, "rate_limited"
+
+
+def fetch_raw(url, tries=3):
+    """GET text (non-JSON) with backoff. Returns (text, status)."""
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=25) as r:
+                return r.read().decode("utf-8", "replace"), "ok"
+        except urllib.error.HTTPError as exc:
+            if exc.code in (403, 429, 503, 1015):
+                time.sleep(12 + i * 12)
+                continue
+            return None, "http_%s" % exc.code
+        except Exception as exc:
+            time.sleep(5)
+            if i == tries - 1:
+                return None, "err:" + str(exc)[:60]
     return None, "rate_limited"
 
 
@@ -278,7 +298,11 @@ def wiki_html(lang, page):
                                 "format": "json", "formatversion": "2"})
     data, st = fetch(WIKI_API % lang + "?" + q)
     if st != "ok" or not isinstance(data, dict):
-        return None, st
+        txt, st2 = fetch_raw("https://%s.wikipedia.org/api/rest_v1/page/html/%s"
+                             % (lang, urllib.parse.quote(page.replace(" ", "_"), safe="")))
+        if st2 == "ok" and txt and "<table" in txt:
+            return txt, "ok"
+        return None, st if st != "ok" else st2
     try:
         return data["parse"]["text"], "ok"
     except Exception:
@@ -299,7 +323,8 @@ def wiki_standings(lang, page):
             cells = re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", tr, re.S)
             if len(cells) < 9:
                 continue
-            txt = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", c)).strip() for c in cells]
+            txt = [re.sub(r"\s+", " ", re.sub(r"\[[^\]]{0,8}\]", "", html_mod.unescape(
+                re.sub(r"<[^>]+>", "", c)))).strip() for c in cells]
             if not txt[0].isdigit():
                 continue
             rows.append({"intRank": txt[0], "strTeam": txt[1], "intPlayed": txt[2], "intWin": txt[3],
@@ -334,7 +359,7 @@ def build_country(site, head, tail, cfg, table, past, nxt, wiki=None):
                     '(رخصة CC BY-SA). تُعرض أسماء الأندية بالعربية.</p>'
                     % (lang, urllib.parse.quote(page.replace(" ", "_"))))
     else:
-        body.append('<p class="meta">المصدر: بيانات مفتوحة (TheSportsDB). تُعرض أسماء الأندية بالعربية، '
+        body.append('<p class="meta">المصدر: ESPN (بيانات مفتوحة). تُعرض أسماء الأندية بالعربية، '
                     'وأي فريق بلا اسم عربي معتمد يظهر باسمه الأصلي حتى يُضاف.</p>')
     crumbs = '<a href="/">الرئيسية</a> / <a href="/countries/">الدول العربية</a> / %s' % esc(cfg["ar"])
     html = page_html(head, tail, u"%s — %s | Goalzy جولزي" % (cfg["league_ar"], cfg["ar"]), crumbs, "".join(body))
