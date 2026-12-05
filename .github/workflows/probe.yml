@@ -10,16 +10,19 @@ jobs:
       - name: Inspect project
         run: |
           mkdir -p work && cd work && tar xzf ../code.tgz && tar xzf ../state.tgz
-          echo "=====VIDEOS_PY====="
-          cat videos.py
-          echo "=====MKVIDEO_PY====="
-          cat mkvideo.py
-          echo "=====DATA====="
-          ls -la data | head -25
-          echo "-----vids-----"
-          ls data/vids 2>/dev/null | head -8
-          echo "-----json-----"
-          for f in $(find data -maxdepth 1 -name '*.json' | head -4); do echo "== $f"; head -c 500 "$f"; echo; done
-          echo "=====REFS====="
-          grep -n "videos\|mkvideo\|import videos" goalzy.py | head -20
-          grep -n "video" en_site.py en_strings.py | head -10
+          echo "===DATA LS"
+          ls data
+          echo "===VIDS"
+          ls data/vids 2>/dev/null | tail -3
+          echo "===JSON SAMPLE"
+          for f in $(ls -t data/*.json | head -3); do
+            echo "FILE $f $(stat -c%s "$f")"
+            jq -c 'if type=="array" then {kind:"list",n:length,first:.[0]} else {kind:"dict",keys:(keys|.[0:12])} end' "$f" | head -c 1100
+            echo
+          done
+          echo "===MKVIDEO HEAD"
+          sed -n '1,28p' mkvideo.py
+          echo "===MKVIDEO DEFS"
+          grep -n "^def \|^if __name__\|sys.argv\|json.load" mkvideo.py | head -20
+          echo "===GOALZY CALLS"
+          grep -n "mkvideo\|videos\.\|subprocess.*python" goalzy.py | head -12
