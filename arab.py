@@ -432,6 +432,8 @@ def build_index(site, head, tail, live):
 def add_nav(site):
     """Adds a nav entry for the countries hub on every built page."""
     link = '<a href="/countries/">الدول العربية</a>'
+    style = ('<style>.nav a.lang{margin-inline-start:auto}'
+             '.nav a[href="/countries/"]{white-space:nowrap}</style>')
     n = 0
     for root, _dirs, files in os.walk(site):
         for fn in files:
@@ -444,7 +446,11 @@ def add_nav(site):
                 continue
             if 'href="/countries/"' in s or 'class="nav"' not in s:
                 continue
-            s2 = re.sub(r'(<nav class="nav">)', r"\1" + link, s, count=1)
+            s2 = re.sub(r'(<a href="/leagues/"[^>]*>[^<]*</a>)', r"\1" + link, s, count=1)
+            if s2 == s:
+                s2 = re.sub(r'(<nav class="nav">)', r"\1" + link, s, count=1)
+            if "</head>" in s2 and ".nav a.lang" not in s2:
+                s2 = s2.replace("</head>", style + "</head>", 1)
             if s2 != s:
                 io.open(p, "w", encoding="utf-8").write(s2)
                 n += 1
