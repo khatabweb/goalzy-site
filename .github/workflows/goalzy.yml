@@ -56,7 +56,7 @@ jobs:
           tar xzf ../code.tgz
           tar xzf ../state.tgz
       - name: Use animated video builder
-        run: cp mksummary.py work/mkvideo.py
+        run: cp mksummary.py work/mkvideo.py && cp gphotos.py arlatin.py players_ar.py work/
       - name: SEO patch
         working-directory: work
         run: python3 ../seo_patch.py
