@@ -113,9 +113,33 @@ def _canvas():
     return img, d
 
 
-def _crest(path, box):
+def _fetch_crest(url):
+    """ينزّل الشعار من ESPN إلى مجلد مؤقت إن لم يكن محليًا بعد."""
+    if not url:
+        return ""
+    try:
+        import urllib.request
+        d = os.path.join(tempfile.gettempdir(), "gz-crests")
+        os.makedirs(d, exist_ok=True)
+        p = os.path.join(d, re.sub(r"[^0-9A-Za-z._-]", "_", url.rsplit("/", 1)[-1]))
+        if not os.path.isfile(p) or os.path.getsize(p) < 800:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            data = urllib.request.urlopen(req, timeout=20).read()
+            if len(data) > 800:
+                open(p, "wb").write(data)
+            else:
+                return ""
+        return p
+    except Exception as exc:
+        print("summary: crest fetch failed %s" % str(exc)[:80])
+        return ""
+
+
+def _crest(path, box, url=""):
     """شعار داخل مربّع أبيض بزوايا دائرية."""
     from PIL import Image, ImageDraw
+    if (not path or not os.path.isfile(path)) and url:
+        path = _fetch_crest(url)
     tile = Image.new("RGBA", (box, box), (0, 0, 0, 0))
     td = ImageDraw.Draw(tile)
     td.rounded_rectangle([0, 0, box - 1, box - 1], radius=int(box * 0.18), fill=(255, 255, 255, 255))
@@ -167,8 +191,8 @@ def _scoreboard(m, crest_dir):
 
     box = 172
     y_tile = 196
-    left = _crest(os.path.join(crest_dir, "%s.png" % m.get("home_id", "")), box)
-    right = _crest(os.path.join(crest_dir, "%s.png" % m.get("away_id", "")), box)
+    left = _crest(os.path.join(crest_dir, "%s.png" % m.get("home_id", "")), box, m.get("home_logo"))
+    right = _crest(os.path.join(crest_dir, "%s.png" % m.get("away_id", "")), box, m.get("away_logo"))
     img.paste(left, (150, y_tile), left)
     img.paste(right, (W - 150 - box, y_tile), right)
 
@@ -266,8 +290,8 @@ def _goal_scene(m, clk, who, team, running, crest_dir, idx=0, total=0):
 
     if running:
         box = 86
-        hl = _crest(os.path.join(crest_dir, "%s.png" % m.get("home_id", "")), box)
-        hr = _crest(os.path.join(crest_dir, "%s.png" % m.get("away_id", "")), box)
+        hl = _crest(os.path.join(crest_dir, "%s.png" % m.get("home_id", "")), box, m.get("home_logo"))
+        hr = _crest(os.path.join(crest_dir, "%s.png" % m.get("away_id", "")), box, m.get("away_logo"))
         img.paste(hl, (int(W / 2 - 300), 448), hl)
         img.paste(hr, (int(W / 2 + 300 - box), 448), hr)
         _draw_c(d, W / 2, 491, running, 84, WHITE, mid=True)
@@ -302,8 +326,8 @@ def thumb(m, crest_dir, out_jpg):
     _chip(d, W - 260, 52, m.get("league_ar") or "", 26)
     _draw_c(d, W / 2, 118, u"ملخص المباراة", 64, WHITE, mid=True)
     box = 200
-    left = _crest(os.path.join(crest_dir, "%s.png" % m.get("home_id", "")), box)
-    right = _crest(os.path.join(crest_dir, "%s.png" % m.get("away_id", "")), box)
+    left = _crest(os.path.join(crest_dir, "%s.png" % m.get("home_id", "")), box, m.get("home_logo"))
+    right = _crest(os.path.join(crest_dir, "%s.png" % m.get("away_id", "")), box, m.get("away_logo"))
     img.paste(left, (140, 210), left)
     img.paste(right, (W - 140 - box, 210), right)
     _draw_c(d, W / 2, 300, u"%s - %s" % (m.get("home_score"), m.get("away_score")), 160, WHITE, mid=True)
