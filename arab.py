@@ -329,6 +329,345 @@ def espn_events(slug, back=10, fwd=5):
         if st != "ok" or not isinstance(data, dict):
             continue
         for e in data.get("events", []):
+"""Arab country pages for goalzy.kw4s.com.
+
+Runs after goalzy.py in the build. Pulls each Arab league from a free source
+(TheSportsDB, paced and cached), and publishes a country page only when the
+source returns a real table and real fixtures. Never writes a placeholder page.
+
+Writes site/assets/arab-status.json with what each country got, so the result
+of every build is inspectable.
+"""
+import html as html_mod
+import io
+import json
+import os
+import re
+import time
+import unicodedata
+import urllib.error
+import urllib.parse
+import urllib.request
+
+TSDB = "https://www.thesportsdb.com/api/v1/json/123/"
+UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
+      "Accept": "application/json", "Accept-Language": "ar,en"}
+WIKI_UA = {"User-Agent": "GoalzyBot/1.0 (https://goalzy.kw4s.com; kw4s.com@gmail.com)"}
+PAUSE = 2.5
+BUDGET = 900  # seconds for the whole module; remaining countries are skipped, never published empty
+
+# priority order: Kuwait, UAE, Qatar, Bahrain, Oman, Jordan, Iraq, Algeria, Morocco, Tunisia, then the rest
+COUNTRIES = [
+    {"slug": "saudi", "ar": u"السعودية", "league_ar": u"دوري روشن السعودي", "espn": "ksa.1", "season": "2026-2027", "en": u"Saudi Arabia", "league_en": u"Saudi Pro League"},
+    {"slug": "kuwait", "ar": u"الكويت", "league_ar": u"الدوري الكويتي الممتاز", "tsdb": "", "season": "2026-2027", "wiki": "en|2026–27 Kuwaiti Premier League", "en": u"Kuwait", "league_en": u"Kuwaiti Premier League"},
+    {"slug": "uae", "ar": u"الإمارات", "league_ar": u"دوري أدنوك للمحترفين", "tsdb": "", "season": "2026-2027", "wiki": "en|2026–27 UAE Pro League", "en": u"United Arab Emirates", "league_en": u"UAE Pro League"},
+    {"slug": "qatar", "ar": u"قطر", "league_ar": u"دوري نجوم قطر", "tsdb": "", "season": "2026-2027", "wiki": "en|2026–27 Qatar Stars League", "en": u"Qatar", "league_en": u"Qatar Stars League"},
+    {"slug": "bahrain", "ar": u"البحرين", "league_ar": u"الدوري البحريني الممتاز", "tsdb": "", "season": "2026-2027", "en": u"Bahrain", "league_en": u"Bahraini Premier League"},
+    {"slug": "oman", "ar": u"عُمان", "league_ar": u"الدوري العماني للمحترفين", "tsdb": "", "season": "2026-2027", "en": u"Oman", "league_en": u"Oman Professional League"},
+    {"slug": "jordan", "ar": u"الأردن", "league_ar": u"الدوري الأردني للمحترفين", "tsdb": "", "season": "2026-2027", "wiki": "en|2026–27 Jordanian Pro League", "en": u"Jordan", "league_en": u"Jordanian Pro League"},
+    {"slug": "iraq", "ar": u"العراق", "league_ar": u"الدوري العراقي الممتاز", "tsdb": "", "season": "2026-2027", "wiki": "en|2026–27 Iraq Stars League", "en": u"Iraq", "league_en": u"Iraq Stars League"},
+    {"slug": "algeria", "ar": u"الجزائر", "league_ar": u"الدوري الجزائري المحترف الأول", "tsdb": "", "season": "2026-2027", "wiki": "en|2026–27 Algerian Ligue Professionnelle 1", "en": u"Algeria", "league_en": u"Algerian Ligue Professionnelle 1"},
+    {"slug": "morocco", "ar": u"المغرب", "league_ar": u"البطولة الوطنية المغربية", "tsdb": "", "season": "2026-2027", "wiki": "en|2026–27 Botola Pro", "en": u"Morocco", "league_en": u"Botola Pro"},
+    {"slug": "tunisia", "ar": u"تونس", "league_ar": u"الرابطة التونسية المحترفة الأولى", "tsdb": "", "season": "2026-2027", "wiki": "en|2026–27 Tunisian Ligue Professionnelle 1", "en": u"Tunisia", "league_en": u"Tunisian Ligue Professionnelle 1"},
+    {"slug": "sudan", "ar": u"السودان", "league_ar": u"الدوري السوداني الممتاز", "tsdb": "", "season": "2026-2027", "en": u"Sudan", "league_en": u"Sudan Premier League"},
+    {"slug": "libya", "ar": u"ليبيا", "league_ar": u"الدوري الليبي الممتاز", "tsdb": "", "season": "2026-2027", "en": u"Libya", "league_en": u"Libyan Premier League"},
+    {"slug": "lebanon", "ar": u"لبنان", "league_ar": u"الدوري اللبناني", "tsdb": "", "season": "2026-2027", "en": u"Lebanon", "league_en": u"Lebanese Premier League"},
+    {"slug": "syria", "ar": u"سوريا", "league_ar": u"الدوري السوري", "tsdb": "", "season": "2026-2027", "en": u"Syria", "league_en": u"Syrian Premier League"},
+    {"slug": "palestine", "ar": u"فلسطين", "league_ar": u"الدوري الفلسطيني", "tsdb": "", "season": "2026-2027", "en": u"Palestine", "league_en": u"Palestinian Premier League"},
+    {"slug": "yemen", "ar": u"اليمن", "league_ar": u"الدوري اليمني", "tsdb": "", "season": "2026-2027", "en": u"Yemen", "league_en": u"Yemeni League"},
+]
+
+# English -> Arabic club names. Anything missing falls back to the source name
+# and is listed in arab-status.json so the map can be completed.
+TEAM_AR = {
+    # Saudi Pro League (ESPN)
+    "Al Hilal": u"الهلال", "Al Nassr": u"النصر", "Al Ittihad": u"الاتحاد", "Al Ahli": u"الأهلي",
+    "Al Ahli Saudi": u"الأهلي", "Al Shabab": u"الشباب", "Al Taawoun": u"التعاون", "Al Fateh": u"الفتح",
+    "Al Fayha": u"الفيحاء", "Al Ettifaq": u"الاتفاق", "Al Khaleej": u"الخليج", "Al Riyadh": u"الرياض",
+    "Al Hazem": u"الحزم", "Al Okhdood": u"الأخدود", "Al Wehda": u"الوحدة", "Al Qadsiah": u"القادسية",
+    "Al Najma": u"النجمة", "Damac": u"ضمك", "Al Kholood": u"الخلود", "Neom": u"نيوم", "Neom SC": u"نيوم",
+    "Al Orobah": u"العروبة", "Abha": u"أبها", "Al Diriyah": u"الدرعية",
+    # Kuwait Premier League
+    "Kuwait SC": u"الكويت", "Kuwait": u"الكويت", "Al Qadsia": u"القادسية", "Qadsia": u"القادسية",
+    "Al Arabi": u"العربي", "Kazma": u"كاظمة", "Al Salmiya": u"السالمية", "Al Naser": u"النصر",
+    "Al Tadamun": u"التضامن", "Al-Tadamon": u"التضامن", "Fahaheel": u"الفحيحيل", "Al-Sulaibikhat": u"الصليبخات", "Sulaibikhat": u"الصليبخات", "Al Shabab": u"الشباب", "Al Jahra": u"الجهراء", "Al Fahaheel": u"الفحيحيل",
+    "Burgan": u"برقان", "Yarmouk": u"اليرموك", "Khaitan": u"خيطان", "Al Sahel": u"الساحل",
+    # UAE Pro League
+    "Al Ain": u"العين", "Shabab Al Ahli": u"شباب الأهلي", "Al Wasl": u"الوصل", "Al Jazira": u"الجزيرة",
+    "Al Nasr": u"النصر", "Sharjah": u"الشارقة", "Al Wahda": u"الوحدة", "Baniyas": u"بني ياس",
+    "Ittihad Kalba": u"اتحاد كلباء", "Khor Fakkan": u"خورفكان", "Ajman": u"عجمان", "Al Bataeh": u"البطائح",
+    "Dibba Al Hisn": u"دبا الحصن", "Emirates Club": u"الإمارات", "Al Orooba": u"العروبة",
+    "Al Dhafra": u"الظفرة", "Hatta": u"حتا", "Kalba": u"كلباء",
+    # Qatar Stars League
+    "Al Sadd": u"السد", "Al Duhail": u"الدحيل", "Al Rayyan": u"الريان", "Al Gharafa": u"الغرافة",
+    "Al Ahli Doha": u"الأهلي", "Umm Salal": u"أم صلال", "Al Arabi Doha": u"العربي", "Qatar SC": u"قطر",
+    "Al Shamal": u"الشمال", "Al Wakrah": u"الوكرة", "Al Khor": u"الخور", "Al Shahania": u"الشحانية",
+    # Bahrain
+    "Al Riffa": u"الرفاع", "Riffa": u"الرفاع", "Al Muharraq": u"المحرق", "Muharraq": u"المحرق",
+    "Manama": u"المنامة", "Al Hidd": u"الحد", "East Riffa": u"الرفاع الشرقي", "Al Najma": u"النجمة",
+    "Al Shabab Manama": u"الشباب", "Sitra": u"سترة", "Al Hala": u"الحالة", "Busaiteen": u"البسيتين",
+    # Oman
+    "Al Nahda": u"النهضة", "Dhofar": u"ظفار", "Al Suwaiq": u"السويق", "Al Nasr Salalah": u"النصر",
+    "Sohar": u"صحار", "Al Seeb": u"السيب", "Oman Club": u"عمان", "Al Rustaq": u"الرستاق",
+    "Al Musannah": u"المصنعة", "Bahla": u"بهلاء", "Sur": u"صور", "Ibri": u"عبري",
+    # Jordan
+    "Al Wehdat": u"الوحدات", "Wehdat": u"الوحدات", "Al Faisaly": u"الفيصلي", "Faisaly": u"الفيصلي",
+    "Al Ramtha": u"الرمثا", "Ramtha": u"الرمثا", "Al Jazeera": u"الجزيرة", "Shabab Al Ordon": u"شباب الأردن",
+    "Al Hussein": u"الحسين", "Al Ahli Amman": u"الأهلي", "Ma'an": u"معان", "Al Salt": u"السلط",
+    "Moghayer Al Sarhan": u"مغير السرحان", "Al Sareeh": u"الصريح",
+    # Iraq
+    "Al Zawraa": u"الزوراء", "Zawraa": u"الزوراء", "Al Quwa Al Jawiya": u"القوة الجوية", "Al Shorta": u"الشرطة",
+    "Shorta": u"الشرطة", "Al Talaba": u"الطلبة", "Erbil": u"أربيل", "Al Naft": u"النفط",
+    "Al Minaa Basra": u"الميناء", "Naft Al Wasat": u"نفط الوسط", "Al Kahrabaa": u"الكهرباء",
+    "Karbala": u"كربلاء", "Diyala": u"ديالى", "Al Najaf": u"النجف", "Naft Maysan": u"نفط ميسان",
+    # Algeria
+    "CR Belouizdad": u"شباب بلوزداد", "Belouizdad": u"بلوزداد", "JS Kabylie": u"شبيبة القبائل",
+    "JS Saoura": u"شبيبة الساورة", "MC Alger": u"مولودية الجزائر", "MC Oran": u"مولودية وهران",
+    "USM Alger": u"اتحاد الجزائر", "ES Setif": u"وفاق سطيف", "Setif": u"سطيف",
+    "CS Constantine": u"شباب قسنطينة", "Paradou AC": u"بارادو", "ASO Chlef": u"أولمبي الشلف",
+    "MC El Bayadh": u"مولودية البيض", "US Biskra": u"اتحاد بسكرة",
+    # Morocco
+    "Raja Casablanca": u"الرجاء البيضاوي", "Raja CA": u"الرجاء", "Wydad Casablanca": u"الوداد البيضاوي",
+    "Wydad AC": u"الوداد", "AS FAR": u"الجيش الملكي", "FAR Rabat": u"الجيش الملكي",
+    "Maghreb de Fes": u"المغرب الفاسي", "MAS Fes": u"المغرب الفاسي", "RS Berkane": u"نهضة بركان",
+    "Berkane": u"بركان", "Olympic Safi": u"أولمبيك آسفي", "Hassania Agadir": u"حسنية أكادير",
+    "Difaa El Jadida": u"الدفاع الجديدي", "Moghreb Tetouan": u"المغرب التطواني",
+    "Chabab Mohammedia": u"شباب المحمدية", "Ittihad Tanger": u"اتحاد طنجة",
+    # Tunisia
+    "Esperance de Tunis": u"الترجي التونسي", "Esperance": u"الترجي", "Club Africain": u"النادي الإفريقي",
+    "Etoile du Sahel": u"النجم الساحلي", "CS Sfaxien": u"النادي الصفاقسي", "Sfaxien": u"الصفاقسي",
+    "US Monastir": u"الاتحاد المنستيري", "Monastir": u"المنستير", "CA Bizertin": u"النادي البنزرتي",
+    "Stade Tunisien": u"الملعب التونسي", "JS Kairouan": u"شبيبة القيروان", "US Ben Guerdane": u"اتحاد بن قردان",
+}
+
+
+def fetch(url, tries=3, ua=None):
+    """GET JSON with backoff on rate limiting. Returns (data, status)."""
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers=(ua or UA))
+            with urllib.request.urlopen(req, timeout=25) as r:
+                return json.loads(r.read()), "ok"
+        except urllib.error.HTTPError as exc:
+            if exc.code in (403, 429, 503, 1015):
+                time.sleep(12 + i * 12)
+                continue
+            return None, "http_%s" % exc.code
+        except Exception as exc:
+            time.sleep(5)
+            last = str(exc)[:60]
+            if i == tries - 1:
+                return None, "err:" + last
+    return None, "rate_limited"
+
+
+def fetch_raw(url, tries=3, ua=None):
+    """GET text (non-JSON) with backoff. Returns (text, status)."""
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers=(ua or UA))
+            with urllib.request.urlopen(req, timeout=25) as r:
+                return r.read().decode("utf-8", "replace"), "ok"
+        except urllib.error.HTTPError as exc:
+            if exc.code in (403, 429, 503, 1015):
+                time.sleep(12 + i * 12)
+                continue
+            return None, "http_%s" % exc.code
+        except Exception as exc:
+            time.sleep(5)
+            if i == tries - 1:
+                return None, "err:" + str(exc)[:60]
+    return None, "rate_limited"
+
+
+def first_list(data):
+    if not isinstance(data, dict):
+        return []
+    for k in ("table", "events", "teams", "countries", "leagues"):
+        v = data.get(k)
+        if isinstance(v, list):
+            return v
+    return []
+
+
+TEAM_AR.update({
+    # Qatar
+    "Al Duhail": u"الدحيل", "Al-Rayyan": u"الريان", "Al Sadd": u"السد", "Al-Shamal": u"الشمال",
+    "Lusail": u"لوسيل", "Al-Gharafa": u"الغرافة", "Al-Ahli": u"الأهلي", "Al-Wakrah": u"الوكرة",
+    "Al Shahaniya": u"الشحانية", "Qatar SC": u"قطر", "Al-Sailiya": u"السيلية",
+    # Jordan
+    "Al-Hussein": u"الحسين", "Al-Faisaly": u"الفيصلي", "Al-Ramtha": u"الرمثا", "Al-Wehdat": u"الوحدات",
+    "Al-Jazeera": u"الجزيرة", "Al-Baqa'a": u"البقعة", "Al-Salt": u"السلط", "Shabab Al-Ordon": u"شباب الأردن",
+    "Doqara": u"دوقرة",
+    # Iraq
+    "Al-Karma": u"الكرمة", "Newroz": u"نيروز", "Al-Zawraa": u"الزوراء", "Al-Naft": u"النفط",
+    "Al-Jolan": u"الجولان", "Al-Shorta": u"الشرطة", "Duhok": u"دهوك", "Erbil": u"أربيل",
+    "Al-Minaa": u"الميناء", "Al-Mosul": u"الموصل", "Al-Quwa Al-Jawiya": u"القوة الجوية",
+    "Ghaz Al-Shamal": u"غاز الشمال", "Zakho": u"زاخو", "Al-Talaba": u"الطلبة", "Diyala": u"ديالى",
+    "Al-Gharraf": u"الغراف", "Al-Karkh": u"الكرخ", "Al-Kahrabaa": u"الكهرباء",
+    "Naft Maysan": u"نفط ميسان", "Karbala": u"كربلاء",
+    # Algeria
+    "JS Kabylie": u"شبيبة القبائل", "Olympique Akbou": u"أولمبيك أقبو", "CR Belouizdad": u"شباب بلوزداد",
+    "MC Oran": u"مولودية وهران", "MC Alger": u"مولودية الجزائر", "USM Alger": u"اتحاد الجزائر",
+    "JS El Biar": u"شبيبة الأبيار", "CS Constantine": u"شباب قسنطينة", "ES Setif": u"وفاق سطيف",
+    "ES Ben Aknoun": u"وفاق بن عكنون", "CR Temouchent": u"شباب تموشنت", "JS Saoura": u"شبيبة الساورة",
+    "USM Khenchela": u"اتحاد خنشلة", "ASO Chlef": u"جمعية الشلف", "US Biskra": u"اتحاد بسكرة",
+    # Morocco
+    "KAC Marrakech": u"الكوكب المراكشي", "Wydad AC": u"الوداد الرياضي", "IR Tanger": u"اتحاد طنجة",
+    "Raja CA": u"الرجاء الرياضي", "AS FAR": u"الجيش الملكي", "MAS Fez": u"المغرب الفاسي",
+    "FUS Rabat": u"الفتح الرباطي", "DH El Jadida": u"الدفاع الجديدي", "MA Tetouan": u"المغرب التطواني",
+    "RCA Zemamra": u"نهضة الزمامرة", "RS Berkane": u"نهضة بركان", "HUS Agadir": u"حسنية أكادير",
+    # Tunisia
+    "Esperance de Tunis": u"الترجي التونسي", "Club Africain": u"النادي الإفريقي",
+    "Etoile du Sahel": u"النجم الساحلي", "CS Sfaxien": u"النادي الصفاقسي",
+    "US Monastir": u"الاتحاد المنستيري", "CA Bizertin": u"النادي البنزرتي",
+    "Stade Tunisien": u"الملعب التونسي", "US Ben Guerdane": u"اتحاد بن قردان",
+    "CS Hammam-Lif": u"النادي الرياضي بحمام الأنف", "Olympique Beja": u"الأولمبي الباجي",
+    "ES Hammam Sousse": u"المستقبل الرياضي بحمام سوسة", "ES Zarzis": u"المستقبل الرياضي بجرجيس",
+    "ES Metlaoui": u"المستقبل الرياضي بالمتلوي", "JS El Omrane": u"شبيبة العمران",
+    "AS Marsa": u"المستقبل الرياضي بالمرسى",
+    # Algeria / Morocco extras
+    "MB Rouissat": u"مولودية رويسات", "COD Meknes": u"النادي المكناسي",
+    "UTS Rabat": u"اتحاد تواركة", "US Amal Tiznit": u"أمل تزنيت",
+})
+
+
+def _key(s):
+    t = unicodedata.normalize("NFKD", (s or "").lower())
+    t = "".join(c for c in t if not unicodedata.combining(c))
+    return re.sub(r"[^0-9a-z\u0600-\u06FF]+", "", t)
+
+
+TEAM_AR_KEY = {}
+
+
+def team_ar(name):
+    n = (name or "").strip()
+    if n in TEAM_AR:
+        return TEAM_AR[n]
+    k = _key(n)
+    if not TEAM_AR_KEY:
+        for kk, vv in TEAM_AR.items():
+            TEAM_AR_KEY.setdefault(_key(kk), vv)
+    return TEAM_AR_KEY.get(k, n)
+
+
+def esc(s):
+    return (s or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def shell_parts(site):
+    """Take the chrome (head, header, footer) from an existing built page."""
+    for rel in ("standings/index.html", "matches/index.html", "index.html"):
+        p = os.path.join(site, rel)
+        if os.path.isfile(p):
+            s = io.open(p, encoding="utf-8").read()
+            m = re.search(r"<main[^>]*>", s)
+            e = s.find("</main>")
+            if m and e > m.start():
+                return s[:m.start()], s[e + 7:]
+    return None, None
+
+
+def page_html(head, tail, title, crumbs, body, is_en=False, url=None, desc=None, jsonld=None, alt=None):
+    head = re.sub(r"<title>[^<]*</title>", "<title>%s</title>" % esc(title), head, count=1)
+    if url:
+        head = re.sub(r'<link rel="canonical" href="[^"]*"\s*/?>',
+                      '<link rel="canonical" href="%s">' % url, head, count=1)
+        head = re.sub(r'(<meta property="og:url" content=")[^"]*(")',
+                      lambda m: m.group(1) + url + m.group(2), head, count=1)
+    head = re.sub(r'(<meta property="og:title" content=")[^"]*(")',
+                  lambda m: m.group(1) + esc(title) + m.group(2), head, count=1)
+    if desc:
+        head = re.sub(r'(<meta name="desc" content=")[^"]*(")',
+                      lambda m: m.group(1) + esc(desc) + m.group(2), head, count=1)
+        head = re.sub(r'(<meta name="description" content=")[^"]*(")',
+                      lambda m: m.group(1) + esc(desc) + m.group(2), head, count=1)
+        head = re.sub(r'(<meta property="og:description" content=")[^"]*(")',
+                      lambda m: m.group(1) + esc(desc) + m.group(2), head, count=1)
+    if alt:
+        head = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*"\s*/?>\s*', "", head)
+        head = head.replace("</head>", (
+            '<link rel="alternate" hreflang="ar" href="%s">'
+            '<link rel="alternate" hreflang="en" href="%s">'
+            '<link rel="alternate" hreflang="x-default" href="%s">') % (alt[0], alt[1], alt[0])
+            + "</head>", 1)
+    if jsonld:
+        head = head.replace("</head>", jsonld + "</head>", 1)
+    return (head + '<main><div class="wrap">'
+            + '<div class="crumbs">%s</div>' % crumbs + body + "</div></main>" + tail)
+
+
+def standings_table(rows, is_en=False, name_fn=None):
+    th = (["#", "Team", "P", "W", "D", "L", "GF", "GA", "GD", "Pts"] if is_en else
+          ["#", "الفريق", "لعب", "فوز", "تعادل", "خسارة", "له", "عليه", "الفرق", "النقاط"])
+    out = ['<table class="tbl"><thead><tr>']
+    for i, h in enumerate(th):
+        out.append('<th style="text-align:right">%s</th>' % h if i == 1 else "<th>%s</th>" % h)
+    out.append("</tr></thead><tbody>")
+    name_of = name_fn or team_ar
+    for r in rows:
+        name = name_of(r.get("strTeam"))
+        out.append("<tr><td>%s</td><td style=\"text-align:right\">%s</td>%s</tr>" % (
+            esc(r.get("intRank") or ""), esc(name),
+            "".join("<td>%s</td>" % esc(r.get(k) or "0") for k in
+                    ("intPlayed", "intWin", "intDraw", "intLoss", "intGoalsFor", "intGoalsAgainst",
+                     "intGoalDifference", "intPoints"))))
+    out.append("</tbody></table>")
+    return "".join(out)
+
+
+def event_row(e, is_en=False, name_fn=None):
+    name_of = name_fn or team_ar
+    home = name_of(e.get("strHomeTeam"))
+    away = name_of(e.get("strAwayTeam"))
+    hs, as_ = e.get("intHomeScore"), e.get("intAwayScore")
+    score = "%s - %s" % (hs, as_) if hs is not None and as_ is not None else (e.get("strTime") or "")
+    date = (e.get("dateEvent") or "")[:10]
+    return ('<li><span class="meta">%s</span> %s <b>%s</b> %s</li>'
+            % (esc(date), esc(home), esc(score), esc(away)))
+
+
+ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer/"
+ESPN2 = "https://site.api.espn.com/apis/v2/sports/soccer/"
+
+
+def espn_table(slug):
+    data, st = fetch(ESPN2 + slug + "/standings")
+    if st != "ok" or not isinstance(data, dict):
+        return [], st
+    rows = []
+    for ch in data.get("children", []):
+        for e in ch.get("standings", {}).get("entries", []):
+            stt = {x.get("name"): x.get("value") for x in e.get("stats", [])}
+            rows.append({
+                "intRank": str(int(stt.get("rank") or len(rows) + 1)),
+                "strTeam": e.get("team", {}).get("displayName") or "",
+                "intPlayed": str(int(stt.get("gamesPlayed") or 0)),
+                "intWin": str(int(stt.get("wins") or 0)),
+                "intDraw": str(int(stt.get("ties") or 0)),
+                "intLoss": str(int(stt.get("losses") or 0)),
+                "intGoalsFor": str(int(stt.get("pointsFor") or 0)),
+                "intGoalsAgainst": str(int(stt.get("pointsAgainst") or 0)),
+                "intGoalDifference": str(int(stt.get("pointDifferential") or 0)),
+                "intPoints": str(int(stt.get("points") or 0)),
+            })
+        if rows:
+            break
+    rows.sort(key=lambda r: int(r["intRank"]))
+    return rows, st
+
+
+def espn_events(slug, back=10, fwd=5):
+    import datetime
+    past, nxt = [], []
+    today = datetime.date.today()
+    for delta in range(-back, fwd + 1):
+        day = (today + datetime.timedelta(days=delta)).strftime("%Y%m%d")
+        data, st = fetch(ESPN + slug + "/scoreboard?dates=" + day, tries=1)
+        if st != "ok" or not isinstance(data, dict):
+            continue
+        for e in data.get("events", []):
             comp = (e.get("competitions") or [{}])[0]
             state = (comp.get("status") or {}).get("type", {}).get("state")
             comps = comp.get("competitors") or []
@@ -481,7 +820,7 @@ def others_block(live, slug):
             % items)
 
 
-def build_country(site, head, tail, cfg, table, past, nxt, wiki=None, live=None):
+def build_country(site, head, tail, cfg, table, past, nxt, wiki=None, live=None, alt_en=False):
     slug = cfg["slug"]
     body = []
     body.append('<div class="section-head"><h1 style="margin:0;font-size:22px">%s — %s</h1></div>'
@@ -514,9 +853,159 @@ def build_country(site, head, tail, cfg, table, past, nxt, wiki=None, live=None)
         body.append(others_block(live, slug))
     crumbs = '<a href="/">الرئيسية</a> / <a href="/countries/">الدول العربية</a> / %s' % esc(cfg["ar"])
     url = "%s/countries/%s/" % (BASE, slug)
+    alt = None
+    if alt_en:
+        alt = (url, "%s/en/countries/%s/" % (BASE, slug))
     html = page_html(head, tail, title, crumbs, "".join(body), url=url, desc=desc,
-                     jsonld=country_jsonld(cfg, url, table))
+                     jsonld=country_jsonld(cfg, url, table), alt=alt)
     d = os.path.join(site, "countries", slug)
+    os.makedirs(d, exist_ok=True)
+    io.open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(html)
+
+
+EN_SHELLS = ("en/standings/index.html", "en/matches/index.html", "en/index.html")
+
+
+def shell_parts_en(site):
+    """Chrome (head, header, footer) from an existing built English page."""
+    for rel in EN_SHELLS:
+        p = os.path.join(site, rel)
+        if os.path.isfile(p):
+            s = io.open(p, encoding="utf-8").read()
+            m = re.search(r"<main[^>]*>", s)
+            e = s.find("</main>")
+            if m and e > m.start():
+                return s[:m.start()], s[e + 7:]
+    return None, None
+
+
+def team_en(name):
+    return (name or "").strip()
+
+
+def country_seo_en(cfg, table):
+    """English title, description and intro, built from the real table."""
+    rows = sorted(table, key=lambda r: _num(r.get("intRank"), 99))
+    league = cfg["league_en"]
+    title = u"%s 2026/27 Table, Standings and Results | Goalzy" % league
+    desc = (u"%s 2026/27 table: points, games played, goal difference and the latest results, "
+            u"updated automatically after every round." % league)
+    intro = ""
+    if len(rows) >= 2:
+        a, b = rows[0], rows[1]
+        an, bn = team_en(a.get("strTeam")), team_en(b.get("strTeam"))
+        ap, bp = _num(a.get("intPoints")), _num(b.get("intPoints"))
+        apl = _num(a.get("intPlayed"))
+        n = len(rows)
+        gap = ap - bp
+        lead = u"%s lead the %s with %d point%s from %d match%s, " % (
+            an, league, ap, "" if ap == 1 else "s", apl, "" if apl == 1 else "es")
+        if gap > 0:
+            lead += u"%s clear of %s on %d. " % (
+                "one point" if gap == 1 else "%d points" % gap, bn, bp)
+        else:
+            lead += u"level on points with %s. " % bn
+        intro = (lead + u"The %d-club table below is rebuilt after each round from the league's "
+                 u"published standings, and the latest and next fixtures are listed under it." % n)
+        desc = (u"%s 2026/27: %s top the table on %d point%s, %s second on %d. Full standings, "
+                u"recent results and upcoming fixtures." % (league, an, ap, "" if ap == 1 else "s", bn, bp))
+    return title, desc, intro
+
+
+def country_jsonld_en(cfg, url, table):
+    rows = sorted(table, key=lambda r: _num(r.get("intRank"), 99))[:20]
+    items = [{"@type": "ListItem", "position": i + 1, "name": team_en(r.get("strTeam"))}
+             for i, r in enumerate(rows)]
+    data = {"@context": "https://schema.org", "@graph": [
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/en/"},
+            {"@type": "ListItem", "position": 2, "name": "Arab leagues", "item": BASE + "/en/countries/"},
+            {"@type": "ListItem", "position": 3, "name": cfg["en"], "item": url}]},
+        {"@type": "SportsOrganization", "name": cfg["league_en"], "sport": "Football",
+         "url": url, "areaServed": cfg["en"]},
+        {"@type": "ItemList", "name": cfg["league_en"] + " table", "itemListElement": items}]}
+    return ('<script type="application/ld+json">%s</script>'
+            % json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
+
+
+def others_block_en(live, slug):
+    links = [c for c in live if c["slug"] != slug]
+    if not links:
+        return ""
+    items = "".join('<a class="card" href="/en/countries/%s/"><h3>%s</h3><p class="meta">%s</p></a>'
+                    % (c["slug"], esc(c["en"]), esc(c["league_en"])) for c in links[:8])
+    return ('<section class="panel"><h2>More Arab leagues</h2>'
+            '<div class="grid">%s</div>'
+            '<p class="meta">See also <a href="/en/standings/">league tables</a>, '
+            '<a href="/en/matches/">today\'s matches</a> and <a href="/en/news/">football news</a>.</p></section>'
+            % items)
+
+
+def build_country_en(site, head, tail, cfg, table, past, nxt, wiki=None, live=None):
+    slug = cfg["slug"]
+    url_en = "%s/en/countries/%s/" % (BASE, slug)
+    url_ar = "%s/countries/%s/" % (BASE, slug)
+    body = []
+    body.append('<div class="section-head"><h1 style="margin:0;font-size:22px">%s — %s</h1></div>'
+                % (esc(cfg["league_en"]), esc(cfg["en"])))
+    body.append('<p class="meta">%s table, results and fixtures, updated automatically.</p>'
+                % esc(cfg["league_en"]))
+    body.append('<section class="panel"><h2>%s table 2026/27</h2>%s</section>'
+                % (esc(cfg["league_en"]), standings_table(table, is_en=True, name_fn=team_en)))
+    if past:
+        body.append('<section class="panel"><h2>Latest results</h2><ul class="evlist">%s</ul></section>'
+                    % "".join(event_row(e, is_en=True, name_fn=team_en) for e in past[:12]))
+    if nxt:
+        body.append('<section class="panel"><h2>Upcoming fixtures</h2><ul class="evlist">%s</ul></section>'
+                    % "".join(event_row(e, is_en=True, name_fn=team_en) for e in nxt[:12]))
+    if wiki:
+        lang, page = wiki
+        body.append('<p class="meta">Source: <a href="https://%s.wikipedia.org/wiki/%s" '
+                    'target="_blank" rel="noopener nofollow">Wikipedia</a> (CC BY-SA).</p>'
+                    % (lang, urllib.parse.quote(page.replace(" ", "_"))))
+    else:
+        body.append('<p class="meta">Source: ESPN open data. Club names appear as the league publishes them.</p>')
+    title, desc, intro = country_seo_en(cfg, table)
+    if intro:
+        body.insert(1, '<p class="meta" style="max-width:900px">%s</p>' % esc(intro))
+    if live:
+        body.append(others_block_en(live, slug))
+    body.append('<p class="meta"><a href="%s">النسخة العربية</a></p>' % url_ar)
+    crumbs = '<a href="/en/">Home</a> / <a href="/en/countries/">Arab leagues</a> / %s' % esc(cfg["en"])
+    html = page_html(head, tail, title, crumbs, "".join(body), is_en=True, url=url_en, desc=desc,
+                     jsonld=country_jsonld_en(cfg, url_en, table), alt=(url_ar, url_en))
+    d = os.path.join(site, "en", "countries", slug)
+    os.makedirs(d, exist_ok=True)
+    io.open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(html)
+
+
+def build_index_en(site, head, tail, live):
+    cards = []
+    for c in live:
+        cards.append('<a class="card" href="/en/countries/%s/"><h3>%s</h3><p class="meta">%s</p></a>'
+                     % (c["slug"], esc(c["en"]), esc(c["league_en"])))
+    body = ('<div class="section-head"><h1 style="margin:0;font-size:22px">Arab leagues</h1></div>'
+            '<p class="meta">League tables, results and fixtures from the Arab world. '
+            'Countries without a free, complete data source are not published.</p>'
+            '<div class="cards">%s</div>' % "".join(cards))
+    crumbs = '<a href="/en/">Home</a> / Arab leagues'
+    url = BASE + "/en/countries/"
+    names = ", ".join(c["en"] for c in live)
+    title = u"Arab League Tables 2026/27 — %s | Goalzy" % ", ".join(c["en"] for c in live[:4])
+    desc = (u"2026/27 standings for Arab leagues: %s. Points, games played and the latest results, "
+            u"updated automatically." % names)
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/en/"},
+            {"@type": "ListItem", "position": 2, "name": "Arab leagues", "item": url}]},
+        {"@type": "ItemList", "name": "Arab league tables", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": c["en"],
+             "url": "%s/en/countries/%s/" % (BASE, c["slug"])} for i, c in enumerate(live)]}]}
+    jsonld = ('<script type="application/ld+json">%s</script>'
+              % json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"))
+    html = page_html(head, tail, title, crumbs, body, is_en=True, url=url, desc=desc, jsonld=jsonld,
+                     alt=(BASE + "/countries/", url))
+    d = os.path.join(site, "en", "countries")
     os.makedirs(d, exist_ok=True)
     io.open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(html)
 
@@ -552,25 +1041,31 @@ def build_index(site, head, tail, live):
 
 
 def add_nav(site):
-    """Adds a nav entry for the countries hub on every built page."""
-    link = '<a href="/countries/">الدول العربية</a>'
+    """Adds the countries hub to the nav on every built page (Arabic and English)."""
+    ar_link = '<a href="/countries/">الدول العربية</a>'
+    en_link = '<a href="/en/countries/">Arab tables</a>'
     style = ('<style>.nav a.lang{margin-inline-start:auto}'
-             '.nav a[href="/countries/"]{white-space:nowrap}</style>')
+             '.nav a[href="/countries/"]{white-space:nowrap}'
+             '.nav a[href="/en/countries/"]{white-space:nowrap}</style>')
     n = 0
     for root, _dirs, files in os.walk(site):
         for fn in files:
             if not fn.endswith(".html"):
                 continue
             p = os.path.join(root, fn)
+            rel = os.path.relpath(p, site).replace(os.sep, "/")
+            is_en = rel == "en" or rel.startswith("en/")
+            link = en_link if is_en else ar_link
+            marker = ">Arab tables</a>" if is_en else 'href="/countries/"'
             try:
                 s = io.open(p, encoding="utf-8").read()
             except Exception:
                 continue
-            if 'href="/countries/"' in s or 'class="nav"' not in s:
+            if marker in s or 'class="nav"' not in s:
                 continue
-            s2 = re.sub(r'(<a href="/leagues/"[^>]*>[^<]*</a>)', r"\1" + link, s, count=1)
+            s2 = re.sub(r'(<a href="/(?:en/)?leagues/"[^>]*>[^<]*</a>)', lambda m: m.group(1) + link, s, count=1)
             if s2 == s:
-                s2 = re.sub(r'(<nav class="nav">)', r"\1" + link, s, count=1)
+                s2 = re.sub(r'(<nav class="nav">)', lambda m: m.group(1) + link, s, count=1)
             if "</head>" in s2 and ".nav a.lang" not in s2:
                 s2 = s2.replace("</head>", style + "</head>", 1)
             if s2 != s:
@@ -582,10 +1077,12 @@ def add_nav(site):
 INDEXNOW_KEY = "9c4b1f7a2e6d48b3a5c7e9f1d3b5a7c9"
 
 
-def add_sitemap(site, live):
-    """Appends the countries hub and every live country page to sitemap.xml."""
+def add_sitemap(site, live, en_live=None):
+    """Appends the countries hubs and every live country page to sitemap.xml."""
     p = os.path.join(site, "sitemap.xml")
     urls = [BASE + "/countries/"] + ["%s/countries/%s/" % (BASE, c["slug"]) for c in live]
+    if en_live:
+        urls += [BASE + "/en/countries/"] + ["%s/en/countries/%s/" % (BASE, c["slug"]) for c in en_live]
     if not os.path.isfile(p):
         return urls, 0
     try:
@@ -719,18 +1216,35 @@ def main():
                 print("arab: %s live via Wikipedia on retry (teams=%d)" % (cfg["slug"], len(trows)))
             time.sleep(8)
 
+    en_live = []
     if pending:
+        eh, et = shell_parts_en(site)
+        if eh is not None:
+            for cfg, trows, prows, nrows, wiki in pending:
+                try:
+                    build_country_en(site, eh, et, cfg, trows, prows, nrows, wiki=wiki,
+                                     live=[p[0] for p in pending])
+                    en_live.append(cfg)
+                except Exception as exc:
+                    print("arab: en %s skipped (%s)" % (cfg["slug"], exc))
+            if en_live:
+                build_index_en(site, eh, et, en_live)
+                print("arab: en countries built %d" % len(en_live))
+        else:
+            print("arab: no english shell page found, en pages skipped")
         for cfg, trows, prows, nrows, wiki in pending:
-            build_country(site, head, tail, cfg, trows, prows, nrows, wiki=wiki, live=live)
+            build_country(site, head, tail, cfg, trows, prows, nrows, wiki=wiki, live=live,
+                          alt_en=any(c is cfg for c in en_live))
     if live:
         build_index(site, head, tail, live)
         navs = add_nav(site)
         print("arab: countries index built, nav added on %d pages" % navs)
-        urls, added = add_sitemap(site, live)
+        urls, added = add_sitemap(site, live, en_live)
         print("arab: sitemap country urls %d (added %d)" % (len(urls), added))
     os.makedirs(os.path.join(site, "assets"), exist_ok=True)
     io.open(os.path.join(site, "assets", "arab-status.json"), "w", encoding="utf-8").write(
-        json.dumps({"live": [c["slug"] for c in live], "countries": status}, ensure_ascii=False, indent=1))
+        json.dumps({"live": [c["slug"] for c in live], "en_live": [c["slug"] for c in en_live],
+                    "countries": status}, ensure_ascii=False, indent=1))
     print("arab: live countries %d of %d" % (len(live), len(COUNTRIES)))
 
 
