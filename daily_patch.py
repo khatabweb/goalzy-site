@@ -292,10 +292,12 @@ def cover_svg(title, seed):
     lines = _wrap(title, 26, 3)
     fs = 42 if len(lines) <= 2 else 36
     y0 = 300 - (len(lines) - 1) * (fs + 6)
+    is_ar = any("\u0600" <= ch <= "\u06ff" for ch in title)
+    xa = 'x="760" text-anchor="start" direction="rtl"' if is_ar else 'x="40" text-anchor="start" direction="ltr"'
     tspans = "".join(
-        '<text x="760" y="%d" text-anchor="end" font-size="%d" font-weight="700" fill="#fff" '
-        'font-family="Noto Naskh Arabic, Tahoma, Arial, sans-serif" direction="rtl">%s</text>'
-        % (y0 + i * (fs + 6), fs, esc_xml(l)) for i, l in enumerate(lines))
+        '<text %s y="%d" font-size="%d" font-weight="700" fill="#fff" '
+        'font-family="Noto Naskh Arabic, Tahoma, Arial, sans-serif">%s</text>'
+        % (xa, y0 + i * (fs + 6), fs, esc_xml(l)) for i, l in enumerate(lines))
     return ('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">'
             '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
             '<stop offset="0" stop-color="%s"/><stop offset="1" stop-color="%s"/></linearGradient></defs>'
