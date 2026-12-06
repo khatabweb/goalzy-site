@@ -10,8 +10,28 @@ jobs:
       - name: Write worker source
         run: |
           mkdir -p worker/src
-          echo 'Y29uc3QgU0NPUEU9Imh0dHBzOi8vd3d3Lmdvb2dsZWFwaXMuY29tL2F1dGgveW91dHViZS51cGxvYWQgaHR0cHM6Ly93d3cuZ29vZ2xlYXBpcy5jb20vYXV0aC95b3V0dWJlLnJlYWRvbmx5IjsKY29uc3QgUklEPSJodHRwczovL2dvYWx6eS5rdzRzLmNvbS9nb2Fsenktb2F1dGgvY2FsbGJhY2siOwpmdW5jdGlvbiBwYWdlKHQsYil7cmV0dXJuIG5ldyBSZXNwb25zZSgnPCFkb2N0eXBlIGh0bWw+PG1ldGEgY2hhcnNldD0idXRmLTgiPjxtZXRhIG5hbWU9InJvYm90cyIgY29udGVudD0ibm9pbmRleCI+PHRpdGxlPkdvYWx6eSBPQXV0aDwvdGl0bGU+PGJvZHkgc3R5bGU9ImZvbnQtZmFtaWx5OnN5c3RlbS11aTtwYWRkaW5nOjM2cHgiPjxoMj4nK3QrJzwvaDI+PHByZSBzdHlsZT0id2hpdGUtc3BhY2U6cHJlLXdyYXA7d29yZC1icmVhazpicmVhay1hbGw7YmFja2dyb3VuZDojZjRmNGY0O3BhZGRpbmc6MTRweDtib3JkZXItcmFkaXVzOjhweCI+JysoYnx8JycpKyc8L3ByZT48L2JvZHk+Jyx7aGVhZGVyczp7ImNvbnRlbnQtdHlwZSI6InRleHQvaHRtbDsgY2hhcnNldD11dGYtOCJ9fSk7fQpleHBvcnQgZGVmYXVsdHthc3luYyBmZXRjaChyZXEsZW52KXsKIGNvbnN0IHU9bmV3IFVSTChyZXEudXJsKTsgY29uc3QgcD11LnBhdGhuYW1lLnJlcGxhY2UoL1wvKyQvLCIiKTsKIGlmKHA9PT0iL2dvYWx6eS1vYXV0aC9zdGFydCIpewogIGNvbnN0IHM9Y3J5cHRvLnJhbmRvbVVVSUQoKS5yZXBsYWNlKC8tL2csIiIpOwogIGNvbnN0IGE9bmV3IFVSTCgiaHR0cHM6Ly9hY2NvdW50cy5nb29nbGUuY29tL28vb2F1dGgyL3YyL2F1dGgiKTsKICBhLnNlYXJjaFBhcmFtcy5zZXQoImNsaWVudF9pZCIsZW52LkdPT0dMRV9DTElFTlRfSUQpOwogIGEuc2VhcmNoUGFyYW1zLnNldCgicmVkaXJlY3RfdXJpIixSSUQpOwogIGEuc2VhcmNoUGFyYW1zLnNldCgicmVzcG9uc2VfdHlwZSIsImNvZGUiKTsKICBhLnNlYXJjaFBhcmFtcy5zZXQoInNjb3BlIixTQ09QRSk7CiAgYS5zZWFyY2hQYXJhbXMuc2V0KCJhY2Nlc3NfdHlwZSIsIm9mZmxpbmUiKTsKICBhLnNlYXJjaFBhcmFtcy5zZXQoInByb21wdCIsImNvbnNlbnQiKTsKICBhLnNlYXJjaFBhcmFtcy5zZXQoInN0YXRlIixzKTsKICByZXR1cm4gUmVzcG9uc2UucmVkaXJlY3QoYS50b1N0cmluZygpLDMwMik7CiB9CiBpZihwPT09Ii9nb2Fsenktb2F1dGgvY2FsbGJhY2siKXsKICBjb25zdCBlPXUuc2VhcmNoUGFyYW1zLmdldCgiZXJyb3IiKTsKICBpZihlKXJldHVybiBwYWdlKCJBdXRob3JpemF0aW9uIGRlbmllZDogIitlKTsKICBjb25zdCBjPXUuc2VhcmNoUGFyYW1zLmdldCgiY29kZSIpOwogIGlmKCFjKXJldHVybiBwYWdlKCJObyBhdXRob3JpemF0aW9uIGNvZGUgcmVjZWl2ZWQiKTsKICBjb25zdCBib2R5PW5ldyBVUkxTZWFyY2hQYXJhbXMoe2NvZGU6YyxjbGllbnRfaWQ6ZW52LkdPT0dMRV9DTElFTlRfSUQsY2xpZW50X3NlY3JldDplbnYuR09PR0xFX0NMSUVOVF9TRUNSRVQscmVkaXJlY3RfdXJpOlJJRCxncmFudF90eXBlOiJhdXRob3JpemF0aW9uX2NvZGUifSk7CiAgY29uc3Qgcj1hd2FpdCBmZXRjaCgiaHR0cHM6Ly9vYXV0aDIuZ29vZ2xlYXBpcy5jb20vdG9rZW4iLHttZXRob2Q6IlBPU1QiLGJvZHk6Ym9keX0pOwogIGNvbnN0IGo9YXdhaXQgci5qc29uKCk7CiAgaWYoIWoucmVmcmVzaF90b2tlbilyZXR1cm4gcGFnZSgiTm8gcmVmcmVzaF90b2tlbiIsKGouZXJyb3J8fCIiKSsiICIrKGouZXJyb3JfZGVzY3JpcHRpb258fCIiKSk7CiAgcmV0dXJuIHBhZ2UoIkF1dGhvcml6ZWQuIFJlZnJlc2ggdG9rZW46IixqLnJlZnJlc2hfdG9rZW4pOwogfQogcmV0dXJuIG5ldyBSZXNwb25zZSgibm90IGZvdW5kIix7c3RhdHVzOjQwNH0pOwp9fTsK' | base64 -d > worker/src/index.js
+          echo 'Y29uc3QgU0NPUEVTPSJodHRwczovL3d3dy5nb29nbGVhcGlzLmNvbS9hdXRoL3lvdXR1YmUudXBsb2FkIGh0dHBzOi8vd3d3Lmdvb2dsZWFwaXMuY29tL2F1dGgveW91dHViZS5yZWFkb25seSI7CmNvbnN0IFJJRD0iaHR0cHM6Ly9nb2Fsenkua3c0cy5jb20vZ29hbHp5LW9hdXRoL2NhbGxiYWNrIjsKZnVuY3Rpb24gcGFnZSh0LGIpe3JldHVybiBuZXcgUmVzcG9uc2UoJzwhZG9jdHlwZSBodG1sPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48bWV0YSBuYW1lPSJyb2JvdHMiIGNvbnRlbnQ9Im5vaW5kZXgiPjx0aXRsZT5Hb2FsenkgT0F1dGg8L3RpdGxlPjxib2R5IHN0eWxlPSJmb250LWZhbWlseTpzeXN0ZW0tdWk7cGFkZGluZzozNnB4O3RleHQtYWxpZ246Y2VudGVyIj48aDI+Jyt0Kyc8L2gyPjxwcmUgc3R5bGU9IndoaXRlLXNwYWNlOnByZS13cmFwO3dvcmQtYnJlYWs6YnJlYWstYWxsO2JhY2tncm91bmQ6I2Y0ZjRmNDtwYWRkaW5nOjE0cHg7Ym9yZGVyLXJhZGl1czo4cHgiPicrKGJ8fCcnKSsnPC9wcmU+PC9ib2R5Picse2hlYWRlcnM6eyJjb250ZW50LXR5cGUiOiJ0ZXh0L2h0bWw7IGNoYXJzZXQ9dXRmLTgifX0pO30KZXhwb3J0IGRlZmF1bHR7YXN5bmMgZmV0Y2gocmVxLGVudil7CiBjb25zdCB1PW5ldyBVUkwocmVxLnVybCk7IGNvbnN0IHA9dS5wYXRobmFtZS5yZXBsYWNlKC9cLyskLywiIik7CiBpZihwPT09Ii9nb2Fsenktb2F1dGgvc3RhcnQiKXsKICBjb25zdCBzPWNyeXB0by5yYW5kb21VVUlEKCkucmVwbGFjZSgvLS9nLCIiKTsKICBjb25zdCBhPW5ldyBVUkwoImh0dHBzOi8vYWNjb3VudHMuZ29vZ2xlLmNvbS9vL29hdXRoMi92Mi9hdXRoIik7CiAgYS5zZWFyY2hQYXJhbXMuc2V0KCJjbGllbnRfaWQiLGVudi5HT09HTEVfQ0xJRU5UX0lEKTsKICBhLnNlYXJjaFBhcmFtcy5zZXQoInJlZGlyZWN0X3VyaSIsUklEKTsKICBhLnNlYXJjaFBhcmFtcy5zZXQoInJlc3BvbnNlX3R5cGUiLCJjb2RlIik7CiAgYS5zZWFyY2hQYXJhbXMuc2V0KCJzY29wZSIsU0NPUEVTKTsKICBhLnNlYXJjaFBhcmFtcy5zZXQoImFjY2Vzc190eXBlIiwib2ZmbGluZSIpOwogIGEuc2VhcmNoUGFyYW1zLnNldCgicHJvbXB0IiwiY29uc2VudCIpOwogIGEuc2VhcmNoUGFyYW1zLnNldCgic3RhdGUiLHMpOwogIHJldHVybiBSZXNwb25zZS5yZWRpcmVjdChhLnRvU3RyaW5nKCksMzAyKTsKIH0KIGlmKHA9PT0iL2dvYWx6eS1vYXV0aC9jYWxsYmFjayIpewogIGNvbnN0IGU9dS5zZWFyY2hQYXJhbXMuZ2V0KCJlcnJvciIpOwogIGlmKGUpcmV0dXJuIHBhZ2UoIkF1dGhvcml6YXRpb24gZGVuaWVkIik7CiAgY29uc3QgYz11LnNlYXJjaFBhcmFtcy5nZXQoImNvZGUiKTsKICBpZighYylyZXR1cm4gcGFnZSgiTm8gYXV0aG9yaXphdGlvbiBjb2RlIHJlY2VpdmVkIik7CiAgY29uc3QgYm9keT1uZXcgVVJMU2VhcmNoUGFyYW1zKHtjb2RlOmMsY2xpZW50X2lkOmVudi5HT09HTEVfQ0xJRU5UX0lELGNsaWVudF9zZWNyZXQ6ZW52LkdPT0dMRV9DTElFTlRfU0VDUkVULHJlZGlyZWN0X3VyaTpSSUQsZ3JhbnRfdHlwZToiYXV0aG9yaXphdGlvbl9jb2RlIn0pOwogIGNvbnN0IHI9YXdhaXQgZmV0Y2goImh0dHBzOi8vb2F1dGgyLmdvb2dsZWFwaXMuY29tL3Rva2VuIix7bWV0aG9kOiJQT1NUIixib2R5OmJvZHl9KTsKICBjb25zdCBqPWF3YWl0IHIuanNvbigpOwogIGlmKCFqLnJlZnJlc2hfdG9rZW4pcmV0dXJuIHBhZ2UoIk5vIHJlZnJlc2hfdG9rZW4iLChqLmVycm9yfHwiIikrIiAiKyhqLmVycm9yX2Rlc2NyaXB0aW9ufHwiIikpOwogIHRyeXsgYXdhaXQgZW52LkdPQUxaWV9LVi5wdXQoInl0X3JlZnJlc2hfdG9rZW4iLGoucmVmcmVzaF90b2tlbik7IH1jYXRjaChlcnIpeyByZXR1cm4gcGFnZSgiS1YgZXJyb3IiKTsgfQogIHJldHVybiBwYWdlKCLYqtmFIik7CiB9CiBpZihwPT09Ii9nb2Fsenktb2F1dGgvdG9rZW4iKXsKICBjb25zdCBrPXUuc2VhcmNoUGFyYW1zLmdldCgia2V5Iil8fCIiOwogIGlmKCFlbnYuT1BFTkZPT1RfS0VZfHxrIT09ZW52Lk9QRU5GT09UX0tFWSlyZXR1cm4gbmV3IFJlc3BvbnNlKCJmb3JiaWRkZW4iLHtzdGF0dXM6NDAzfSk7CiAgY29uc3Qgdj1hd2FpdCBlbnYuR09BTFpZX0tWLmdldCgieXRfcmVmcmVzaF90b2tlbiIpOwogIGlmKCF2KXJldHVybiBuZXcgUmVzcG9uc2UoImVtcHR5Iix7c3RhdHVzOjQwNH0pOwogIHJldHVybiBuZXcgUmVzcG9uc2Uodix7c3RhdHVzOjIwMCxoZWFkZXJzOnsiY29udGVudC10eXBlIjoidGV4dC9wbGFpbjsgY2hhcnNldD11dGYtOCIsImNhY2hlLWNvbnRyb2wiOiJuby1zdG9yZSJ9fSk7CiB9CiByZXR1cm4gbmV3IFJlc3BvbnNlKCJub3QgZm91bmQiLHtzdGF0dXM6NDA0fSk7Cn19Owo=' | base64 -d > worker/src/index.js
           node --check worker/src/index.js && wc -c worker/src/index.js
+      - name: Ensure KV namespace
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_WORKERS_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -e
+          LIST=$(npx --yes wrangler@3 kv:namespace list 2>/dev/null || echo '[]')
+          ID=$(printf '%s' "$LIST" | python3 -c "import json,sys
+try:
+    d=json.load(sys.stdin)
+except Exception:
+    d=[]
+print(next((n.get('id','') for n in d if n.get('title')=='goalzy-oauth-kv'),''))")
+          if [ -z "$ID" ]; then
+            OUT=$(npx --yes wrangler@3 kv:namespace create goalzy-oauth-kv 2>&1 || true)
+            echo "$OUT"
+            ID=$(printf '%s' "$OUT" | grep -oE '[a-f0-9]{32}' | head -1)
+          fi
+          echo "KV_ID=$ID" >> "$GITHUB_ENV"
+          echo "kv id: $ID"
       - name: Write wrangler config
         working-directory: worker
         env:
@@ -23,6 +43,9 @@ jobs:
             printf 'compatibility_date = "2026-12-01"\n'
             printf '\n[vars]\n'
             printf 'GOOGLE_CLIENT_ID = "%s"\n' "$GOOGLE_CLIENT_ID"
+            printf '\n[[kv_namespaces]]\n'
+            printf 'binding = "GOALZY_KV"\n'
+            printf 'id = "%s"\n' "$KV_ID"
             printf '\n[[routes]]\n'
             printf 'pattern = "goalzy.kw4s.com/goalzy-oauth/*"\n'
             printf 'zone_name = "kw4s.com"\n'
@@ -33,7 +56,14 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_WORKERS_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@3 deploy
+      - name: Set worker secrets
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_WORKERS_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          OPENFOOT_KEY: ${{ secrets.OPENFOOT_KEY }}
         run: |
-          npx --yes wrangler@3 deploy
           printf '%s' "$GOOGLE_CLIENT_SECRET" | npx --yes wrangler@3 secret put GOOGLE_CLIENT_SECRET
+          printf '%s' "$OPENFOOT_KEY" | npx --yes wrangler@3 secret put OPENFOOT_KEY
