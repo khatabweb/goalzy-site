@@ -311,24 +311,24 @@ def build(site, matches):
                  u'المعروض هو الفيديو الرسمي المنشور من صاحب الحق على قناته في يوتيوب، ونضمّه هنا '
                  u'من قناته الرسمية كما هو؛ لا نستضيف أي فيديو ولا نعيد رفعه. المباريات التي لا يوجد '
                  u'لها فيديو رسمي تظهر ببطاقة تفتح ملخصها بالنتيجة والأهداف.</p>')
-    strip = [u'<a href="#official" class="on">ملخص المباريات بالفيديو (%d)</a>' % len(played)]
+    strip = [u'<a href="#official" class="on">ملخص المباريات بالفيديو (%d)</a>' % len(played)] if played else []
     if blocked:
-        strip.append(u'<a href="#blocked">فيديو رسمي للمشاهدة على يوتيوب (%d)</a>' % len(blocked))
+        strip.append(u'<a href="#blocked"%s>ملخصات رسمية على يوتيوب (%d)</a>' % ('' if played else ' class="on"', len(blocked)))
     strip.append(u'<a href="#results">مباريات منتهية بدون فيديو رسمي (%d)</a>' % len(plain))
     strip.append(u'<a href="/summaries/">ملخصات اليوم</a>')
     parts.append(u'<div class="vz-strip">%s</div>' % "".join(strip))
 
-    parts.append(u'<div class="section-head" id="official" style="margin-top:10px">'
-                 u'<h2 style="margin:0;font-size:19px">ملخص المباريات بالفيديو</h2></div>')
     if played:
+        parts.append(u'<div class="section-head" id="official" style="margin-top:10px">'
+                     u'<h2 style="margin:0;font-size:19px">ملخص المباريات بالفيديو</h2></div>')
         parts.append(u'<div class="vz-grid">%s</div>' % "".join(card(site, m) for m in played))
-    else:
-        parts.append(u'<p class="meta">لا يوجد حتى الآن فيديو رسمي قابل للتضمين لمباراة انتهت في '
+    elif not blocked:
+        parts.append(u'<p class="meta">لا يوجد حتى الآن فيديو رسمي لمباراة انتهت في '
                      u'الدوريات التي نغطيها. تظهر هنا تلقائيًا مع كل بناء جديد.</p>')
 
     if blocked:
         parts.append(u'<div class="section-head" id="blocked" style="margin-top:26px">'
-                     u'<h2 style="margin:0;font-size:19px">فيديو رسمي متاح على يوتيوب</h2></div>')
+                     u'<h2 style="margin:0;font-size:19px">ملخصات رسمية على يوتيوب</h2></div>')
         parts.append(u'<p class="meta">هذه المباريات لها فيديو رسمي من صاحب الحق، لكن الفيديو غير '
                      u'متاح للتضمين خارج يوتيوب أو محجوب في بعض الدول، فنعرض صورته ورابط مشاهدته '
                      u'على يوتيوب مباشرة.</p>')
@@ -441,7 +441,11 @@ def main():
     for v in vids:
         embeddable(v)
     for m in matches:
-        m["embeddable"] = bool(m["video"]) and embeddable(m["video"])
+        # oEmbed 200 does not prove the rights holder allows embedding: LaLiga videos
+        # answer 200 and still render "Video unavailable" in the player. Until a check
+        # exists that actually proves playback, the grid shows the thumbnail and the
+        # watch link instead of a player that can fail.
+        m["embeddable"] = False
         m["yt_thumb"] = thumbs.get(m["video"], "") if m["video"] else ""
     _status(site, "checked", videos_checked=len(vids),
             embeddable=len([m for m in matches if m["embeddable"]]))
