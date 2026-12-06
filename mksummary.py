@@ -1,0 +1,577 @@
+# -*- coding: utf-8 -*-
+"""ملخص مباراة أصلي لـ Goalzy: بطاقة النتيجة + سطور التقرير العربي + الهدافين + تعليق صوتي.
+
+شكل الحزمة يتبع المرجع: عنوان بالنتيجة والمسابقة، صورة مصغّرة بالأسلوب نفسه،
+وصف عربي مقسّم لفقرات، ووسوم هاشتاج لكل مباراة. الصورة كلها من رسمنا (لا لقطات بث).
+
+المخرجات في data/vids:
+  summary-<league>-<id>.mp4    الفيديو 1280x720
+  summary-<league>-<id>.jpg    الصورة المصغّرة
+  summary-<league>-<id>.json   sidecar للرفع (عنوان/وصف/وسوم/هاشتاجات)
+  summary-<league>-<id>.caption.txt  سطر الهاشتاجات للتحقق
+"""
+import io
+import json
+import os
+import re
+import subprocess
+import tempfile
+
+W, H = 1280, 720
+FPS = 24
+VOICE = "ar-EG-SalmaNeural"
+AR_FONTS = ["/usr/share/fonts/truetype/noto/NotoKufiArabic-Bold.ttf",
+            "/usr/share/fonts/truetype/noto/NotoSansArabic-Bold.ttf",
+            "/usr/share/fonts/truetype/noto/NotoNaskhArabic-Bold.ttf"]
+LAT_FONTS = ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+             "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]
+BG_TOP, BG_BOT = (10, 32, 23), (5, 16, 12)
+WHITE, GOLD, MUTED = (247, 250, 252), (255, 214, 102), (170, 186, 178)
+GREEN = (24, 140, 90)
+_AR = re.compile(u"[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]")
+BASE = "https://goalzy.kw4s.com"
+
+_cache = {}
+
+
+def _font(size, latin=False):
+    key = (size, latin)
+    if key in _cache:
+        return _cache[key]
+    from PIL import ImageFont
+    for p in (LAT_FONTS if latin else AR_FONTS):
+        try:
+            f = ImageFont.truetype(p, size)
+            _cache[key] = f
+            return f
+        except Exception:
+            continue
+    f = ImageFont.load_default()
+    _cache[key] = f
+    return f
+
+
+def _runs(text):
+    out = []
+    for ch in text:
+        is_ar = bool(_AR.match(ch))
+        if out and out[-1][1] == is_ar:
+            out[-1][0].append(ch)
+        else:
+            out.append(([ch], is_ar))
+    return [(u"".join(c), a) for c, a in out]
+
+
+def _w(d, text, size):
+    return sum(d.textlength(c, font=_font(size, latin=not a)) for c, a in _runs(text))
+
+
+def _draw_rtl(d, right_x, y, text, size, fill, mid=False):
+    """يرسم سطرًا من اليمين لليسار. mid=True يعني أن y منتصف السطر رأسيًا."""
+    x = right_x
+    anchor = "lm" if mid else "la"
+    for chunk, is_ar in _runs(text):
+        f = _font(size, latin=not is_ar)
+        cw = d.textlength(chunk, font=f)
+        x -= cw
+        d.text((x, y), chunk, font=f, fill=fill, anchor=anchor)
+    return right_x - x
+
+
+def _draw_c(d, cx, y, text, size, fill, mid=False):
+    """سطر موسّط أفقيًا."""
+    tw = _w(d, text, size)
+    return _draw_rtl(d, cx + tw / 2.0, y, text, size, fill, mid=mid)
+
+
+def _wrap(d, text, size, max_w, max_lines):
+    words, lines, cur = (text or "").split(), [], ""
+    for wd in words:
+        t = (cur + " " + wd).strip()
+        if _w(d, t, size) <= max_w or not cur:
+            cur = t
+        else:
+            lines.append(cur)
+            cur = wd
+        if len(lines) >= max_lines:
+            return lines
+    if cur and len(lines) < max_lines:
+        lines.append(cur)
+    return lines
+
+
+def _canvas():
+    from PIL import Image, ImageDraw
+    img = Image.new("RGB", (W, H))
+    d = ImageDraw.Draw(img)
+    for y in range(H):
+        t = y / float(H)
+        d.line([(0, y), (W, y)], fill=(int(BG_TOP[0] + (BG_BOT[0] - BG_TOP[0]) * t),
+                                       int(BG_TOP[1] + (BG_BOT[1] - BG_TOP[1]) * t),
+                                       int(BG_TOP[2] + (BG_BOT[2] - BG_TOP[2]) * t)))
+    d.rectangle([0, 0, W, 6], fill=GREEN)
+    return img, d
+
+
+def _crest(path, box):
+    """شعار داخل مربّع أبيض بزوايا دائرية."""
+    from PIL import Image, ImageDraw
+    tile = Image.new("RGBA", (box, box), (0, 0, 0, 0))
+    td = ImageDraw.Draw(tile)
+    td.rounded_rectangle([0, 0, box - 1, box - 1], radius=int(box * 0.18), fill=(255, 255, 255, 255))
+    if path and os.path.isfile(path):
+        try:
+            lg = Image.open(path).convert("RGBA")
+            inner = int(box * 0.74)
+            lg.thumbnail((inner, inner), Image.LANCZOS)
+            tile.paste(lg, ((box - lg.width) // 2, (box - lg.height) // 2), lg)
+        except Exception:
+            pass
+    return tile
+
+
+def _chip(d, cx, cy, text, size=24, fg=GOLD, bg=(17, 46, 35)):
+    """شريحة المسابقة: خلفية داكنة وحدود ذهبية، والنص في المنتصف تمامًا."""
+    tw = _w(d, text, size)
+    pad = 20
+    h = int(size * 1.9)
+    d.rounded_rectangle([cx - tw / 2 - pad, cy - h / 2, cx + tw / 2 + pad, cy + h / 2],
+                        radius=h // 2, fill=bg, outline=GOLD, width=2)
+    _draw_c(d, cx, cy, text, size, fg, mid=True)
+
+
+_MONTHS = [u"يناير", u"فبراير", u"مارس", u"أبريل", u"مايو", u"يونيو",
+           u"يوليو", u"أغسطس", u"سبتمبر", u"أكتوبر", u"نوفمبر", u"ديسمبر"]
+_DAYS = [u"الاثنين", u"الثلاثاء", u"الأربعاء", u"الخميس", u"الجمعة", u"السبت", u"الأحد"]
+
+
+def _date_ar(iso):
+    """تاريخ المباراة بالعربي من نص ISO، أو نص فارغ."""
+    try:
+        import datetime
+        dt = datetime.datetime.fromisoformat((iso or "").replace("Z", "+00:00"))
+        dt = dt + datetime.timedelta(hours=2)
+        return u"%s %d %s %d" % (_DAYS[dt.weekday()], dt.day, _MONTHS[dt.month - 1], dt.year)
+    except Exception:
+        return u""
+
+
+def _scoreboard(m, crest_dir):
+    """الشاشة الرئيسية: شعاران + نتيجة كبيرة + اسمان + شريحة المسابقة."""
+    from PIL import Image
+    img, d = _canvas()
+    comp = m.get("league_ar") or ""
+    _chip(d, W / 2, 52, comp, 26)
+
+    _draw_c(d, W / 2, 104, u"ملخص المباراة", 46, WHITE)
+
+    box = 172
+    y_tile = 196
+    left = _crest(os.path.join(crest_dir, "%s.png" % m.get("home_id", "")), box)
+    right = _crest(os.path.join(crest_dir, "%s.png" % m.get("away_id", "")), box)
+    img.paste(left, (150, y_tile), left)
+    img.paste(right, (W - 150 - box, y_tile), right)
+
+    hs = str(m.get("home_score") or "")
+    as_ = str(m.get("away_score") or "")
+    sc = u"%s - %s" % (hs, as_)
+    _draw_c(d, W / 2, y_tile + box / 2, sc, 128, WHITE, mid=True)
+
+    name_y = y_tile + box + 52
+    for nm, cx in ((m.get("home") or "", 150 + box / 2), (m.get("away") or "", W - 150 - box / 2)):
+        size = 38
+        while _w(d, nm, size) > 330 and size > 22:
+            size -= 2
+        _draw_c(d, cx, name_y, nm, size, WHITE, mid=True)
+
+    when = _date_ar(m.get("date"))
+    if when:
+        _draw_c(d, W / 2, name_y + 62, when, 27, MUTED, mid=True)
+    _draw_c(d, W / 2, H - 52, u"Goalzy", 30, GOLD, mid=True)
+    return img
+
+
+def _text_scene(head, lines, card_path=None, size_head=44, size_body=34):
+    from PIL import Image
+    img, d = _canvas()
+    x_right = W - 96
+    card_w = 0
+    if card_path and os.path.isfile(card_path):
+        card = Image.open(card_path).convert("RGB")
+        cw = 440
+        card = card.resize((cw, int(card.height * cw / card.width)), Image.LANCZOS)
+        img.paste(card, (72, (H - card.height) // 2))
+        card_w = cw + 64
+    max_w = x_right - (78 + card_w + 34)
+    head_lines = _wrap(d, head, size_head, max_w, 2)
+    body = []
+    for ln in lines:
+        body.extend(_wrap(d, ln, size_body, max_w, 3))
+    total = len(head_lines) * (size_head + 14) + 30 + len(body) * (size_body + 18)
+    y = max(60, int((H - total) / 2))
+    for line in head_lines:
+        _draw_rtl(d, x_right, y, line, size_head, GOLD)
+        y += size_head + 14
+    d.rectangle([x_right - 96, y + 6, x_right, y + 10], fill=GREEN)
+    y += 30
+    for line in body:
+        if y > H - 70:
+            break
+        _draw_rtl(d, x_right, y, line, size_body, WHITE)
+        y += size_body + 18
+    _draw_rtl(d, W - 40, H - 44, u"Goalzy", 22, MUTED, mid=True)
+    return img
+
+
+def _scorers_scene(rows, card_path=None):
+    """قائمة الهدافين: شريحة دقيقة + اسم اللاعب، من اليمين لليسار."""
+    from PIL import Image, ImageDraw
+    img, d = _canvas()
+    _draw_rtl(d, W - 96, 54, u"الهدافون", 44, GOLD)
+    n = max(1, len(rows))
+    top = 156
+    step = min(96, int((H - top - 60) / n))
+    for i, (clk, who) in enumerate(rows[:6]):
+        y = top + i * step
+        mid = y + step / 2 - 10
+        d.rounded_rectangle([90, y, W - 90, y + step - 16], radius=14, fill=(16, 42, 32))
+        _draw_rtl(d, W - 120, mid, who, 32, WHITE, mid=True)
+        if clk:
+            cw = _w(d, clk, 26)
+            d.rounded_rectangle([122, mid - 24, 122 + cw + 30, mid + 24], radius=24, fill=GREEN)
+            _draw_rtl(d, 122 + cw + 22, mid, clk, 26, WHITE, mid=True)
+    _draw_rtl(d, W - 40, H - 44, u"Goalzy", 22, MUTED, mid=True)
+    return img
+
+
+
+def _goal_scene(m, clk, who, team, running, crest_dir, idx=0, total=0):
+    """هدف واحد: الدقيقة، الاسم، الفريق، والنتيجة الجارية — الشاشة الأهم في الفيديو."""
+    from PIL import Image
+    img, d = _canvas()
+    comp = m.get("league_ar") or ""
+    _chip(d, W / 2, 52, comp, 24)
+    _draw_c(d, W / 2, 118, u"هدف", 34, GOLD, mid=True)
+
+    minute = (clk or u"").strip(u"'")
+    label = u"الدقيقة %s" % minute if minute else u"هدف"
+    _draw_c(d, W / 2, 190, label, 56, WHITE, mid=True)
+
+    size = 62
+    while _w(d, who, size) > W - 220 and size > 30:
+        size -= 2
+    _draw_c(d, W / 2, 292, who, size, WHITE, mid=True)
+    if team:
+        _draw_c(d, W / 2, 366, team, 34, GOLD, mid=True)
+
+    if running:
+        box = 86
+        hl = _crest(os.path.join(crest_dir, "%s.png" % m.get("home_id", "")), box)
+        hr = _crest(os.path.join(crest_dir, "%s.png" % m.get("away_id", "")), box)
+        img.paste(hl, (int(W / 2 - 300), 448), hl)
+        img.paste(hr, (int(W / 2 + 300 - box), 448), hr)
+        _draw_c(d, W / 2, 491, running, 84, WHITE, mid=True)
+
+    if total:
+        _draw_rtl(d, W - 40, H - 44, u"%d/%d" % (idx, total), 22, MUTED, mid=True)
+    else:
+        _draw_rtl(d, W - 40, H - 44, u"Goalzy", 22, MUTED, mid=True)
+    return img
+
+
+def _outro(m):
+    from PIL import Image
+    img, d = _canvas()
+    _draw_c(d, W / 2, 210, u"Goalzy", 96, WHITE)
+    _draw_c(d, W / 2, 330, u"جولزي — كرة القدم بالعربي", 34, GOLD)
+    _draw_c(d, W / 2, 404, u"التقرير الكامل والجدول على", 28, MUTED)
+    _draw_c(d, W / 2, 448, u"goalzy.kw4s.com", 34, WHITE)
+    _draw_c(d, W / 2, 548, u"اشترك في القناة ليصلك ملخص كل مباراة", 26, MUTED)
+    return img
+
+
+def thumb(m, crest_dir, out_jpg):
+    """الصورة المصغّرة بنفس قواعد المرجع: شعاران، نتيجة ضخمة، اسم المسابقة."""
+    from PIL import Image, ImageDraw
+    img = Image.new("RGB", (W, H))
+    d = ImageDraw.Draw(img)
+    for y in range(H):
+        t = y / float(H)
+        d.line([(0, y), (W, y)], fill=(int(8 + 14 * t), int(40 + 26 * t), int(26 + 14 * t)))
+    d.rectangle([0, 0, W, 8], fill=GOLD)
+    _chip(d, W - 260, 52, m.get("league_ar") or "", 26)
+    _draw_c(d, W / 2, 118, u"ملخص المباراة", 64, WHITE, mid=True)
+    box = 200
+    left = _crest(os.path.join(crest_dir, "%s.png" % m.get("home_id", "")), box)
+    right = _crest(os.path.join(crest_dir, "%s.png" % m.get("away_id", "")), box)
+    img.paste(left, (140, 210), left)
+    img.paste(right, (W - 140 - box, 210), right)
+    _draw_c(d, W / 2, 300, u"%s - %s" % (m.get("home_score"), m.get("away_score")), 160, WHITE, mid=True)
+    for nm, cx in ((m.get("home") or "", 140 + box / 2), (m.get("away") or "", W - 140 - box / 2)):
+        size = 40
+        while _w(d, nm, size) > 340 and size > 22:
+            size -= 2
+        _draw_c(d, cx, 500, nm, size, WHITE, mid=True)
+    _draw_c(d, W / 2, 610, u"Goalzy", 44, GOLD, mid=True)
+    img.save(out_jpg, "JPEG", quality=92)
+    return out_jpg
+
+
+def _tag(s):
+    s = re.sub(u"[\\s\\-–—:،,.!?|/\\\\]+", u"_", (s or "").strip())
+    s = re.sub(u"[#\"'<>]", u"", s)
+    return u"#" + s.strip(u"_")
+
+
+def hashtags(m, scorers, trend):
+    tags = []
+    for s in (m.get("home"), m.get("away"), m.get("league_ar")):
+        if s:
+            tags.append(_tag(s))
+    for s in scorers[:2]:
+        tags.append(_tag(s))
+    tags.extend(trend)
+    tags.extend([u"#ملخص_المباريات", u"#كرة_القدم"])
+    out = []
+    for t in tags:
+        if t not in out and len(t) > 2:
+            out.append(t)
+    return out[:12]
+
+
+def _tts(text, out_mp3):
+    try:
+        import asyncio
+        import edge_tts
+
+        async def run():
+            com = edge_tts.Communicate(text, VOICE, rate="-3%")
+            await com.save(out_mp3)
+
+        asyncio.run(run())
+        return os.path.getsize(out_mp3) > 1500
+    except Exception as exc:
+        print("summary: tts failed (%s)" % str(exc)[:120])
+        return False
+
+
+def _duration(path):
+    try:
+        out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                              "-of", "default=nw=1:nk=1", path], capture_output=True, text=True)
+        return float(out.stdout.strip())
+    except Exception:
+        return 0.0
+
+
+def _card_for(m):
+    for base in ("site/assets/cards", "../site/assets/cards", "assets/cards"):
+        p = os.path.join(base, "%s-%s.png" % (m["league"], m["id"]))
+        if os.path.isfile(p):
+            return p
+    return None
+
+
+def _crest_dir():
+    for base in ("site/assets/crests", "../site/assets/crests", "assets/crests"):
+        if os.path.isdir(base):
+            return base
+    return "site/assets/crests"
+
+
+
+def _beats(m, names=None):
+    """أهداف المباراة بالترتيب مع النتيجة الجارية بعد كل هدف."""
+    goals = [g for g in (m.get("goals") or []) if g.get("player")]
+    if not goals:
+        return []
+    home_en = (m.get("home_en") or "").strip().lower()
+    away_en = (m.get("away_en") or "").strip().lower()
+    try:
+        hs = int(m.get("home_score"))
+        as_ = int(m.get("away_score"))
+    except Exception:
+        hs = as_ = 0
+    goals = sorted(goals, key=lambda g: _minute(g.get("clock")))
+    # نتائج جارية: نحسبها من الترتيب ومن نسبة الهدف لفريقه
+    total = sum(1 for g in goals if _is_goal(g))
+    h = a = 0
+    out = []
+    for g in goals:
+        team_en = (g.get("team") or "").strip().lower()
+        is_home = bool(home_en) and team_en and team_en == home_en
+        is_away = bool(away_en) and team_en and team_en == away_en
+        if is_home:
+            h += 1
+        elif is_away:
+            a += 1
+        who = (g.get("player") or "").strip()
+        if names and names.get(who):
+            who = names[who]
+        out.append({
+            "clk": (g.get("clock") or "").strip(),
+            "minute": (g.get("clock") or "").strip().strip(u"'"),
+            "who": who,
+            "team": m.get("home") if is_home else (m.get("away") if is_away else u""),
+            "running": u"%d - %d" % (h, a) if (is_home or is_away) else u"",
+        })
+    if (h, a) != (hs, as_) and hs is not None:
+        for b in out:
+            b["running"] = u""
+    return out
+
+
+def _minute(clk):
+    try:
+        return int(re.sub(r"[^0-9]", "", (clk or "0").split(u"+")[0]) or 0)
+    except Exception:
+        return 0
+
+
+def _is_goal(g):
+    return bool((g.get("player") or "").strip())
+
+
+def _scorers(m, summary, names=None):
+    """[(الدقيقة, الاسم)] من التقرير إن أمكن، وإلا من بيانات المباراة."""
+    rows = []
+    txt = summary or ""
+    mt = re.search(u"عن طريق[: ](.*?)(?:\\.\\s|$)", txt)
+    if mt:
+        for part in re.split(u"[،,]", mt.group(1)):
+            clk = re.search(u"(\\d{1,3})", part)
+            who = re.sub(u"\\(.*?\\)", u"", part)
+            who = re.sub(u"في الدقيقة.*$", u"", who).strip(u" .؛،")
+            who = re.sub(u"^و", u"", who).strip()
+            if who and len(who) < 44:
+                rows.append((u"%s'" % clk.group(1) if clk else u"", who))
+    if rows:
+        return rows
+    for g in (m.get("goals") or [])[:6]:
+        who = (g.get("player") or "").strip()
+        if not who:
+            continue
+        if names and names.get(who):
+            who = names[who]
+        rows.append(((g.get("clock") or "").strip(), who))
+    return rows
+
+
+def make(m, summary, out_dir, standings_rows=None, card_path=None, trend=None, names=None):
+    """يبني الفيديو والصورة المصغّرة والـsidecar. يعيد (اسم الملف، المدة)."""
+    if not summary:
+        return None, 0
+    os.makedirs(out_dir, exist_ok=True)
+    slug = "%s-%s" % (m["league"], m["id"])
+    mp4 = os.path.join(out_dir, "summary-%s.mp4" % slug)
+    card = card_path or _card_for(m)
+    crest_dir = _crest_dir()
+    rows = _scorers(m, summary, names)
+
+    parts = [p.strip() for p in re.split(u"(?<=[.!\\u061f])\\s+", summary) if p.strip()]
+    head = parts[0] if parts else summary
+    body = parts[1:3]
+    comp = m.get("league_ar") or u""
+    hs, as_ = m.get("home_score"), m.get("away_score")
+
+    trend = trend or []
+    tags = hashtags(m, [r[1] for r in rows], trend)
+    title = u"ملخص مباراة %s %s-%s %s | %s" % (m.get("home"), hs, as_, m.get("away"), comp)
+    if tags:
+        title = u"%s | %s %s" % (title, tags[0], tags[1] if len(tags) > 1 else u"")
+
+    beats = _beats(m, names)
+    scenes = [(_scoreboard(m, crest_dir), u"%s ضد %s، النتيجة النهائية %s مقابل %s في %s." %
+               (m.get("home") or "", m.get("away") or "", hs, as_, comp))]
+    if beats:
+        for i, b in enumerate(beats, start=1):
+            line = u"الدقيقة %s، %s" % (b["minute"], b["who"]) if b["minute"] else b["who"]
+            if b["team"]:
+                line += u"، هدف لـ%s" % b["team"]
+            if b["running"]:
+                line += u"، النتيجة %s" % b["running"].replace(u" - ", u" مقابل ")
+            scenes.append((_goal_scene(m, b["clk"], b["who"], b["team"], b["running"],
+                                       crest_dir, i, len(beats)), line + u"."))
+        if rows:
+            scenes.append((_scorers_scene(rows, card),
+                           u"ملخص أهداف المباراة: %s." % u"، ".join(
+                               [u"%s في الدقيقة %s" % (w, c.strip(u"'")) if c else w for c, w in rows[:6]])))
+    else:
+        scenes.append((_text_scene(u"تقرير المباراة", [head], card), head))
+    if body and beats:
+        scenes.append((_text_scene(u"تقرير المباراة", body[:2], card), u" ".join(body[:2])))
+    scenes.append((_outro(m), u"التقرير الكامل على جولزي."))
+
+    with tempfile.TemporaryDirectory() as td:
+        durs, audios = [], []
+        for i, (img, text) in enumerate(scenes):
+            png = os.path.join(td, "f%02d.png" % i)
+            img.save(png, "PNG")
+            mp3 = os.path.join(td, "a%02d.mp3" % i)
+            ok = _tts(text, mp3)
+            if not ok:
+                print("summary: no voice for scene %d, aborting" % i)
+                return None, 0
+            v = _duration(mp3)
+            if v <= 0.3:
+                print("summary: empty voice for scene %d, aborting" % i)
+                return None, 0
+            total_i = max(2.6, v + 0.55)
+            sil = os.path.join(td, "s%02d.mp3" % i)
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
+                            "anullsrc=r=24000:cl=mono", "-t", "%.2f" % (total_i - v),
+                            "-c:a", "libmp3lame", "-ar", "24000", sil], check=False)
+            audios.extend([mp3, sil])
+            durs.append(total_i)
+
+        vlist = os.path.join(td, "v.txt")
+        with io.open(vlist, "w", encoding="utf-8") as fh:
+            for i, dur in enumerate(durs):
+                fh.write(u"file '%s'\nduration %.3f\n" % (os.path.join(td, "f%02d.png" % i), dur))
+            fh.write(u"file '%s'\n" % os.path.join(td, "f%02d.png" % (len(durs) - 1)))
+        alist = os.path.join(td, "a.txt")
+        with io.open(alist, "w", encoding="utf-8") as fh:
+            for p in audios:
+                fh.write(u"file '%s'\n" % p)
+        voice = os.path.join(td, "voice.m4a")
+        r1 = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
+                             "-i", alist, "-c:a", "aac", "-b:a", "128k", voice],
+                            capture_output=True, text=True)
+        if r1.returncode != 0:
+            print("summary: audio concat failed %s" % (r1.stderr or "")[-200:])
+            return None, 0
+        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", vlist,
+               "-i", voice, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", str(FPS),
+               "-c:a", "aac", "-b:a", "128k", "-shortest", mp4]
+        r2 = subprocess.run(cmd, capture_output=True, text=True)
+        if r2.returncode != 0 or not os.path.isfile(mp4) or os.path.getsize(mp4) < 20000:
+            print("summary: ffmpeg failed %s" % (r2.stderr or "")[-300:])
+            return None, 0
+
+        jpg = os.path.join(out_dir, "summary-%s.jpg" % slug)
+        try:
+            thumb(m, crest_dir, jpg)
+        except Exception as exc:
+            print("summary: thumb failed %s" % str(exc)[:120])
+
+        desc = [u"%s %s-%s %s — %s" % (m.get("home"), hs, as_, m.get("away"), comp)]
+        desc.extend(parts[:6])
+        desc.append(u"")
+        desc.append(u" ".join(tags))
+        desc.append(u"")
+        desc.append(u"التقرير الكامل: %s/reports/%s/" % (BASE, slug))
+        description = u"\n".join(desc)
+
+        side = os.path.join(out_dir, "summary-%s.json" % slug)
+        io.open(side, "w", encoding="utf-8").write(json.dumps({
+            "file": os.path.basename(mp4),
+            "title": title[:95],
+            "description": description[:4800],
+            "tags": [t.strip(u"#").replace(u"_", u" ") for t in tags][:12],
+            "hashtags": tags,
+            "thumbnail": os.path.basename(jpg),
+            "match_url": "%s/reports/%s/" % (BASE, slug),
+        }, ensure_ascii=False, indent=1))
+        io.open(os.path.join(out_dir, "summary-%s.caption.txt" % slug), "w", encoding="utf-8").write(
+            u"\n".join([title, u"", u" ".join(tags)]) + u"\n")
+    return os.path.basename(mp4), _duration(mp4)
