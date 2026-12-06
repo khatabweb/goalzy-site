@@ -310,6 +310,53 @@ def news_block(matches, is_en=False):
             '<div class="cards">%s</div>%s</section>'
             % (head, sub, "".join(cards), more))
 
+
+# ESPN slug -> the site's own league page slug and match page slug
+LEAGUE_PAGE = {"ksa.1": "saudi-league", "eng.1": "premier-league", "esp.1": "la-liga",
+               "ita.1": "serie-a", "ger.1": "bundesliga", "fra.1": "ligue-1",
+               "uefa.champions": "champions-league", "uefa.europa": "europa-league",
+               "ned.1": "eredivisie", "por.1": "primeira-liga", "tur.1": "super-lig",
+               "bra.1": "brasileirao", "arg.1": "argentine-league"}
+MATCH_PAGE = dict(LEAGUE_PAGE)
+
+
+def league_sections(matches, is_en=False):
+    """One homepage section per competition, each match as its own match image card."""
+    groups = {}
+    for m in matches:
+        if m.get("card"):
+            groups.setdefault(m["league"], []).append(m)
+    if not groups:
+        return ""
+    order = sorted(groups, key=lambda k: min(x["order"] for x in groups[k]))
+    out = []
+    for slug in order[:8]:
+        ms = groups[slug][:8]
+        name = ms[0]["league_en"] if is_en else ms[0]["league_ar"]
+        cards = []
+        for m in ms:
+            if m["state"] == "post":
+                label = u"%s %s-%s %s" % (m["home"], m.get("home_score"), m.get("away_score"), m["away"])
+                href = "/reports/%s-%s/" % (m["league"], m["id"])
+            elif m["state"] == "in":
+                label = u"%s %s %s" % (m["home"], m.get("clock") or m.get("detail") or "", m["away"])
+                href = "/matches/%s-%s/" % (MATCH_PAGE.get(m["league"], m["league"]), m["id"])
+            else:
+                label = u"%s × %s · %s" % (m["home"], m["away"], cairo_time(m.get("date") or ""))
+                href = "/matches/%s-%s/" % (MATCH_PAGE.get(m["league"], m["league"]), m["id"])
+            cards.append('<a class="card" href="%s">'
+                         '<img src="%s" alt="%s" width="800" height="450" loading="lazy" '
+                         'style="width:100%%;height:auto;display:block;border-radius:10px">'
+                         '<h3 style="font-size:15px;margin:6px 0 0">%s</h3></a>'
+                         % (href, m["card"], esc(label), esc(label)))
+        more = (u"كل مباريات %s" % name) if not is_en else ("All %s matches" % name)
+        out.append('<section class="gz-lgsec" style="margin:18px 0 6px">'
+                   '<h2 style="font-size:18px;margin:0 0 8px">%s</h2>'
+                   '<div class="cards">%s</div>'
+                   '<p class="meta"><a href="/leagues/%s/">%s</a></p></section>'
+                   % (esc(name), "".join(cards), LEAGUE_PAGE.get(slug, ""), esc(more)))
+    return "".join(out)
+
 STYLE = ("<style>#gz-today{margin:14px 0 6px}#gz-today h2{font-size:18px;margin:0 0 8px}"
          "#gz-today .gz-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}"
          "#gz-today .gz-card img{width:100%;height:auto;display:block;border-radius:8px;margin-bottom:6px}#gz-today .gz-card{flex:0 0 auto;width:250px;border:1px solid rgba(128,128,128,.35);"
@@ -686,12 +733,18 @@ def main():
     for rel, blk in (("index.html", nb_ar), ("news/index.html", nb_ar), ("en/index.html", nb_en)):
         if inject_after(os.path.join(site, rel), blk):
             news_pages += 1
+    lsec_ar = league_sections(matches, False)
+    lsec_en = league_sections(matches, True)
+    lsec_pages = 0
+    for rel, blk in (("index.html", lsec_ar), ("en/index.html", lsec_en)):
+        if inject_after(os.path.join(site, rel), blk, marker="gz-news"):
+            lsec_pages += 1
     os.makedirs(os.path.join(site, "assets"), exist_ok=True)
     io.open(os.path.join(site, "assets", "daily.json"), "w", encoding="utf-8").write(json.dumps({
         "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "matches": len(matches), "live": len(live),
         "leagues": sorted({m["league"] for m in matches}),
-        "homepages": n, "news_pages": news_pages, "stamped_pages": stamped, "images_localised": cleaned, "covers_generated": made + rcovers, "reports": reports,
+        "homepages": n, "news_pages": news_pages, "league_sections": lsec_pages, "stamped_pages": stamped, "images_localised": cleaned, "covers_generated": made + rcovers, "reports": reports,
     }, ensure_ascii=False, indent=1))
     print("daily: %d matches (%d live), homepages %d, stamped %d pages, images localised %d, covers generated %d"
           % (len(matches), len(live), n, stamped, cleaned, made + rcovers))
