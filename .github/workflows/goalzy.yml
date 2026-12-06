@@ -27,7 +27,7 @@ jobs:
           tar xzf ../code.tgz
           tar xzf ../state.tgz
       - name: Use animated video builder
-        run: cp mkvideo2.py work/mkvideo.py
+        run: cp mksummary.py work/mkvideo.py
       - name: SEO patch
         working-directory: work
         run: python3 ../seo_patch.py
@@ -63,7 +63,7 @@ jobs:
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           YT_MAX: "2"
-          YT_PRIVACY: "unlisted"
+          YT_PRIVACY: "public"
         run: python3 ../yt_upload.py || true
       - name: Deploy to Cloudflare Pages
         working-directory: work
