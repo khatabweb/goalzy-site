@@ -50,6 +50,25 @@ def upload(path, meta, at):
     return json.loads(r.read())
 
 
+
+def set_thumb(vid, path, at):
+    """يرفع الصورة المصغّرة للفيديو (50 وحدة من حصة الـAPI)."""
+    try:
+        if not (vid and os.path.isfile(path)):
+            return False
+        size = os.path.getsize(path)
+        req = urllib.request.Request(
+            "https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=" + vid,
+            data=open(path, "rb").read(), method="POST",
+            headers={"Authorization": "Bearer " + at, "Content-Type": "image/jpeg",
+                     "Content-Length": str(size)})
+        urllib.request.urlopen(req, timeout=120).read()
+        return True
+    except Exception as exc:
+        print("thumb failed", vid, str(exc)[:160])
+        return False
+
+
 def main():
     if not (CID and CS and RT):
         print("yt_upload: missing credentials, skipping")
@@ -86,7 +105,11 @@ def main():
                          "privacy": (j.get("status") or {}).get("privacyStatus"),
                          "channel": (j.get("snippet") or {}).get("channelTitle"),
                          "title": (j.get("snippet") or {}).get("title")}
-            print("uploaded", slug, vid, reg[slug]["privacy"], reg[slug]["channel"])
+            th = meta.get("thumbnail") or (slug + ".jpg")
+            if th and not os.path.isabs(th):
+                th = os.path.join(VID_DIR, th)
+            reg[slug]["thumbnail"] = set_thumb(vid, th, at)
+            print("uploaded", slug, vid, reg[slug]["privacy"], reg[slug]["channel"], "thumb=%s" % reg[slug]["thumbnail"])
             done += 1
         except Exception as e:
             print("upload failed", slug, str(e)[:200])
