@@ -63,7 +63,9 @@ jobs:
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         continue-on-error: true
-        run: python3 ../yt_privacy.py private LjZRqhpOd34 DjnMWJCmZNw W4y3nFNJWYI DjxbI0beA1E
+        run: |
+          python3 ../yt_privacy.py private LjZRqhpOd34 DjnMWJCmZNw W4y3nFNJWYI DjxbI0beA1E > privacy.log 2>&1 || true
+          cat privacy.log
       - name: YouTube upload (private)
         working-directory: work
         env:
@@ -101,7 +103,7 @@ jobs:
           for i in 1 2 3; do
             git fetch -q origin main
             git reset -q --mixed origin/main
-            git add state.tgz
+            git add state.tgz work/privacy.log
             git commit -q -m "state $(date -u +%F-%H%M)" || exit 0
             if git push -q origin main; then exit 0; fi
             sleep 5
