@@ -946,6 +946,7 @@ def make(m, summary, out_dir, standings_rows=None, card_path=None, trend=None, n
             "description": description[:4800],
             "tags": [t.strip(u"#").replace(u"_", u" ") for t in tags][:12],
             "hashtags": tags,
+            "goals": len(beats),
             "thumbnail": os.path.basename(jpg),
             "match_url": "%s/reports/%s/" % (BASE, slug),
         }, ensure_ascii=False, indent=1))
