@@ -269,38 +269,181 @@ def _scorers_scene(rows, card_path=None):
 
 
 
-def _goal_scene(m, clk, who, team, running, crest_dir, idx=0, total=0):
-    """هدف واحد: الدقيقة، الاسم، الفريق، والنتيجة الجارية — الشاشة الأهم في الفيديو."""
+def _photo_circle(path, box):
+    """صورة اللاعب في دائرة بإطار ذهبي. None إن لم توجد صورة صالحة."""
+    from PIL import Image, ImageDraw, ImageOps
+    if not path or not os.path.isfile(path):
+        return None
+    try:
+        im = Image.open(path).convert("RGB")
+        im = ImageOps.fit(im, (box, box), Image.LANCZOS, centering=(0.5, 0.32))
+        mask = Image.new("L", (box * 2, box * 2), 0)
+        ImageDraw.Draw(mask).ellipse([0, 0, box * 2 - 1, box * 2 - 1], fill=255)
+        mask = mask.resize((box, box), Image.LANCZOS)
+        tile = Image.new("RGBA", (box, box), (0, 0, 0, 0))
+        tile.paste(im, (0, 0), mask)
+        d = ImageDraw.Draw(tile)
+        d.ellipse([2, 2, box - 3, box - 3], outline=GOLD, width=6)
+        return tile
+    except Exception as exc:
+        print("summary: photo draw failed %s" % str(exc)[:80])
+        return None
+
+
+def _goal_scene(m, clk, who, team, running, crest_dir, idx=0, total=0, photo=None, credit=u""):
+    """هدف واحد: صورة اللاعب (إن وُجدت) والدقيقة والاسم والفريق والنتيجة الجارية."""
     from PIL import Image
     img, d = _canvas()
     comp = m.get("league_ar") or ""
     _chip(d, W / 2, 52, comp, 24)
     _draw_c(d, W / 2, 118, u"هدف", 34, GOLD, mid=True)
 
+    pic_box = 262
+    pic = _photo_circle(photo, pic_box) if photo else None
+    if pic is not None:
+        img.paste(pic, (78, 152), pic)
+        cx = (78 + pic_box + W) / 2.0
+        maxw = W - (78 + pic_box) - 66
+    else:
+        cx = W / 2.0
+        maxw = W - 220
+
     minute = (clk or u"").strip(u"'")
-    label = u"الدقيقة %s" % minute if minute else u"هدف"
-    _draw_c(d, W / 2, 190, label, 56, WHITE, mid=True)
+    if minute:
+        word, gap = u"الدقيقة", 28
+        ww, nw = _w(d, word, 56), _w(d, minute, 56)
+        x0 = cx + (ww + gap + nw) / 2.0
+        _draw_rtl(d, x0, 190, word, 56, WHITE, mid=True)
+        d.text((x0 - ww - gap - nw, 190), minute, font=_font(56, latin=True), fill=WHITE, anchor="lm")
+    else:
+        _draw_c(d, cx, 190, u"هدف", 56, WHITE, mid=True)
 
     size = 62
-    while _w(d, who, size) > W - 220 and size > 30:
+    while _w(d, who, size) > maxw and size > 30:
         size -= 2
-    _draw_c(d, W / 2, 292, who, size, WHITE, mid=True)
+    _draw_c(d, cx, 292, who, size, WHITE, mid=True)
     if team:
-        _draw_c(d, W / 2, 366, team, 34, GOLD, mid=True)
+        _draw_c(d, cx, 366, team, 34, GOLD, mid=True)
 
     if running:
         box = 86
         hl = _crest(os.path.join(crest_dir, "%s.png" % m.get("home_id", "")), box, m.get("home_logo"))
         hr = _crest(os.path.join(crest_dir, "%s.png" % m.get("away_id", "")), box, m.get("away_logo"))
-        img.paste(hl, (int(W / 2 - 300), 448), hl)
-        img.paste(hr, (int(W / 2 + 300 - box), 448), hr)
-        _draw_c(d, W / 2, 491, running, 84, WHITE, mid=True)
+        img.paste(hl, (int(W / 2 - 300), 500), hl)
+        img.paste(hr, (int(W / 2 + 300 - box), 500), hr)
+        _draw_c(d, W / 2, 543, running, 84, WHITE, mid=True)
 
+    if credit:
+        _draw_rtl(d, 42 + _w(d, credit, 19), H - 44, credit, 19, MUTED, mid=True)
     if total:
         _draw_rtl(d, W - 40, H - 44, u"%d/%d" % (idx, total), 22, MUTED, mid=True)
     else:
         _draw_rtl(d, W - 40, H - 44, u"Goalzy", 22, MUTED, mid=True)
     return img
+
+
+_pcache = {}
+
+
+def _rep(text, fix):
+    """يستبدل الأسماء اللاتينية بالعربية داخل نص."""
+    if not text:
+        return text
+    for k, v in fix.items():
+        if not k or not v or k == v:
+            continue
+        for kk in (k, k.replace(u" ", u"_"), k.replace(u" ", u"-")):
+            if kk in text:
+                text = text.replace(kk, v.replace(u" ", u"_") if kk != k else v)
+    return text
+
+
+def _photo_for(name):
+    """صورة حرة للاعب من كومنز، أو None (فتبقى الشاشة بالشعار فقط)."""
+    if not name:
+        return None
+    if name in _pcache:
+        return _pcache[name]
+    info = None
+    try:
+        import gphotos
+        info = gphotos.lookup(name)
+    except Exception as exc:
+        print("summary: photo lookup skipped (%s)" % str(exc)[:80])
+    _pcache[name] = info
+    return info
+
+
+def _clips_for(m):
+    """مقاطع محلية يسلمها المستخدم: <id>-g1.mp4، <id>-g2.mp4 ... في مجلد واحد."""
+    d = os.environ.get("GOALZY_CLIPS_DIR") or ""
+    out = {}
+    if not d or not os.path.isdir(d):
+        return out
+    keys = [str(m.get("id") or ""), str(m.get("slug") or "")]
+    for i in range(1, 12):
+        for k in keys:
+            if not k:
+                continue
+            p = os.path.join(d, "%s-g%d.mp4" % (k, i))
+            if os.path.isfile(p) and os.path.getsize(p) > 2000:
+                out[i] = p
+                break
+    return out
+
+
+def _clip_overlay(m, clk, who, team, running, idx=0, total=0):
+    """طبقة العناوين فوق المقطع: نفس عناوين شاشة الهدف والمقطع خلفها."""
+    from PIL import Image, ImageDraw
+    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(ov)
+    comp = m.get("league_ar") or ""
+    _chip(d, W / 2, 52, comp, 24)
+    _draw_c(d, W / 2, 120, u"هدف", 34, GOLD, mid=True)
+    d.rounded_rectangle([W / 2 - 74, 92, W / 2 + 74, 148], radius=28, fill=(6, 18, 13, 150))
+    _draw_c(d, W / 2, 120, u"هدف", 34, GOLD, mid=True)
+    d.rounded_rectangle([56, 462, W - 56, 664], radius=26, fill=(6, 18, 13, 172),
+                        outline=(255, 214, 102, 80), width=2)
+    minute = (clk or u"").strip(u"'")
+    if minute:
+        cw = _w(d, minute, 30)
+        d.rounded_rectangle([W - 120 - cw - 30, 488, W - 120 + 15, 540], radius=26, fill=GREEN)
+        _draw_rtl(d, W - 120 - 8, 514, minute, 30, WHITE, mid=True)
+    if running:
+        cw = _w(d, running, 34)
+        d.rounded_rectangle([120, 490, 120 + cw + 34, 546], radius=28, fill=(17, 46, 35),
+                            outline=GOLD, width=2)
+        _draw_rtl(d, 120 + cw + 26, 518, running, 34, WHITE, mid=True)
+    size = 52
+    while _w(d, who, size) > W - 420 and size > 26:
+        size -= 2
+    _draw_c(d, W / 2, 516, who, size, WHITE, mid=True)
+    if team:
+        _draw_c(d, W / 2, 590, team, 30, GOLD, mid=True)
+    if total:
+        _draw_rtl(d, W - 76, 636, u"%d/%d" % (idx, total), 22, MUTED, mid=True)
+    else:
+        _draw_rtl(d, W - 76, 636, u"Goalzy", 22, MUTED, mid=True)
+    return ov
+
+
+def _seg_png(png, dur, out):
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-i", png,
+                        "-t", "%.3f" % dur, "-r", str(FPS), "-vf", "scale=%d:%d" % (W, H),
+                        "-c:v", "libx264", "-pix_fmt", "yuv420p", out], capture_output=True, text=True)
+    return r.returncode == 0 and os.path.isfile(out) and os.path.getsize(out) > 3000
+
+
+def _seg_clip(clip, overlay_png, dur, out):
+    fc = ("[0:v]scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,fps=%d,setsar=1[bg];"
+          "[bg][1:v]overlay=0:0:format=auto[v]" % (W, H, W, H, FPS))
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", clip,
+                        "-i", overlay_png, "-filter_complex", fc, "-map", "[v]",
+                        "-t", "%.3f" % dur, "-r", str(FPS), "-c:v", "libx264",
+                        "-pix_fmt", "yuv420p", "-an", out], capture_output=True, text=True)
+    if r.returncode != 0:
+        print("summary: clip segment failed %s" % (r.stderr or "")[-200:])
+    return r.returncode == 0 and os.path.isfile(out) and os.path.getsize(out) > 3000
 
 
 def _outro(m):
@@ -510,6 +653,7 @@ def _beats(m, names=None):
         if names and names.get(who):
             who = names[who]
         out.append({
+            "en": (g.get("player") or "").strip(),
             "clk": (g.get("clock") or "").strip(),
             "minute": (g.get("clock") or "").strip().strip(u"'"),
             "who": who,
@@ -558,7 +702,8 @@ def _scorers(m, summary, names=None):
     return rows
 
 
-def make(m, summary, out_dir, standings_rows=None, card_path=None, trend=None, names=None):
+def make(m, summary, out_dir, standings_rows=None, card_path=None, trend=None, names=None,
+         clips=None, photos=True):
     """يبني الفيديو والصورة المصغّرة والـsidecar. يعيد (اسم الملف، المدة)."""
     m = _norm(m)
     beats_in = []
@@ -617,6 +762,52 @@ def make(m, summary, out_dir, standings_rows=None, card_path=None, trend=None, n
     if not beats and (_hs or _as):
         print("summary: skip %s (goals exist but no scoring events in the feed)" % m.get("id"))
         return None, 0
+    if photos and os.environ.get("GOALZY_PHOTOS", "1") == "0":
+        photos = False
+    clip_paths = dict(_clips_for(m))
+    if clips:
+        clip_paths.update({int(k): v for k, v in clips.items() if v})
+    clip_src, clip_ovl, photo_credits = {}, {}, []
+    photo_info, label_fix = {}, {}
+    if beats and photos:
+        for b in beats:
+            info = _photo_for(b.get("en") or b["who"])
+            if not info:
+                continue
+            photo_info[id(b)] = info
+            if info.get("label_ar") and not _AR.search(b["who"] or u""):
+                b["who"] = info["label_ar"]
+                if b.get("en"):
+                    label_fix[b["en"]] = info["label_ar"]
+    # شرط صارم من المالك: لا اسم لاتيني على الشاشة ولا في التعليق. عربي أو لا فيديو.
+    for b in beats:
+        if _AR.search(b["who"] or u""):
+            continue
+        ar = u""
+        try:
+            import arlatin
+            ar = (arlatin.ar(b.get("en") or b["who"] or u"") or u"").strip()
+        except Exception as exc:
+            print("summary: transliteration skipped (%s)" % str(exc)[:80])
+        if ar and _AR.search(ar):
+            if b.get("en"):
+                label_fix[b["en"]] = ar
+            b["who"] = ar
+        else:
+            print("summary: no Arabic for %r (%r)" % (b.get("en") or b["who"], ar))
+    for b in beats:
+        if b.get("en") and _AR.search(b["who"] or u""):
+            label_fix[b["en"]] = b["who"]
+    missing = [b.get("en") or b["who"] for b in beats if not _AR.search(b["who"] or u"")]
+    if missing:
+        print("summary: skip %s (no Arabic name for %s)" % (m.get("id"), u", ".join(missing[:3])))
+        return None, 0
+    if label_fix:
+        parts = [_rep(x, label_fix) for x in parts]
+        head = parts[0] if parts else head
+        body = parts[1:3]
+        tags = [_rep(t, label_fix) for t in tags]
+        rows = [(c, label_fix.get(w, w)) for c, w in rows]
     scenes = [(_scoreboard(m, crest_dir), u"%s ضد %s، النتيجة النهائية %s مقابل %s في %s." %
                (m.get("home") or "", m.get("away") or "", hs, as_, comp))]
     if beats:
@@ -632,8 +823,21 @@ def make(m, summary, out_dir, standings_rows=None, card_path=None, trend=None, n
                 line += u"، هدف لـ%s" % b["team"]
             if b["running"]:
                 line += u"، النتيجة %s" % b["running"].replace(u" - ", u" مقابل ")
+            photo, credit = "", u""
+            info = photo_info.get(id(b))
+            if info and info.get("path"):
+                photo = info["path"]
+                credit = u"صورة: ويكيميديا كومنز"
+                photo_credits.append(u"%s — %s — %s" % (
+                    info.get("author") or u"Wikimedia Commons",
+                    info.get("licence") or u"", info.get("page") or u""))
             scenes.append((_goal_scene(m, b["clk"], b["who"], b["team"], b["running"],
-                                       crest_dir, i, len(beats)), line + u"."))
+                                       crest_dir, i, len(beats), photo=photo, credit=credit),
+                           line + u"."))
+            if i in clip_paths:
+                clip_src[i] = clip_paths[i]
+                clip_ovl[i] = _clip_overlay(m, b["clk"], b["who"], b["team"], b["running"],
+                                            i, len(beats))
         if rows:
             scenes.append((_scorers_scene(rows, card),
                            u"ملخص أهداف المباراة: %s." % u"، ".join(
@@ -646,6 +850,7 @@ def make(m, summary, out_dir, standings_rows=None, card_path=None, trend=None, n
 
     with tempfile.TemporaryDirectory() as td:
         durs, audios = [], []
+        segs = bool(clip_src)
         for i, (img, text) in enumerate(scenes):
             png = os.path.join(td, "f%02d.png" % i)
             img.save(png, "PNG")
@@ -665,12 +870,30 @@ def make(m, summary, out_dir, standings_rows=None, card_path=None, trend=None, n
                             "-c:a", "libmp3lame", "-ar", "24000", sil], check=False)
             audios.extend([mp3, sil])
             durs.append(total_i)
+            if segs:
+                seg = os.path.join(td, "f%02d.mp4" % i)
+                ok = False
+                if i in clip_src:
+                    opng = os.path.join(td, "o%02d.png" % i)
+                    clip_ovl[i].save(opng, "PNG")
+                    ok = _seg_clip(clip_src[i], opng, total_i, seg)
+                    if not ok:
+                        print("summary: clip scene %d failed, falling back to still" % i)
+                if not ok:
+                    ok = _seg_png(png, total_i, seg)
+                if not ok:
+                    print("summary: segment %d failed, aborting" % i)
+                    return None, 0
 
         vlist = os.path.join(td, "v.txt")
         with io.open(vlist, "w", encoding="utf-8") as fh:
-            for i, dur in enumerate(durs):
-                fh.write(u"file '%s'\nduration %.3f\n" % (os.path.join(td, "f%02d.png" % i), dur))
-            fh.write(u"file '%s'\n" % os.path.join(td, "f%02d.png" % (len(durs) - 1)))
+            if segs:
+                for i in range(len(durs)):
+                    fh.write(u"file '%s'\n" % os.path.join(td, "f%02d.mp4" % i))
+            else:
+                for i, dur in enumerate(durs):
+                    fh.write(u"file '%s'\nduration %.3f\n" % (os.path.join(td, "f%02d.png" % i), dur))
+                fh.write(u"file '%s'\n" % os.path.join(td, "f%02d.png" % (len(durs) - 1)))
         alist = os.path.join(td, "a.txt")
         with io.open(alist, "w", encoding="utf-8") as fh:
             for p in audios:
@@ -698,6 +921,10 @@ def make(m, summary, out_dir, standings_rows=None, card_path=None, trend=None, n
 
         desc = [u"%s %s-%s %s — %s" % (m.get("home"), hs, as_, m.get("away"), comp)]
         desc.extend(parts[:6])
+        if photo_credits:
+            desc.append(u"")
+            desc.append(u"صور اللاعبين من ويكيميديا كومنز برخصة حرة:")
+            desc.extend(photo_credits[:10])
         desc.append(u"")
         desc.append(u" ".join(tags))
         desc.append(u"")
