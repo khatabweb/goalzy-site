@@ -65,7 +65,10 @@ jobs:
         env:
           GOALZY_BASE_URL: https://goalzy.kw4s.com
           OPENFOOT_KEY: ${{ secrets.OPENFOOT_KEY }}
-        run: python3 goalzy.py --limit 5
+          GOALZY_BEAT_DUMP: beats
+        run: |
+          set -o pipefail
+          python3 goalzy.py --limit 5 2>&1 | tee build.log
       - name: Drop stale renders
         working-directory: work
         run: find data/vids -name '*.mp4' -mmin +10 -delete 2>/dev/null || true
@@ -141,7 +144,10 @@ jobs:
           for i in 1 2 3; do
             git fetch -q origin main
             git reset -q --mixed origin/main
+            find work/beats -name '*.png' -mmin +180 -delete 2>/dev/null || true
             git add state.tgz work/privacy.log work/upload.log
+            git add work/build.log 2>/dev/null || true
+            git add work/beats 2>/dev/null || true
             git commit -q -m "state $(date -u +%F-%H%M)" || exit 0
             if git push -q origin main; then exit 0; fi
             sleep 5
