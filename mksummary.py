@@ -566,6 +566,23 @@ def _norm(m):
     return d
 
 
+def _raw_summary(m):
+    """ملخص ESPN الخام: يحتوي participants (اسم اللاعب) التي يسقطها goalzy.py عند التسطيح."""
+    code = (m.get("league_code") or m.get("league") or "").strip()
+    eid = str(m.get("id") or "").strip()
+    if not (code and eid):
+        return None
+    try:
+        import urllib.request
+        url = ("https://site.api.espn.com/apis/site/v2/sports/soccer/%s/summary?event=%s"
+               % (code, eid))
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        return json.loads(urllib.request.urlopen(req, timeout=25).read().decode("utf-8", "replace"))
+    except Exception as exc:
+        print("summary: raw summary fetch failed %s (%s)" % (eid, str(exc)[:80]))
+        return None
+
+
 def _events_from_summary(summary):
     """الأهداف من ملخص ESPN (keyEvents/events) بالدقيقة واللاعب والفريق."""
     out = []
@@ -580,7 +597,7 @@ def _events_from_summary(summary):
             if "own goal" not in low:
                 continue
         minute = (ev.get("clock") or {}).get("displayValue") or ""
-        who = ev.get("player") or ""
+        who = ""
         ps = ev.get("participants") or []
         if ps and isinstance(ps[0], dict):
             who = (ps[0].get("athlete") or {}).get("displayName") or ""
@@ -709,6 +726,10 @@ def make(m, summary, out_dir, standings_rows=None, card_path=None, trend=None, n
     beats_in = []
     if isinstance(summary, dict):
         beats_in = _events_from_summary(summary)
+        if not beats_in:
+            raw = _raw_summary(m)
+            if raw:
+                beats_in = _events_from_summary(raw)
         if beats_in:
             m["goals"] = beats_in
         text = _report_from(m, [{"who": (names or {}).get(b["player"], b["player"]),
