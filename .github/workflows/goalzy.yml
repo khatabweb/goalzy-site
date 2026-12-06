@@ -76,6 +76,8 @@ jobs:
         working-directory: work
         env:
           GOALZY_BEAT_DUMP: beats
+          CAF_FORCE: "caf-confederation-cup-401932105,caf-champions-league-401932175"
+          CAF_FORCE: "caf-confederation-cup-401932105,caf-champions-league-401932175"
         run: python3 cafvideo.py || true
       - name: Live rows patch
         working-directory: work
