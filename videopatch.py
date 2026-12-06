@@ -198,14 +198,12 @@ def thumb(site, m):
 
 
 def yt_thumb(site, m):
-    if m.get("yt_thumb"):
-        return ('<a href="https://www.youtube.com/watch?v=%s" rel="nofollow noopener" target="_blank" '
-                'style="display:block;position:relative">'
-                '<img src="%s" alt="" loading="lazy" style="display:block;width:100%%;height:auto">'
-                '<span style="position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.65);'
-                'color:#fff;font-size:13px;padding:6px 10px;text-align:center">شاهد على يوتيوب</span></a>'
-                ) % (m["video"], esc(m["yt_thumb"]))
-    return thumb(site, m)
+    """Generated thumbnail plus a watch-on-YouTube overlay: never a hotlinked image."""
+    return ('<a href="https://www.youtube.com/watch?v=%s" rel="nofollow noopener" target="_blank" '
+            'style="display:block;position:relative;text-decoration:none">%s'
+            '<span style="position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);'
+            'color:#fff;font-size:13px;padding:7px 10px;text-align:center">شاهد على يوتيوب</span></a>'
+            ) % (m["video"], thumb(site, m))
 
 
 def card(site, m):
