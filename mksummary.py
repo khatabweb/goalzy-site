@@ -596,6 +596,19 @@ def make(m, summary, out_dir, standings_rows=None, card_path=None, trend=None, n
     if tags:
         title = u"%s | %s %s" % (title, tags[0], tags[1] if len(tags) > 1 else u"")
 
+    if names is None:
+        try:
+            import players_ar
+            names = players_ar.resolve([(g.get("player") or "").strip() for g in (m.get("goals") or []) if g.get("player")])
+        except Exception as exc:
+            print("summary: player names skipped (%s)" % str(exc)[:80])
+            names = {}
+        if not names:
+            try:
+                import arlatin
+                names = {}
+            except Exception:
+                names = {}
     beats = _beats(m, names)
     try:
         _hs, _as = int(m.get("home_score")), int(m.get("away_score"))
