@@ -1,0 +1,24 @@
+{
+ "note": "Whether each official highlight actually plays when embedded on goalzy.kw4s.com. Checked by opening the video-nocookie embed inside a page on the site and reading the player. true = plays, false = shows Video unavailable (uploader blocked the country or embedding).",
+ "checked": "2026-12-06",
+ "checked_from": "Cairo, EG",
+ "videos": {
+  "XgGqDoamSvw": true,
+  "h3hgH7RGK20": true,
+  "_QTeijzAHZY": false,
+  "pPt306fIssc": false,
+  "WL_V9Y7U3z0": false,
+  "Mih4pstpJcw": false,
+  "nVIz5gIplm0": false,
+  "WeOwVQOG8Os": false,
+  "-6qiCisBpTs": false,
+  "Q9JRLA9fRr8": false,
+  "YZradnSYexs": true,
+  "6VWihE-oauc": true,
+  "mad4IYsKwwM": false,
+  "DDOks7bVRQ4": false,
+  "vlLuQbp9g-Y": false,
+  "rW5-5y7SI6w": true,
+  "UgZQ4M-8Hzs": false
+ }
+}
