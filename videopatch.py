@@ -3,17 +3,20 @@
 
 Runs after kwpatch.py in the build (see .github/workflows/goalzy.yml).
 
-  * /videos/  - Arabic videos hub in the shape of a highlights listing:
-    category strip, then cards newest first. A card carries the official
-    highlight embed the match page already holds (YouTube, rights holder
-    channel) when there is one, and links to the match summary when there
-    is not. No card ever shows a player without a real official video.
+  * /videos/ - Arabic videos hub in the shape of a highlights listing:
+    category strip, then cards newest first.
+  * A card shows the official highlight embed only when YouTube's oEmbed
+    endpoint confirms the video is embeddable at build time (200). A video
+    that exists but cannot be embedded gets its feed thumbnail and a
+    «شاهد على يوتيوب» link instead. A match with no official video gets our
+    own generated thumbnail and a link to its summary. No card ever shows a
+    player that does not work.
   * «فيديوهات» in the Arabic nav on every built page (additive).
   * a link from /summaries/.
   * /videos/ in the sitemap.
 
-Everything is read from the pages the build just produced: the match pages
-carry the embed, the score, the teams and the competition. Never raises.
+Everything is read from the pages the build just produced plus the public
+beIN SPORTS Arabic channel feed. Never raises.
 """
 import io
 import json
@@ -22,15 +25,20 @@ import re
 import sys
 import time
 import traceback
+import urllib.request
 
 EMBED_RE = re.compile(r"youtube-nocookie\.com/embed/([A-Za-z0-9_-]{6,})")
 CREDIT_RE = re.compile(u"ملخص المباراة من القناة الرسمية:\\s*([^<،\\n]{1,60})")
 SCORE_TXT_RE = re.compile(r'id="lv-score"[^>]*>([^<]*)<')
 STATUS_TXT_RE = re.compile(r'id="lv-status"[^>]*>([^<]*)<')
-TEAM_RE = re.compile(u'<a href="/teams/[^"]+/">([^<]+)</a>')
+TEAM_RE = re.compile(u'<a href="/teams/([^"/]+)/">([^<]+)</a>')
 TITLE_RE = re.compile(r"<title>([\s\S]{0,220}?)</title>")
 DATE_RE = re.compile(r"(\d{4}-\d{2}-\d{2})")
 SCORE_RE = re.compile(u"^\\s*(\\d+)\\s*[-–]\\s*(\\d+)\\s*$")
+
+FEED = "https://www.youtube.com/feeds/videos.xml?channel_id=UCJUCcJUeh0Cz2xyKwkw5Q1w"
+OEMBED = "https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=%s"
+UA = "Mozilla/5.0 (compatible; GoalzyBot/1.0; +https://goalzy.kw4s.com/)"
 
 NOT_FINISHED = (u"لم تبدأ", u"قادمة", u"مؤجلة", u"لم تبدأ بعد")
 
@@ -59,6 +67,61 @@ def esc(s):
 def initials(name, n=3):
     name = (name or "").strip()
     return name[:n] if name else "؟"
+
+
+def http_get(url, timeout=12):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    return urllib.request.urlopen(req, timeout=timeout)
+
+
+def feed_thumbs():
+    """videoId -> thumbnail url, from the public channel feed."""
+    out = {}
+    try:
+        body = http_get(FEED).read().decode("utf-8", "replace")
+    except Exception:
+        return out
+    for entry in re.findall(r"<entry>[\s\S]*?</entry>", body):
+        vid = re.search(r"<yt:videoId>([^<]+)</yt:videoId>", entry)
+        th = re.search(r'<media:thumbnail\s+url="([^"]+)"', entry)
+        if vid:
+            out[vid.group(1).strip()] = th.group(1) if th else ""
+    return out
+
+
+_EMB = {}
+
+
+def embeddable(vid):
+    """True only when YouTube's oEmbed endpoint answers 200 for this video."""
+    if vid in _EMB:
+        return _EMB[vid]
+    ok = False
+    try:
+        r = http_get(OEMBED % vid)
+        ok = getattr(r, "status", r.getcode()) == 200
+    except Exception:
+        ok = False
+    _EMB[vid] = ok
+    return ok
+
+
+def crest_for(site, slug, name):
+    """Self-hosted crest if the build produced one, else ''."""
+    d = os.path.join(site, "assets", "crests")
+    if not os.path.isdir(d):
+        return ""
+    try:
+        files = os.listdir(d)
+    except Exception:
+        return ""
+    keys = [slug.lower()] if slug else []
+    for f in sorted(files):
+        fl = f.lower()
+        base = fl.rsplit(".", 1)[0]
+        if any(k and (base == k or base.startswith(k + "-") or k in base) for k in keys):
+            return "/assets/crests/" + f
+    return ""
 
 
 def parse_match(path, html):
@@ -91,12 +154,13 @@ def parse_match(path, html):
     date = dates[-1] if dates else ""
     cm = CREDIT_RE.search(html)
     credit = (cm.group(1).strip() if cm else "")
-    if credit in (u"Serie A", u"Premier League", u"LaLiga", u"La Liga", u"Bundesliga", u"Ligue 1"):
-        credit = credit
     return {
+        "slug": os.path.basename(os.path.dirname(path)),
         "url": "/matches/%s/" % os.path.basename(os.path.dirname(path)),
-        "home": teams[0].strip(),
-        "away": teams[1].strip(),
+        "home": teams[0][1].strip(),
+        "away": teams[1][1].strip(),
+        "home_slug": teams[0][0],
+        "away_slug": teams[1][0],
         "score": "%s - %s" % (sc.group(1), sc.group(2)),
         "comp": comp,
         "date": date,
@@ -105,49 +169,53 @@ def parse_match(path, html):
     }
 
 
-def thumb(m):
-    """Our own generated card image: competition, the two teams' initials, the score."""
-    play = ""
-    if m["video"]:
-        play = ('<circle cx="286" cy="34" r="20" fill="#e11d48"/>'
-                '<path d="M279 24 L279 44 L297 34 Z" fill="#ffffff"/>')
+def crest_img(site, m, side):
+    slug = m["home_slug"] if side == "home" else m["away_slug"]
+    name = m["home"] if side == "home" else m["away"]
+    src = crest_for(site, slug, name)
+    if src:
+        return ('<img src="%s" alt="" loading="lazy" '
+                'style="width:54px;height:54px;object-fit:contain;display:block;margin:0 auto 6px">' % src)
+    return ('<div style="width:54px;height:54px;border-radius:50%%;background:#1e293b;border:1px solid #334155;'
+            'display:flex;align-items:center;justify-content:center;margin:0 auto 6px;font-size:16px;'
+            'color:#e2e8f0">%s</div>' % esc(initials(name)))
+
+
+def thumb(site, m):
+    """Our own generated card image: competition, both clubs, the score."""
     return (
-        '<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" '
-        'aria-label="%s %s %s" style="display:block;width:100%%;height:auto">'
-        '<rect width="320" height="180" fill="#0b1220"/>'
-        '<rect x="0" y="0" width="320" height="180" fill="url(#g)" opacity="0.35"/>'
-        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
-        '<stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#0b1220"/>'
-        '</linearGradient></defs>'
-        '<text x="160" y="26" fill="#93c5fd" font-size="12" text-anchor="middle" '
-        'font-family="system-ui,Segoe UI,Tahoma,sans-serif">%s</text>'
-        '%s'
-        '<circle cx="74" cy="96" r="27" fill="#1e293b" stroke="#334155"/>'
-        '<text x="74" y="103" fill="#e2e8f0" font-size="17" text-anchor="middle" '
-        'font-family="system-ui,Segoe UI,Tahoma,sans-serif">%s</text>'
-        '<circle cx="246" cy="96" r="27" fill="#1e293b" stroke="#334155"/>'
-        '<text x="246" y="103" fill="#e2e8f0" font-size="17" text-anchor="middle" '
-        'font-family="system-ui,Segoe UI,Tahoma,sans-serif">%s</text>'
-        '<text x="160" y="104" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle" '
-        'font-family="system-ui,Segoe UI,Tahoma,sans-serif">%s</text>'
-        '<text x="74" y="150" fill="#cbd5e1" font-size="12" text-anchor="middle" '
-        'font-family="system-ui,Segoe UI,Tahoma,sans-serif">%s</text>'
-        '<text x="246" y="150" fill="#cbd5e1" font-size="12" text-anchor="middle" '
-        'font-family="system-ui,Segoe UI,Tahoma,sans-serif">%s</text>'
-        '</svg>'
-    ) % (esc(m["home"]), esc(m["away"]), esc(m["score"]),
-         esc(m["comp"][:34]), play,
-         esc(initials(m["home"])), esc(initials(m["away"])), esc(m["score"]),
-         esc(m["home"][:14]), esc(m["away"][:14]))
+        '<div style="background:linear-gradient(135deg,#1d4ed8 0%%,#0b1220 60%%);padding:18px 12px 14px;text-align:center">'
+        '<div style="font-size:12px;color:#bfdbfe;margin-bottom:12px">%s</div>'
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">'
+        '<div style="flex:1">%s<div style="font-size:12px;color:#cbd5e1">%s</div></div>'
+        '<div style="font-size:26px;font-weight:700;color:#fff;white-space:nowrap"><bdi dir="ltr">%s</bdi></div>'
+        '<div style="flex:1">%s<div style="font-size:12px;color:#cbd5e1">%s</div></div>'
+        '</div></div>'
+    ) % (esc(m["comp"][:40]),
+         crest_img(site, m, "home"), esc(m["home"][:16]),
+         esc(m["score"]),
+         crest_img(site, m, "away"), esc(m["away"][:16]))
 
 
-def card(m):
+def yt_thumb(site, m):
+    if m.get("yt_thumb"):
+        return ('<a href="https://www.youtube.com/watch?v=%s" rel="nofollow noopener" target="_blank" '
+                'style="display:block;position:relative">'
+                '<img src="%s" alt="" loading="lazy" style="display:block;width:100%%;height:auto">'
+                '<span style="position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.65);'
+                'color:#fff;font-size:13px;padding:6px 10px;text-align:center">شاهد على يوتيوب</span></a>'
+                ) % (m["video"], esc(m["yt_thumb"]))
+    return thumb(site, m)
+
+
+def card(site, m):
     title = u"ملخص مباراة %s و %s (%s) %s" % (m["home"], m["away"], m["score"], m["comp"])
     title_html = u"ملخص مباراة %s و %s (<bdi dir=\"ltr\">%s</bdi>) %s" % (
         esc(m["home"]), esc(m["away"]), esc(m["score"]), esc(m["comp"]))
     meta = u'<div class="vz-meta">%s · %s</div>' % (esc(m["date"]), esc(m["comp"]))
-    if m["video"]:
-        player = (
+    credit = u"ملخص المباراة من القناة الرسمية: %s، جميع الحقوق محفوظة لأصحابها." % (m["credit"] or m["comp"])
+    if m["video"] and m["embeddable"]:
+        body = (
             u'<div style="position:relative;padding-top:56.25%%">'
             u'<iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s" loading="lazy" '
             u'style="position:absolute;inset:0;width:100%%;height:100%%;border:0" '
@@ -155,24 +223,27 @@ def card(m):
             u'referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'
             u'<div class="vz-credit">%s</div>'
             u'<div class="vz-links"><a href="%s">الملخص بالنتائج والأهداف</a> · '
-            u'<a href="https://www.youtube.com/watch?v=%s" rel="nofollow noopener" target="_blank">'
-            u'شاهد على يوتيوب</a></div>'
-        ) % (m["video"], esc(title),
-             esc(u"ملخص المباراة من القناة الرسمية: %s، جميع الحقوق محفوظة لأصحابها." % (m["credit"] or m["comp"])),
-             m["url"], m["video"])
+            u'<a href="https://www.youtube.com/watch?v=%s" rel="nofollow noopener" target="_blank">شاهد على يوتيوب</a></div>'
+        ) % (m["video"], esc(title), esc(credit), m["url"], m["video"])
+    elif m["video"]:
+        body = (
+            u'%s'
+            u'<div class="vz-credit">%s</div>'
+            u'<div class="vz-links"><a href="%s">الملخص بالنتائج والأهداف</a></div>'
+        ) % (yt_thumb(site, m), esc(credit), m["url"])
     else:
-        player = (
+        body = (
             u'<a href="%s" style="display:block">%s</a>'
             u'<div class="vz-credit">لا يوجد فيديو رسمي لهذه المباراة على قنوات أصحاب الحقوق بعد.</div>'
             u'<div class="vz-links"><a href="%s">الملخص بالنتائج والأهداف</a></div>'
-        ) % (m["url"], thumb(m), m["url"])
+        ) % (m["url"], thumb(site, m), m["url"])
     return (
-        u'<article class="vz-card" id="%s">'
+        u'<article class="vz-card" id="v%s">'
         u'<h3 class="vz-title">%s</h3>'
         u'%s'
         u'%s'
         u'</article>'
-    ) % ("v" + re.sub(r"[^a-z0-9]+", "-", m["url"].rsplit("/", 2)[-2])[:40], title_html, player, meta)
+    ) % (re.sub(r"[^a-z0-9]+", "-", m["slug"])[:40], title_html, body, meta)
 
 
 CSS = u"""
@@ -192,7 +263,6 @@ CSS = u"""
 
 
 def shell(site):
-    """Reuse the built site header/nav/footer so the page looks like the rest of it."""
     for cand in ("summaries/index.html", "matches/index.html", "index.html", "standings/index.html"):
         p = os.path.join(site, cand)
         if os.path.isfile(p):
@@ -211,7 +281,7 @@ def build(site, matches):
     head, foot = src[:head_end], src[foot_start:]
 
     title = u"فيديوهات ملخصات المباريات: أهداف وملخصات رسمية | Goalzy"
-    desc = (u"ملخصات المباريات بالفيديو: فيديو رسمي لكل مباراة انتهت في الدوريات التي نغطيها، "
+    desc = (u"ملخصات المباريات بالفيديو: الفيديو الرسمي لكل مباراة انتهت في الدوريات التي نغطيها، "
             u"من قنوات أصحاب الحقوق الرسمية، مع النتيجة والأهداف لكل مباراة.")
     head = re.sub(r"<title>[\s\S]*?</title>", "<title>%s</title>" % esc(title), head, count=1)
     head = re.sub(r'(<meta name="description" content=")[^"]*(")',
@@ -224,41 +294,52 @@ def build(site, matches):
                   lambda m: m.group(1) + "https://goalzy.kw4s.com/videos/" + m.group(2), head, count=1)
     head = re.sub(r'(<link rel="canonical" href=")[^"]*(")',
                   lambda m: m.group(1) + "https://goalzy.kw4s.com/videos/" + m.group(2), head, count=1)
-    head = head.replace(u'<a href="/videos/">فيديوهات</a>',
-                        u'<a href="/videos/" class="active">فيديوهات</a>')
     head = head.replace("</head>", "<style>%s</style></head>" % CSS)
 
-    with_vid = [m for m in matches if m["video"]]
-    without = [m for m in matches if not m["video"]]
-    with_vid.sort(key=lambda m: (m["date"], m["url"]), reverse=True)
-    without.sort(key=lambda m: (m["date"], m["url"]), reverse=True)
-    without = without[:90]
+    played = sorted([m for m in matches if m["video"] and m["embeddable"]],
+                    key=lambda m: (m["date"], m["url"]), reverse=True)
+    blocked = sorted([m for m in matches if m["video"] and not m["embeddable"]],
+                     key=lambda m: (m["date"], m["url"]), reverse=True)
+    plain = sorted([m for m in matches if not m["video"]],
+                   key=lambda m: (m["date"], m["url"]), reverse=True)[:90]
 
     parts = []
     parts.append(u'<div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / فيديوهات</div>')
     parts.append(u'<div class="section-head" style="margin-top:0">'
                  u'<h1 style="margin:0;font-size:22px">فيديوهات ملخصات المباريات</h1></div>')
-    parts.append(u'<p class="meta">كل مباراة انتهت في الدوريات التي نغطيها، الأحدث أولًا. الفيديو المعروض '
-                 u'هو الفيديو الرسمي الذي ينشره صاحب الحق في قناته على يوتيوب، ونعرضه هنا مضمَّنًا من '
-                 u'قناته الرسمية كما هو، ولا نستضيف أي فيديو ولا نعيد رفعه. المباريات التي لا يوجد لها '
-                 u'فيديو رسمي تظهر ببطاقة تفتح ملخصها بالنتيجة والأهداف.</p>')
-    parts.append(u'<div class="vz-strip"><a href="#official" class="on">ملخص المباريات بالفيديو (%d)</a>'
-                 u'<a href="#results">مباريات منتهية بدون فيديو رسمي (%d)</a>'
-                 u'<a href="/summaries/">ملخصات اليوم</a></div>'
-                 % (len(with_vid), len(without)))
+    parts.append(u'<p class="meta">كل مباراة انتهت في الدوريات التي نغطيها، الأحدث أولًا. الفيديو '
+                 u'المعروض هو الفيديو الرسمي المنشور من صاحب الحق على قناته في يوتيوب، ونضمّه هنا '
+                 u'من قناته الرسمية كما هو؛ لا نستضيف أي فيديو ولا نعيد رفعه. المباريات التي لا يوجد '
+                 u'لها فيديو رسمي تظهر ببطاقة تفتح ملخصها بالنتيجة والأهداف.</p>')
+    strip = [u'<a href="#official" class="on">ملخص المباريات بالفيديو (%d)</a>' % len(played)]
+    if blocked:
+        strip.append(u'<a href="#blocked">فيديو رسمي للمشاهدة على يوتيوب (%d)</a>' % len(blocked))
+    strip.append(u'<a href="#results">مباريات منتهية بدون فيديو رسمي (%d)</a>' % len(plain))
+    strip.append(u'<a href="/summaries/">ملخصات اليوم</a>')
+    parts.append(u'<div class="vz-strip">%s</div>' % "".join(strip))
+
     parts.append(u'<div class="section-head" id="official" style="margin-top:10px">'
                  u'<h2 style="margin:0;font-size:19px">ملخص المباريات بالفيديو</h2></div>')
-    if with_vid:
-        parts.append(u'<div class="vz-grid">%s</div>' % "".join(card(m) for m in with_vid))
+    if played:
+        parts.append(u'<div class="vz-grid">%s</div>' % "".join(card(site, m) for m in played))
     else:
-        parts.append(u'<p class="meta">لا يوجد حتى الآن فيديو رسمي لمباراة انتهت في الدوريات التي نغطيها. '
-                     u'تظهر هنا تلقائيًا مع كل بناء جديد أول مباراة ينشر لها صاحب الحق فيديو رسمي.</p>')
+        parts.append(u'<p class="meta">لا يوجد حتى الآن فيديو رسمي قابل للتضمين لمباراة انتهت في '
+                     u'الدوريات التي نغطيها. تظهر هنا تلقائيًا مع كل بناء جديد.</p>')
+
+    if blocked:
+        parts.append(u'<div class="section-head" id="blocked" style="margin-top:26px">'
+                     u'<h2 style="margin:0;font-size:19px">فيديو رسمي متاح على يوتيوب</h2></div>')
+        parts.append(u'<p class="meta">هذه المباريات لها فيديو رسمي من صاحب الحق، لكن الفيديو غير '
+                     u'متاح للتضمين خارج يوتيوب أو محجوب في بعض الدول، فنعرض صورته ورابط مشاهدته '
+                     u'على يوتيوب مباشرة.</p>')
+        parts.append(u'<div class="vz-grid">%s</div>' % "".join(card(site, m) for m in blocked))
+
     parts.append(u'<div class="section-head" id="results" style="margin-top:26px">'
                  u'<h2 style="margin:0;font-size:19px">مباريات منتهية بدون فيديو رسمي</h2></div>')
     parts.append(u'<p class="meta">هذه المباريات لا يوجد لها فيديو رسمي على قنوات أصحاب الحقوق، '
                  u'فلا نعرض لها مشغلًا. البطاقة تفتح ملخص المباراة بالنتيجة والأهداف.</p>')
-    if without:
-        parts.append(u'<div class="vz-grid">%s</div>' % "".join(card(m) for m in without))
+    if plain:
+        parts.append(u'<div class="vz-grid">%s</div>' % "".join(card(site, m) for m in plain))
     parts.append(u'<div class="panel" style="margin-top:18px"><h3>من أين تأتي الفيديوهات؟</h3>'
                  u'<p style="margin:0;line-height:1.9">الفيديو المضمَّن في صفحة كل مباراة هو الفيديو '
                  u'الرسمي المنشور من القناة الرسمية للدوري أو صاحب الحقوق، ويظهر هنا كما هو من يوتيوب. '
@@ -272,11 +353,10 @@ def build(site, matches):
     if not os.path.isdir(out):
         os.makedirs(out)
     io.open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page)
-    return {"videos": len(with_vid), "results": len(without), "bytes": len(page)}
+    return {"videos": len(played), "blocked": len(blocked), "results": len(plain), "bytes": len(page)}
 
 
 def patch_nav(site):
-    """Add «فيديوهات» to the Arabic nav on every built page (additive, idempotent)."""
     pat = re.compile(u'(<a href="/summaries/">ملخص المباريات</a>)(?!<a href="/videos/">)')
     n = 0
     for root, dirs, files in os.walk(site):
@@ -291,9 +371,7 @@ def patch_nav(site):
                 html = io.open(p, encoding="utf-8", errors="replace").read()
             except Exception:
                 continue
-            if u'<a href="/summaries/">' not in html:
-                continue
-            if u'>فيديوهات</a>' in html:
+            if u'<a href="/summaries/">' not in html or u'>فيديوهات</a>' in html:
                 continue
             new, k = pat.subn(lambda m: m.group(1) + u'<a href="/videos/">فيديوهات</a>', html)
             if k:
@@ -326,10 +404,7 @@ def patch_sitemap(site):
     if "https://goalzy.kw4s.com/videos/" in x:
         return 0
     loc = "<url><loc>https://goalzy.kw4s.com/videos/</loc><changefreq>hourly</changefreq><priority>0.9</priority></url>"
-    if "</urlset>" in x:
-        x = x.replace("</urlset>", loc + "</urlset>", 1)
-    else:
-        x = x + loc
+    x = x.replace("</urlset>", loc + "</urlset>", 1) if "</urlset>" in x else x + loc
     io.open(p, "w", encoding="utf-8").write(x)
     return 1
 
@@ -359,6 +434,18 @@ def main():
                 matches.append(m)
     _status(site, "parsed", match_pages=len(seen), finished=len(matches),
             with_video=len([m for m in matches if m["video"]]))
+
+    thumbs = feed_thumbs()
+    _status(site, "feed", feed_entries=len(thumbs))
+    vids = [m["video"] for m in matches if m["video"]]
+    for v in vids:
+        embeddable(v)
+    for m in matches:
+        m["embeddable"] = bool(m["video"]) and embeddable(m["video"])
+        m["yt_thumb"] = thumbs.get(m["video"], "") if m["video"] else ""
+    _status(site, "checked", videos_checked=len(vids),
+            embeddable=len([m for m in matches if m["embeddable"]]))
+
     res = build(site, matches)
     _status(site, "built", **(res or {}))
     summ = link_from_summaries(site)
@@ -375,10 +462,11 @@ def main():
     except Exception:
         pass
     _status(site, "done", nav_pages=nav, summaries_link=summ, sitemap=sm,
-            with_video=len([m for m in matches if m["video"]]),
+            videos_checked=len(vids),
+            embeddable=len([m for m in matches if m["embeddable"]]),
             finished=len(matches), **(res or {}))
-    print("videopatch: done matches=%d with_video=%d nav=%d" % (
-        len(matches), len([m for m in matches if m["video"]]), nav))
+    print("videopatch: done matches=%d embeddable=%d nav=%d" % (
+        len(matches), len([m for m in matches if m["embeddable"]]), nav))
     return 0
 
 
@@ -387,8 +475,7 @@ if __name__ == "__main__":
         sys.exit(main())
     except Exception:
         try:
-            _status(os.path.join(os.getcwd(), "site"), "error",
-                    error=traceback.format_exc()[-1200:])
+            _status(os.path.join(os.getcwd(), "site"), "error", error=traceback.format_exc()[-1200:])
         except Exception:
             pass
         print("videopatch: error")
