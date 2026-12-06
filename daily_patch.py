@@ -144,6 +144,8 @@ def one_league(args):
                     "away": team(away["team"].get("displayName")),
                     "home_en": home["team"].get("displayName"),
                     "away_en": away["team"].get("displayName"),
+                    "home_logo": home["team"].get("logo") or "", "away_logo": away["team"].get("logo") or "",
+                    "home_id": home["team"].get("id"), "away_id": away["team"].get("id"),
                     "home_score": home.get("score"),
                     "away_score": away.get("score"),
                     "goals": goals[:12],
@@ -165,9 +167,89 @@ def collect():
     return matches[:MAX_MATCHES]
 
 
+def crest_uri(url, tid, site):
+    """Self-host the crest under /assets/crests and return it as a data URI for the card."""
+    import base64
+    if not url or not tid:
+        return ""
+    fp = os.path.join(site, "assets", "crests", "%s.png" % tid)
+    try:
+        if not os.path.isfile(fp):
+            os.makedirs(os.path.dirname(fp), exist_ok=True)
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=12) as r:
+                data = r.read()
+            if len(data) < 200 or len(data) > 400000:
+                return ""
+            try:
+                from PIL import Image
+                im = Image.open(io.BytesIO(data)).convert("RGBA")
+                im.thumbnail((160, 160))
+                buf = io.BytesIO()
+                im.save(buf, "PNG", optimize=True)
+                data = buf.getvalue()
+            except Exception:
+                pass
+            if len(data) > 60000:
+                return ""
+            io.open(fp, "wb").write(data)
+        return "data:image/png;base64," + base64.b64encode(io.open(fp, "rb").read()).decode()
+    except Exception:
+        return ""
+
+
+def _crest_node(uri, name, x):
+    if uri:
+        return '<image href="%s" x="%d" y="110" width="140" height="140" preserveAspectRatio="xMidYMid meet"/>' % (uri, x)
+    ch = (name or "?").strip()[:1]
+    return ('<circle cx="%d" cy="180" r="62" fill="#ffffff" fill-opacity="0.15" stroke="#fff" stroke-opacity="0.5" stroke-width="3"/>'
+            '<text x="%d" y="200" text-anchor="middle" font-size="60" font-weight="700" fill="#fff" '
+            'font-family="Noto Naskh Arabic, Tahoma, Arial, sans-serif">%s</text>' % (x + 70, x + 70, esc_xml(ch)))
+
+
+def make_card(site, m):
+    """Our own 800x450 match image: both crests, score, competition, stadium-style background."""
+    slug = "%s-%s" % (m["league"], m["id"])
+    rel = "/assets/cards/%s.svg" % slug
+    if m["state"] == "pre":
+        mid = cairo_time(m.get("date") or "")
+    else:
+        mid = "%s - %s" % (m.get("home_score"), m.get("away_score"))
+    sub = ""
+    if m["state"] == "in":
+        sub = m.get("clock") or m.get("detail") or ""
+    hu = crest_uri(m.get("home_logo"), m.get("home_id"), site)
+    au = crest_uri(m.get("away_logo"), m.get("away_id"), site)
+    fa = 'font-family="Noto Naskh Arabic, Tahoma, Arial, sans-serif"'
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">'
+           '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a2418"/>'
+           '<stop offset="1" stop-color="#14502f"/></linearGradient></defs>'
+           '<rect width="800" height="450" fill="url(#g)"/>'
+           '<g fill="none" stroke="#fff" stroke-opacity="0.18" stroke-width="3">'
+           '<ellipse cx="400" cy="225" rx="300" ry="145"/><line x1="400" y1="60" x2="400" y2="390"/>'
+           '<rect x="20" y="20" width="760" height="410"/></g>'
+           '<rect x="0" y="0" width="800" height="62" fill="#000" fill-opacity="0.35"/>'
+           '<text x="400" y="42" text-anchor="middle" font-size="26" font-weight="700" fill="#fff" %s>%s</text>'
+           '%s%s'
+           '<text x="400" y="248" text-anchor="middle" font-size="68" font-weight="700" fill="#fff" '
+           'font-family="Arial, sans-serif" direction="ltr">%s</text>'
+           '<text x="400" y="290" text-anchor="middle" font-size="22" fill="#ffd54a" font-family="Arial, sans-serif">%s</text>'
+           '<text x="155" y="318" text-anchor="middle" font-size="26" font-weight="700" fill="#fff" %s>%s</text>'
+           '<text x="645" y="318" text-anchor="middle" font-size="26" font-weight="700" fill="#fff" %s>%s</text>'
+           '<text x="400" y="420" text-anchor="middle" font-size="18" font-weight="700" fill="#fff" fill-opacity="0.7" '
+           'font-family="Arial, sans-serif">Goalzy</text></svg>'
+           % (fa, esc_xml(m["league_ar"]), _crest_node(hu, m["home"], 85), _crest_node(au, m["away"], 575),
+              esc_xml(mid), esc_xml(sub), fa, esc_xml(m["home"]), fa, esc_xml(m["away"])))
+    fp = os.path.join(site, "assets", "cards", "%s.svg" % slug)
+    os.makedirs(os.path.dirname(fp), exist_ok=True)
+    io.open(fp, "w", encoding="utf-8").write(svg)
+    return rel
+
+
+
 STYLE = ("<style>#gz-today{margin:14px 0 6px}#gz-today h2{font-size:18px;margin:0 0 8px}"
          "#gz-today .gz-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}"
-         "#gz-today .gz-card{flex:0 0 auto;min-width:210px;border:1px solid rgba(128,128,128,.35);"
+         "#gz-today .gz-card img{width:100%;height:auto;display:block;border-radius:8px;margin-bottom:6px}#gz-today .gz-card{flex:0 0 auto;width:250px;border:1px solid rgba(128,128,128,.35);"
          "border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.5}"
          "#gz-today .gz-lg{opacity:.7;font-size:11px}"
          "#gz-today .gz-live{color:#d33;font-weight:700}"
@@ -196,9 +278,11 @@ def strip_html(matches, is_en=False):
             if g:
                 goals = '<div style="opacity:.75;font-size:11px">%s</div>' % "، ".join(
                     "%s %s" % (x["player"], x.get("clock") or "") for x in g[:4])
-        cards.append('<div class="gz-card"><div class="gz-lg">%s</div>'
+        img = ('<img src="%s" alt="%s" width="800" height="450" loading="lazy">' % (m["card"], esc(home + " - " + away))
+               if m.get("card") else "")
+        cards.append('<div class="gz-card">%s<div class="gz-lg">%s</div>'
                      '<div>%s <b>%s</b> %s</div>%s</div>'
-                     % (lg, home, when, away, goals))
+                     % (img, lg, home, when, away, goals))
     title = u"مباريات اليوم" if not is_en else "Today's matches"
     more = (u'<a href="/matches/">كل المباريات</a> · <a href="/reports/">تقارير المباريات</a>'
             if not is_en else '<a href="/en/matches/">All matches</a>')
@@ -421,14 +505,7 @@ def build_reports(site, matches):
         if not text:
             continue
         slug = "%s-%s" % (m["league"], m["id"])
-        cover = "/assets/covers/match-%s.svg" % slug
-        fp = os.path.join(site, "assets", "covers", "match-%s.svg" % slug)
-        if not os.path.isfile(fp):
-            os.makedirs(os.path.dirname(fp), exist_ok=True)
-            io.open(fp, "w", encoding="utf-8").write(
-                cover_svg(u"%s %s - %s %s" % (m["home"], m.get("home_score"), m.get("away_score"), m["away"]),
-                          "match-" + slug))
-            made += 1
+        cover = m.get("card") or make_card(site, m)
         title = u"%s × %s — %s | Goalzy" % (m["home"], m["away"], m["league_ar"])
         page = ('<div class="section-head"><h1 style="margin:0;font-size:22px">%s × %s</h1></div>'
                 '<p class="meta">%s · %s</p>'
@@ -489,6 +566,11 @@ def main():
         return
     matches = collect()
     live = [m for m in matches if m["state"] == "in"]
+    for m in matches:
+        try:
+            m["card"] = make_card(site, m)
+        except Exception:
+            m["card"] = ""
     ar_block = strip_html(matches, False)
     en_block = strip_html(matches, True)
     n = 0
