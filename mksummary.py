@@ -135,22 +135,30 @@ def _fetch_crest(url):
         return ""
 
 
-def _crest(path, box, url=""):
-    """شعار داخل مربّع أبيض بزوايا دائرية."""
+def _crest(path, box, url="", label=u""):
+    """شعار داخل مربّع أبيض. إن غاب الشعار نرسم حرف الفريق — لا مربّع فارغ أبدًا."""
     from PIL import Image, ImageDraw
     if (not path or not os.path.isfile(path)) and url:
         path = _fetch_crest(url)
     tile = Image.new("RGBA", (box, box), (0, 0, 0, 0))
     td = ImageDraw.Draw(tile)
     td.rounded_rectangle([0, 0, box - 1, box - 1], radius=int(box * 0.18), fill=(255, 255, 255, 255))
+    got = False
     if path and os.path.isfile(path):
         try:
             lg = Image.open(path).convert("RGBA")
             inner = int(box * 0.74)
             lg.thumbnail((inner, inner), Image.LANCZOS)
             tile.paste(lg, ((box - lg.width) // 2, (box - lg.height) // 2), lg)
+            got = True
         except Exception:
-            pass
+            got = False
+    if not got:
+        letter = (label or u"").strip()[:1]
+        if not letter:
+            return None
+        f = _font(int(box * 0.52))
+        td.text((box / 2, box / 2), letter, font=f, fill=(24, 140, 90), anchor="mm")
     return tile
 
 
@@ -191,10 +199,14 @@ def _scoreboard(m, crest_dir):
 
     box = 172
     y_tile = 196
-    left = _crest(os.path.join(crest_dir, "%s.png" % m.get("home_id", "")), box, m.get("home_logo"))
-    right = _crest(os.path.join(crest_dir, "%s.png" % m.get("away_id", "")), box, m.get("away_logo"))
-    img.paste(left, (150, y_tile), left)
-    img.paste(right, (W - 150 - box, y_tile), right)
+    left = _crest(os.path.join(crest_dir, "%s.png" % m.get("home_id", "")), box,
+                  m.get("home_logo"), m.get("home") or u"")
+    right = _crest(os.path.join(crest_dir, "%s.png" % m.get("away_id", "")), box,
+                   m.get("away_logo"), m.get("away") or u"")
+    if left is not None:
+        img.paste(left, (150, y_tile), left)
+    if right is not None:
+        img.paste(right, (W - 150 - box, y_tile), right)
 
     hs = str(m.get("home_score") or "")
     as_ = str(m.get("away_score") or "")
@@ -290,7 +302,8 @@ def _photo_circle(path, box):
         return None
 
 
-def _goal_scene(m, clk, who, team, running, crest_dir, idx=0, total=0, photo=None, credit=u""):
+def _goal_scene(m, clk, who, team, running, crest_dir, idx=0, total=0, photo=None, credit=u"",
+                own=False):
     """هدف واحد: صورة اللاعب (إن وُجدت) والدقيقة والاسم والفريق والنتيجة الجارية."""
     from PIL import Image
     img, d = _canvas()
@@ -324,13 +337,22 @@ def _goal_scene(m, clk, who, team, running, crest_dir, idx=0, total=0, photo=Non
     _draw_c(d, cx, 292, who, size, WHITE, mid=True)
     if team:
         _draw_c(d, cx, 366, team, 34, GOLD, mid=True)
+    if own:
+        cw = _w(d, u"هدف عكسي", 26)
+        d.rounded_rectangle([cx - cw / 2 - 18, 396, cx + cw / 2 + 18, 440], radius=22,
+                            fill=(120, 32, 28), outline=GOLD, width=2)
+        _draw_c(d, cx, 418, u"هدف عكسي", 26, WHITE, mid=True)
 
     if running:
         box = 86
-        hl = _crest(os.path.join(crest_dir, "%s.png" % m.get("home_id", "")), box, m.get("home_logo"))
-        hr = _crest(os.path.join(crest_dir, "%s.png" % m.get("away_id", "")), box, m.get("away_logo"))
-        img.paste(hl, (int(W / 2 - 300), 500), hl)
-        img.paste(hr, (int(W / 2 + 300 - box), 500), hr)
+        hl = _crest(os.path.join(crest_dir, "%s.png" % m.get("home_id", "")), box,
+                    m.get("home_logo"), m.get("home") or u"")
+        hr = _crest(os.path.join(crest_dir, "%s.png" % m.get("away_id", "")), box,
+                    m.get("away_logo"), m.get("away") or u"")
+        if hl is not None:
+            img.paste(hl, (int(W / 2 - 300), 500), hl)
+        if hr is not None:
+            img.paste(hr, (int(W / 2 + 300 - box), 500), hr)
         _draw_c(d, W / 2, 543, running, 84, WHITE, mid=True)
 
     if credit:
@@ -469,10 +491,14 @@ def thumb(m, crest_dir, out_jpg):
     _chip(d, W - 260, 52, m.get("league_ar") or "", 26)
     _draw_c(d, W / 2, 118, u"ملخص المباراة", 64, WHITE, mid=True)
     box = 200
-    left = _crest(os.path.join(crest_dir, "%s.png" % m.get("home_id", "")), box, m.get("home_logo"))
-    right = _crest(os.path.join(crest_dir, "%s.png" % m.get("away_id", "")), box, m.get("away_logo"))
-    img.paste(left, (140, 210), left)
-    img.paste(right, (W - 140 - box, 210), right)
+    left = _crest(os.path.join(crest_dir, "%s.png" % m.get("home_id", "")), box,
+                  m.get("home_logo"), m.get("home") or u"")
+    right = _crest(os.path.join(crest_dir, "%s.png" % m.get("away_id", "")), box,
+                   m.get("away_logo"), m.get("away") or u"")
+    if left is not None:
+        img.paste(left, (140, 210), left)
+    if right is not None:
+        img.paste(right, (W - 140 - box, 210), right)
     _draw_c(d, W / 2, 300, u"%s - %s" % (m.get("home_score"), m.get("away_score")), 160, WHITE, mid=True)
     for nm, cx in ((m.get("home") or "", 140 + box / 2), (m.get("away") or "", W - 140 - box / 2)):
         size = 40
@@ -566,6 +592,54 @@ def _norm(m):
     return d
 
 
+def _date_short(iso):
+    """تاريخ قصير على طريقة المرجع: 6-12-2026 (بتوقيت القاهرة)."""
+    try:
+        import datetime
+        dt = datetime.datetime.fromisoformat((iso or "").replace("Z", "+00:00"))
+        dt = dt + datetime.timedelta(hours=2)
+        return u"%d-%d-%d" % (dt.day, dt.month, dt.year)
+    except Exception:
+        return u""
+
+
+def _hook(m, beats):
+    """عبارة تشويق صادقة مشتقة من البيانات، لا من الخيال."""
+    try:
+        hs, as_ = int(m.get("home_score")), int(m.get("away_score"))
+    except Exception:
+        return u"ملخص المباراة"
+    if not beats:
+        return u"ملخص المباراة"
+    diff = abs(hs - as_)
+    if diff >= 3:
+        return u"فوز عريض"
+    if hs == as_:
+        return u"تعادل مثير" if len(beats) >= 4 else u"تعادل"
+    home_win = hs > as_
+    trailed = False
+    for b in beats:
+        r = (b.get("running") or "").replace(u" ", u"")
+        if "-" not in r:
+            continue
+        try:
+            h, a = [int(x) for x in r.split("-")]
+        except Exception:
+            continue
+        if (home_win and h < a) or ((not home_win) and a < h):
+            trailed = True
+    last = 0
+    win_team = m.get("home") if home_win else m.get("away")
+    for b in beats:
+        if b.get("team") == win_team:
+            last = max(last, _minute(b.get("clk")))
+    if trailed:
+        return u"ريمونتادا"
+    if last >= 80:
+        return u"فوز مثير في الدقائق الأخيرة"
+    return u"ملخص وأهداف"
+
+
 def _raw_summary(m):
     """ملخص ESPN الخام: يحتوي participants (اسم اللاعب) التي يسقطها goalzy.py عند التسطيح."""
     code = (m.get("league_code") or m.get("league") or "").strip()
@@ -593,9 +667,9 @@ def _events_from_summary(summary):
         low = typ.lower()
         if "goal" not in low and "penalty - scored" not in low:
             continue
-        if "disallow" in txt.lower() or "own goal" in low:
-            if "own goal" not in low:
-                continue
+        own = "own goal" in low or "own goal" in txt.lower()
+        if "disallow" in txt.lower():
+            continue
         minute = (ev.get("clock") or {}).get("displayValue") or ""
         who = ""
         ps = ev.get("participants") or []
@@ -604,7 +678,7 @@ def _events_from_summary(summary):
         team = ev.get("team")
         team = team.get("displayName") if isinstance(team, dict) else (team or "")
         if who:
-            out.append({"player": who, "clock": minute, "team": team})
+            out.append({"player": who, "clock": minute, "team": team, "own": own})
     return out
 
 
@@ -662,6 +736,9 @@ def _beats(m, names=None):
         team_en = (g.get("team") or "").strip().lower()
         is_home = bool(home_en) and team_en and team_en == home_en
         is_away = bool(away_en) and team_en and team_en == away_en
+        if g.get("own"):
+            # هدف عكسي: الحدث مسجّل باسم فريق اللاعب، والهدف يُحتسب للخصم
+            is_home, is_away = is_away, is_home
         if is_home:
             h += 1
         elif is_away:
@@ -676,6 +753,7 @@ def _beats(m, names=None):
             "who": who,
             "team": m.get("home") if is_home else (m.get("away") if is_away else u""),
             "running": u"%d - %d" % (h, a) if (is_home or is_away) else u"",
+            "own": bool(g.get("own")),
         })
     if (h, a) != (hs, as_) and hs is not None:
         for b in out:
@@ -783,6 +861,12 @@ def make(m, summary, out_dir, standings_rows=None, card_path=None, trend=None, n
     if not beats and (_hs or _as):
         print("summary: skip %s (goals exist but no scoring events in the feed)" % m.get("id"))
         return None, 0
+    _hk = _hook(m, beats)
+    _ds = _date_short(m.get("date") or m.get("kickoff") or "")
+    _t = u"ملخص مباراة %s %s-%s %s | %s" % (m.get("home"), hs, as_, m.get("away"), _hk)
+    if _ds:
+        _t = u"%s | اليوم %s" % (_t, _ds)
+    title = _t
     if photos and os.environ.get("GOALZY_PHOTOS", "1") == "0":
         photos = False
     clip_paths = dict(_clips_for(m))
@@ -841,7 +925,7 @@ def make(m, summary, out_dir, standings_rows=None, card_path=None, trend=None, n
             else:
                 line = ar_name
             if b["team"]:
-                line += u"، هدف لـ%s" % b["team"]
+                line += u"، هدف عكسي لـ%s" % b["team"] if b.get("own") else u"، هدف لـ%s" % b["team"]
             if b["running"]:
                 line += u"، النتيجة %s" % b["running"].replace(u" - ", u" مقابل ")
             photo, credit = "", u""
@@ -853,7 +937,8 @@ def make(m, summary, out_dir, standings_rows=None, card_path=None, trend=None, n
                     info.get("author") or u"Wikimedia Commons",
                     info.get("licence") or u"", info.get("page") or u""))
             _beat_img = _goal_scene(m, b["clk"], b["who"], b["team"], b["running"],
-                                    crest_dir, i, len(beats), photo=photo, credit=credit)
+                                    crest_dir, i, len(beats), photo=photo, credit=credit,
+                                    own=bool(b.get("own")))
             scenes.append((_beat_img, line + u"."))
             _dump = os.environ.get("GOALZY_BEAT_DUMP") or ""
             if _dump:
@@ -873,7 +958,7 @@ def make(m, summary, out_dir, standings_rows=None, card_path=None, trend=None, n
                                [u"%s في الدقيقة %s" % (w, c.strip(u"'")) if c else w for c, w in rows[:6]])))
     else:
         scenes.append((_text_scene(u"تقرير المباراة", [head], card), head))
-    if body and beats:
+    if body and not beats:
         scenes.append((_text_scene(u"تقرير المباراة", body[:2], card), u" ".join(body[:2])))
     scenes.append((_outro(m), u"التقرير الكامل على جولزي."))
 
@@ -892,7 +977,7 @@ def make(m, summary, out_dir, standings_rows=None, card_path=None, trend=None, n
             if v <= 0.3:
                 print("summary: empty voice for scene %d, aborting" % i)
                 return None, 0
-            total_i = max(2.6, v + 0.55)
+            total_i = max(2.2, v + 0.4)
             sil = os.path.join(td, "s%02d.mp3" % i)
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
                             "anullsrc=r=24000:cl=mono", "-t", "%.2f" % (total_i - v),
@@ -957,7 +1042,7 @@ def make(m, summary, out_dir, standings_rows=None, card_path=None, trend=None, n
         desc.append(u"")
         desc.append(u" ".join(tags))
         desc.append(u"")
-        desc.append(u"التقرير الكامل: %s/reports/%s/" % (BASE, slug))
+        desc.append(u"التقرير الكامل: %s/matches/%s/" % (BASE, slug))
         description = u"\n".join(desc)
 
         side = os.path.join(out_dir, "%s.json" % slug)
@@ -969,7 +1054,7 @@ def make(m, summary, out_dir, standings_rows=None, card_path=None, trend=None, n
             "hashtags": tags,
             "goals": len(beats),
             "thumbnail": os.path.basename(jpg),
-            "match_url": "%s/reports/%s/" % (BASE, slug),
+            "match_url": "%s/matches/%s/" % (BASE, slug),
         }, ensure_ascii=False, indent=1))
         io.open(os.path.join(out_dir, "%s.caption.txt" % slug), "w", encoding="utf-8").write(
             u"\n".join([title, u"", u" ".join(tags)]) + u"\n")
