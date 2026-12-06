@@ -547,6 +547,10 @@ def make(m, summary, out_dir, standings_rows=None, card_path=None, trend=None, n
     else:
         text = summary or ""
     if not text:
+        print("summary: no report text for %s, falling back to match facts" % m.get("id"))
+        text = _report_from(m, [])
+    if not text:
+        print("summary: skip %s (no score)" % m.get("id"))
         return None, 0
     summary = text
     os.makedirs(out_dir, exist_ok=True)
