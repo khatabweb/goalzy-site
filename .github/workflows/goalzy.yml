@@ -37,6 +37,9 @@ jobs:
           GOALZY_BASE_URL: https://goalzy.kw4s.com
           OPENFOOT_KEY: ${{ secrets.OPENFOOT_KEY }}
         run: python3 goalzy.py --limit 5
+      - name: Drop stale renders
+        working-directory: work
+        run: find data/vids -name '*.mp4' -mmin +10 -delete 2>/dev/null || true
       - name: Live rows patch
         working-directory: work
         run: python3 ../live_patch.py
@@ -72,7 +75,7 @@ jobs:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-          YT_MAX: "0"
+          YT_MAX: "1"
           YT_PRIVACY: "private"
         run: python3 ../yt_upload.py || true
       - name: Deploy to Cloudflare Pages
