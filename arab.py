@@ -586,6 +586,263 @@ def page_html(head, tail, title, crumbs, body, is_en=False, url=None, desc=None,
         head = re.sub(r'(<meta property="og:description" content=")[^"]*(")',
                       lambda m: m.group(1) + esc(desc) + m.group(2), head, count=1)
     if alt:
+"""Arab country pages for goalzy.kw4s.com.
+
+Runs after goalzy.py in the build. Pulls each Arab league from a free source
+(TheSportsDB, paced and cached), and publishes a country page only when the
+source returns a real table and real fixtures. Never writes a placeholder page.
+
+Writes site/assets/arab-status.json with what each country got, so the result
+of every build is inspectable.
+"""
+import html as html_mod
+import io
+import json
+import os
+import re
+import time
+import unicodedata
+import urllib.error
+import urllib.parse
+import urllib.request
+
+TSDB = "https://www.thesportsdb.com/api/v1/json/123/"
+UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
+      "Accept": "application/json", "Accept-Language": "ar,en"}
+WIKI_UA = {"User-Agent": "GoalzyBot/1.0 (https://goalzy.kw4s.com; kw4s.com@gmail.com)"}
+PAUSE = 2.5
+BUDGET = 900  # seconds for the whole module; remaining countries are skipped, never published empty
+
+# priority order: Kuwait, UAE, Qatar, Bahrain, Oman, Jordan, Iraq, Algeria, Morocco, Tunisia, then the rest
+COUNTRIES = [
+    {"slug": "saudi", "ar": u"السعودية", "league_ar": u"دوري روشن السعودي", "espn": "ksa.1", "season": "2026-2027", "en": u"Saudi Arabia", "league_en": u"Saudi Pro League"},
+    {"slug": "kuwait", "ar": u"الكويت", "league_ar": u"الدوري الكويتي الممتاز", "tsdb": "", "season": "2026-2027", "wiki": "en|2026–27 Kuwaiti Premier League", "en": u"Kuwait", "league_en": u"Kuwaiti Premier League"},
+    {"slug": "uae", "ar": u"الإمارات", "league_ar": u"دوري أدنوك للمحترفين", "tsdb": "", "season": "2026-2027", "wiki": "en|2026–27 UAE Pro League", "en": u"United Arab Emirates", "league_en": u"UAE Pro League"},
+    {"slug": "qatar", "ar": u"قطر", "league_ar": u"دوري نجوم قطر", "tsdb": "", "season": "2026-2027", "wiki": "en|2026–27 Qatar Stars League", "en": u"Qatar", "league_en": u"Qatar Stars League"},
+    {"slug": "bahrain", "ar": u"البحرين", "league_ar": u"الدوري البحريني الممتاز", "tsdb": "", "season": "2026-2027", "en": u"Bahrain", "league_en": u"Bahraini Premier League"},
+    {"slug": "oman", "ar": u"عُمان", "league_ar": u"الدوري العماني للمحترفين", "tsdb": "", "season": "2026-2027", "en": u"Oman", "league_en": u"Oman Professional League"},
+    {"slug": "jordan", "ar": u"الأردن", "league_ar": u"الدوري الأردني للمحترفين", "tsdb": "", "season": "2026-2027", "wiki": "en|2026–27 Jordanian Pro League", "en": u"Jordan", "league_en": u"Jordanian Pro League"},
+    {"slug": "iraq", "ar": u"العراق", "league_ar": u"الدوري العراقي الممتاز", "tsdb": "", "season": "2026-2027", "wiki": "en|2026–27 Iraq Stars League", "en": u"Iraq", "league_en": u"Iraq Stars League"},
+    {"slug": "algeria", "ar": u"الجزائر", "league_ar": u"الدوري الجزائري المحترف الأول", "tsdb": "", "season": "2026-2027", "wiki": "en|2026–27 Algerian Ligue Professionnelle 1", "en": u"Algeria", "league_en": u"Algerian Ligue Professionnelle 1"},
+    {"slug": "morocco", "ar": u"المغرب", "league_ar": u"البطولة الوطنية المغربية", "tsdb": "", "season": "2026-2027", "wiki": "en|2026–27 Botola Pro", "en": u"Morocco", "league_en": u"Botola Pro"},
+    {"slug": "tunisia", "ar": u"تونس", "league_ar": u"الرابطة التونسية المحترفة الأولى", "tsdb": "", "season": "2026-2027", "wiki": "en|2026–27 Tunisian Ligue Professionnelle 1", "en": u"Tunisia", "league_en": u"Tunisian Ligue Professionnelle 1"},
+    {"slug": "sudan", "ar": u"السودان", "league_ar": u"الدوري السوداني الممتاز", "tsdb": "", "season": "2026-2027", "en": u"Sudan", "league_en": u"Sudan Premier League"},
+    {"slug": "libya", "ar": u"ليبيا", "league_ar": u"الدوري الليبي الممتاز", "tsdb": "", "season": "2026-2027", "en": u"Libya", "league_en": u"Libyan Premier League"},
+    {"slug": "lebanon", "ar": u"لبنان", "league_ar": u"الدوري اللبناني", "tsdb": "", "season": "2026-2027", "en": u"Lebanon", "league_en": u"Lebanese Premier League"},
+    {"slug": "syria", "ar": u"سوريا", "league_ar": u"الدوري السوري", "tsdb": "", "season": "2026-2027", "en": u"Syria", "league_en": u"Syrian Premier League"},
+    {"slug": "palestine", "ar": u"فلسطين", "league_ar": u"الدوري الفلسطيني", "tsdb": "", "season": "2026-2027", "en": u"Palestine", "league_en": u"Palestinian Premier League"},
+    {"slug": "yemen", "ar": u"اليمن", "league_ar": u"الدوري اليمني", "tsdb": "", "season": "2026-2027", "en": u"Yemen", "league_en": u"Yemeni League"},
+]
+
+# English -> Arabic club names. Anything missing falls back to the source name
+# and is listed in arab-status.json so the map can be completed.
+TEAM_AR = {
+    # Saudi Pro League (ESPN)
+    "Al Hilal": u"الهلال", "Al Nassr": u"النصر", "Al Ittihad": u"الاتحاد", "Al Ahli": u"الأهلي",
+    "Al Ahli Saudi": u"الأهلي", "Al Shabab": u"الشباب", "Al Taawoun": u"التعاون", "Al Fateh": u"الفتح",
+    "Al Fayha": u"الفيحاء", "Al Ettifaq": u"الاتفاق", "Al Khaleej": u"الخليج", "Al Riyadh": u"الرياض",
+    "Al Hazem": u"الحزم", "Al Okhdood": u"الأخدود", "Al Wehda": u"الوحدة", "Al Qadsiah": u"القادسية",
+    "Al Najma": u"النجمة", "Damac": u"ضمك", "Al Kholood": u"الخلود", "Neom": u"نيوم", "Neom SC": u"نيوم",
+    "Al Orobah": u"العروبة", "Abha": u"أبها", "Al Diriyah": u"الدرعية",
+    # Kuwait Premier League
+    "Kuwait SC": u"الكويت", "Kuwait": u"الكويت", "Al Qadsia": u"القادسية", "Qadsia": u"القادسية",
+    "Al Arabi": u"العربي", "Kazma": u"كاظمة", "Al Salmiya": u"السالمية", "Al Naser": u"النصر",
+    "Al Tadamun": u"التضامن", "Al-Tadamon": u"التضامن", "Fahaheel": u"الفحيحيل", "Al-Sulaibikhat": u"الصليبخات", "Sulaibikhat": u"الصليبخات", "Al Shabab": u"الشباب", "Al Jahra": u"الجهراء", "Al Fahaheel": u"الفحيحيل",
+    "Burgan": u"برقان", "Yarmouk": u"اليرموك", "Khaitan": u"خيطان", "Al Sahel": u"الساحل",
+    # UAE Pro League
+    "Al Ain": u"العين", "Shabab Al Ahli": u"شباب الأهلي", "Al Wasl": u"الوصل", "Al Jazira": u"الجزيرة",
+    "Al Nasr": u"النصر", "Sharjah": u"الشارقة", "Al Wahda": u"الوحدة", "Baniyas": u"بني ياس",
+    "Ittihad Kalba": u"اتحاد كلباء", "Khor Fakkan": u"خورفكان", "Ajman": u"عجمان", "Al Bataeh": u"البطائح",
+    "Dibba Al Hisn": u"دبا الحصن", "Emirates Club": u"الإمارات", "Al Orooba": u"العروبة",
+    "Al Dhafra": u"الظفرة", "Hatta": u"حتا", "Kalba": u"كلباء",
+    # Qatar Stars League
+    "Al Sadd": u"السد", "Al Duhail": u"الدحيل", "Al Rayyan": u"الريان", "Al Gharafa": u"الغرافة",
+    "Al Ahli Doha": u"الأهلي", "Umm Salal": u"أم صلال", "Al Arabi Doha": u"العربي", "Qatar SC": u"قطر",
+    "Al Shamal": u"الشمال", "Al Wakrah": u"الوكرة", "Al Khor": u"الخور", "Al Shahania": u"الشحانية",
+    # Bahrain
+    "Al Riffa": u"الرفاع", "Riffa": u"الرفاع", "Al Muharraq": u"المحرق", "Muharraq": u"المحرق",
+    "Manama": u"المنامة", "Al Hidd": u"الحد", "East Riffa": u"الرفاع الشرقي", "Al Najma": u"النجمة",
+    "Al Shabab Manama": u"الشباب", "Sitra": u"سترة", "Al Hala": u"الحالة", "Busaiteen": u"البسيتين",
+    # Oman
+    "Al Nahda": u"النهضة", "Dhofar": u"ظفار", "Al Suwaiq": u"السويق", "Al Nasr Salalah": u"النصر",
+    "Sohar": u"صحار", "Al Seeb": u"السيب", "Oman Club": u"عمان", "Al Rustaq": u"الرستاق",
+    "Al Musannah": u"المصنعة", "Bahla": u"بهلاء", "Sur": u"صور", "Ibri": u"عبري",
+    # Jordan
+    "Al Wehdat": u"الوحدات", "Wehdat": u"الوحدات", "Al Faisaly": u"الفيصلي", "Faisaly": u"الفيصلي",
+    "Al Ramtha": u"الرمثا", "Ramtha": u"الرمثا", "Al Jazeera": u"الجزيرة", "Shabab Al Ordon": u"شباب الأردن",
+    "Al Hussein": u"الحسين", "Al Ahli Amman": u"الأهلي", "Ma'an": u"معان", "Al Salt": u"السلط",
+    "Moghayer Al Sarhan": u"مغير السرحان", "Al Sareeh": u"الصريح",
+    # Iraq
+    "Al Zawraa": u"الزوراء", "Zawraa": u"الزوراء", "Al Quwa Al Jawiya": u"القوة الجوية", "Al Shorta": u"الشرطة",
+    "Shorta": u"الشرطة", "Al Talaba": u"الطلبة", "Erbil": u"أربيل", "Al Naft": u"النفط",
+    "Al Minaa Basra": u"الميناء", "Naft Al Wasat": u"نفط الوسط", "Al Kahrabaa": u"الكهرباء",
+    "Karbala": u"كربلاء", "Diyala": u"ديالى", "Al Najaf": u"النجف", "Naft Maysan": u"نفط ميسان",
+    # Algeria
+    "CR Belouizdad": u"شباب بلوزداد", "Belouizdad": u"بلوزداد", "JS Kabylie": u"شبيبة القبائل",
+    "JS Saoura": u"شبيبة الساورة", "MC Alger": u"مولودية الجزائر", "MC Oran": u"مولودية وهران",
+    "USM Alger": u"اتحاد الجزائر", "ES Setif": u"وفاق سطيف", "Setif": u"سطيف",
+    "CS Constantine": u"شباب قسنطينة", "Paradou AC": u"بارادو", "ASO Chlef": u"أولمبي الشلف",
+    "MC El Bayadh": u"مولودية البيض", "US Biskra": u"اتحاد بسكرة",
+    # Morocco
+    "Raja Casablanca": u"الرجاء البيضاوي", "Raja CA": u"الرجاء", "Wydad Casablanca": u"الوداد البيضاوي",
+    "Wydad AC": u"الوداد", "AS FAR": u"الجيش الملكي", "FAR Rabat": u"الجيش الملكي",
+    "Maghreb de Fes": u"المغرب الفاسي", "MAS Fes": u"المغرب الفاسي", "RS Berkane": u"نهضة بركان",
+    "Berkane": u"بركان", "Olympic Safi": u"أولمبيك آسفي", "Hassania Agadir": u"حسنية أكادير",
+    "Difaa El Jadida": u"الدفاع الجديدي", "Moghreb Tetouan": u"المغرب التطواني",
+    "Chabab Mohammedia": u"شباب المحمدية", "Ittihad Tanger": u"اتحاد طنجة",
+    # Tunisia
+    "Esperance de Tunis": u"الترجي التونسي", "Esperance": u"الترجي", "Club Africain": u"النادي الإفريقي",
+    "Etoile du Sahel": u"النجم الساحلي", "CS Sfaxien": u"النادي الصفاقسي", "Sfaxien": u"الصفاقسي",
+    "US Monastir": u"الاتحاد المنستيري", "Monastir": u"المنستير", "CA Bizertin": u"النادي البنزرتي",
+    "Stade Tunisien": u"الملعب التونسي", "JS Kairouan": u"شبيبة القيروان", "US Ben Guerdane": u"اتحاد بن قردان",
+}
+
+
+def fetch(url, tries=3, ua=None):
+    """GET JSON with backoff on rate limiting. Returns (data, status)."""
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers=(ua or UA))
+            with urllib.request.urlopen(req, timeout=25) as r:
+                return json.loads(r.read()), "ok"
+        except urllib.error.HTTPError as exc:
+            if exc.code in (403, 429, 503, 1015):
+                time.sleep(12 + i * 12)
+                continue
+            return None, "http_%s" % exc.code
+        except Exception as exc:
+            time.sleep(5)
+            last = str(exc)[:60]
+            if i == tries - 1:
+                return None, "err:" + last
+    return None, "rate_limited"
+
+
+def fetch_raw(url, tries=3, ua=None):
+    """GET text (non-JSON) with backoff. Returns (text, status)."""
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers=(ua or UA))
+            with urllib.request.urlopen(req, timeout=25) as r:
+                return r.read().decode("utf-8", "replace"), "ok"
+        except urllib.error.HTTPError as exc:
+            if exc.code in (403, 429, 503, 1015):
+                time.sleep(12 + i * 12)
+                continue
+            return None, "http_%s" % exc.code
+        except Exception as exc:
+            time.sleep(5)
+            if i == tries - 1:
+                return None, "err:" + str(exc)[:60]
+    return None, "rate_limited"
+
+
+def first_list(data):
+    if not isinstance(data, dict):
+        return []
+    for k in ("table", "events", "teams", "countries", "leagues"):
+        v = data.get(k)
+        if isinstance(v, list):
+            return v
+    return []
+
+
+TEAM_AR.update({
+    # Qatar
+    "Al Duhail": u"الدحيل", "Al-Rayyan": u"الريان", "Al Sadd": u"السد", "Al-Shamal": u"الشمال",
+    "Lusail": u"لوسيل", "Al-Gharafa": u"الغرافة", "Al-Ahli": u"الأهلي", "Al-Wakrah": u"الوكرة",
+    "Al Shahaniya": u"الشحانية", "Qatar SC": u"قطر", "Al-Sailiya": u"السيلية",
+    # Jordan
+    "Al-Hussein": u"الحسين", "Al-Faisaly": u"الفيصلي", "Al-Ramtha": u"الرمثا", "Al-Wehdat": u"الوحدات",
+    "Al-Jazeera": u"الجزيرة", "Al-Baqa'a": u"البقعة", "Al-Salt": u"السلط", "Shabab Al-Ordon": u"شباب الأردن",
+    "Doqara": u"دوقرة",
+    # Iraq
+    "Al-Karma": u"الكرمة", "Newroz": u"نيروز", "Al-Zawraa": u"الزوراء", "Al-Naft": u"النفط",
+    "Al-Jolan": u"الجولان", "Al-Shorta": u"الشرطة", "Duhok": u"دهوك", "Erbil": u"أربيل",
+    "Al-Minaa": u"الميناء", "Al-Mosul": u"الموصل", "Al-Quwa Al-Jawiya": u"القوة الجوية",
+    "Ghaz Al-Shamal": u"غاز الشمال", "Zakho": u"زاخو", "Al-Talaba": u"الطلبة", "Diyala": u"ديالى",
+    "Al-Gharraf": u"الغراف", "Al-Karkh": u"الكرخ", "Al-Kahrabaa": u"الكهرباء",
+    "Naft Maysan": u"نفط ميسان", "Karbala": u"كربلاء",
+    # Algeria
+    "JS Kabylie": u"شبيبة القبائل", "Olympique Akbou": u"أولمبيك أقبو", "CR Belouizdad": u"شباب بلوزداد",
+    "MC Oran": u"مولودية وهران", "MC Alger": u"مولودية الجزائر", "USM Alger": u"اتحاد الجزائر",
+    "JS El Biar": u"شبيبة الأبيار", "CS Constantine": u"شباب قسنطينة", "ES Setif": u"وفاق سطيف",
+    "ES Ben Aknoun": u"وفاق بن عكنون", "CR Temouchent": u"شباب تموشنت", "JS Saoura": u"شبيبة الساورة",
+    "USM Khenchela": u"اتحاد خنشلة", "ASO Chlef": u"جمعية الشلف", "US Biskra": u"اتحاد بسكرة",
+    # Morocco
+    "KAC Marrakech": u"الكوكب المراكشي", "Wydad AC": u"الوداد الرياضي", "IR Tanger": u"اتحاد طنجة",
+    "Raja CA": u"الرجاء الرياضي", "AS FAR": u"الجيش الملكي", "MAS Fez": u"المغرب الفاسي",
+    "FUS Rabat": u"الفتح الرباطي", "DH El Jadida": u"الدفاع الجديدي", "MA Tetouan": u"المغرب التطواني",
+    "RCA Zemamra": u"نهضة الزمامرة", "RS Berkane": u"نهضة بركان", "HUS Agadir": u"حسنية أكادير",
+    # Tunisia
+    "Esperance de Tunis": u"الترجي التونسي", "Club Africain": u"النادي الإفريقي",
+    "Etoile du Sahel": u"النجم الساحلي", "CS Sfaxien": u"النادي الصفاقسي",
+    "US Monastir": u"الاتحاد المنستيري", "CA Bizertin": u"النادي البنزرتي",
+    "Stade Tunisien": u"الملعب التونسي", "US Ben Guerdane": u"اتحاد بن قردان",
+    "CS Hammam-Lif": u"النادي الرياضي بحمام الأنف", "Olympique Beja": u"الأولمبي الباجي",
+    "ES Hammam Sousse": u"المستقبل الرياضي بحمام سوسة", "ES Zarzis": u"المستقبل الرياضي بجرجيس",
+    "ES Metlaoui": u"المستقبل الرياضي بالمتلوي", "JS El Omrane": u"شبيبة العمران",
+    "AS Marsa": u"المستقبل الرياضي بالمرسى",
+    # Algeria / Morocco extras
+    "MB Rouissat": u"مولودية رويسات", "COD Meknes": u"النادي المكناسي",
+    "UTS Rabat": u"اتحاد تواركة", "US Amal Tiznit": u"أمل تزنيت",
+})
+
+
+def _key(s):
+    t = unicodedata.normalize("NFKD", (s or "").lower())
+    t = "".join(c for c in t if not unicodedata.combining(c))
+    return re.sub(r"[^0-9a-z\u0600-\u06FF]+", "", t)
+
+
+TEAM_AR_KEY = {}
+
+
+def team_ar(name):
+    n = (name or "").strip()
+    if n in TEAM_AR:
+        return TEAM_AR[n]
+    k = _key(n)
+    if not TEAM_AR_KEY:
+        for kk, vv in TEAM_AR.items():
+            TEAM_AR_KEY.setdefault(_key(kk), vv)
+    return TEAM_AR_KEY.get(k, n)
+
+
+def esc(s):
+    return (s or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def shell_parts(site):
+    """Take the chrome (head, header, footer) from an existing built page."""
+    for rel in ("standings/index.html", "matches/index.html", "index.html"):
+        p = os.path.join(site, rel)
+        if os.path.isfile(p):
+            s = io.open(p, encoding="utf-8").read()
+            m = re.search(r"<main[^>]*>", s)
+            e = s.find("</main>")
+            if m and e > m.start():
+                return s[:m.start()], s[e + 7:]
+    return None, None
+
+
+def page_html(head, tail, title, crumbs, body, is_en=False, url=None, desc=None, jsonld=None, alt=None):
+    head = re.sub(r"<title>[^<]*</title>", "<title>%s</title>" % esc(title), head, count=1)
+    if url:
+        head = re.sub(r'<link rel="canonical" href="[^"]*"\s*/?>',
+                      '<link rel="canonical" href="%s">' % url, head, count=1)
+        head = re.sub(r'(<meta property="og:url" content=")[^"]*(")',
+                      lambda m: m.group(1) + url + m.group(2), head, count=1)
+    head = re.sub(r'(<meta property="og:title" content=")[^"]*(")',
+                  lambda m: m.group(1) + esc(title) + m.group(2), head, count=1)
+    if desc:
+        head = re.sub(r'(<meta name="desc" content=")[^"]*(")',
+                      lambda m: m.group(1) + esc(desc) + m.group(2), head, count=1)
+        head = re.sub(r'(<meta name="description" content=")[^"]*(")',
+                      lambda m: m.group(1) + esc(desc) + m.group(2), head, count=1)
+        head = re.sub(r'(<meta property="og:description" content=")[^"]*(")',
+                      lambda m: m.group(1) + esc(desc) + m.group(2), head, count=1)
+    if alt:
         head = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*"\s*/?>\s*', "", head)
         head = head.replace("</head>", (
             '<link rel="alternate" hreflang="ar" href="%s">'
