@@ -70,7 +70,7 @@ jobs:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-          YT_MAX: "1"
+          YT_MAX: "0"
           YT_PRIVACY: "private"
         run: python3 ../yt_upload.py || true
       - name: Deploy to Cloudflare Pages
