@@ -200,7 +200,8 @@ def strip_html(matches, is_en=False):
                      '<div>%s <b>%s</b> %s</div>%s</div>'
                      % (lg, home, when, away, goals))
     title = u"مباريات اليوم" if not is_en else "Today's matches"
-    more = u'<a href="/matches/">كل المباريات</a>' if not is_en else '<a href="/en/matches/">All matches</a>'
+    more = (u'<a href="/matches/">كل المباريات</a> · <a href="/reports/">تقارير المباريات</a>'
+            if not is_en else '<a href="/en/matches/">All matches</a>')
     return ('<section id="gz-today">%s<h2>%s</h2><div class="gz-row">%s</div>'
             '<p class="meta">%s · %s</p></section>'
             % (STYLE, title, "".join(cards), more,
@@ -257,6 +258,228 @@ def local_cover(html):
     return out
 
 
+COVER_IMG = re.compile(r'<img\s+src="(/assets/covers/[^"]+)"([^>]*)>', re.I)
+ALT_ATTR = re.compile(r'alt="([^"]*)"')
+
+
+def esc_xml(s):
+    return (s or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def _wrap(text, per=26, lines=3):
+    words = (text or "").split()
+    out, cur = [], ""
+    for w in words:
+        if len(cur) + len(w) + 1 <= per:
+            cur = (cur + " " + w).strip()
+        else:
+            out.append(cur)
+            cur = w
+        if len(out) == lines:
+            break
+    if cur and len(out) < lines:
+        out.append(cur)
+    return out
+
+
+def cover_svg(title, seed):
+    """Our own 800x450 card image: deterministic colour from the file name."""
+    h = 0
+    for ch in seed:
+        h = (h * 131 + ord(ch)) % 360
+    c1 = "hsl(%d,55%%,32%%)" % h
+    c2 = "hsl(%d,60%%,16%%)" % ((h + 40) % 360)
+    lines = _wrap(title, 26, 3)
+    fs = 42 if len(lines) <= 2 else 36
+    y0 = 300 - (len(lines) - 1) * (fs + 6)
+    tspans = "".join(
+        '<text x="760" y="%d" text-anchor="end" font-size="%d" font-weight="700" fill="#fff" '
+        'font-family="Noto Naskh Arabic, Tahoma, Arial, sans-serif" direction="rtl">%s</text>'
+        % (y0 + i * (fs + 6), fs, esc_xml(l)) for i, l in enumerate(lines))
+    return ('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">'
+            '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
+            '<stop offset="0" stop-color="%s"/><stop offset="1" stop-color="%s"/></linearGradient></defs>'
+            '<rect width="800" height="450" fill="url(#g)"/>'
+            '<g opacity="0.10" stroke="#fff" stroke-width="26">'
+            '<line x1="-60" y1="470" x2="330" y2="-30"/><line x1="90" y1="480" x2="480" y2="-20"/>'
+            '<line x1="240" y1="490" x2="630" y2="-10"/><line x1="390" y1="500" x2="780" y2="0"/></g>'
+            '<circle cx="660" cy="110" r="120" fill="none" stroke="#fff" stroke-opacity="0.18" stroke-width="3"/>'
+            '<circle cx="660" cy="110" r="7" fill="#fff" fill-opacity="0.55"/>'
+            '<rect x="0" y="0" width="800" height="450" fill="none" stroke="#fff" stroke-opacity="0.12" stroke-width="6"/>'
+            '%s'
+            '<text x="40" y="415" font-size="24" font-weight="700" fill="#fff" fill-opacity="0.85" '
+            'font-family="Arial, sans-serif">Goalzy</text></svg>') % (c1, c2, tspans)
+
+
+def ensure_covers(site, html):
+    """Guarantee every cover image referenced by a page exists on disk."""
+    made = 0
+    for m in COVER_IMG.finditer(html):
+        rel = m.group(1)
+        fp = os.path.join(site, rel.lstrip("/"))
+        if os.path.isfile(fp):
+            continue
+        alt = ALT_ATTR.search(m.group(2) or "")
+        title = alt.group(1) if alt else ""
+        try:
+            d = os.path.dirname(fp)
+            if d and not os.path.isdir(d):
+                os.makedirs(d, exist_ok=True)
+            io.open(fp, "w", encoding="utf-8").write(cover_svg(title, rel))
+            made += 1
+        except Exception:
+            pass
+    return made
+
+
+# ---------------------------------------------------------------- match reports
+
+def shell_parts(site):
+    for rel in ("standings/index.html", "matches/index.html", "index.html"):
+        p = os.path.join(site, rel)
+        if os.path.isfile(p):
+            s = io.open(p, encoding="utf-8").read()
+            m = re.search(r"<main[^>]*>", s)
+            e = s.find("</main>")
+            if m and e > m.start():
+                return s[:m.start()], s[e + 7:]
+    return None, None
+
+
+def esc(s):
+    return (s or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def report_text(m):
+    """Arabic report written only from the feed's own facts."""
+    home, away = m["home"], m["away"]
+    hs, as_ = m.get("home_score"), m.get("away_score")
+    try:
+        hs_i, as_i = int(hs), int(as_)
+    except Exception:
+        return ""
+    if hs_i == as_i:
+        head = u"انتهت مباراة %s و%s بالتعادل %d-%d في %s." % (home, away, hs_i, as_i, m["league_ar"])
+    else:
+        win, lose, ws, ls = (home, away, hs_i, as_i) if hs_i > as_i else (away, home, as_i, hs_i)
+        head = u"فاز %s على %s بنتيجة %d-%d في %s." % (win, lose, ws, ls, m["league_ar"])
+    goals = [g for g in m.get("goals", []) if g.get("player")]
+    parts = [head]
+    if goals:
+        seq = []
+        for g in goals[:8]:
+            who = g["player"]
+            clk = g.get("clock") or ""
+            seq.append(u"%s (%s)" % (who, clk) if clk else who)
+        parts.append(u"وجاءت الأهداف عن طريق: %s." % u"، ".join(seq))
+    else:
+        parts.append(u"ولم يسجل أي لاعب في المباراة حتى نهاية الوقت الأصلي.")
+    if hs_i != as_i:
+        parts.append(u"بهذه النتيجة يحصد %s ثلاث نقاط، فيما يبقى %s بلا إضافة في هذه الجولة."
+                     % (home if hs_i > as_i else away, away if hs_i > as_i else home))
+    else:
+        parts.append(u"ويضيف كل فريق نقطة واحدة إلى رصيده.")
+    return u" ".join(parts)
+
+
+def report_page(head, tail, m, text, cover):
+    title = u"%s × %s — %s | Goalzy" % (m["home"], m["away"], m["league_ar"])
+    desc = text[:180]
+    body = ('<div class="section-head"><h1 style="margin:0;font-size:22px">%s × %s</h1></div>'
+            '<p class="meta">%s · %s</p>'
+            '<img src="%s" alt="%s" width="800" height="450" style="max-width:100%%;border-radius:10px">'
+            '<section class="panel"><h2>النتيجة</h2><p style="font-size:20px"><b>%s %s - %s %s</b></p></section>'
+            '<section class="panel"><h2>تقرير المباراة</h2><p>%s</p></section>'
+            % (esc(m["home"]), esc(m["away"]), esc(m["league_ar"]), esc(m.get("detail") or ""),
+               cover, esc(title), esc(m["home"]), esc(m.get("home_score")), esc(m.get("away_score")),
+               esc(m["away"]), esc(text)))
+    goals = [g for g in m.get("goals", []) if g.get("player")]
+    if goals:
+        rows = "".join('<li><span class="meta">%s</span> %s</li>'
+                       % (esc(g.get("clock") or ""), esc(g["player"])) for g in goals[:12])
+        body += '<section class="panel"><h2>الهدافون</h2><ul class="evlist">%s</ul></section>' % rows
+    body += ('<p class="meta">المصدر: ESPN (بيانات المباراة الرسمية). '
+             '<a href="/reports/">كل التقارير</a> · <a href="/matches/">مباريات اليوم</a></p>')
+    url = "%s/reports/%s-%s/" % (BASE, m["league"], m["id"])
+    return ('<!DOCTYPE html><html lang="ar" dir="rtl">' + head.split("<body>")[-1]
+            if False else ""), url
+
+
+def build_reports(site, matches):
+    """One page and one news card per finished match, all from feed facts."""
+    finished = [m for m in matches if m["state"] == "post" and m.get("home_score") is not None]
+    if not finished:
+        return 0, 0
+    head, tail = shell_parts(site)
+    if head is None:
+        return 0, 0
+    cards, made = [], 0
+    for m in finished[:24]:
+        text = report_text(m)
+        if not text:
+            continue
+        slug = "%s-%s" % (m["league"], m["id"])
+        cover = "/assets/covers/match-%s.svg" % slug
+        fp = os.path.join(site, "assets", "covers", "match-%s.svg" % slug)
+        if not os.path.isfile(fp):
+            os.makedirs(os.path.dirname(fp), exist_ok=True)
+            io.open(fp, "w", encoding="utf-8").write(
+                cover_svg(u"%s %s - %s %s" % (m["home"], m.get("home_score"), m.get("away_score"), m["away"]),
+                          "match-" + slug))
+            made += 1
+        title = u"%s × %s — %s | Goalzy" % (m["home"], m["away"], m["league_ar"])
+        page = ('<div class="section-head"><h1 style="margin:0;font-size:22px">%s × %s</h1></div>'
+                '<p class="meta">%s · %s</p>'
+                '<img src="%s" alt="%s" width="800" height="450" style="max-width:100%%;border-radius:10px">'
+                '<section class="panel"><h2>النتيجة</h2><p style="font-size:20px"><b>%s %s - %s %s</b></p></section>'
+                '<section class="panel"><h2>تقرير المباراة</h2><p>%s</p></section>'
+                % (esc(m["home"]), esc(m["away"]), esc(m["league_ar"]), esc(m.get("detail") or ""),
+                   cover, esc(title), esc(m["home"]), esc(m.get("home_score")), esc(m.get("away_score")),
+                   esc(m["away"]), esc(text)))
+        goals = [g for g in m.get("goals", []) if g.get("player")]
+        if goals:
+            rows = "".join('<li><span class="meta">%s</span> %s</li>'
+                           % (esc(g.get("clock") or ""), esc(g["player"])) for g in goals[:12])
+            page += '<section class="panel"><h2>الهدافون</h2><ul class="evlist">%s</ul></section>' % rows
+        page += ('<p class="meta">المصدر: ESPN (بيانات المباراة). '
+                 '<a href="/reports/">كل التقارير</a> · <a href="/matches/">مباريات اليوم</a></p>')
+        url = "%s/reports/%s/" % (BASE, slug)
+        d = os.path.join(site, "reports", slug)
+        os.makedirs(d, exist_ok=True)
+        io.open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(
+            page_html(head, tail, title, '<a href="/">الرئيسية</a> / <a href="/reports/">تقارير المباريات</a> / %s'
+                      % esc(m["home"]), page, url=url, desc=text[:170]))
+        cards.append('<a class="card" href="/reports/%s/"><img src="%s" alt="%s" width="800" height="450" '
+                     'loading="lazy" style="width:100%%;border-radius:10px"><h3>%s %s - %s %s</h3>'
+                     '<p class="meta">%s · %s</p></a>'
+                     % (slug, cover, esc(title), esc(m["home"]), esc(m.get("home_score")),
+                        esc(m.get("away_score")), esc(m["away"]), esc(m["league_ar"]),
+                        esc(m.get("detail") or "")))
+    if not cards:
+        return 0, 0
+    hub_body = ('<div class="section-head"><h1 style="margin:0;font-size:22px">تقارير المباريات</h1></div>'
+                '<p class="meta">تقرير لكل مباراة انتهت اليوم، مكتوب تلقائياً من بيانات المباراة الرسمية.</p>'
+                '<div class="cards">%s</div>' % "".join(cards))
+    hub_url = BASE + "/reports/"
+    hub_title = u"تقارير المباريات — %s | Goalzy" % time.strftime("%Y-%m-%d")
+    d = os.path.join(site, "reports")
+    os.makedirs(d, exist_ok=True)
+    io.open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(
+        page_html(head, tail, hub_title, '<a href="/">الرئيسية</a> / تقارير المباريات', hub_body,
+                  url=hub_url, desc=u"تقارير مباريات اليوم بالنتائج والهدافين، تُولَّد تلقائياً بعد كل جولة."))
+    return len(cards), made
+
+
+def page_html(head, tail, title, crumbs, body, url=None, desc=None):
+    head = re.sub(r"<title>[^<]*</title>", "<title>%s</title>" % esc(title), head, count=1)
+    if url:
+        head = re.sub(r'<link rel="canonical" href="[^"]*"\s*/?>', '<link rel="canonical" href="%s">' % url, head, count=1)
+        head = re.sub(r'(<meta property="og:url" content=")[^"]*(")', lambda m: m.group(1) + url + m.group(2), head, count=1)
+    if desc:
+        head = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + esc(desc) + m.group(2), head, count=1)
+    return head + '<main><div class="wrap"><div class="crumbs">%s</div>%s</div></main>' % (crumbs, body) + tail
+
+
 def main():
     site = "site"
     if not os.path.isdir(site):
@@ -274,6 +497,7 @@ def main():
                 n += 1
     stamped = 0
     cleaned = 0
+    made = 0
     for root, _d, files in os.walk(site):
         for fn in files:
             if not fn.endswith(".html"):
@@ -287,19 +511,22 @@ def main():
                 if fixed != src:
                     io.open(p, "w", encoding="utf-8").write(fixed)
                     cleaned += 1
+                made += ensure_covers(site, fixed if fixed != src else src)
             except Exception:
                 pass
             if inject(p, stamp(is_en), "end"):
                 stamped += 1
+    reports, rcovers = build_reports(site, matches)
     os.makedirs(os.path.join(site, "assets"), exist_ok=True)
     io.open(os.path.join(site, "assets", "daily.json"), "w", encoding="utf-8").write(json.dumps({
         "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "matches": len(matches), "live": len(live),
         "leagues": sorted({m["league"] for m in matches}),
-        "homepages": n, "stamped_pages": stamped, "images_localised": cleaned,
+        "homepages": n, "stamped_pages": stamped, "images_localised": cleaned, "covers_generated": made + rcovers, "reports": reports,
     }, ensure_ascii=False, indent=1))
-    print("daily: %d matches (%d live), homepages %d, stamped %d pages, images localised %d"
-          % (len(matches), len(live), n, stamped, cleaned))
+    print("daily: %d matches (%d live), homepages %d, stamped %d pages, images localised %d, covers generated %d"
+          % (len(matches), len(live), n, stamped, cleaned, made + rcovers))
+    print("daily: match reports built %d" % reports)
 
 
 try:
