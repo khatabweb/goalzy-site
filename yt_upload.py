@@ -112,7 +112,12 @@ def main():
             print("uploaded", slug, vid, reg[slug]["privacy"], reg[slug]["channel"], "thumb=%s" % reg[slug]["thumbnail"])
             done += 1
         except Exception as e:
-            print("upload failed", slug, str(e)[:200])
+            body = ""
+            try:
+                body = e.read().decode()[:600]
+            except Exception:
+                pass
+            print("upload failed", slug, str(e)[:160], body)
     try:
         json.dump(reg, open(REG, "w"), ensure_ascii=False, indent=1)
     except Exception as e:
