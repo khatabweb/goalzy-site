@@ -46,6 +46,9 @@ jobs:
       - name: Keyword blog and match summaries
         working-directory: work
         run: python3 ../kwpatch.py || true
+      - name: Videos section
+        working-directory: work
+        run: python3 ../videopatch.py || true
       - name: Daily freshness (today's matches strip, last-updated stamps)
         working-directory: work
         run: python3 ../daily_patch.py || true
