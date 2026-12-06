@@ -357,6 +357,126 @@ def league_sections(matches, is_en=False):
                    % (esc(name), "".join(cards), LEAGUE_PAGE.get(slug, ""), esc(more)))
     return "".join(out)
 
+
+STAND = "https://site.api.espn.com/apis/v2/sports/soccer/%s/standings"
+
+
+def standings_table():
+    """League position and season numbers for every club, straight from the feed."""
+    out = {}
+
+    def one(args):
+        slug, ar, en, order = args
+        d = fetch(STAND % slug)
+        res = {}
+        if not d:
+            return res
+        entries = []
+
+        def walk(n):
+            if isinstance(n, list):
+                for x in n:
+                    walk(x)
+                return
+            if not isinstance(n, dict):
+                return
+            if isinstance(n.get("entries"), list) and n["entries"]:
+                entries.extend(n["entries"])
+            for k, v in n.items():
+                if k != "entries":
+                    walk(v)
+
+        walk(d)
+        for e in entries:
+            t = (e or {}).get("team") or {}
+            tid = t.get("id")
+            if not tid:
+                continue
+            st = {x.get("name"): x.get("displayValue") for x in (e.get("stats") or [])}
+            res[tid] = {"rank": st.get("rank"), "points": st.get("points"), "played": st.get("gamesPlayed"),
+                        "wins": st.get("wins"), "ties": st.get("ties"), "losses": st.get("losses"),
+                        "gf": st.get("pointsFor"), "ga": st.get("pointsAgainst"), "overall": st.get("overall"),
+                        "league": slug, "league_ar": ar, "league_en": en}
+        return res
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for res in pool.map(one, LEAGUES):
+            out.update(res)
+    return out
+
+
+def build_teams(site, matches, table):
+    """One page per club in the window: position, season numbers, fixtures and results."""
+    head, tail = shell_parts(site)
+    if head is None:
+        return 0
+    by_team, names = {}, {}
+    for m in matches:
+        for side in ("home", "away"):
+            tid = m.get(side + "_id")
+            if not tid:
+                continue
+            by_team.setdefault(tid, []).append(m)
+            names.setdefault(tid, m[side])
+    cards, made = [], 0
+    for tid, ms in by_team.items():
+        name = names.get(tid) or tid
+        info = table.get(tid, {})
+        lg = ms[0]["league_ar"]
+        rows = []
+        for m in ms[:12]:
+            if m["state"] == "post":
+                txt = u"%s %s-%s %s" % (m["home"], m.get("home_score"), m.get("away_score"), m["away"])
+                href = "/reports/%s-%s/" % (m["league"], m["id"])
+                when = "FT"
+            elif m["state"] == "in":
+                txt = u"%s %s - %s %s" % (m["home"], m.get("home_score"), m.get("away_score"), m["away"])
+                href = "/matches/%s-%s/" % (MATCH_PAGE.get(m["league"], m["league"]), m["id"])
+                when = m.get("clock") or ""
+            else:
+                txt = u"%s × %s" % (m["home"], m["away"])
+                href = "/matches/%s-%s/" % (MATCH_PAGE.get(m["league"], m["league"]), m["id"])
+                when = cairo_time(m.get("date") or "")
+            rows.append('<li><span class="meta">%s</span> <a href="%s">%s</a></li>' % (esc(when), href, esc(txt)))
+        tbl = ""
+        if info:
+            tbl = ('<section class="panel"><h2>الموقف في الدوري</h2><p>المركز <b>%s</b> · %s نقطة من %s مباراة '
+                   '(%s فاز، %s تعادل، %s خسارة) · له %s وعليه %s</p></section>'
+                   % (esc(info.get("rank") or "-"), esc(info.get("points") or "-"), esc(info.get("played") or "-"),
+                      esc(info.get("wins") or "-"), esc(info.get("ties") or "-"), esc(info.get("losses") or "-"),
+                      esc(info.get("gf") or "-"), esc(info.get("ga") or "-")))
+        body = ('<div class="section-head"><h1 style="margin:0;font-size:22px">%s</h1></div>'
+                '<p class="meta">%s</p>'
+                '<img src="/assets/crests/%s.png" alt="%s" width="120" height="120" '
+                'style="width:120px;height:120px;object-fit:contain;display:block;margin:8px 0 14px">'
+                '%s'
+                '<section class="panel"><h2>المباريات</h2><ul class="evlist">%s</ul></section>'
+                '<p class="meta"><a href="/teams/">كل الفرق</a> · <a href="/reports/">تقارير المباريات</a>'
+                ' · <a href="/leagues/%s/">%s</a></p>'
+                % (esc(name), esc(lg), esc(tid), esc(name), tbl, "".join(rows),
+                   LEAGUE_PAGE.get(ms[0]["league"], ""), esc(lg)))
+        d = os.path.join(site, "teams", str(tid))
+        os.makedirs(d, exist_ok=True)
+        io.open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(
+            page_html(head, tail, u"%s — %s | Goalzy" % (name, lg),
+                      '<a href="/">الرئيسية</a> / <a href="/teams/">الفرق</a> / %s' % esc(name),
+                      body, url="%s/teams/%s/" % (BASE, tid)))
+        cards.append('<a class="card" href="/teams/%s/"><img src="/assets/crests/%s.png" alt="%s" width="120" '
+                     'height="120" loading="lazy" style="width:88px;height:88px;object-fit:contain;display:block">'
+                     '<h3 style="font-size:15px;margin:6px 0 0">%s</h3><p class="meta">%s</p></a>'
+                     % (tid, tid, esc(name), esc(name), esc(lg)))
+        made += 1
+    if not cards:
+        return 0
+    hub = ('<div class="section-head"><h1 style="margin:0;font-size:22px">الفرق</h1></div>'
+           '<p class="meta">كل فريق يظهر في مباريات اليوم، بصفحة فيها موقفه في الدوري ومبارياته.</p>'
+           '<div class="cards">%s</div>' % "".join(cards))
+    d = os.path.join(site, "teams")
+    os.makedirs(d, exist_ok=True)
+    io.open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(
+        page_html(head, tail, u"الفرق — Goalzy", '<a href="/">الرئيسية</a> / الفرق', hub, url=BASE + "/teams/"))
+    return made
+
 STYLE = ("<style>#gz-today{margin:14px 0 6px}#gz-today h2{font-size:18px;margin:0 0 8px}"
          "#gz-today .gz-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}"
          "#gz-today .gz-card img{width:100%;height:auto;display:block;border-radius:8px;margin-bottom:6px}#gz-today .gz-card{flex:0 0 auto;width:250px;border:1px solid rgba(128,128,128,.35);"
@@ -727,6 +847,11 @@ def main():
         os.makedirs(os.path.dirname(fp), exist_ok=True)
         io.open(fp, "w", encoding="utf-8").write(json.dumps(payload, ensure_ascii=False, indent=1, sort_keys=True))
     reports, rcovers = build_reports(site, matches)
+    teams_made = 0
+    try:
+        teams_made = build_teams(site, matches, standings_table())
+    except Exception as exc:
+        print("daily: team pages skipped (%s)" % exc)
     nb_ar = news_block(matches, False)
     nb_en = news_block(matches, True)
     news_pages = 0
@@ -744,7 +869,7 @@ def main():
         "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "matches": len(matches), "live": len(live),
         "leagues": sorted({m["league"] for m in matches}),
-        "homepages": n, "news_pages": news_pages, "league_sections": lsec_pages, "stamped_pages": stamped, "images_localised": cleaned, "covers_generated": made + rcovers, "reports": reports,
+        "homepages": n, "news_pages": news_pages, "league_sections": lsec_pages, "teams": teams_made, "stamped_pages": stamped, "images_localised": cleaned, "covers_generated": made + rcovers, "reports": reports,
     }, ensure_ascii=False, indent=1))
     print("daily: %d matches (%d live), homepages %d, stamped %d pages, images localised %d, covers generated %d"
           % (len(matches), len(live), n, stamped, cleaned, made + rcovers))
