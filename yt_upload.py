@@ -85,7 +85,8 @@ def set_thumb(vid, path, at, tries=4):
 
 def main():
     if not (CID and CS and RT):
-        print("yt_upload: missing credentials, skipping")
+        print("yt_upload: missing credentials, skipping (cid=%s cs=%s rt=%s)"
+              % (bool(CID), bool(CS), bool(RT)))
         return 0
     reg = {}
     if os.path.exists(REG):
@@ -101,10 +102,14 @@ def main():
             continue
         slug = os.path.basename(s)[:-5]
         mp4 = os.path.join(VID_DIR, slug + ".mp4")
-        if slug in reg or not os.path.exists(mp4) or os.path.getsize(mp4) < 50000:
+        if (slug in reg and slug not in force) or not os.path.exists(mp4) \
+                or os.path.getsize(mp4) < 50000:
             continue
         todo.append((slug, mp4, s))
     prio = [x.strip() for x in (os.environ.get("YT_PRIORITY") or "").split(",") if x.strip()]
+    # YT_FORCE: أعد رفع هذه الشرائح ولو كانت في السجل (لتصحيح فيديو منشور)
+    force = [x.strip() for x in (os.environ.get("YT_FORCE") or "").replace(" ", ",").split(",")
+             if x.strip()]
 
     def _rank(item):
         slug, mp4, side = item
@@ -117,11 +122,12 @@ def main():
             mtime = os.path.getmtime(mp4)
         except Exception:
             mtime = 0
-        return (0 if slug in prio else 1, 0 if g > 0 else 1, -g, -mtime)
+        return (0 if (slug in force or slug in prio) else 1, 0 if g > 0 else 1, -g, -mtime)
     todo.sort(key=_rank)
     todo = todo[:MAX]
     if not todo:
-        print("yt_upload: nothing new to upload")
+        print("yt_upload: nothing new to upload (sidecars=%d, registry=%d, force=%s)"
+              % (len(sides), len(reg), ",".join(force) or "-"))
         return 0
     at = access_token()
     done = 0
