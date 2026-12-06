@@ -51,22 +51,36 @@ def upload(path, meta, at):
 
 
 
-def set_thumb(vid, path, at):
-    """يرفع الصورة المصغّرة للفيديو (50 وحدة من حصة الـAPI)."""
-    try:
-        if not (vid and os.path.isfile(path)):
-            return False
-        size = os.path.getsize(path)
-        req = urllib.request.Request(
-            "https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=" + vid,
-            data=open(path, "rb").read(), method="POST",
-            headers={"Authorization": "Bearer " + at, "Content-Type": "image/jpeg",
-                     "Content-Length": str(size)})
-        urllib.request.urlopen(req, timeout=120).read()
-        return True
-    except Exception as exc:
-        print("thumb failed", vid, str(exc)[:160])
+def set_thumb(vid, path, at, tries=4):
+    """يرفع الصورة المصغّرة للفيديو (50 وحدة من حصة الـAPI) مع إعادة محاولة.
+
+    403 يحدث غالبًا لأن الفيديو لم ينتهِ من المعالجة بعد، فيُعاد بعد انتظار متزايد.
+    """
+    if not (vid and os.path.isfile(path)):
+        print("thumb skipped", vid, "missing file", path)
         return False
+    data = open(path, "rb").read()
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(
+                "https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=" + vid,
+                data=data, method="POST",
+                headers={"Authorization": "Bearer " + at, "Content-Type": "image/jpeg",
+                         "Content-Length": str(len(data))})
+            urllib.request.urlopen(req, timeout=120).read()
+            print("thumb ok", vid, "try %d" % (i + 1))
+            return True
+        except Exception as exc:
+            body = ""
+            try:
+                body = exc.read().decode()[:400]
+            except Exception:
+                pass
+            print("thumb failed", vid, "try %d/%d" % (i + 1, tries), str(exc)[:120], body)
+            if i + 1 < tries:
+                import time
+                time.sleep(20 * (i + 1))
+    return False
 
 
 def main():
@@ -90,6 +104,19 @@ def main():
         if slug in reg or not os.path.exists(mp4) or os.path.getsize(mp4) < 50000:
             continue
         todo.append((slug, mp4, s))
+    def _rank(item):
+        slug, mp4, side = item
+        g = 0
+        try:
+            g = int(json.load(open(side)).get("goals") or 0)
+        except Exception:
+            g = 0
+        try:
+            mtime = os.path.getmtime(mp4)
+        except Exception:
+            mtime = 0
+        return (0 if g > 0 else 1, -g, -mtime)
+    todo.sort(key=_rank)
     todo = todo[:MAX]
     if not todo:
         print("yt_upload: nothing new to upload")
