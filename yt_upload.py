@@ -94,6 +94,9 @@ def main():
             reg = json.load(open(REG))
         except Exception:
             reg = {}
+    # YT_FORCE: أعد رفع هذه الشرائح ولو كانت في السجل (لتصحيح فيديو منشور)
+    force = [x.strip() for x in (os.environ.get("YT_FORCE") or "").replace(" ", ",").split(",")
+             if x.strip()]
     sides = sorted(glob.glob(os.path.join(VID_DIR, "*.json")),
                    key=os.path.getmtime, reverse=True)
     todo = []
@@ -107,9 +110,6 @@ def main():
             continue
         todo.append((slug, mp4, s))
     prio = [x.strip() for x in (os.environ.get("YT_PRIORITY") or "").split(",") if x.strip()]
-    # YT_FORCE: أعد رفع هذه الشرائح ولو كانت في السجل (لتصحيح فيديو منشور)
-    force = [x.strip() for x in (os.environ.get("YT_FORCE") or "").replace(" ", ",").split(",")
-             if x.strip()]
 
     def _rank(item):
         slug, mp4, side = item
