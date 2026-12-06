@@ -247,6 +247,57 @@ def make_card(site, m):
 
 
 
+
+def inject_after(path, block, marker="gz-today"):
+    """Put a block right after an existing marker section (or right after <main>)."""
+    try:
+        s = io.open(path, encoding="utf-8").read()
+    except Exception:
+        return False
+    if not block:
+        return False
+    pos = -1
+    idx = s.find('id="%s"' % marker)
+    if idx != -1:
+        e = s.find("</section>", idx)
+        if e != -1:
+            pos = e + len("</section>")
+    if pos == -1:
+        m = re.search(r"<main[^>]*>", s)
+        if not m:
+            return False
+        pos = m.end()
+    io.open(path, "w", encoding="utf-8").write(s[:pos] + block + s[pos:])
+    return True
+
+
+def news_block(matches, is_en=False):
+    """News cards generated from finished matches: our own match image + the auto report."""
+    fins = [m for m in matches if m["state"] == "post" and m.get("home_score") is not None and m.get("card")]
+    if not fins:
+        return ""
+    cards = []
+    for m in fins[:8]:
+        slug = "%s-%s" % (m["league"], m["id"])
+        text = report_text(m)
+        title = u"%s %s-%s %s" % (m["home"], m.get("home_score"), m.get("away_score"), m["away"])
+        cards.append('<a class="card" href="/reports/%s/">'
+                     '<img src="%s" alt="%s" width="800" height="450" loading="lazy" '
+                     'style="width:100%%;height:auto;display:block;border-radius:10px">'
+                     '<h3>%s</h3><p class="meta">%s · %s</p><p>%s</p></a>'
+                     % (slug, m["card"], esc(title), esc(title), esc(m["league_ar"]),
+                        esc(m.get("detail") or ""), esc(text[:150])))
+    head = u"تقارير المباريات" if not is_en else "Match reports"
+    sub = (u"تقرير تلقائي لكل مباراة انتهت، بصورة من المباراة نفسها."
+           if not is_en else "An automatic report for every finished match, with a match image.")
+    more = (u'<p class="meta"><a href="/reports/">كل التقارير</a> · <a href="/matches/">مباريات اليوم</a></p>'
+            if not is_en else '<p class="meta"><a href="/reports/">All reports</a></p>')
+    return ('<section id="gz-news" style="margin:18px 0 6px">'
+            '<h2 style="font-size:18px;margin:0 0 4px">%s</h2>'
+            '<p class="meta" style="margin:0 0 10px">%s</p>'
+            '<div class="cards">%s</div>%s</section>'
+            % (head, sub, "".join(cards), more))
+
 STYLE = ("<style>#gz-today{margin:14px 0 6px}#gz-today h2{font-size:18px;margin:0 0 8px}"
          "#gz-today .gz-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}"
          "#gz-today .gz-card img{width:100%;height:auto;display:block;border-radius:8px;margin-bottom:6px}#gz-today .gz-card{flex:0 0 auto;width:250px;border:1px solid rgba(128,128,128,.35);"
@@ -601,12 +652,18 @@ def main():
             if inject(p, stamp(is_en), "end"):
                 stamped += 1
     reports, rcovers = build_reports(site, matches)
+    nb_ar = news_block(matches, False)
+    nb_en = news_block(matches, True)
+    news_pages = 0
+    for rel, blk in (("index.html", nb_ar), ("news/index.html", nb_ar), ("en/index.html", nb_en)):
+        if inject_after(os.path.join(site, rel), blk):
+            news_pages += 1
     os.makedirs(os.path.join(site, "assets"), exist_ok=True)
     io.open(os.path.join(site, "assets", "daily.json"), "w", encoding="utf-8").write(json.dumps({
         "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "matches": len(matches), "live": len(live),
         "leagues": sorted({m["league"] for m in matches}),
-        "homepages": n, "stamped_pages": stamped, "images_localised": cleaned, "covers_generated": made + rcovers, "reports": reports,
+        "homepages": n, "news_pages": news_pages, "stamped_pages": stamped, "images_localised": cleaned, "covers_generated": made + rcovers, "reports": reports,
     }, ensure_ascii=False, indent=1))
     print("daily: %d matches (%d live), homepages %d, stamped %d pages, images localised %d, covers generated %d"
           % (len(matches), len(live), n, stamped, cleaned, made + rcovers))
