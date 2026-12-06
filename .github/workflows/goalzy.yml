@@ -113,6 +113,7 @@ jobs:
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           YT_MAX: "3"
+          YT_PRIORITY: "caf-confederation-cup-401932119"
           YT_PRIVACY: "private"
         run: |
           ls -la data/vids | head -30 > upload.log
