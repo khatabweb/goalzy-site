@@ -181,6 +181,8 @@ CSS = u"""
 .vz-strip a.on{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
 .vz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin:14px 0 8px}
 .vz-card{background:#0f172a;border:1px solid #1f2d47;border-radius:14px;overflow:hidden;padding:0 0 12px}
+.vz-card .vz-title,.vz-card .vz-title a{color:#e2e8f0}
+.vz-card .vz-links a{color:#7cb7ff}
 .vz-card .vz-title{font-size:15px;line-height:1.7;margin:12px 14px 10px}
 .vz-card .vz-title a{text-decoration:none}
 .vz-credit{margin:10px 14px 0;font-size:12px;line-height:1.7;color:#94a3b8}
