@@ -597,6 +597,13 @@ def make(m, summary, out_dir, standings_rows=None, card_path=None, trend=None, n
         title = u"%s | %s %s" % (title, tags[0], tags[1] if len(tags) > 1 else u"")
 
     beats = _beats(m, names)
+    try:
+        _hs, _as = int(m.get("home_score")), int(m.get("away_score"))
+    except Exception:
+        _hs, _as = 0, 0
+    if not beats and (_hs or _as):
+        print("summary: skip %s (goals exist but no scoring events in the feed)" % m.get("id"))
+        return None, 0
     scenes = [(_scoreboard(m, crest_dir), u"%s ضد %s، النتيجة النهائية %s مقابل %s في %s." %
                (m.get("home") or "", m.get("away") or "", hs, as_, comp))]
     if beats:
