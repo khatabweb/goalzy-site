@@ -1,9 +1,6 @@
 name: deploy-goalzy-oauth-worker
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - ".github/workflows/deploy-worker.yml"
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -20,14 +17,15 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_WORKERS_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          set -e
-          LIST=$(npx --yes wrangler@3 kv:namespace list 2>/dev/null || echo '[]')
-          ID=$(printf '%%s' "$LIST" | python3 -c "import json,sys; d=json.load(sys.stdin); print(next((n.get('id','') for n in d if n.get('title')=='goalzy-oauth-kv'),''))" 2>/dev/null || true)
+          OUT=$(npx --yes wrangler@3 kv:namespace create goalzy-oauth-kv 2>&1 || true)
+          echo "$OUT"
+          ID=$(printf '%%s' "$OUT" | grep -oE '[a-f0-9]{32}' | head -1)
           if [ -z "$ID" ]; then
-            OUT=$(npx --yes wrangler@3 kv:namespace create goalzy-oauth-kv 2>&1 || true)
-            echo "$OUT"
-            ID=$(printf '%%s' "$OUT" | grep -oE '[a-f0-9]{32}' | head -1)
+            LIST=$(npx --yes wrangler@3 kv:namespace list 2>&1 || true)
+            echo "$LIST"
+            ID=$(printf '%%s' "$LIST" | grep -oE '[a-f0-9]{32}' | head -1)
           fi
+          if [ -z "$ID" ]; then echo "no kv id found"; exit 1; fi
           echo "KV_ID=$ID" >> "$GITHUB_ENV"
           echo "kv id: $ID"
       - name: Write wrangler config
