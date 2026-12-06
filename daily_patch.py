@@ -92,6 +92,18 @@ def ar_names():
 TEAM_AR = ar_names()
 
 
+def extra_names():
+    """Arabic club names for every competition we build (team_names.json next to this file)."""
+    try:
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "team_names.json")
+        return json.loads(io.open(p, encoding="utf-8").read())
+    except Exception:
+        return {}
+
+
+TEAM_AR.update(extra_names())
+
+
 def team(name, arabic=True):
     name = (name or "").strip()
     if arabic and name in TEAM_AR:
@@ -651,6 +663,22 @@ def main():
                 pass
             if inject(p, stamp(is_en), "end"):
                 stamped += 1
+    crest_idx, card_idx = {}, {}
+    for m in matches:
+        for side in ("home", "away"):
+            tid = m.get(side + "_id")
+            if tid:
+                crest_idx[m.get(side + "_en") or m.get(side)] = "/assets/crests/%s.png" % tid
+        if m.get("card"):
+            card_idx[str(m.get("id"))] = {"card": m["card"], "league": m["league"],
+                                          "home": m["home"], "away": m["away"],
+                                          "home_en": m.get("home_en"), "away_en": m.get("away_en"),
+                                          "home_crest": "/assets/crests/%s.png" % m.get("home_id"),
+                                          "away_crest": "/assets/crests/%s.png" % m.get("away_id")}
+    for rel, payload in (("assets/crests/index.json", crest_idx), ("assets/cards/index.json", card_idx)):
+        fp = os.path.join(site, rel)
+        os.makedirs(os.path.dirname(fp), exist_ok=True)
+        io.open(fp, "w", encoding="utf-8").write(json.dumps(payload, ensure_ascii=False, indent=1, sort_keys=True))
     reports, rcovers = build_reports(site, matches)
     nb_ar = news_block(matches, False)
     nb_en = news_block(matches, True)
