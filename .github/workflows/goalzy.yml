@@ -112,7 +112,7 @@ jobs:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-          YT_MAX: "1"
+          YT_MAX: "3"
           YT_PRIVACY: "private"
         run: |
           ls -la data/vids | head -30 > upload.log
