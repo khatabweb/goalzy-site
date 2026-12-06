@@ -77,7 +77,10 @@ jobs:
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           YT_MAX: "1"
           YT_PRIVACY: "private"
-        run: python3 ../yt_upload.py || true
+        run: |
+          ls -la data/vids | head -30 > upload.log
+          python3 ../yt_upload.py >> upload.log 2>&1 || true
+          cat upload.log
       - name: Deploy to Cloudflare Pages
         working-directory: work
         env:
@@ -106,7 +109,7 @@ jobs:
           for i in 1 2 3; do
             git fetch -q origin main
             git reset -q --mixed origin/main
-            git add state.tgz work/privacy.log
+            git add state.tgz work/privacy.log work/upload.log
             git commit -q -m "state $(date -u +%F-%H%M)" || exit 0
             if git push -q origin main; then exit 0; fi
             sleep 5
