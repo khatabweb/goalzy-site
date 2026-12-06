@@ -85,7 +85,7 @@ jobs:
           git config user.email "goalzy-bot@users.noreply.github.com"
           for i in 1 2 3; do
             git fetch -q origin main
-            git reset --soft origin/main
+            git reset -q --mixed origin/main
             git add state.tgz
             git commit -q -m "state $(date -u +%F-%H%M)" || exit 0
             if git push -q origin main; then exit 0; fi
