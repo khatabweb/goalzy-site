@@ -104,6 +104,8 @@ def main():
         if slug in reg or not os.path.exists(mp4) or os.path.getsize(mp4) < 50000:
             continue
         todo.append((slug, mp4, s))
+    prio = [x.strip() for x in (os.environ.get("YT_PRIORITY") or "").split(",") if x.strip()]
+
     def _rank(item):
         slug, mp4, side = item
         g = 0
@@ -115,7 +117,7 @@ def main():
             mtime = os.path.getmtime(mp4)
         except Exception:
             mtime = 0
-        return (0 if g > 0 else 1, -g, -mtime)
+        return (0 if slug in prio else 1, 0 if g > 0 else 1, -g, -mtime)
     todo.sort(key=_rank)
     todo = todo[:MAX]
     if not todo:
