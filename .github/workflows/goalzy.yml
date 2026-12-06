@@ -62,15 +62,16 @@ jobs:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-        run: python3 ../yt_privacy.py private LjZRqhpOd34 DjnMWJCmZNw W4y3nFNJWYI DjxbI0beA1E || true
+        continue-on-error: true
+        run: python3 ../yt_privacy.py private LjZRqhpOd34 DjnMWJCmZNw W4y3nFNJWYI DjxbI0beA1E
       - name: YouTube upload (private)
         working-directory: work
         env:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-          YT_MAX: "0"
-          YT_PRIVACY: "public"
+          YT_MAX: "1"
+          YT_PRIVACY: "private"
         run: python3 ../yt_upload.py || true
       - name: Deploy to Cloudflare Pages
         working-directory: work
