@@ -240,23 +240,6 @@ def inject(path, block, anchor):
     return True
 
 
-IMG_EXT = re.compile(r'<img\s+src="https?://(?!goalzy\.kw4s\.com)[^"]+"([^>]*?)>', re.I)
-CREDIT = re.compile(r'<span class="credit">.*?</span>', re.S)
-
-
-def local_cover(html):
-    """Replace hotlinked news photos with the locally generated cover art."""
-    def rep(m):
-        attrs = m.group(1)
-        cov = re.search(r"this\.src='([^']+)'", attrs)
-        local = cov.group(1) if cov else "/assets/covers/n-default.svg"
-        attrs = re.sub(r'\s*onerror="[^"]*"', "", attrs)
-        return '<img src="%s"%s>' % (local, attrs)
-    out = IMG_EXT.sub(rep, html)
-    out = CREDIT.sub("", out)
-    return out
-
-
 def main():
     site = "site"
     if not os.path.isdir(site):
@@ -273,7 +256,6 @@ def main():
             if inject(p, block, "main"):
                 n += 1
     stamped = 0
-    cleaned = 0
     for root, _d, files in os.walk(site):
         for fn in files:
             if not fn.endswith(".html"):
@@ -281,14 +263,6 @@ def main():
             p = os.path.join(root, fn)
             rel = os.path.relpath(p, site).replace(os.sep, "/")
             is_en = rel.startswith("en/")
-            try:
-                src = io.open(p, encoding="utf-8").read()
-                fixed = local_cover(src)
-                if fixed != src:
-                    io.open(p, "w", encoding="utf-8").write(fixed)
-                    cleaned += 1
-            except Exception:
-                pass
             if inject(p, stamp(is_en), "end"):
                 stamped += 1
     os.makedirs(os.path.join(site, "assets"), exist_ok=True)
@@ -296,10 +270,10 @@ def main():
         "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "matches": len(matches), "live": len(live),
         "leagues": sorted({m["league"] for m in matches}),
-        "homepages": n, "stamped_pages": stamped, "images_localised": cleaned,
+        "homepages": n, "stamped_pages": stamped,
     }, ensure_ascii=False, indent=1))
-    print("daily: %d matches (%d live), homepages %d, stamped %d pages, images localised %d"
-          % (len(matches), len(live), n, stamped, cleaned))
+    print("daily: %d matches (%d live), homepages %d, stamped %d pages"
+          % (len(matches), len(live), n, stamped))
 
 
 try:
