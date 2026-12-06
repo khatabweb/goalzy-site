@@ -43,6 +43,9 @@ jobs:
       - name: Arab country pages
         working-directory: work
         run: python3 ../arab.py || true
+      - name: Keyword blog and match summaries
+        working-directory: work
+        run: python3 ../kwpatch.py || true
       - name: Daily freshness (today's matches strip, last-updated stamps)
         working-directory: work
         run: python3 ../daily_patch.py || true
