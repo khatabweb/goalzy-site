@@ -1,6 +1,9 @@
 name: deploy-goalzy-oauth-worker
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/deploy-worker.yml"
 jobs:
   deploy:
     runs-on: ubuntu-latest
