@@ -761,6 +761,19 @@ def _beats(m, names=None):
     return out
 
 
+def _lookup_minute(m, clock):
+    """Arabic scorer name from 365scores by minute (supplied by cafvideo)."""
+    c = (clock or u"").strip().strip(u"'")
+    if not c:
+        return u""
+    nm = (m.get("minute_names") or {}).get(c)
+    if not nm:
+        base = re.sub(u"[^0-9].*$", u"", c)
+        if base:
+            nm = (m.get("minute_names_base") or {}).get(base)
+    return nm or u""
+
+
 def _minute(clk):
     try:
         return int(re.sub(r"[^0-9]", "", (clk or "0").split(u"+")[0]) or 0)
@@ -810,6 +823,14 @@ def make(m, summary, out_dir, standings_rows=None, card_path=None, trend=None, n
                 beats_in = _events_from_summary(raw)
         if beats_in:
             m["goals"] = beats_in
+            _mn = {}
+            for _b in beats_in:
+                _nm = _lookup_minute(m, _b.get("clock"))
+                if _nm and _AR.search(_nm) and _b.get("player"):
+                    _mn[_b["player"]] = _nm
+            if _mn:
+                names = dict(names or {})
+                names.update(_mn)
         text = _report_from(m, [{"who": (names or {}).get(b["player"], b["player"]),
                                  "minute": (b.get("clock") or "").strip(u"'")} for b in beats_in])
     else:
@@ -854,6 +875,10 @@ def make(m, summary, out_dir, standings_rows=None, card_path=None, trend=None, n
             except Exception:
                 names = {}
     beats = _beats(m, names)
+    for b in beats:
+        _nm = _lookup_minute(m, b.get("clk"))
+        if _nm and _AR.search(_nm):
+            b["who"] = _nm
     try:
         _hs, _as = int(m.get("home_score")), int(m.get("away_score"))
     except Exception:
@@ -903,10 +928,14 @@ def make(m, summary, out_dir, standings_rows=None, card_path=None, trend=None, n
     for b in beats:
         if b.get("en") and _AR.search(b["who"] or u""):
             label_fix[b["en"]] = b["who"]
-    missing = [b.get("en") or b["who"] for b in beats if not _AR.search(b["who"] or u"")]
+    missing = [b for b in beats if not _AR.search(b["who"] or u"")]
     if missing:
-        print("summary: skip %s (no Arabic name for %s)" % (m.get("id"), u", ".join(missing[:3])))
-        return None, 0
+        # لا اسم لاتيني على الشاشة، لكن لا نسقط المباراة: مشهد الهدف يبقى بالدقيقة
+        # والفريق والنتيجة الجارية فقط (بدون اسم).
+        print("summary: %d beat(s) without Arabic name in %s, crest only (%s)"
+              % (len(missing), m.get("id"), u", ".join((b.get("en") or u"?") for b in missing[:3])))
+        for b in missing:
+            b["who"] = u""
     if label_fix:
         parts = [_rep(x, label_fix) for x in parts]
         head = parts[0] if parts else head
