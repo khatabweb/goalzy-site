@@ -81,6 +81,9 @@ jobs:
           ls -la data/vids | head -30 > upload.log
           python3 ../yt_upload.py >> upload.log 2>&1 || true
           cat upload.log
+      - name: About policy page
+        working-directory: work
+        run: python3 ../about_patch.py
       - name: Deploy to Cloudflare Pages
         working-directory: work
         env:
