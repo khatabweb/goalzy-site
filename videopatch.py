@@ -83,7 +83,7 @@ def feed_thumbs():
         return out
     for entry in re.findall(r"<entry>[\s\S]*?</entry>", body):
         vid = re.search(r"<yt:videoId>([^<]+)</yt:videoId>", entry)
-        th = re.search(r'<media:thumbnail\s+url="([^"]+)"', entry)
+        th = re.search(r'<media:thumbnail[^>]*url="([^"]+)"', entry)
         if vid:
             out[vid.group(1).strip()] = th.group(1) if th else ""
     return out
