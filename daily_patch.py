@@ -108,7 +108,7 @@ def day_slug(offset=0):
 def one_league(args):
     slug, ar, en, order = args
     out = []
-    for date in (day_slug(0), day_slug(1)):
+    for date in (day_slug(-1), day_slug(0), day_slug(1)):
         data = fetch(ESPN % (slug, date))
         if not data:
             continue
