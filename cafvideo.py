@@ -308,6 +308,78 @@ def _summary(code, eid):
         return None
 
 
+def _forced_ids():
+    """CAF_FORCE: أرقام ESPN أو الشرائح الكاملة (caf-confederation-cup-401932105)."""
+    raw = (os.environ.get("CAF_FORCE") or "").replace(" ", ",")
+    out = []
+    for item in raw.split(","):
+        item = item.strip()
+        if not item:
+            continue
+        eid = re.sub(u"^.*-", u"", item)
+        slug = item[:len(item) - len(eid)].rstrip("-") if eid != item else u""
+        if eid.isdigit() and all(x[0] != eid for x in out):
+            out.append((eid, slug))
+    return out
+
+
+def _render_one(lg, eid, hn, an, home_logo, away_logo, hs, as_, date, summary,
+                scores_idx, extra):
+    """ينتج فيديو مباراة واحدة. الأسماء من 365scores أولًا ثم الخريطة ثم التحويل."""
+    if not summary:
+        return False
+    nm = _scores_names(scores_idx, date, hs, as_, hn, an)
+    if nm and not nm.get("goals"):
+        nm["goals"] = _game_goals(nm.get("match_id"))
+    h_ar, a_ar = ((nm["home"], nm["away"]) if nm else (u"", u""))
+    mn_exact, mn_base = _minute_names(nm["goals"] if nm else [])
+    if h_ar and hn:
+        extra.setdefault(hn, h_ar)
+    if a_ar and an:
+        extra.setdefault(an, a_ar)
+    print("cafvideo: names for %s from %s" % (eid, "365scores" if nm else "hand map"))
+    m = {
+        "id": eid, "league": lg["code"], "league_code": lg["code"],
+        "league_ar": lg["ar"], "slug": "%s-%s" % (lg["slug"], eid),
+        "home": _ar(hn, extra, h_ar), "away": _ar(an, extra, a_ar),
+        "home_en": hn, "away_en": an,
+        "home_logo": (home_logo or _badge(nm["home_id"] if nm else None)),
+        "away_logo": (away_logo or _badge(nm["away_id"] if nm else None)),
+        "home_score": hs, "away_score": as_,
+        "kickoff": date, "date": date,
+        "minute_names": mn_exact, "minute_names_base": mn_base,
+    }
+    print("cafvideo: %s %s %s-%s %s" % (lg["ar"], m["home"], hs, as_, m["away"]))
+    try:
+        name, dur = M.make(m, summary, OUT)
+    except Exception as exc:
+        print("cafvideo: render failed %s (%s)" % (eid, str(exc)[:120]))
+        return False
+    if name:
+        print("cafvideo: rendered %s (%.1fs)" % (name, dur or 0))
+        return True
+    return False
+
+
+def _forced(lg, eid, summary, scores_idx, extra):
+    """مباراة مطلوبة صراحةً (CAF_FORCE) ولو خرجت من نافذة الأيام."""
+    comps = (summary.get("header") or {}).get("competitions") or []
+    if not comps:
+        return False
+    comp = comps[0]
+    cs = comp.get("competitors") or []
+    home = next((c for c in cs if c.get("homeAway") == "home"), None)
+    away = next((c for c in cs if c.get("homeAway") == "away"), None)
+    if not home or not away:
+        return False
+    return _render_one(lg, eid,
+                       home["team"].get("displayName", ""),
+                       away["team"].get("displayName", ""),
+                       home["team"].get("logo") or "", away["team"].get("logo") or "",
+                       home.get("score"), away.get("score"),
+                       comp.get("date") or "", summary, scores_idx, extra)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     extra = _names()
@@ -315,9 +387,13 @@ def main():
     print("cafvideo: 365scores index has %d match(es)" % len(scores_idx))
     today = datetime.now(timezone.utc)
     days = [(today - timedelta(days=i)).strftime("%Y%m%d") for i in range(DAYS_BACK + 1)]
+    only = os.environ.get("CAF_ONLY", "").strip()
+    forced = _forced_ids()
+    if forced:
+        print("cafvideo: forced fixtures %s" % ",".join(x[0] for x in forced))
     made = 0
+    seen = set()
     for lg in LEAGUES:
-        seen = set()
         for day in days:
             for ev in (_scoreboard(lg["code"], day).get("events") or []):
                 eid = str(ev.get("id") or "")
@@ -337,49 +413,31 @@ def main():
                         continue
                 except Exception:
                     continue
-                only = os.environ.get("CAF_ONLY", "").strip()
                 if only and eid != only:
                     continue
                 seen.add(eid)
-                hn = home["team"].get("displayName", "")
-                an = away["team"].get("displayName", "")
-                nm = _scores_names(scores_idx, ev.get("date", ""),
-                                   home.get("score"), away.get("score"), hn, an)
-                if nm and not nm.get("goals"):
-                    nm["goals"] = _game_goals(nm.get("match_id"))
-                h_ar, a_ar = ((nm["home"], nm["away"]) if nm else (u"", u""))
-                mn_exact, mn_base = _minute_names(nm["goals"] if nm else [])
-                if h_ar and hn:
-                    extra.setdefault(hn, h_ar)
-                if a_ar and an:
-                    extra.setdefault(an, a_ar)
-                print("cafvideo: names for %s from %s" % (eid, "365scores" if nm else "hand map"))
-                m = {
-                    "id": eid, "league": lg["code"], "league_code": lg["code"],
-                    "league_ar": lg["ar"], "slug": "%s-%s" % (lg["slug"], eid),
-                    "home": _ar(hn, extra, h_ar), "away": _ar(an, extra, a_ar),
-                    "home_en": hn, "away_en": an,
-                    "home_logo": (home["team"].get("logo")
-                                  or _badge(nm["home_id"] if nm else None)),
-                    "away_logo": (away["team"].get("logo")
-                                  or _badge(nm["away_id"] if nm else None)),
-                    "home_score": home.get("score"), "away_score": away.get("score"),
-                    "kickoff": ev.get("date", ""), "date": ev.get("date", ""),
-                    "minute_names": mn_exact, "minute_names_base": mn_base,
-                }
-                print("cafvideo: %s %s %s-%s %s" % (lg["ar"], m["home"], m["home_score"],
-                                                    m["away_score"], m["away"]))
-                summary = _summary(lg["code"], eid)
-                if not summary:
-                    continue
-                try:
-                    name, dur = M.make(m, summary, OUT)
-                except Exception as exc:
-                    print("cafvideo: render failed %s (%s)" % (eid, str(exc)[:120]))
-                    continue
-                if name:
+                if _render_one(lg, eid,
+                               home["team"].get("displayName", ""),
+                               away["team"].get("displayName", ""),
+                               home["team"].get("logo") or "",
+                               away["team"].get("logo") or "",
+                               home.get("score"), away.get("score"),
+                               ev.get("date", ""), _summary(lg["code"], eid),
+                               scores_idx, extra):
                     made += 1
-                    print("cafvideo: rendered %s (%.1fs)" % (name, dur or 0))
+    # المباريات المطلوبة صراحةً: تُعاد كل تشغيل حتى تُرفع، ولو خرجت من نافذة الأيام.
+    for eid, slug in forced:
+        if eid in seen:
+            continue
+        order = [l for l in LEAGUES if l["slug"] == slug] or LEAGUES
+        for lg in order:
+            summary = _summary(lg["code"], eid)
+            if not summary:
+                continue
+            if _forced(lg, eid, summary, scores_idx, extra):
+                made += 1
+                seen.add(eid)
+                break
     print("cafvideo: done, %d video(s)" % made)
     return 0
 
