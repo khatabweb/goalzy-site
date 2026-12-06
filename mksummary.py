@@ -380,6 +380,83 @@ def _crest_dir():
 
 
 
+
+def _tid(url):
+    m = re.search(r"/(\d+)\.png", url or "")
+    return m.group(1) if m else ""
+
+
+def _norm(m):
+    """يوحّد قاموس المباراة القادم من goalzy.py مع ما يحتاجه الرسم."""
+    d = dict(m)
+    d["league_ar"] = d.get("league_ar") or d.get("league") or u""
+    d["league"] = d.get("league_code") or d.get("league") or u""
+    d["date"] = d.get("date") or d.get("kickoff") or ""
+    if not d.get("home_id"):
+        d["home_id"] = _tid(d.get("home_logo"))
+    if not d.get("away_id"):
+        d["away_id"] = _tid(d.get("away_logo"))
+    return d
+
+
+def _events_from_summary(summary):
+    """الأهداف من ملخص ESPN (keyEvents/events) بالدقيقة واللاعب والفريق."""
+    out = []
+    for ev in (summary or {}).get("keyEvents") or (summary or {}).get("events") or []:
+        typ = ev.get("type")
+        typ = (typ.get("text") if isinstance(typ, dict) else (typ or "")) or ""
+        txt = ev.get("text") or ""
+        low = typ.lower()
+        if "goal" not in low and "penalty - scored" not in low:
+            continue
+        if "disallow" in txt.lower() or "own goal" in low:
+            if "own goal" not in low:
+                continue
+        minute = (ev.get("clock") or {}).get("displayValue") or ""
+        who = ""
+        ps = ev.get("participants") or []
+        if ps and isinstance(ps[0], dict):
+            who = (ps[0].get("athlete") or {}).get("displayName") or ""
+        team = ev.get("team")
+        team = team.get("displayName") if isinstance(team, dict) else (team or "")
+        if who:
+            out.append({"player": who, "clock": minute, "team": team})
+    return out
+
+
+def _report_from(m, beats):
+    """تقرير عربي من وقائع المباراة فقط (لا استنتاج)."""
+    home, away = m.get("home") or u"", m.get("away") or u""
+    try:
+        hs, as_ = int(m.get("home_score")), int(m.get("away_score"))
+    except Exception:
+        return u""
+    comp = m.get("league_ar") or u""
+    if hs == as_:
+        head = u"انتهت مباراة %s و%s بالتعادل %d-%d في %s." % (home, away, hs, as_, comp)
+    else:
+        win, lose, ws, ls = (home, away, hs, as_) if hs > as_ else (away, home, as_, hs)
+        head = u"فاز %s على %s بنتيجة %d-%d في %s." % (win, lose, ws, ls, comp)
+    parts = [head]
+    if beats:
+        seq = []
+        for b in beats[:8]:
+            who = b.get("who") or u""
+            clk = b.get("minute") or u""
+            if who:
+                seq.append(u"%s (الدقيقة %s)" % (who, clk) if clk else who)
+        if seq:
+            parts.append(u"وجاءت الأهداف عن طريق: %s." % u"، ".join(seq))
+    elif hs == 0 and as_ == 0:
+        parts.append(u"ولم يسجل أي فريق في المباراة حتى نهاية الوقت الأصلي.")
+    if hs != as_:
+        parts.append(u"بهذه النتيجة يحصد %s ثلاث نقاط، فيما يبقى %s بلا إضافة في هذه الجولة."
+                     % (home if hs > as_ else away, away if hs > as_ else home))
+    else:
+        parts.append(u"ويضيف كل فريق نقطة واحدة إلى رصيده.")
+    return u" ".join(parts)
+
+
 def _beats(m, names=None):
     """أهداف المباراة بالترتيب مع النتيجة الجارية بعد كل هدف."""
     goals = [g for g in (m.get("goals") or []) if g.get("player")]
@@ -459,11 +536,22 @@ def _scorers(m, summary, names=None):
 
 def make(m, summary, out_dir, standings_rows=None, card_path=None, trend=None, names=None):
     """يبني الفيديو والصورة المصغّرة والـsidecar. يعيد (اسم الملف، المدة)."""
-    if not summary:
+    m = _norm(m)
+    beats_in = []
+    if isinstance(summary, dict):
+        beats_in = _events_from_summary(summary)
+        if beats_in:
+            m["goals"] = beats_in
+        text = _report_from(m, [{"who": (names or {}).get(b["player"], b["player"]),
+                                 "minute": (b.get("clock") or "").strip(u"'")} for b in beats_in])
+    else:
+        text = summary or ""
+    if not text:
         return None, 0
+    summary = text
     os.makedirs(out_dir, exist_ok=True)
-    slug = "%s-%s" % (m["league"], m["id"])
-    mp4 = os.path.join(out_dir, "summary-%s.mp4" % slug)
+    slug = m.get("slug") or "%s-%s" % (m["league"], m["id"])
+    mp4 = os.path.join(out_dir, "%s.mp4" % slug)
     card = card_path or _card_for(m)
     crest_dir = _crest_dir()
     rows = _scorers(m, summary, names)
@@ -485,7 +573,13 @@ def make(m, summary, out_dir, standings_rows=None, card_path=None, trend=None, n
                (m.get("home") or "", m.get("away") or "", hs, as_, comp))]
     if beats:
         for i, b in enumerate(beats, start=1):
-            line = u"الدقيقة %s، %s" % (b["minute"], b["who"]) if b["minute"] else b["who"]
+            ar_name = b["who"] if _AR.search(b["who"] or u"") else u""
+            if b["minute"] and ar_name:
+                line = u"الدقيقة %s، %s" % (b["minute"], ar_name)
+            elif b["minute"]:
+                line = u"الدقيقة %s" % b["minute"]
+            else:
+                line = ar_name
             if b["team"]:
                 line += u"، هدف لـ%s" % b["team"]
             if b["running"]:
@@ -548,7 +642,7 @@ def make(m, summary, out_dir, standings_rows=None, card_path=None, trend=None, n
             print("summary: ffmpeg failed %s" % (r2.stderr or "")[-300:])
             return None, 0
 
-        jpg = os.path.join(out_dir, "summary-%s.jpg" % slug)
+        jpg = os.path.join(out_dir, "%s.jpg" % slug)
         try:
             thumb(m, crest_dir, jpg)
         except Exception as exc:
@@ -562,7 +656,7 @@ def make(m, summary, out_dir, standings_rows=None, card_path=None, trend=None, n
         desc.append(u"التقرير الكامل: %s/reports/%s/" % (BASE, slug))
         description = u"\n".join(desc)
 
-        side = os.path.join(out_dir, "summary-%s.json" % slug)
+        side = os.path.join(out_dir, "%s.json" % slug)
         io.open(side, "w", encoding="utf-8").write(json.dumps({
             "file": os.path.basename(mp4),
             "title": title[:95],
@@ -572,6 +666,6 @@ def make(m, summary, out_dir, standings_rows=None, card_path=None, trend=None, n
             "thumbnail": os.path.basename(jpg),
             "match_url": "%s/reports/%s/" % (BASE, slug),
         }, ensure_ascii=False, indent=1))
-        io.open(os.path.join(out_dir, "summary-%s.caption.txt" % slug), "w", encoding="utf-8").write(
+        io.open(os.path.join(out_dir, "%s.caption.txt" % slug), "w", encoding="utf-8").write(
             u"\n".join([title, u"", u" ".join(tags)]) + u"\n")
     return os.path.basename(mp4), _duration(mp4)
