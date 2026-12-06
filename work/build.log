@@ -1,4 +1,4 @@
-[goalzy] أخبار جديدة: 5 من 75 عنصرًا (23 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 5 من 75 عنصرًا (22 بعد إزالة التكرار)
 [goalzy] مباريات: 397 — دوريات بجداول: 16
 summary: beat dumped premier-league-401879213-g1.png (photo=True)
 summary: beat dumped premier-league-401879213-g2.png (photo=True)
@@ -51,13 +51,11 @@ summary: beat dumped la-liga-401882783-g3.png (photo=True)
 summary: beat dumped la-liga-401882783-g4.png (photo=True)
 summary: beat dumped la-liga-401882783-g5.png (photo=True)
 [goalzy] فيديو أصلي: جديد 0، منشور 30
-[goalzy] فيديو: ملخصات رسمية مضمّنة 22 (جديد 4)
-[goalzy] مدونة: مقالات جديدة ['ligue-1-table-analysis-2026-12-07']
+[goalzy] فيديو: ملخصات رسمية مضمّنة 22 (جديد 0)
+[goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 14 مقال منشور
-[goalzy] EN feed failed Daily News Egypt: فشل الاتصال https://www.dailynewsegypt.com/category/sports/feed/: The read operation timed out
-[goalzy] EN pages skipped (incomplete translation): 2
+[goalzy] EN pages skipped (incomplete translation): 1
 [goalzy]   /: arabic left ['مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy', 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعالمية. مجاني وبلا إعلانات، ويُحدَّث تلقائيًا كل 3 ساعات.', 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy']
-[goalzy]   /about/: arabic left [' — غير متاح مؤقتًا']
 [goalzy]   RESIDUAL 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'  e.g. 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'
 [goalzy]   RESIDUAL 'مباريات اليوم Cairo and Riyadh time: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، و'  e.g. 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، '
 [goalzy]   RESIDUAL 'مباريات اليوم Cairo and Riyadh time: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، و'  e.g. 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، '
@@ -66,6 +64,44 @@ summary: beat dumped la-liga-401882783-g5.png (photo=True)
 [goalzy]   RESIDUAL 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات'  e.g. 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعال'  e.g. 'مواعيد المباريات بتوقيت القاهرة، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية وا'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
-[goalzy]   RESIDUAL '— غير متاح مؤقتًا'  e.g. '— غير متاح مؤقتًا'
-[goalzy] EN: 793 pages, 60 articles, sections ['europe', 'world']
+[goalzy] EN: 794 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 397 مباراة، 16 جدولًا
+=== upload step 2026-12-06T23:44:52Z ===
+total 26204
+drwxr-xr-x 2 runner runner   12288 Dec  6 23:43 .
+drwxr-xr-x 5 runner runner    4096 Dec  6 19:11 ..
+-rw-r--r-- 1 runner runner     263 Dec  6 23:40 caf-champions-league-401932156.caption.txt
+-rw-r--r-- 1 runner runner   82728 Dec  6 23:40 caf-champions-league-401932156.jpg
+-rw-r--r-- 1 runner runner    1511 Dec  6 23:40 caf-champions-league-401932156.json
+-rw-r--r-- 1 runner runner  822308 Dec  6 23:40 caf-champions-league-401932156.mp4
+-rw-r--r-- 1 runner runner     311 Dec  6 23:40 caf-champions-league-401932158.caption.txt
+-rw-r--r-- 1 runner runner   83461 Dec  6 23:40 caf-champions-league-401932158.jpg
+-rw-r--r-- 1 runner runner    1672 Dec  6 23:40 caf-champions-league-401932158.json
+-rw-r--r-- 1 runner runner  867538 Dec  6 23:40 caf-champions-league-401932158.mp4
+-rw-r--r-- 1 runner runner     315 Dec  6 23:41 caf-champions-league-401932159.caption.txt
+-rw-r--r-- 1 runner runner   85481 Dec  6 23:41 caf-champions-league-401932159.jpg
+-rw-r--r-- 1 runner runner    1842 Dec  6 23:41 caf-champions-league-401932159.json
+-rw-r--r-- 1 runner runner 1082270 Dec  6 23:41 caf-champions-league-401932159.mp4
+-rw-r--r-- 1 runner runner     329 Dec  6 23:41 caf-champions-league-401932175.caption.txt
+-rw-r--r-- 1 runner runner   88849 Dec  6 23:41 caf-champions-league-401932175.jpg
+-rw-r--r-- 1 runner runner    1703 Dec  6 23:41 caf-champions-league-401932175.json
+-rw-r--r-- 1 runner runner 1055169 Dec  6 23:41 caf-champions-league-401932175.mp4
+-rw-r--r-- 1 runner runner     297 Dec  6 23:41 caf-champions-league-401932178.caption.txt
+-rw-r--r-- 1 runner runner   87014 Dec  6 23:41 caf-champions-league-401932178.jpg
+-rw-r--r-- 1 runner runner    1529 Dec  6 23:41 caf-champions-league-401932178.json
+-rw-r--r-- 1 runner runner  443260 Dec  6 23:41 caf-champions-league-401932178.mp4
+-rw-r--r-- 1 runner runner     296 Dec  6 23:42 caf-confederation-cup-401932101.caption.txt
+-rw-r--r-- 1 runner runner   84732 Dec  6 23:42 caf-confederation-cup-401932101.jpg
+-rw-r--r-- 1 runner runner    1924 Dec  6 23:42 caf-confederation-cup-401932101.json
+-rw-r--r-- 1 runner runner 1279669 Dec  6 23:42 caf-confederation-cup-401932101.mp4
+-rw-r--r-- 1 runner runner     337 Dec  6 23:42 caf-confederation-cup-401932102.caption.txt
+-rw-r--r-- 1 runner runner   85511 Dec  6 23:42 caf-confederation-cup-401932102.jpg
+-rw-r--r-- 1 runner runner    2352 Dec  6 23:42 caf-confederation-cup-401932102.json
+Traceback (most recent call last):
+  File "/home/runner/work/goalzy-site/goalzy-site/work/../yt_upload.py", line 165, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/runner/work/goalzy-site/goalzy-site/work/../yt_upload.py", line 105, in main
+    if (slug in reg and slug not in force) or not os.path.exists(mp4) \
+                                    ^^^^^
+UnboundLocalError: cannot access local variable 'force' where it is not associated with a value
