@@ -378,6 +378,29 @@ def build(site, matches):
     strip.append(u'<a href="/summaries/">ملخصات اليوم</a>')
     parts.append(u'<div class="vz-strip">%s</div>' % "".join(strip))
 
+    own = OWN_VIDEOS
+    if own:
+        parts.append(u'<div class="section-head" id="ours" style="margin-top:10px">'
+                     u'<h2 style="margin:0;font-size:19px">ملخصاتنا على يوتيوب</h2></div>')
+        cards = []
+        for v in own[:12]:
+            ttl = esc(v["title"] or u"ملخص مباراة")
+            poster = ('<img src="%s" alt="" loading="lazy" style="display:block;width:100%%;height:auto">'
+                      % esc(v["thumb"])) if v.get("thumb") else ""
+            cards.append(
+                u'<article class="vz-card"><h3 class="vz-title">%s</h3>'
+                u'<div style="position:relative;padding-top:56.25%%">'
+                u'<iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s" loading="lazy" '
+                u'style="position:absolute;inset:0;width:100%%;height:100%%;border:0" '
+                u'allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen '
+                u'referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'
+                u'<div class="vz-credit">من قناتنا الرسمية على يوتيوب.</div>'
+                u'<div class="vz-links"><a href="https://www.youtube.com/watch?v=%s" rel="nofollow noopener" '
+                u'target="_blank">شاهد على يوتيوب</a></div>'
+                u'<div class="vz-meta">%s</div></article>'
+                % (ttl, esc(v["id"]), ttl, esc(v["id"]), esc(v["date"])))
+        parts.append(u'<div class="vz-grid">%s</div>' % "".join(cards))
+
     if played:
         parts.append(u'<div class="section-head" id="official" style="margin-top:10px">'
                      u'<h2 style="margin:0;font-size:19px">ملخص المباريات بالفيديو</h2></div>')
@@ -469,7 +492,51 @@ def patch_sitemap(site):
     return 1
 
 
+OWN_CHANNEL = "https://www.youtube.com/@GoalzyLive"
+OWN_FEED = "https://www.youtube.com/feeds/videos.xml?channel_id=%s"
+
+
+def own_channel_id():
+    try:
+        html = http_get(OWN_CHANNEL).read().decode("utf-8", "replace")
+    except Exception:
+        return ""
+    m = re.search(r'"channelId":"(UC[A-Za-z0-9_-]{20,})"', html)
+    if m:
+        return m.group(1)
+    m = re.search(r'<meta itemprop="identifier" content="(UC[A-Za-z0-9_-]+)"', html)
+    return m.group(1) if m else ""
+
+
+def own_videos():
+    """Videos we upload ourselves: they always play embedded."""
+    cid = own_channel_id()
+    if not cid:
+        return []
+    try:
+        body = http_get(OWN_FEED % cid).read().decode("utf-8", "replace")
+    except Exception:
+        return []
+    out = []
+    for entry in re.findall(r"<entry>[\s\S]*?</entry>", body):
+        vid = re.search(r"<yt:videoId>([^<]+)</yt:videoId>", entry)
+        ti = re.search(r"<title>([^<]*)</title>", entry)
+        pub = re.search(r"<published>([^<]+)</published>", entry)
+        th = re.search(r'<media:thumbnail[^>]*url="([^"]+)"', entry)
+        if not vid:
+            continue
+        out.append({
+            "id": vid.group(1).strip(),
+            "title": (ti.group(1) if ti else "").strip(),
+            "date": (pub.group(1)[:10] if pub else ""),
+            "thumb": (th.group(1) if th else ""),
+        })
+    out.sort(key=lambda v: v["date"], reverse=True)
+    return out
+
+
 ALLOW = {}
+OWN_VIDEOS = []
 
 
 def load_allowlist():
@@ -494,8 +561,11 @@ def main():
         print("videopatch: no site directory, skipped")
         return 0
     _status(site, "start")
-    global ALLOW
+    global ALLOW, OWN_VIDEOS
     ALLOW = load_allowlist()
+    OWN_VIDEOS = own_videos()
+    for v in OWN_VIDEOS:
+        ALLOW[v["id"]] = True
     matches = []
     mdir = os.path.join(site, "matches")
     seen = set()
@@ -518,7 +588,8 @@ def main():
     thumbs = feed_thumbs()
     _status(site, "feed", feed_entries=len(thumbs))
     vids = [m["video"] for m in matches if m["video"]]
-    _status(site, "api", api="allowlist", playable=len([1 for v in vids if ALLOW.get(v) is True]))
+    _status(site, "api", api="allowlist", own_videos=len(OWN_VIDEOS),
+            playable=len([1 for v in vids if ALLOW.get(v) is True]))
     for m in matches:
         # A player is rendered only for videos in the checked allowlist: each one was
         # opened as a real embed on this site and the player confirmed to work. An id
