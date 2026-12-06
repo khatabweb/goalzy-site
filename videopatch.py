@@ -469,6 +469,24 @@ def patch_sitemap(site):
     return 1
 
 
+ALLOW = {}
+
+
+def load_allowlist():
+    """video_embeds.json at the repo root: ids confirmed to play as an embed here."""
+    for cand in (os.path.join(os.getcwd(), "..", "video_embeds.json"),
+                 os.path.join(os.getcwd(), "video_embeds.json")):
+        if os.path.isfile(cand):
+            try:
+                d = json.loads(io.open(cand, encoding="utf-8").read())
+                vids = d.get("videos") if isinstance(d, dict) else None
+                if isinstance(vids, dict):
+                    return {k: bool(v) for k, v in vids.items()}
+            except Exception:
+                pass
+    return {}
+
+
 def main():
     site = os.path.join(os.getcwd(), "site")
     print("videopatch: start cwd=%s site=%s" % (os.getcwd(), site))
@@ -476,6 +494,8 @@ def main():
         print("videopatch: no site directory, skipped")
         return 0
     _status(site, "start")
+    global ALLOW
+    ALLOW = load_allowlist()
     matches = []
     mdir = os.path.join(site, "matches")
     seen = set()
@@ -498,12 +518,12 @@ def main():
     thumbs = feed_thumbs()
     _status(site, "feed", feed_entries=len(thumbs))
     vids = [m["video"] for m in matches if m["video"]]
-    PLAY, note = playable(vids)
-    _status(site, "api", api=note, playable=len([1 for v in PLAY.values() if v]))
+    _status(site, "api", api="allowlist", playable=len([1 for v in vids if ALLOW.get(v) is True]))
     for m in matches:
-        # Only a Data API status check that says embeddable + public + allowed in
-        # EG and SA earns a player. Anything unknown stays a thumbnail and a link.
-        m["embeddable"] = bool(m["video"]) and PLAY.get(m["video"], False)
+        # A player is rendered only for videos in the checked allowlist: each one was
+        # opened as a real embed on this site and the player confirmed to work. An id
+        # that has not been checked stays a thumbnail and a link.
+        m["embeddable"] = bool(m["video"]) and ALLOW.get(m["video"]) is True
         m["yt_thumb"] = thumbs.get(m["video"], "") if m["video"] else ""
     _status(site, "checked", videos_checked=len(vids),
             embeddable=len([m for m in matches if m["embeddable"]]))
