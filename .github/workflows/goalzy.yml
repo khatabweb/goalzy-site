@@ -56,7 +56,7 @@ jobs:
           tar xzf ../code.tgz
           tar xzf ../state.tgz
       - name: Use animated video builder
-        run: cp mksummary.py work/mkvideo.py && cp gphotos.py arlatin.py players_ar.py work/
+        run: cp mksummary.py work/mkvideo.py && cp gphotos.py arlatin.py players_ar.py cafvideo.py work/
       - name: SEO patch
         working-directory: work
         run: python3 ../seo_patch.py
@@ -72,6 +72,11 @@ jobs:
       - name: Drop stale renders
         working-directory: work
         run: find data/vids -name '*.mp4' -mmin +10 -delete 2>/dev/null || true
+      - name: African competitions video
+        working-directory: work
+        env:
+          GOALZY_BEAT_DUMP: beats
+        run: python3 cafvideo.py || true
       - name: Live rows patch
         working-directory: work
         run: python3 ../live_patch.py
