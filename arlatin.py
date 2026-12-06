@@ -39,6 +39,8 @@ def _word(w):
             out.append(ONE.get(ch, u""))
             i += 1
     s = u"".join(out)
+    if w[:1] in (u"e", u"i") and s[:1] == u"ي":
+        s = u"إ" + s[1:]
     s = re.sub(u"^ا+(?=[^ا])", u"ا", s)
     s = re.sub(u"(.)\\1{2,}", u"\\1", s)
     s = s.replace(u"هه", u"ه")
