@@ -293,7 +293,7 @@ def news_block(matches, is_en=False):
         slug = "%s-%s" % (m["league"], m["id"])
         text = report_text(m)
         title = u"%s %s-%s %s" % (m["home"], m.get("home_score"), m.get("away_score"), m["away"])
-        cards.append('<a class="card" href="/reports/%s/">'
+        cards.append('<a class="card" href="/news/match-%s/">'
                      '<img src="%s" alt="%s" width="800" height="450" loading="lazy" '
                      'style="width:100%%;height:auto;display:block;border-radius:10px">'
                      '<h3>%s</h3><p class="meta">%s · %s</p><p>%s</p></a>'
@@ -476,6 +476,112 @@ def build_teams(site, matches, table):
     io.open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(
         page_html(head, tail, u"الفرق — Goalzy", '<a href="/">الرئيسية</a> / الفرق', hub, url=BASE + "/teams/"))
     return made
+
+
+NEWS_OUTLETS = ("اليوم السابع", "في الجول", "كووورة", "بطولات", "يالاكورة", "hihi2", "filgoal", "btolat",
+                "المصري اليوم", "الوطن", "الشروق", "اليوم", "سبورت 360", "العربية", "سكاي نيوز")
+
+
+def purge_external(site):
+    """No other outlet on the site: drop republished items, source labels and outbound news links."""
+    removed_pages = removed_cards = cleaned = 0
+    deleted = []
+    news_dir = os.path.join(site, "news")
+    if os.path.isdir(news_dir):
+        for name in sorted(os.listdir(news_dir)):
+            d = os.path.join(news_dir, name)
+            page = os.path.join(d, "index.html")
+            if not os.path.isdir(d) or not os.path.isfile(page):
+                continue
+            try:
+                src = io.open(page, encoding="utf-8").read()
+            except Exception:
+                continue
+            if u"المصدر:" in src:
+                import shutil
+                shutil.rmtree(d, ignore_errors=True)
+                deleted.append(name)
+                removed_pages += 1
+
+    def unlink(m):
+        url, inner = m.group(1), m.group(2)
+        host = re.sub(r"^https?://([^/]+).*$", r"\1", url)
+        if "goalzy.kw4s.com" in host or "youtube.com" in host or "youtu.be" in host:
+            return m.group(0)
+        return inner
+
+    for root, _dirs, files in os.walk(site):
+        for fn in files:
+            if not fn.endswith(".html"):
+                continue
+            fp = os.path.join(root, fn)
+            try:
+                src = io.open(fp, encoding="utf-8").read()
+            except Exception:
+                continue
+            out = src
+            out, n1 = re.subn(r'<article class="card".*?</article>', "", out, flags=re.S)
+            out, n2 = re.subn(r'<span>\s*المصدر:[^<]*</span>', "", out)
+            out, n3 = re.subn(r'<span>\s*بقلم:[^<]*</span>', "", out)
+            out, n4 = re.subn(r'<a [^>]*href="(https?://[^"]+)"[^>]*>(.*?)</a>', unlink, out, flags=re.S)
+            for o in NEWS_OUTLETS:
+                if o in out:
+                    out = out.replace(o, "")
+            if out != src:
+                io.open(fp, "w", encoding="utf-8").write(out)
+                cleaned += 1
+            removed_cards += n1
+    sp = os.path.join(site, "sitemap.xml")
+    if deleted and os.path.isfile(sp):
+        src = io.open(sp, encoding="utf-8").read()
+        for name in deleted:
+            src = re.sub(r"<url>\s*<loc>[^<]*/news/" + re.escape(name) + r"/</loc>.*?</url>", "", src, flags=re.S)
+        io.open(sp, "w", encoding="utf-8").write(src)
+    return removed_pages, removed_cards, cleaned
+
+
+def build_news(site, matches):
+    """Our own news page per finished match, written from the feed facts."""
+    finished = [m for m in matches if m["state"] == "post" and m.get("home_score") is not None and m.get("card")]
+    head, tail = shell_parts(site)
+    if head is None:
+        return 0, ""
+    made, first = 0, ""
+    for m in finished[:24]:
+        text = report_text(m)
+        if not text:
+            continue
+        slug = "match-%s-%s" % (m["league"], m["id"])
+        parts = [x.strip() for x in re.split(r"(?<=[.!\u061f])\s+", text) if x.strip()]
+        lead = parts[0] if parts else text
+        body = "".join('<p style="line-height:1.9">%s</p>' % esc(x) for x in parts[1:])
+        title = u"%s %s-%s %s — %s" % (m["home"], m.get("home_score"), m.get("away_score"), m["away"], m["league_ar"])
+        date = cairo_time(m.get("date") or "", "%Y-%m-%d %H:%M")
+        goals = [g for g in m.get("goals", []) if g.get("player")]
+        sc = "".join('<li><span class="meta">%s</span> %s</li>' % (esc(g.get("clock") or ""), esc(g["player"]))
+                     for g in goals[:12])
+        sc_block = ('<section class="panel"><h2>الهدافون</h2><ul class="evlist">%s</ul></section>' % sc) if sc else ""
+        page = ('<div class="section-head"><h1 style="margin:0;font-size:26px;line-height:1.5">%s</h1></div>'
+                '<p class="meta">%s · %s (القاهرة)</p>'
+                '<figure class="postimg" style="margin:14px 0"><img src="%s" alt="%s" width="800" height="450" '
+                'style="width:100%%;height:auto;display:block;border-radius:10px"></figure>'
+                '<p style="font-size:18px;line-height:1.9;font-weight:600">%s</p>'
+                '%s%s'
+                '<p class="meta" style="margin-top:18px">'
+                '<a href="/reports/%s-%s/">تقرير المباراة الكامل</a> · '
+                '<a href="/leagues/%s/">%s</a> · <a href="/news/">كل الأخبار</a></p>'
+                % (esc(title), esc(m["league_ar"]), esc(date), m["card"], esc(title), esc(lead), body, sc_block,
+                   m["league"], m["id"], LEAGUE_PAGE.get(m["league"], ""), esc(m["league_ar"])))
+        d = os.path.join(site, "news", slug)
+        os.makedirs(d, exist_ok=True)
+        io.open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(
+            page_html(head, tail, u"%s | Goalzy" % title,
+                      '<a href="/">الرئيسية</a> / <a href="/news/">أخبار</a> / %s' % esc(title),
+                      page, url="%s/news/%s/" % (BASE, slug), desc=lead[:160]))
+        made += 1
+        if not first:
+            first = "%s/news/%s/" % (BASE, slug)
+    return made, first
 
 STYLE = ("<style>#gz-today{margin:14px 0 6px}#gz-today h2{font-size:18px;margin:0 0 8px}"
          "#gz-today .gz-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}"
@@ -852,6 +958,8 @@ def main():
         teams_made = build_teams(site, matches, standings_table())
     except Exception as exc:
         print("daily: team pages skipped (%s)" % exc)
+    purged = purge_external(site)
+    news_made, news_first = build_news(site, matches)
     nb_ar = news_block(matches, False)
     nb_en = news_block(matches, True)
     news_pages = 0
@@ -869,7 +977,9 @@ def main():
         "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "matches": len(matches), "live": len(live),
         "leagues": sorted({m["league"] for m in matches}),
-        "homepages": n, "news_pages": news_pages, "league_sections": lsec_pages, "teams": teams_made, "stamped_pages": stamped, "images_localised": cleaned, "covers_generated": made + rcovers, "reports": reports,
+        "homepages": n, "news_pages": news_pages, "league_sections": lsec_pages, "teams": teams_made,
+        "news_own": news_made, "news_first": news_first,
+        "purged_pages": purged[0], "purged_cards": purged[1], "purged_files": purged[2], "stamped_pages": stamped, "images_localised": cleaned, "covers_generated": made + rcovers, "reports": reports,
     }, ensure_ascii=False, indent=1))
     print("daily: %d matches (%d live), homepages %d, stamped %d pages, images localised %d, covers generated %d"
           % (len(matches), len(live), n, stamped, cleaned, made + rcovers))
