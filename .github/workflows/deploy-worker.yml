@@ -19,11 +19,11 @@ jobs:
         run: |
           OUT=$(npx --yes wrangler@3 kv:namespace create goalzy-oauth-kv 2>&1 || true)
           echo "$OUT"
-          ID=$(printf '%%s' "$OUT" | grep -oE '[a-f0-9]{32}' | head -1)
+          ID=$(printf '%s' "$OUT" | grep -oE '[a-f0-9]{32}' | head -1)
           if [ -z "$ID" ]; then
             LIST=$(npx --yes wrangler@3 kv:namespace list 2>&1 || true)
             echo "$LIST"
-            ID=$(printf '%%s' "$LIST" | grep -oE '[a-f0-9]{32}' | head -1)
+            ID=$(printf '%s' "$LIST" | grep -oE '[a-f0-9]{32}' | head -1)
           fi
           if [ -z "$ID" ]; then echo "no kv id found"; exit 1; fi
           echo "KV_ID=$ID" >> "$GITHUB_ENV"
