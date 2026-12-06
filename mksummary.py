@@ -580,7 +580,7 @@ def _events_from_summary(summary):
             if "own goal" not in low:
                 continue
         minute = (ev.get("clock") or {}).get("displayValue") or ""
-        who = ""
+        who = ev.get("player") or ""
         ps = ev.get("participants") or []
         if ps and isinstance(ps[0], dict):
             who = (ps[0].get("athlete") or {}).get("displayName") or ""
