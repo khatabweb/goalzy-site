@@ -831,9 +831,17 @@ def make(m, summary, out_dir, standings_rows=None, card_path=None, trend=None, n
                 photo_credits.append(u"%s — %s — %s" % (
                     info.get("author") or u"Wikimedia Commons",
                     info.get("licence") or u"", info.get("page") or u""))
-            scenes.append((_goal_scene(m, b["clk"], b["who"], b["team"], b["running"],
-                                       crest_dir, i, len(beats), photo=photo, credit=credit),
-                           line + u"."))
+            _beat_img = _goal_scene(m, b["clk"], b["who"], b["team"], b["running"],
+                                    crest_dir, i, len(beats), photo=photo, credit=credit)
+            scenes.append((_beat_img, line + u"."))
+            _dump = os.environ.get("GOALZY_BEAT_DUMP") or ""
+            if _dump:
+                try:
+                    os.makedirs(_dump, exist_ok=True)
+                    _beat_img.save(os.path.join(_dump, "%s-g%d.png" % (slug, i)), "PNG")
+                    print("summary: beat dumped %s-g%d.png (photo=%s)" % (slug, i, bool(photo)))
+                except Exception as exc:
+                    print("summary: beat dump failed %s" % str(exc)[:80])
             if i in clip_paths:
                 clip_src[i] = clip_paths[i]
                 clip_ovl[i] = _clip_overlay(m, b["clk"], b["who"], b["team"], b["running"],
