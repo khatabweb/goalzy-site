@@ -1,6 +1,6 @@
 total 1680
 drwxr-xr-x 2 runner runner   4096 Dec  6 15:34 .
-drwxr-xr-x 5 runner runner   4096 Dec  6 11:50 ..
+drwxr-xr-x 5 runner runner   4096 Dec  6 19:11 ..
 -rw-r--r-- 1 runner runner    267 Dec  6 15:06 la-liga-401882777.caption.txt
 -rw-r--r-- 1 runner runner  82709 Dec  6 15:06 la-liga-401882777.jpg
 -rw-r--r-- 1 runner runner   1193 Dec  6 15:06 la-liga-401882777.json
@@ -16,10 +16,10 @@ drwxr-xr-x 5 runner runner   4096 Dec  6 11:50 ..
 -rw-r--r-- 1 runner runner    249 Dec  6 15:06 la-liga-401882783.caption.txt
 -rw-r--r-- 1 runner runner  74996 Dec  6 15:06 la-liga-401882783.jpg
 -rw-r--r-- 1 runner runner   1145 Dec  6 15:06 la-liga-401882783.json
--rw-r--r-- 1 runner runner    307 Dec  6 18:19 premier-league-401878747.caption.txt
--rw-r--r-- 1 runner runner  83411 Dec  6 18:19 premier-league-401878747.jpg
--rw-r--r-- 1 runner runner   1357 Dec  6 18:19 premier-league-401878747.json
--rw-r--r-- 1 runner runner 337172 Dec  6 18:19 premier-league-401878747.mp4
+-rw-r--r-- 1 runner runner    307 Dec  6 19:11 premier-league-401878747.caption.txt
+-rw-r--r-- 1 runner runner  83411 Dec  6 19:11 premier-league-401878747.jpg
+-rw-r--r-- 1 runner runner   1357 Dec  6 19:11 premier-league-401878747.json
+-rw-r--r-- 1 runner runner 337333 Dec  6 19:11 premier-league-401878747.mp4
 -rw-r--r-- 1 runner runner    340 Dec  6 15:05 premier-league-401879210.caption.txt
 -rw-r--r-- 1 runner runner  94016 Dec  6 15:05 premier-league-401879210.jpg
 -rw-r--r-- 1 runner runner   1410 Dec  6 15:05 premier-league-401879210.json
@@ -28,18 +28,6 @@ drwxr-xr-x 5 runner runner   4096 Dec  6 11:50 ..
 -rw-r--r-- 1 runner runner   1373 Dec  6 15:05 premier-league-401879211.json
 -rw-r--r-- 1 runner runner    262 Dec  6 15:05 premier-league-401879213.caption.txt
 -rw-r--r-- 1 runner runner  83982 Dec  6 15:05 premier-league-401879213.jpg
-upload failed premier-league-401878747 HTTP Error 400: Bad Request {
-  "error": {
-    "code": 400,
-    "message": "The user has exceeded the number of videos they may upload.",
-    "errors": [
-      {
-        "message": "The user has exceeded the number of videos they may upload.",
-        "domain": "youtube.video",
-        "reason": "uploadLimitExceeded"
-      }
-    ]
-  }
-}
-
-yt_upload: uploaded 0 of 1
+thumb failed erUBO8BPypE HTTP Error 403: Forbidden
+uploaded premier-league-401878747 erUBO8BPypE private Goalzy | جولزي thumb=False
+yt_upload: uploaded 1 of 1
