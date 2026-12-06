@@ -53,8 +53,14 @@ def main():
         pos = i + len(anchor) + j.start() if j else len(t)
         t = t[:pos] + SOURCES + DATA + t[pos:]
 
+    # جملة النسخة الإنجليزية تسمّي مصادرها بالاسم: نستبدلها بصيغة عامة
+    t = re.sub(u"الأخبار الإنجليزية في نسخة /en/.*?بالأسلوب نفسه:",
+               u"الأخبار الإنجليزية في نسخة /en/ تُجمع من المصادر نفسها وبالأسلوب نفسه:",
+               t, flags=re.S)
+
     # بقايا أسماء قد تكون تسببت بها تعديلات سابقة
-    for frag in (u"<li><b> عربية</b>", u"OpenLigaDB", u"ESPN"):
+    for frag in (u"<li><b> عربية</b>", u"OpenLigaDB", u"ESPN",
+                 u"BBC Sport", u"CBS Sports", u"Daily News Egypt"):
         t = t.replace(frag, u"")
 
     if t != before:
