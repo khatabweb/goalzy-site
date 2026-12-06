@@ -221,6 +221,10 @@ def _crest_node(uri, name, x):
 
 def make_card(site, m):
     """Our own 800x450 match image: both crests, score, competition, stadium-style background."""
+    try:
+        return render_card(site, m)
+    except Exception as exc:
+        print("daily: png card failed (%s)" % exc)
     slug = "%s-%s" % (m["league"], m["id"])
     rel = "/assets/cards/%s.svg" % slug
     if m["state"] == "pre":
@@ -524,6 +528,14 @@ def purge_external(site):
             out, n2 = re.subn(r'<span>\s*المصدر:[^<]*</span>', "", out)
             out, n3 = re.subn(r'<span>\s*بقلم:[^<]*</span>', "", out)
             out, n4 = re.subn(r'<a [^>]*href="(https?://[^"]+)"[^>]*>(.*?)</a>', unlink, out, flags=re.S)
+            out = re.sub(r'<p>\s*موقع رياضي عربي[^<]*</p>',
+                         '<p>موقع رياضي عربي يتابع أخبار الكرة المحلية والعالمية، ويعرض النتائج والجداول '
+                         'من بيانات رسمية من مزودي البيانات.</p>', out)
+            out = re.sub(r'<p[^>]*>\s*لا نعرض بثًا مباشرًا[^<]*</p>',
+                         '<p style="font-size:12px;color:#7f8c86">لا نعرض بثًا مباشرًا لأي مباراة محمية بحقوق.'
+                         '</p>', out)
+            for o in ("ESPN", "FotMob", "OpenFoot"):
+                out = out.replace(o, "مزود البيانات")
             for o in NEWS_OUTLETS:
                 if o in out:
                     out = out.replace(o, "")
@@ -582,6 +594,133 @@ def build_news(site, matches):
         if not first:
             first = "%s/news/%s/" % (BASE, slug)
     return made, first
+
+
+CARD_W, CARD_H = 800, 450
+AR_FONT = "/usr/share/fonts/truetype/noto/NotoKufiArabic-Bold.ttf"
+LAT_FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+
+
+def _font(path, size):
+    from PIL import ImageFont
+    for p in (path, AR_FONT, LAT_FONT):
+        try:
+            return ImageFont.truetype(p, size)
+        except Exception:
+            continue
+    return ImageFont.load_default()
+
+
+def _fit(draw, text, font_path, max_w, max_lines, start=40, low=16):
+    """Largest font size at which the text fits max_w in at most max_lines lines."""
+    size = start
+    while size > low:
+        f = _font(font_path, size)
+        words, lines, cur = (text or "").split(), [], ""
+        for w in words:
+            t = (cur + " " + w).strip()
+            if draw.textlength(t, font=f) <= max_w:
+                cur = t
+            else:
+                if cur:
+                    lines.append(cur)
+                cur = w
+        if cur:
+            lines.append(cur)
+        if len(lines) <= max_lines and all(draw.textlength(l, font=f) <= max_w for l in lines):
+            return f, lines
+        size -= 2
+    return _font(font_path, low), [text]
+
+
+def render_card(site, m):
+    """Our own match image as a PNG, drawn with explicit geometry so nothing can clip."""
+    from PIL import Image, ImageDraw
+    W, H = CARD_W, CARD_H
+    img = Image.new("RGB", (W, H))
+    d = ImageDraw.Draw(img)
+    # background: deep green gradient with a soft light spot
+    for y in range(H):
+        t = y / float(H)
+        d.line([(0, y), (W, y)], fill=(int(8 + 6 * t), int(34 + 16 * t), int(24 + 12 * t)))
+    glow = Image.new("L", (W, H), 0)
+    gd = ImageDraw.Draw(glow)
+    gd.ellipse([W * 0.18, -H * 0.35, W * 0.82, H * 0.95], fill=70)
+    img = Image.composite(Image.new("RGB", (W, H), (46, 120, 84)), img, glow.point(lambda v: int(v * 0.55)))
+    d = ImageDraw.Draw(img)
+    # pitch markings, faint, well inside the frame
+    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    od = ImageDraw.Draw(ov)
+    od.ellipse([150, 110, W - 150, H - 90], outline=(255, 255, 255, 26), width=2)
+    od.line([(W // 2, 110), (W // 2, H - 90)], fill=(255, 255, 255, 26), width=2)
+    img = Image.alpha_composite(img.convert("RGBA"), ov).convert("RGB")
+    d = ImageDraw.Draw(img)
+
+    pad = 40
+    # competition chip, top right (RTL page) with fixed padding
+    chip_txt = m["league_ar"]
+    cf = _font(AR_FONT, 18)
+    cw = d.textlength(chip_txt, font=cf) + 28
+    d.rounded_rectangle([W - pad - cw, pad - 8, W - pad, pad + 26], radius=17, fill=(0, 0, 0))
+    d.text((W - pad - cw / 2, pad + 9), chip_txt, font=cf, fill=(235, 235, 235), anchor="mm")
+
+    # crests: 190px boxes, centred vertically, equal margins
+    box = 150
+    cy = 200
+    for side, cx in (("home", 180), ("away", W - 180)):
+        d.rounded_rectangle([cx - 82, cy - 82, cx + 82, cy + 82], radius=22, fill=(255, 255, 255))
+        uri = crest_uri(m.get(side + "_logo"), m.get(side + "_id"), site)
+        placed = False
+        if uri:
+            try:
+                import base64
+                raw = base64.b64decode(uri.split(",", 1)[1])
+                cim = Image.open(io.BytesIO(raw)).convert("RGBA")
+                cim.thumbnail((box - 24, box - 24), Image.LANCZOS)
+                img.paste(cim, (int(cx - cim.width / 2), int(cy - cim.height / 2)), cim)
+                placed = True
+            except Exception:
+                placed = False
+        if not placed:
+            d.ellipse([cx - box / 2, cy - box / 2, cx + box / 2, cy + box / 2],
+                      fill=(255, 255, 255, 30), outline=(255, 255, 255), width=3)
+
+    # score, the largest element, centred
+    if m["state"] == "pre":
+        big = cairo_time(m.get("date") or "")
+    else:
+        big = "%s - %s" % (m.get("home_score"), m.get("away_score"))
+    bf = _font(LAT_FONT, 84)
+    d.text((W / 2, 190), big, font=bf, fill=(255, 255, 255), anchor="mm")
+    if m["state"] == "in":
+        sub = (m.get("clock") or "").replace("'", "")
+        sub = (u"د " + sub) if sub else (m.get("detail") or "")
+    elif m["state"] == "post":
+        sub = u"انتهت"
+    else:
+        sub = u"بتوقيت القاهرة"
+    sf = _font(AR_FONT, 20)
+    d.text((W / 2, 246), sub, font=sf, fill=(255, 214, 102), anchor="mm")
+
+    # team names: full text, auto-fitted, never clipped
+    name_w = 240
+    for side, cx in (("home", 180), ("away", W - 180)):
+        f, lines = _fit(d, m.get(side) or "", AR_FONT, name_w, 2, start=30, low=15)
+        y = 330
+        for line in lines:
+            d.text((cx, y), line, font=f, fill=(255, 255, 255), anchor="mm")
+            y += (f.size + 6)
+
+    dt = cairo_time(m.get("date") or "", "%Y-%m-%d · %H:%M")
+    df = _font(LAT_FONT, 15)
+    d.text((pad, H - pad), dt, font=df, fill=(205, 205, 205), anchor="ls")
+    wf = _font(LAT_FONT, 15)
+    d.text((W - pad, H - pad), "Goalzy", font=wf, fill=(210, 210, 210), anchor="rs")
+    rel = "/assets/cards/%s-%s.png" % (m["league"], m["id"])
+    fp = os.path.join(site, "assets", "cards", "%s-%s.png" % (m["league"], m["id"]))
+    os.makedirs(os.path.dirname(fp), exist_ok=True)
+    img.save(fp, "PNG", optimize=True)
+    return rel
 
 STYLE = ("<style>#gz-today{margin:14px 0 6px}#gz-today h2{font-size:18px;margin:0 0 8px}"
          "#gz-today .gz-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}"
