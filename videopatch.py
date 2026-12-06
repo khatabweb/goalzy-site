@@ -25,6 +25,7 @@ import re
 import sys
 import time
 import traceback
+import urllib.parse
 import urllib.request
 
 EMBED_RE = re.compile(r"youtube-nocookie\.com/embed/([A-Za-z0-9_-]{6,})")
@@ -104,6 +105,67 @@ def embeddable(vid):
         ok = False
     _EMB[vid] = ok
     return ok
+
+
+TOKEN_URL = "https://oauth2.googleapis.com/token"
+VIDEOS_URL = ("https://www.googleapis.com/youtube/v3/videos"
+              "?part=status,contentDetails&maxResults=50&id=%s")
+API_NOTE = {}
+
+
+def access_token():
+    """OAuth access token from the refresh token the workflow already holds."""
+    cid = os.environ.get("GOOGLE_CLIENT_ID", "")
+    sec = os.environ.get("GOOGLE_CLIENT_SECRET", "")
+    ref = os.environ.get("YOUTUBE_REFRESH_TOKEN", "")
+    if not (cid and sec and ref):
+        return None, "no credentials in env"
+    body = urllib.parse.urlencode({
+        "client_id": cid, "client_secret": sec,
+        "refresh_token": ref, "grant_type": "refresh_token"}).encode()
+    try:
+        req = urllib.request.Request(TOKEN_URL, data=body, headers={
+            "Content-Type": "application/x-www-form-urlencoded", "User-Agent": UA})
+        data = json.loads(urllib.request.urlopen(req, timeout=20).read().decode("utf-8"))
+        return data.get("access_token"), ""
+    except Exception as e:
+        return None, "token error: %s" % str(e)[:120]
+
+
+def playable(ids):
+    """videoId -> True only when the API says it plays embedded for EG and SA."""
+    out = {}
+    ids = [i for i in ids if i]
+    if not ids:
+        return out, "no ids"
+    tok, err = access_token()
+    if not tok:
+        API_NOTE["api"] = err
+        return out, err
+    for i in range(0, len(ids), 50):
+        chunk = ids[i:i + 50]
+        url = VIDEOS_URL % ",".join(chunk)
+        try:
+            req = urllib.request.Request(url, headers={
+                "Authorization": "Bearer %s" % tok, "User-Agent": UA})
+            data = json.loads(urllib.request.urlopen(req, timeout=25).read().decode("utf-8"))
+        except Exception as e:
+            API_NOTE["api"] = "videos.list error: %s" % str(e)[:120]
+            return out, API_NOTE["api"]
+        for it in data.get("items", []):
+            vid = it.get("id")
+            st = it.get("status", {}) or {}
+            cd = it.get("contentDetails", {}) or {}
+            rr = cd.get("regionRestriction") or {}
+            blocked = [x.upper() for x in (rr.get("blocked") or [])]
+            allowed = [x.upper() for x in (rr.get("allowed") or [])]
+            ok = (st.get("embeddable") is True
+                  and (st.get("privacyStatus") or "") == "public"
+                  and "EG" not in blocked and "SA" not in blocked
+                  and (not allowed or ("EG" in allowed and "SA" in allowed)))
+            out[vid] = ok
+    API_NOTE["api"] = "ok"
+    return out, "ok"
 
 
 def crest_for(site, slug, name):
@@ -436,14 +498,12 @@ def main():
     thumbs = feed_thumbs()
     _status(site, "feed", feed_entries=len(thumbs))
     vids = [m["video"] for m in matches if m["video"]]
-    for v in vids:
-        embeddable(v)
+    PLAY, note = playable(vids)
+    _status(site, "api", api=note, playable=len([1 for v in PLAY.values() if v]))
     for m in matches:
-        # oEmbed 200 does not prove the rights holder allows embedding: LaLiga videos
-        # answer 200 and still render "Video unavailable" in the player. Until a check
-        # exists that actually proves playback, the grid shows the thumbnail and the
-        # watch link instead of a player that can fail.
-        m["embeddable"] = False
+        # Only a Data API status check that says embeddable + public + allowed in
+        # EG and SA earns a player. Anything unknown stays a thumbnail and a link.
+        m["embeddable"] = bool(m["video"]) and PLAY.get(m["video"], False)
         m["yt_thumb"] = thumbs.get(m["video"], "") if m["video"] else ""
     _status(site, "checked", videos_checked=len(vids),
             embeddable=len([m for m in matches if m["embeddable"]]))
