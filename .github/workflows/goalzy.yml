@@ -56,6 +56,13 @@ jobs:
       - name: Daily freshness (today's matches strip, last-updated stamps)
         working-directory: work
         run: python3 ../daily_patch.py || true
+      - name: Set flagged videos private
+        working-directory: work
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python3 ../yt_privacy.py private LjZRqhpOd34 DjnMWJCmZNw W4y3nFNJWYI DjxbI0beA1E || true
       - name: YouTube upload (private)
         working-directory: work
         env:
