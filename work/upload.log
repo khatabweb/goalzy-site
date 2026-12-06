@@ -1,34 +1,34 @@
-total 24896
-drwxr-xr-x 2 runner runner   12288 Dec  6 20:14 .
+total 24916
+drwxr-xr-x 2 runner runner   12288 Dec  6 20:36 .
 drwxr-xr-x 5 runner runner    4096 Dec  6 19:11 ..
--rw-r--r-- 1 runner runner     287 Dec  6 20:10 caf-champions-league-401932156.caption.txt
--rw-r--r-- 1 runner runner   66700 Dec  6 20:10 caf-champions-league-401932156.jpg
--rw-r--r-- 1 runner runner    1605 Dec  6 20:10 caf-champions-league-401932156.json
--rw-r--r-- 1 runner runner  833546 Dec  6 20:10 caf-champions-league-401932156.mp4
--rw-r--r-- 1 runner runner     300 Dec  6 20:11 caf-champions-league-401932158.caption.txt
--rw-r--r-- 1 runner runner   66942 Dec  6 20:11 caf-champions-league-401932158.jpg
--rw-r--r-- 1 runner runner    1641 Dec  6 20:11 caf-champions-league-401932158.json
--rw-r--r-- 1 runner runner  860410 Dec  6 20:11 caf-champions-league-401932158.mp4
--rw-r--r-- 1 runner runner     341 Dec  6 20:11 caf-champions-league-401932175.caption.txt
--rw-r--r-- 1 runner runner   69904 Dec  6 20:11 caf-champions-league-401932175.jpg
--rw-r--r-- 1 runner runner    1731 Dec  6 20:11 caf-champions-league-401932175.json
--rw-r--r-- 1 runner runner 1072655 Dec  6 20:11 caf-champions-league-401932175.mp4
--rw-r--r-- 1 runner runner     287 Dec  6 20:11 caf-champions-league-401932178.caption.txt
--rw-r--r-- 1 runner runner   71540 Dec  6 20:11 caf-champions-league-401932178.jpg
--rw-r--r-- 1 runner runner    1493 Dec  6 20:11 caf-champions-league-401932178.json
--rw-r--r-- 1 runner runner  425878 Dec  6 20:11 caf-champions-league-401932178.mp4
--rw-r--r-- 1 runner runner     324 Dec  6 20:13 caf-confederation-cup-401932101.caption.txt
--rw-r--r-- 1 runner runner   70007 Dec  6 20:13 caf-confederation-cup-401932101.jpg
--rw-r--r-- 1 runner runner    2017 Dec  6 20:13 caf-confederation-cup-401932101.json
--rw-r--r-- 1 runner runner 1282731 Dec  6 20:13 caf-confederation-cup-401932101.mp4
--rw-r--r-- 1 runner runner     317 Dec  6 20:12 caf-confederation-cup-401932102.caption.txt
--rw-r--r-- 1 runner runner   69944 Dec  6 20:12 caf-confederation-cup-401932102.jpg
--rw-r--r-- 1 runner runner    2283 Dec  6 20:12 caf-confederation-cup-401932102.json
--rw-r--r-- 1 runner runner 1384064 Dec  6 20:12 caf-confederation-cup-401932102.mp4
--rw-r--r-- 1 runner runner     351 Dec  6 20:14 caf-confederation-cup-401932104.caption.txt
--rw-r--r-- 1 runner runner   73048 Dec  6 20:14 caf-confederation-cup-401932104.jpg
--rw-r--r-- 1 runner runner    1801 Dec  6 20:14 caf-confederation-cup-401932104.json
-thumb failed 5mYbLRFlL-g try 1/4 HTTP Error 403: Forbidden {
+-rw-r--r-- 1 runner runner     287 Dec  6 20:34 caf-champions-league-401932156.caption.txt
+-rw-r--r-- 1 runner runner   66700 Dec  6 20:34 caf-champions-league-401932156.jpg
+-rw-r--r-- 1 runner runner    1605 Dec  6 20:34 caf-champions-league-401932156.json
+-rw-r--r-- 1 runner runner  831051 Dec  6 20:34 caf-champions-league-401932156.mp4
+-rw-r--r-- 1 runner runner     300 Dec  6 20:34 caf-champions-league-401932158.caption.txt
+-rw-r--r-- 1 runner runner   66942 Dec  6 20:34 caf-champions-league-401932158.jpg
+-rw-r--r-- 1 runner runner    1641 Dec  6 20:34 caf-champions-league-401932158.json
+-rw-r--r-- 1 runner runner  860538 Dec  6 20:34 caf-champions-league-401932158.mp4
+-rw-r--r-- 1 runner runner     341 Dec  6 20:34 caf-champions-league-401932175.caption.txt
+-rw-r--r-- 1 runner runner   69904 Dec  6 20:34 caf-champions-league-401932175.jpg
+-rw-r--r-- 1 runner runner    1731 Dec  6 20:34 caf-champions-league-401932175.json
+-rw-r--r-- 1 runner runner 1077847 Dec  6 20:34 caf-champions-league-401932175.mp4
+-rw-r--r-- 1 runner runner     287 Dec  6 20:34 caf-champions-league-401932178.caption.txt
+-rw-r--r-- 1 runner runner   71540 Dec  6 20:34 caf-champions-league-401932178.jpg
+-rw-r--r-- 1 runner runner    1493 Dec  6 20:34 caf-champions-league-401932178.json
+-rw-r--r-- 1 runner runner  425805 Dec  6 20:34 caf-champions-league-401932178.mp4
+-rw-r--r-- 1 runner runner     324 Dec  6 20:35 caf-confederation-cup-401932101.caption.txt
+-rw-r--r-- 1 runner runner   70007 Dec  6 20:35 caf-confederation-cup-401932101.jpg
+-rw-r--r-- 1 runner runner    2017 Dec  6 20:35 caf-confederation-cup-401932101.json
+-rw-r--r-- 1 runner runner 1287252 Dec  6 20:35 caf-confederation-cup-401932101.mp4
+-rw-r--r-- 1 runner runner     317 Dec  6 20:34 caf-confederation-cup-401932102.caption.txt
+-rw-r--r-- 1 runner runner   69944 Dec  6 20:34 caf-confederation-cup-401932102.jpg
+-rw-r--r-- 1 runner runner    2283 Dec  6 20:34 caf-confederation-cup-401932102.json
+-rw-r--r-- 1 runner runner 1383305 Dec  6 20:34 caf-confederation-cup-401932102.mp4
+-rw-r--r-- 1 runner runner     351 Dec  6 20:36 caf-confederation-cup-401932104.caption.txt
+-rw-r--r-- 1 runner runner   73048 Dec  6 20:36 caf-confederation-cup-401932104.jpg
+-rw-r--r-- 1 runner runner    1801 Dec  6 20:36 caf-confederation-cup-401932104.json
+thumb failed f7oXBptVLpg try 1/4 HTTP Error 403: Forbidden {
   "error": {
     "code": 403,
     "message": "The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
@@ -39,7 +39,7 @@ thumb failed 5mYbLRFlL-g try 1/4 HTTP Error 403: Forbidden {
         "reason": "forbidden",
         "location": "Authorization",
         "locati
-thumb failed 5mYbLRFlL-g try 2/4 HTTP Error 403: Forbidden {
+thumb failed f7oXBptVLpg try 2/4 HTTP Error 403: Forbidden {
   "error": {
     "code": 403,
     "message": "The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
@@ -50,7 +50,7 @@ thumb failed 5mYbLRFlL-g try 2/4 HTTP Error 403: Forbidden {
         "reason": "forbidden",
         "location": "Authorization",
         "locati
-thumb failed 5mYbLRFlL-g try 3/4 HTTP Error 403: Forbidden {
+thumb failed f7oXBptVLpg try 3/4 HTTP Error 403: Forbidden {
   "error": {
     "code": 403,
     "message": "The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
@@ -61,7 +61,7 @@ thumb failed 5mYbLRFlL-g try 3/4 HTTP Error 403: Forbidden {
         "reason": "forbidden",
         "location": "Authorization",
         "locati
-thumb failed 5mYbLRFlL-g try 4/4 HTTP Error 403: Forbidden {
+thumb failed f7oXBptVLpg try 4/4 HTTP Error 403: Forbidden {
   "error": {
     "code": 403,
     "message": "The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
@@ -72,8 +72,8 @@ thumb failed 5mYbLRFlL-g try 4/4 HTTP Error 403: Forbidden {
         "reason": "forbidden",
         "location": "Authorization",
         "locati
-uploaded caf-confederation-cup-401932101 5mYbLRFlL-g private Goalzy | جولزي thumb=False
-thumb failed xp_fZgTZj9k try 1/4 HTTP Error 403: Forbidden {
+uploaded caf-confederation-cup-401932119 f7oXBptVLpg private Goalzy | جولزي thumb=False
+thumb failed a-NkaTtP1VI try 1/4 HTTP Error 403: Forbidden {
   "error": {
     "code": 403,
     "message": "The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
@@ -84,7 +84,7 @@ thumb failed xp_fZgTZj9k try 1/4 HTTP Error 403: Forbidden {
         "reason": "forbidden",
         "location": "Authorization",
         "locati
-thumb failed xp_fZgTZj9k try 2/4 HTTP Error 403: Forbidden {
+thumb failed a-NkaTtP1VI try 2/4 HTTP Error 403: Forbidden {
   "error": {
     "code": 403,
     "message": "The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
@@ -95,7 +95,7 @@ thumb failed xp_fZgTZj9k try 2/4 HTTP Error 403: Forbidden {
         "reason": "forbidden",
         "location": "Authorization",
         "locati
-thumb failed xp_fZgTZj9k try 3/4 HTTP Error 403: Forbidden {
+thumb failed a-NkaTtP1VI try 3/4 HTTP Error 403: Forbidden {
   "error": {
     "code": 403,
     "message": "The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
@@ -106,7 +106,7 @@ thumb failed xp_fZgTZj9k try 3/4 HTTP Error 403: Forbidden {
         "reason": "forbidden",
         "location": "Authorization",
         "locati
-thumb failed xp_fZgTZj9k try 4/4 HTTP Error 403: Forbidden {
+thumb failed a-NkaTtP1VI try 4/4 HTTP Error 403: Forbidden {
   "error": {
     "code": 403,
     "message": "The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
@@ -117,8 +117,8 @@ thumb failed xp_fZgTZj9k try 4/4 HTTP Error 403: Forbidden {
         "reason": "forbidden",
         "location": "Authorization",
         "locati
-uploaded caf-confederation-cup-401932102 xp_fZgTZj9k private Goalzy | جولزي thumb=False
-thumb failed S5S0c4xv3wE try 1/4 HTTP Error 403: Forbidden {
+uploaded caf-champions-league-401932175 a-NkaTtP1VI private Goalzy | جولزي thumb=False
+thumb failed QdlWF_MJhfc try 1/4 HTTP Error 403: Forbidden {
   "error": {
     "code": 403,
     "message": "The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
@@ -129,7 +129,7 @@ thumb failed S5S0c4xv3wE try 1/4 HTTP Error 403: Forbidden {
         "reason": "forbidden",
         "location": "Authorization",
         "locati
-thumb failed S5S0c4xv3wE try 2/4 HTTP Error 403: Forbidden {
+thumb failed QdlWF_MJhfc try 2/4 HTTP Error 403: Forbidden {
   "error": {
     "code": 403,
     "message": "The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
@@ -140,7 +140,7 @@ thumb failed S5S0c4xv3wE try 2/4 HTTP Error 403: Forbidden {
         "reason": "forbidden",
         "location": "Authorization",
         "locati
-thumb failed S5S0c4xv3wE try 3/4 HTTP Error 403: Forbidden {
+thumb failed QdlWF_MJhfc try 3/4 HTTP Error 403: Forbidden {
   "error": {
     "code": 403,
     "message": "The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
@@ -151,7 +151,7 @@ thumb failed S5S0c4xv3wE try 3/4 HTTP Error 403: Forbidden {
         "reason": "forbidden",
         "location": "Authorization",
         "locati
-thumb failed S5S0c4xv3wE try 4/4 HTTP Error 403: Forbidden {
+thumb failed QdlWF_MJhfc try 4/4 HTTP Error 403: Forbidden {
   "error": {
     "code": 403,
     "message": "The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
@@ -162,5 +162,5 @@ thumb failed S5S0c4xv3wE try 4/4 HTTP Error 403: Forbidden {
         "reason": "forbidden",
         "location": "Authorization",
         "locati
-uploaded caf-confederation-cup-401932123 S5S0c4xv3wE private Goalzy | جولزي thumb=False
+uploaded caf-confederation-cup-401932105 QdlWF_MJhfc private Goalzy | جولزي thumb=False
 yt_upload: uploaded 3 of 3
