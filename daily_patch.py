@@ -387,7 +387,7 @@ def report_page(head, tail, m, text, cover):
     desc = text[:180]
     body = ('<div class="section-head"><h1 style="margin:0;font-size:22px">%s × %s</h1></div>'
             '<p class="meta">%s · %s</p>'
-            '<img src="%s" alt="%s" width="800" height="450" style="max-width:100%%;border-radius:10px">'
+            '<img src="%s" alt="%s" width="800" height="450" style="width:100%%;height:auto;display:block;border-radius:10px">'
             '<section class="panel"><h2>النتيجة</h2><p style="font-size:20px"><b>%s %s - %s %s</b></p></section>'
             '<section class="panel"><h2>تقرير المباراة</h2><p>%s</p></section>'
             % (esc(m["home"]), esc(m["away"]), esc(m["league_ar"]), esc(m.get("detail") or ""),
@@ -430,7 +430,7 @@ def build_reports(site, matches):
         title = u"%s × %s — %s | Goalzy" % (m["home"], m["away"], m["league_ar"])
         page = ('<div class="section-head"><h1 style="margin:0;font-size:22px">%s × %s</h1></div>'
                 '<p class="meta">%s · %s</p>'
-                '<img src="%s" alt="%s" width="800" height="450" style="max-width:100%%;border-radius:10px">'
+                '<img src="%s" alt="%s" width="800" height="450" style="width:100%%;height:auto;display:block;border-radius:10px">'
                 '<section class="panel"><h2>النتيجة</h2><p style="font-size:20px"><b>%s %s - %s %s</b></p></section>'
                 '<section class="panel"><h2>تقرير المباراة</h2><p>%s</p></section>'
                 % (esc(m["home"]), esc(m["away"]), esc(m["league_ar"]), esc(m.get("detail") or ""),
@@ -450,7 +450,7 @@ def build_reports(site, matches):
             page_html(head, tail, title, '<a href="/">الرئيسية</a> / <a href="/reports/">تقارير المباريات</a> / %s'
                       % esc(m["home"]), page, url=url, desc=text[:170]))
         cards.append('<a class="card" href="/reports/%s/"><img src="%s" alt="%s" width="800" height="450" '
-                     'loading="lazy" style="width:100%%;border-radius:10px"><h3>%s %s - %s %s</h3>'
+                     'loading="lazy" style="width:100%%;height:auto;display:block;border-radius:10px"><h3>%s %s - %s %s</h3>'
                      '<p class="meta">%s · %s</p></a>'
                      % (slug, cover, esc(title), esc(m["home"]), esc(m.get("home_score")),
                         esc(m.get("away_score")), esc(m["away"]), esc(m["league_ar"]),
