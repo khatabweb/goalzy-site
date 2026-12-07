@@ -2,7 +2,6 @@ name: goalzy-build-deploy
 on:
   schedule:
     - cron: "17 */3 * * *"
-    - cron: "*/10 * * * *"
   workflow_dispatch:
 concurrency:
   group: goalzy
