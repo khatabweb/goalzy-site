@@ -875,12 +875,12 @@ def main():
     if not os.path.isfile(TPL_AR):
         print("adsense_patch: missing %s" % TPL_AR)
         return 1
-    if not os.path.isfile(TPL_EN):
-        print("adsense_patch: missing %s" % TPL_EN)
-        return 1
-
     tpl_ar = open(TPL_AR, encoding="utf-8").read()
-    tpl_en = open(TPL_EN, encoding="utf-8").read()
+    tpl_en = None
+    if os.path.isfile(TPL_EN):
+        tpl_en = open(TPL_EN, encoding="utf-8").read()
+    else:
+        print("adsense_patch: WARNING missing %s - English policy pages skipped this run" % TPL_EN)
 
     pages = [
         ("privacy", tpl_ar, u"سياسة الخصوصية | Goalzy جولزي",
@@ -895,6 +895,9 @@ def main():
         ("contact", tpl_ar, u"اتصل بنا | Goalzy جولزي",
          u"تواصل مع فريق Goalzy للتصحيح أو طلب إزالة محتوى أو الاستفسار عن الإعلان.",
          BASE + "/contact/", ar_contact(), "ar", BASE + "/en/contact/"),
+    ]
+    if tpl_en is not None:
+        pages += [
         ("en/privacy", tpl_en, u"Privacy policy | Goalzy",
          u"What Goalzy collects, cookies, Google advertising, your rights and how to contact us.",
          BASE + "/en/privacy/", en_privacy(), "en", BASE + "/privacy/"),
@@ -907,7 +910,7 @@ def main():
         ("en/contact", tpl_en, u"Contact | Goalzy",
          u"Contact the Goalzy team for corrections, removal requests or advertising enquiries.",
          BASE + "/en/contact/", en_contact(), "en", BASE + "/contact/"),
-    ]
+        ]
 
     written = []
     for rel, tpl, title, desc, url, body, lang, pair in pages:
