@@ -539,6 +539,9 @@ def purge_external(site):
                 out = out.replace(o, "the data provider" if is_en else "مزود البيانات")
             if is_en:
                 out = out.replace("{N2}", "Egyptian Premier League")
+                out = out.replace("from public the data provider data", "from public data")
+                out = out.replace("the Egyptian Premier League league", "the Egyptian Premier League")
+                out = out.replace("from the data provider API / the data provider", "from the data provider API")
             for o in NEWS_OUTLETS:
                 if o in out:
                     out = out.replace(o, "")
