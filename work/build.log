@@ -1,5 +1,5 @@
-[goalzy] أخبار جديدة: 5 من 75 عنصرًا (28 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Al Mokawloon Al Arab', 'Al Ittihad Alexandria', 'El Gouna FC', "Tala'ea El Gaish", 'Al Ahly SC', 'Modern Sport FC', 'National Bank', 'Al Masry SC', 'Al Sharkeyah-ENPPI', 'Smouha SC', 'Wadi Degla FC', 'Ghazl Al Mahalla', 'ZED FC', 'Pyramids FC', 'Olympic El Qanah FC', 'Petrojet-Suez', 'Abo Qir Semad', 'Zamalek SC']
+[goalzy] أخبار جديدة: 5 من 75 عنصرًا (29 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['National Bank', 'Al Ittihad Alexandria', 'Zamalek SC', "Tala'ea El Gaish", 'ZED FC', 'Pyramids FC', 'Wadi Degla FC', 'Al Masry SC', 'El Gouna FC', 'Al Ahly SC', 'Olympic El Qanah FC', 'Smouha SC', 'Al Sharkeyah-ENPPI', 'Al Mokawloon Al Arab', 'Modern Sport FC', 'Abo Qir Semad', 'Ghazl Al Mahalla', 'Petrojet-Suez']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 398 — دوريات بجداول: 16
 photos: no P18 for Thierno Barry (Q108413798)
@@ -78,34 +78,34 @@ summary: beat dumped ligue-1-401876377-g3.png (photo=False)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 795 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 398 مباراة، 16 جدولًا
-=== upload step 2026-12-07T17:09:34Z ===
+=== upload step 2026-12-07T17:19:54Z ===
 total 25016
-drwxr-xr-x 2 runner runner   12288 Dec  7 17:07 .
+drwxr-xr-x 2 runner runner   12288 Dec  7 17:17 .
 drwxr-xr-x 5 runner runner    4096 Dec  7 09:42 ..
--rw-r--r-- 1 runner runner     270 Dec  7 17:05 bundesliga-401884710.caption.txt
--rw-r--r-- 1 runner runner   83887 Dec  7 17:05 bundesliga-401884710.jpg
--rw-r--r-- 1 runner runner    2146 Dec  7 17:05 bundesliga-401884710.json
--rw-r--r-- 1 runner runner 1734967 Dec  7 17:05 bundesliga-401884710.mp4
--rw-r--r-- 1 runner runner     266 Dec  7 17:05 bundesliga-401884711.caption.txt
--rw-r--r-- 1 runner runner   83415 Dec  7 17:05 bundesliga-401884711.jpg
--rw-r--r-- 1 runner runner    1560 Dec  7 17:05 bundesliga-401884711.json
--rw-r--r-- 1 runner runner  444431 Dec  7 17:05 bundesliga-401884711.mp4
--rw-r--r-- 1 runner runner     263 Dec  7 17:06 caf-champions-league-401932156.caption.txt
--rw-r--r-- 1 runner runner   82728 Dec  7 17:06 caf-champions-league-401932156.jpg
--rw-r--r-- 1 runner runner    1511 Dec  7 17:06 caf-champions-league-401932156.json
--rw-r--r-- 1 runner runner  820682 Dec  7 17:06 caf-champions-league-401932156.mp4
--rw-r--r-- 1 runner runner     311 Dec  7 17:06 caf-champions-league-401932158.caption.txt
--rw-r--r-- 1 runner runner   83461 Dec  7 17:06 caf-champions-league-401932158.jpg
--rw-r--r-- 1 runner runner    1672 Dec  7 17:06 caf-champions-league-401932158.json
--rw-r--r-- 1 runner runner  869885 Dec  7 17:06 caf-champions-league-401932158.mp4
--rw-r--r-- 1 runner runner     315 Dec  7 17:06 caf-champions-league-401932159.caption.txt
--rw-r--r-- 1 runner runner   85481 Dec  7 17:06 caf-champions-league-401932159.jpg
--rw-r--r-- 1 runner runner    1842 Dec  7 17:06 caf-champions-league-401932159.json
--rw-r--r-- 1 runner runner 1082160 Dec  7 17:06 caf-champions-league-401932159.mp4
--rw-r--r-- 1 runner runner     329 Dec  7 17:07 caf-champions-league-401932175.caption.txt
--rw-r--r-- 1 runner runner   88849 Dec  7 17:07 caf-champions-league-401932175.jpg
--rw-r--r-- 1 runner runner    1703 Dec  7 17:07 caf-champions-league-401932175.json
--rw-r--r-- 1 runner runner 1060220 Dec  7 17:07 caf-champions-league-401932175.mp4
+-rw-r--r-- 1 runner runner     270 Dec  7 17:15 bundesliga-401884710.caption.txt
+-rw-r--r-- 1 runner runner   83887 Dec  7 17:15 bundesliga-401884710.jpg
+-rw-r--r-- 1 runner runner    2146 Dec  7 17:15 bundesliga-401884710.json
+-rw-r--r-- 1 runner runner 1733066 Dec  7 17:15 bundesliga-401884710.mp4
+-rw-r--r-- 1 runner runner     266 Dec  7 17:14 bundesliga-401884711.caption.txt
+-rw-r--r-- 1 runner runner   83415 Dec  7 17:14 bundesliga-401884711.jpg
+-rw-r--r-- 1 runner runner    1560 Dec  7 17:14 bundesliga-401884711.json
+-rw-r--r-- 1 runner runner  444721 Dec  7 17:14 bundesliga-401884711.mp4
+-rw-r--r-- 1 runner runner     263 Dec  7 17:16 caf-champions-league-401932156.caption.txt
+-rw-r--r-- 1 runner runner   82728 Dec  7 17:16 caf-champions-league-401932156.jpg
+-rw-r--r-- 1 runner runner    1511 Dec  7 17:16 caf-champions-league-401932156.json
+-rw-r--r-- 1 runner runner  821136 Dec  7 17:16 caf-champions-league-401932156.mp4
+-rw-r--r-- 1 runner runner     311 Dec  7 17:16 caf-champions-league-401932158.caption.txt
+-rw-r--r-- 1 runner runner   83461 Dec  7 17:16 caf-champions-league-401932158.jpg
+-rw-r--r-- 1 runner runner    1672 Dec  7 17:16 caf-champions-league-401932158.json
+-rw-r--r-- 1 runner runner  869025 Dec  7 17:16 caf-champions-league-401932158.mp4
+-rw-r--r-- 1 runner runner     315 Dec  7 17:16 caf-champions-league-401932159.caption.txt
+-rw-r--r-- 1 runner runner   85481 Dec  7 17:16 caf-champions-league-401932159.jpg
+-rw-r--r-- 1 runner runner    1842 Dec  7 17:16 caf-champions-league-401932159.json
+-rw-r--r-- 1 runner runner 1079277 Dec  7 17:16 caf-champions-league-401932159.mp4
+-rw-r--r-- 1 runner runner     329 Dec  7 17:18 caf-champions-league-401932175.caption.txt
+-rw-r--r-- 1 runner runner   88849 Dec  7 17:18 caf-champions-league-401932175.jpg
+-rw-r--r-- 1 runner runner    1703 Dec  7 17:18 caf-champions-league-401932175.json
+-rw-r--r-- 1 runner runner 1060477 Dec  7 17:18 caf-champions-league-401932175.mp4
 -rw-r--r-- 1 runner runner     297 Dec  6 23:58 caf-champions-league-401932178.caption.txt
 -rw-r--r-- 1 runner runner   87014 Dec  6 23:58 caf-champions-league-401932178.jpg
 -rw-r--r-- 1 runner runner    1529 Dec  6 23:58 caf-champions-league-401932178.json
