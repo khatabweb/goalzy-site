@@ -12,6 +12,8 @@ import os
 import re
 import sys
 import glob
+import unicodedata
+from urllib.parse import unquote
 
 BASE = "https://goalzy.kw4s.com"
 SITE = "site"
@@ -540,6 +542,108 @@ def fix_text(t):
     return t, n
 
 
+# ---------------------------------------------------------------- links
+
+AR_FOLD = {0x0649: 0x064A, 0x0629: 0x0647, 0x0623: 0x0627,
+           0x0625: 0x0627, 0x0622: 0x0627}
+
+
+def norm_key(s):
+    s = s.translate(AR_FOLD)
+    s = unicodedata.normalize("NFKC", s)
+    return re.sub(r"[^0-9a-zA-Z\u0600-\u06FF]", "", s).lower()
+
+
+def url_of(path):
+    rel = os.path.relpath(path, SITE).replace(os.sep, "/")
+    if rel == "index.html":
+        return "/"
+    if rel.endswith("/index.html"):
+        return "/" + rel[:-len("index.html")]
+    return "/" + rel
+
+
+def fix_links(files):
+    """Retarget internal links whose Arabic slug was normalised differently,
+    and unlink internal links whose target does not exist in the build."""
+    existing = set()
+    norm = {}
+    for p in glob.glob(os.path.join(SITE, "**", "*"), recursive=True):
+        if os.path.isdir(p):
+            continue
+        u = url_of(p)
+        existing.add(u)
+        existing.add(unquote(u))
+    for p in files:
+        u = url_of(p)
+        norm.setdefault(norm_key(u), []).append(u)
+    for extra in ("rss.xml", "sitemap.xml", "robots.txt", "ads.txt"):
+        existing.add("/" + extra)
+
+    retarget = 0
+    unlinked = 0
+    samples = []
+    for p in files:
+        with open(p, encoding="utf-8") as f:
+            t = f.read()
+        before = t
+        hrefs = sorted(set(re.findall(r'href="(/[^"]*)"', t)))
+        for h in hrefs:
+            clean = h.split("#")[0].split("?")[0]
+            if clean in existing or unquote(clean) in existing:
+                continue
+            last = clean.rstrip("/").rsplit("/", 1)[-1]
+            if "." in last:
+                continue
+            cands = norm.get(norm_key(unquote(clean)), [])
+            cands = [c for c in cands if c != clean]
+            if len(cands) == 1:
+                t = t.replace('href="' + h + '"', 'href="' + cands[0] + '"')
+                retarget += 1
+                continue
+            def _unlink(m):
+                attrs = m.group(1)
+                inner = m.group(2)
+                keep = re.findall(r'(?:class|style)="[^"]*"', attrs)
+                return "<span" + ((" " + " ".join(keep)) if keep else "") + ">" + inner + "</span>"
+            pattern = re.compile(r'<a\b([^>]*href="' + re.escape(h) + r'"[^>]*)>(.*?)</a>', re.S)
+            t, n = pattern.subn(_unlink, t)
+            unlinked += n
+            if len(samples) < 6:
+                samples.append(clean)
+        if t != before:
+            with open(p, "w", encoding="utf-8") as f:
+                f.write(t)
+    return retarget, unlinked, samples
+
+
+def fill_en_news(files):
+    """The English news index is an empty listing page: give it a real intro."""
+    path = os.path.join(SITE, "en", "news", "index.html")
+    if not os.path.isfile(path):
+        return 0
+    with open(path, encoding="utf-8") as f:
+        t = f.read()
+    if "goalzy-en-news-intro" in t:
+        return 0
+    intro = ('<p id="goalzy-en-news-intro">Goalzy publishes football news in Arabic, and this '
+             'English edition carries the match reports and data pages that the site produces in '
+             'English. Fresh stories appear here as each build adds them; the full news feed is on '
+             'the <a href="/news/">Arabic news page</a>, and today\'s fixtures are on the '
+             '<a href="/en/matches/">matches page</a>. We rewrite every story in our own words and '
+             'name the source; see the <a href="/en/about/">editorial policy</a>.</p>')
+    i = t.find("<main>")
+    if i < 0:
+        return 0
+    j = t.find("</div>", i)
+    if j < 0:
+        return 0
+    t = t[:j] + intro + t[j:]
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(t)
+    return 1
+
+
 # ---------------------------------------------------------------- sitemap
 
 SITEMAP_EXTRA = [
@@ -638,11 +742,16 @@ def main():
 
     sm = patch_sitemap()
 
+    retarget, unlinked, samples = fix_links(files)
+    en_news = fill_en_news(files)
+
     print("adsense_patch: pages written %d" % len(written))
     for w in written:
         print("  %s" % w)
     print("adsense_patch: html files %d, changed %d, footer %s, text fixes %d, %s"
           % (len(files), changed, counts, textfix, sm))
+    print("adsense_patch: links retargeted %d, unlinked %d, en_news intro %d, samples %s"
+          % (retarget, unlinked, en_news, samples))
     return 0
 
 
