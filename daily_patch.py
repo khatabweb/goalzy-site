@@ -564,7 +564,7 @@ def purge_external(site):
                 out = out.replace("the data provider API / the data provider", "the data provider API")
                 out = out.replace("from public the data provider data", "from public data")
                 out = out.replace("Al Masry league", "Egyptian Premier League")
-                out = out.replace("the data provider FC", "a sports news source")
+                out = out.replace("the data provider FC", "a US sports site")
             else:
                 out = out.replace(u"مزود البيانات API / مزود البيانات",
                                   u"مزود البيانات API")
