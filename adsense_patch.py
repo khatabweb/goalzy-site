@@ -12,6 +12,7 @@ import os
 import re
 import sys
 import glob
+import hashlib
 import unicodedata
 from urllib.parse import unquote
 
@@ -615,6 +616,139 @@ def sitemap_drop_thin():
     return dropped
 
 
+# ---------------------------------------------------------------- covers
+
+_AR_DIGITS = str.maketrans("0123456789", "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669")
+EXT_IMG = re.compile(r'<img\b[^>]*\bsrc="(https?://[^"]+)"[^>]*>', re.I)
+FONT = "Cairo,Readex Pro,Tahoma,Arial,sans-serif"
+
+
+def _xml(s):
+    return (s.replace("&", "&amp;").replace("<", "&lt;")
+             .replace(">", "&gt;").replace('"', "&quot;"))
+
+
+def _wrap(text, max_chars, max_lines=3):
+    words = text.split()
+    lines, cur = [], ""
+    for w in words:
+        if not cur:
+            cur = w
+        elif len(cur) + 1 + len(w) <= max_chars:
+            cur += " " + w
+        else:
+            lines.append(cur)
+            cur = w
+        if len(lines) == max_lines:
+            break
+    if cur and len(lines) < max_lines:
+        lines.append(cur)
+    if not lines:
+        lines = [text[:max_chars]]
+    if len(lines) == max_lines:
+        joined = " ".join(lines)
+        if len(joined) < len(" ".join(text.split())):
+            lines[-1] = lines[-1].rstrip(" ،") + "…"
+    return lines
+
+
+def cover_svg(headline, kicker, hue, stamp):
+    lines = _wrap(headline, 30, 3)
+    size = 54 if len(lines) == 1 else (46 if len(lines) == 2 else 38)
+    lead = int(size * 1.32)
+    block = lead * (len(lines) - 1)
+    top = 268 - block // 2
+    rows = []
+    for i, ln in enumerate(lines):
+        rows.append('<text x="744" y="%d" text-anchor="end" font-size="%d" font-weight="800" '
+                    'fill="#ffffff">%s</text>' % (top + i * lead + size, size, _xml(ln)))
+    return (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" '
+        'role="img" aria-label="' + _xml(headline) + '" font-family="' + FONT + '">\n'
+        '<defs>\n'
+        '<linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
+        '<stop offset="0" stop-color="hsl(%d,60%%,30%%)"/>'
+        '<stop offset="0.55" stop-color="hsl(%d,55%%,18%%)"/>'
+        '<stop offset="1" stop-color="hsl(%d,50%%,8%%)"/></linearGradient>\n'
+        '<radialGradient id="r" cx="0.18" cy="0.12" r="0.75">'
+        '<stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/>'
+        '<stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>\n'
+        '<linearGradient id="f" x1="0" y1="0" x2="0" y2="1">'
+        '<stop offset="0" stop-color="#000" stop-opacity="0"/>'
+        '<stop offset="1" stop-color="#000" stop-opacity="0.55"/></linearGradient>\n'
+        '<pattern id="p" width="64" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(-21)">'
+        '<path d="M0 32h64" stroke="#fff" stroke-opacity="0.05" stroke-width="14"/></pattern>\n'
+        '</defs>\n'
+        '<rect width="800" height="450" fill="url(#g)"/>\n'
+        '<rect width="800" height="450" fill="url(#r)"/>\n'
+        '<rect width="800" height="450" fill="url(#p)"/>\n'
+        '<rect y="290" width="800" height="160" fill="url(#f)"/>\n'
+        '<rect x="688" y="%d" width="56" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.8"/>\n'
+        '<text x="48" y="60" font-size="31" font-weight="800" fill="#ffffff">Goalzy</text>'
+        '<text x="48" y="88" font-size="17" fill="#ffffff" fill-opacity="0.55">جولزي</text>\n'
+        '<rect x="636" y="32" width="116" height="32" rx="16" fill="#ffffff" fill-opacity="0.14"/>'
+        '<text x="694" y="54" text-anchor="middle" font-size="16" font-weight="700" '
+        'fill="#ffffff">' + _xml(kicker) + '</text>\n'
+        + "\n".join(rows) + "\n"
+        '<text x="744" y="412" text-anchor="end" font-size="17" fill="#e8eef1" fill-opacity="0.8">'
+        + _xml(stamp.translate(_AR_DIGITS)) + '</text>\n'
+        '</svg>\n'
+    ) % (hue, hue, hue, top - 30)
+
+
+def build_covers(files):
+    """Replace every external press image with a cover generated from the story."""
+    made = 0
+    swapped = 0
+    hosts = {}
+    cache = {}
+    for p in files:
+        with open(p, encoding="utf-8") as f:
+            t = f.read()
+        if not EXT_IMG.search(t):
+            continue
+
+        def repl(m):
+            src = m.group(1)
+            if "goalzy.kw4s.com" in src or src.startswith("/"):
+                return m.group(0)
+            start = max(0, m.start() - 4000)
+            ctx = t[start:m.start()]
+            slugs = re.findall(r'/news/([^"\'#?]+)/', ctx)
+            slug = slugs[-1] if slugs else ""
+            alt = re.search(r'alt="([^"]*)"', m.group(0))
+            headline = alt.group(1).strip() if alt else ""
+            if not headline and not slug:
+                return m.group(0)
+            key = (slug + "|" + headline)[:160]
+            rel = cache.get(key)
+            if not rel:
+                h = hashlib.md5(key.encode("utf-8")).hexdigest()[:10]
+                hue = int(h[:4], 16) % 360
+                kicker = u"مباراة" if slug.startswith("match-") else u"أخبار"
+                rel = "/assets/covers/gz-%s.svg" % h
+                path = os.path.join(SITE, "assets", "covers", "gz-%s.svg" % h)
+                d = os.path.dirname(path)
+                if not os.path.isdir(d):
+                    os.makedirs(d)
+                with open(path, "w", encoding="utf-8") as f:
+                    f.write(cover_svg(headline or slug, kicker, hue, DATE_AR))
+                cache[key] = rel
+            try:
+                hosts[src.split("/")[2]] = hosts.get(src.split("/")[2], 0) + 1
+            except IndexError:
+                pass
+            return m.group(0).replace('src="' + src + '"', 'src="' + rel + '"')
+
+        t2 = EXT_IMG.sub(repl, t)
+        if t2 != t:
+            swapped += len(EXT_IMG.findall(t))
+            with open(p, "w", encoding="utf-8") as f:
+                f.write(t2)
+    made = len(cache)
+    return made, swapped, hosts
+
+
 def fix_links(files):
     """Retarget internal links whose Arabic slug was normalised differently,
     and unlink internal links whose target does not exist in the build."""
@@ -800,6 +934,7 @@ def main():
 
     sm = patch_sitemap()
 
+    made, swapped, hosts = build_covers(files)
     retarget, unlinked, samples = fix_links(files)
     tagged = noindex_thin(files)
     dropped = sitemap_drop_thin()
@@ -814,6 +949,8 @@ def main():
           % (retarget, unlinked, en_news, samples))
     print("adsense_patch: thin pages noindexed %d, sitemap entries dropped %d"
           % (tagged, dropped))
+    print("adsense_patch: covers built %d, external images replaced %d, hosts %s"
+          % (made, swapped, hosts))
     return 0
 
 
