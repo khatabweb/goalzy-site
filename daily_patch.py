@@ -774,8 +774,9 @@ def strip_html(matches, is_en=False):
         if m["state"] in ("in", "post") and m.get("goals"):
             g = [x for x in m["goals"] if x.get("player")]
             if g:
-                goals = '<div style="opacity:.75;font-size:11px">%s</div>' % "، ".join(
-                    "%s %s" % (x["player"], x.get("clock") or "") for x in g[:4])
+                goals = '<div style="opacity:.75;font-size:11px">%s</div>' % (
+                    (", " if is_en else u"، ").join(
+                        "%s %s" % (x["player"], x.get("clock") or "") for x in g[:4]))
         img = ('<img src="%s" alt="%s" width="800" height="450" loading="lazy">' % (m["card"], esc(home + " - " + away))
                if m.get("card") else "")
         cards.append('<div class="gz-card">%s<div class="gz-lg">%s</div>'
@@ -1089,6 +1090,10 @@ def main():
             is_en = rel.startswith("en/")
             try:
                 src = io.open(p, encoding="utf-8").read()
+                if is_en and rel == "index.html" and u">النسخة العربية</a>" in src:
+                    src = src.replace(u">النسخة العربية</a>", u">Arabic version</a>")
+                    io.open(p, "w", encoding="utf-8").write(src)
+                    cleaned += 1
                 fixed = local_cover(src)
                 if fixed != src:
                     io.open(p, "w", encoding="utf-8").write(fixed)
