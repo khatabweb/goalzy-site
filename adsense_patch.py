@@ -951,6 +951,14 @@ def main():
           % (tagged, dropped))
     print("adsense_patch: covers built %d, external images replaced %d, hosts %s"
           % (made, swapped, hosts))
+
+    # content core: original long-form Arabic analyses built from the site's own tables
+    try:
+        import content_patch
+        content_patch.main()
+    except Exception as exc:  # keep the deploy alive, but say so loudly in the log
+        print("content_patch: FAILED %r" % (exc,))
+
     return 0
 
 
