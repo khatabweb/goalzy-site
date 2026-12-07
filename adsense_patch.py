@@ -570,6 +570,51 @@ def _unlink(m):
     return "<span" + ((" " + " ".join(keep)) if keep else "") + ">" + body + "</span>"
 
 
+def noindex_thin(files):
+    """Thin auto-generated page types stay live for users but leave the index."""
+    prefixes = (os.path.join(SITE, "teams") + os.sep,
+                os.path.join(SITE, "en", "teams") + os.sep,
+                os.path.join(SITE, "reports") + os.sep,
+                os.path.join(SITE, "en", "reports") + os.sep)
+    tagged = 0
+    for p in files:
+        if not p.startswith(prefixes):
+            continue
+        with open(p, encoding="utf-8") as f:
+            t = f.read()
+        if 'name="robots"' in t:
+            continue
+        if "</head>" not in t:
+            continue
+        t = t.replace("</head>", '<meta name="robots" content="noindex,follow">\n</head>', 1)
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(t)
+        tagged += 1
+    return tagged
+
+
+def sitemap_drop_thin():
+    path = os.path.join(SITE, "sitemap.xml")
+    if not os.path.isfile(path):
+        return 0
+    with open(path, encoding="utf-8") as f:
+        t = f.read()
+    out = []
+    dropped = 0
+    for block in re.findall(r"<url>.*?</url>", t, flags=re.S):
+        if "/teams/" in block or "/reports/" in block:
+            dropped += 1
+            continue
+        out.append(block)
+    if dropped:
+        head = t[:t.find("<url>")] if "<url>" in t else ""
+        tail = "</urlset>" if "</urlset>" in t else ""
+        t = head + "".join(out) + tail
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(t)
+    return dropped
+
+
 def fix_links(files):
     """Retarget internal links whose Arabic slug was normalised differently,
     and unlink internal links whose target does not exist in the build."""
@@ -756,6 +801,8 @@ def main():
     sm = patch_sitemap()
 
     retarget, unlinked, samples = fix_links(files)
+    tagged = noindex_thin(files)
+    dropped = sitemap_drop_thin()
     en_news = fill_en_news(files)
 
     print("adsense_patch: pages written %d" % len(written))
@@ -765,6 +812,8 @@ def main():
           % (len(files), changed, counts, textfix, sm))
     print("adsense_patch: links retargeted %d, unlinked %d, en_news intro %d, samples %s"
           % (retarget, unlinked, en_news, samples))
+    print("adsense_patch: thin pages noindexed %d, sitemap entries dropped %d"
+          % (tagged, dropped))
     return 0
 
 
