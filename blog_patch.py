@@ -110,6 +110,25 @@ def article(comp, slug, label, league_path):
             u"<li>أفضل دفاع: %s استقبل %s هدفًا فقط.</li>" % (esc(defence.get("team")), esc(defence.get("goals_against"))),
             u"<li>فارق الصدارة: %s نقطة بين %s و%s.</li>" % (esc(gap), esc(leader.get("team")), esc(second.get("team"))),
             u"</ul>"]
+    body.append(u"<h2>آخر النتائج</h2><ul>")
+    done = [m for m in (comp.get("matches") or []) if m.get("status") == "finished"
+            and (m.get("home") or {}).get("score") is not None and (m.get("away") or {}).get("score") is not None]
+    done.sort(key=lambda m: (m.get("kickoff") or m.get("date") or ""))
+    for m in done[-6:][::-1]:
+        body.append(u"<li>%s — %s %s - %s %s</li>"
+                    % (esc(m.get("date")), esc((m.get("home") or {}).get("name")),
+                       esc((m.get("home") or {}).get("score")), esc((m.get("away") or {}).get("score")),
+                       esc((m.get("away") or {}).get("name"))))
+    body.append(u"</ul>")
+    body.append(u"<h2>قراءة في أرقام الفرق</h2>")
+    for r in rows[:10]:
+        diff = (r.get("goals_for") or 0) - (r.get("goals_against") or 0)
+        body.append(
+            u"<p><b>%s</b> (المركز %s): %s نقطة من %s مباراة، فوز %s وتعادل %s وخسارة %s، سجّل %s واستقبل %s، "
+            u"بفارق أهداف %s%s.</p>"
+            % (esc(r.get("team")), esc(r.get("rank")), esc(r.get("points")), esc(r.get("played")),
+               esc(r.get("won")), esc(r.get("drawn")), esc(r.get("lost")), esc(r.get("goals_for")),
+               esc(r.get("goals_against")), (u"+" if diff > 0 else u""), esc(diff)))
     scorers = [s for s in (comp.get("top_scorers") or []) if s.get("player")][:5]
     if scorers:
         body.append(u"<h2>هدافو %s</h2><ul>" % esc(label))
