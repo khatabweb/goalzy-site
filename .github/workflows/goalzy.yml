@@ -151,6 +151,9 @@ jobs:
       - name: About policy page
         working-directory: work
         run: python3 ../about_patch.py
+      - name: AdSense readiness (policy pages, footer links)
+        working-directory: work
+        run: python3 ../adsense_patch.py
       - name: Deploy to Cloudflare Pages
         working-directory: work
         env:
