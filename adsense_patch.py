@@ -563,6 +563,13 @@ def url_of(path):
     return "/" + rel
 
 
+def _unlink(m):
+    attrs = m.group(1)
+    body = m.group(2)
+    keep = re.findall(r'(?:class|style)="[^"]*"', attrs)
+    return "<span" + ((" " + " ".join(keep)) if keep else "") + ">" + body + "</span>"
+
+
 def fix_links(files):
     """Retarget internal links whose Arabic slug was normalised differently,
     and unlink internal links whose target does not exist in the build."""
@@ -590,6 +597,13 @@ def fix_links(files):
         hrefs = sorted(set(re.findall(r'href="(/[^"]*)"', t)))
         for h in hrefs:
             clean = h.split("#")[0].split("?")[0]
+            if any(ord(ch) > 127 for ch in clean):
+                pattern = re.compile(r'<a\b([^>]*href="' + re.escape(h) + r'"[^>]*)>(.*?)</a>', re.S)
+                t, n = pattern.subn(_unlink, t)
+                unlinked += n
+                if len(samples) < 6:
+                    samples.append("non-ascii " + clean[:40])
+                continue
             if clean in existing or unquote(clean) in existing:
                 continue
             last = clean.rstrip("/").rsplit("/", 1)[-1]
@@ -601,11 +615,6 @@ def fix_links(files):
                 t = t.replace('href="' + h + '"', 'href="' + cands[0] + '"')
                 retarget += 1
                 continue
-            def _unlink(m):
-                attrs = m.group(1)
-                inner = m.group(2)
-                keep = re.findall(r'(?:class|style)="[^"]*"', attrs)
-                return "<span" + ((" " + " ".join(keep)) if keep else "") + ">" + inner + "</span>"
             pattern = re.compile(r'<a\b([^>]*href="' + re.escape(h) + r'"[^>]*)>(.*?)</a>', re.S)
             t, n = pattern.subn(_unlink, t)
             unlinked += n
@@ -632,13 +641,17 @@ def fill_en_news(files):
              'the <a href="/news/">Arabic news page</a>, and today\'s fixtures are on the '
              '<a href="/en/matches/">matches page</a>. We rewrite every story in our own words and '
              'name the source; see the <a href="/en/about/">editorial policy</a>.</p>')
+    pos = -1
     i = t.find("<main>")
-    if i < 0:
+    if i >= 0:
+        pos = i + len("<main>")
+    else:
+        m = re.search(r"</h1>", t)
+        if m:
+            pos = m.end()
+    if pos < 0:
         return 0
-    j = t.find("</div>", i)
-    if j < 0:
-        return 0
-    t = t[:j] + intro + t[j:]
+    t = t[:pos] + intro + t[pos:]
     with open(path, "w", encoding="utf-8") as f:
         f.write(t)
     return 1
