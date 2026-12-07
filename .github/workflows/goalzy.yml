@@ -136,6 +136,10 @@ jobs:
         continue-on-error: true
         working-directory: work
         run: python3 ../arab365.py || true
+      - name: Blog consolidation (one canonical article per league)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../blog_consolidate.py || true
       - name: Blog articles (site data)
         continue-on-error: true
         working-directory: work
