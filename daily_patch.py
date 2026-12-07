@@ -1090,8 +1090,10 @@ def main():
             is_en = rel.startswith("en/")
             try:
                 src = io.open(p, encoding="utf-8").read()
-                if is_en and rel == "index.html" and u">النسخة العربية</a>" in src:
+                if is_en and rel == "index.html" and (
+                        u">النسخة العربية</a>" in src or u">النسخة </a>" in src):
                     src = src.replace(u">النسخة العربية</a>", u">Arabic version</a>")
+                    src = src.replace(u">النسخة </a>", u">Arabic version</a>")
                     io.open(p, "w", encoding="utf-8").write(src)
                     cleaned += 1
                 fixed = local_cover(src)
