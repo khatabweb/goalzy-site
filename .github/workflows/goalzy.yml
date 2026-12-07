@@ -84,7 +84,7 @@ jobs:
         continue-on-error: true
         working-directory: work
         run: |
-          python3 ../arab_leagues.py --out arab-leagues.json --cache data/arab-cache.json || true
+          python3 ../arab_leagues.py --out arab-leagues.json --cache data/arab-cache.json --scorer-days 21 || true
           ls -la arab-leagues.json || true
       - name: Arab country pages
         working-directory: work
