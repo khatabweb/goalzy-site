@@ -1,73 +1,37 @@
-total 25020
-drwxr-xr-x 2 runner runner   12288 Dec  7 18:23 .
+total 25116
+drwxr-xr-x 2 runner runner   12288 Dec  7 21:24 .
 drwxr-xr-x 5 runner runner    4096 Dec  7 09:42 ..
--rw-r--r-- 1 runner runner     270 Dec  7 18:21 bundesliga-401884710.caption.txt
--rw-r--r-- 1 runner runner   83887 Dec  7 18:21 bundesliga-401884710.jpg
--rw-r--r-- 1 runner runner    2146 Dec  7 18:21 bundesliga-401884710.json
--rw-r--r-- 1 runner runner 1738216 Dec  7 18:21 bundesliga-401884710.mp4
--rw-r--r-- 1 runner runner     266 Dec  7 18:21 bundesliga-401884711.caption.txt
--rw-r--r-- 1 runner runner   83415 Dec  7 18:21 bundesliga-401884711.jpg
--rw-r--r-- 1 runner runner    1560 Dec  7 18:21 bundesliga-401884711.json
--rw-r--r-- 1 runner runner  444554 Dec  7 18:21 bundesliga-401884711.mp4
--rw-r--r-- 1 runner runner     263 Dec  7 18:22 caf-champions-league-401932156.caption.txt
--rw-r--r-- 1 runner runner   82728 Dec  7 18:22 caf-champions-league-401932156.jpg
--rw-r--r-- 1 runner runner    1511 Dec  7 18:22 caf-champions-league-401932156.json
--rw-r--r-- 1 runner runner  821519 Dec  7 18:22 caf-champions-league-401932156.mp4
--rw-r--r-- 1 runner runner     311 Dec  7 18:22 caf-champions-league-401932158.caption.txt
--rw-r--r-- 1 runner runner   83461 Dec  7 18:22 caf-champions-league-401932158.jpg
--rw-r--r-- 1 runner runner    1672 Dec  7 18:22 caf-champions-league-401932158.json
--rw-r--r-- 1 runner runner  869606 Dec  7 18:22 caf-champions-league-401932158.mp4
--rw-r--r-- 1 runner runner     315 Dec  7 18:22 caf-champions-league-401932159.caption.txt
--rw-r--r-- 1 runner runner   85481 Dec  7 18:22 caf-champions-league-401932159.jpg
--rw-r--r-- 1 runner runner    1842 Dec  7 18:22 caf-champions-league-401932159.json
--rw-r--r-- 1 runner runner 1079283 Dec  7 18:22 caf-champions-league-401932159.mp4
--rw-r--r-- 1 runner runner     329 Dec  7 18:24 caf-champions-league-401932175.caption.txt
--rw-r--r-- 1 runner runner   88849 Dec  7 18:24 caf-champions-league-401932175.jpg
--rw-r--r-- 1 runner runner    1703 Dec  7 18:24 caf-champions-league-401932175.json
--rw-r--r-- 1 runner runner 1060621 Dec  7 18:24 caf-champions-league-401932175.mp4
+-rw-r--r-- 1 runner runner     270 Dec  7 21:22 bundesliga-401884710.caption.txt
+-rw-r--r-- 1 runner runner   83887 Dec  7 21:22 bundesliga-401884710.jpg
+-rw-r--r-- 1 runner runner    2146 Dec  7 21:22 bundesliga-401884710.json
+-rw-r--r-- 1 runner runner 1734209 Dec  7 21:22 bundesliga-401884710.mp4
+-rw-r--r-- 1 runner runner     266 Dec  7 21:21 bundesliga-401884711.caption.txt
+-rw-r--r-- 1 runner runner   83415 Dec  7 21:21 bundesliga-401884711.jpg
+-rw-r--r-- 1 runner runner    1560 Dec  7 21:21 bundesliga-401884711.json
+-rw-r--r-- 1 runner runner  444934 Dec  7 21:21 bundesliga-401884711.mp4
+-rw-r--r-- 1 runner runner     263 Dec  7 21:23 caf-champions-league-401932156.caption.txt
+-rw-r--r-- 1 runner runner   82728 Dec  7 21:23 caf-champions-league-401932156.jpg
+-rw-r--r-- 1 runner runner    1511 Dec  7 21:23 caf-champions-league-401932156.json
+-rw-r--r-- 1 runner runner  820685 Dec  7 21:23 caf-champions-league-401932156.mp4
+-rw-r--r-- 1 runner runner     311 Dec  7 21:23 caf-champions-league-401932158.caption.txt
+-rw-r--r-- 1 runner runner   83461 Dec  7 21:23 caf-champions-league-401932158.jpg
+-rw-r--r-- 1 runner runner    1672 Dec  7 21:23 caf-champions-league-401932158.json
+-rw-r--r-- 1 runner runner  871239 Dec  7 21:23 caf-champions-league-401932158.mp4
+-rw-r--r-- 1 runner runner     315 Dec  7 21:23 caf-champions-league-401932159.caption.txt
+-rw-r--r-- 1 runner runner   85481 Dec  7 21:23 caf-champions-league-401932159.jpg
+-rw-r--r-- 1 runner runner    1842 Dec  7 21:23 caf-champions-league-401932159.json
+-rw-r--r-- 1 runner runner 1082153 Dec  7 21:23 caf-champions-league-401932159.mp4
+-rw-r--r-- 1 runner runner     329 Dec  7 21:24 caf-champions-league-401932175.caption.txt
+-rw-r--r-- 1 runner runner   88849 Dec  7 21:24 caf-champions-league-401932175.jpg
+-rw-r--r-- 1 runner runner    1703 Dec  7 21:24 caf-champions-league-401932175.json
+-rw-r--r-- 1 runner runner 1057271 Dec  7 21:24 caf-champions-league-401932175.mp4
 -rw-r--r-- 1 runner runner     297 Dec  6 23:58 caf-champions-league-401932178.caption.txt
 -rw-r--r-- 1 runner runner   87014 Dec  6 23:58 caf-champions-league-401932178.jpg
 -rw-r--r-- 1 runner runner    1529 Dec  6 23:58 caf-champions-league-401932178.json
-upload failed caf-champions-league-401932175 HTTP Error 400: Bad Request {
-  "error": {
-    "code": 400,
-    "message": "The user has exceeded the number of videos they may upload.",
-    "errors": [
-      {
-        "message": "The user has exceeded the number of videos they may upload.",
-        "domain": "youtube.video",
-        "reason": "uploadLimitExceeded"
-      }
-    ]
-  }
-}
-
-upload failed caf-confederation-cup-401932105 HTTP Error 400: Bad Request {
-  "error": {
-    "code": 400,
-    "message": "The user has exceeded the number of videos they may upload.",
-    "errors": [
-      {
-        "message": "The user has exceeded the number of videos they may upload.",
-        "domain": "youtube.video",
-        "reason": "uploadLimitExceeded"
-      }
-    ]
-  }
-}
-
-upload failed la-liga-401882784 HTTP Error 400: Bad Request {
-  "error": {
-    "code": 400,
-    "message": "The user has exceeded the number of videos they may upload.",
-    "errors": [
-      {
-        "message": "The user has exceeded the number of videos they may upload.",
-        "domain": "youtube.video",
-        "reason": "uploadLimitExceeded"
-      }
-    ]
-  }
-}
-
-yt_upload: uploaded 0 of 3
+thumb ok 6O1N_0pzHk8 try 1
+uploaded caf-champions-league-401932175 6O1N_0pzHk8 private Goalzy | جولزي thumb=True
+thumb ok _dTnutx-mpM try 1
+uploaded caf-confederation-cup-401932105 _dTnutx-mpM private Goalzy | جولزي thumb=True
+thumb ok tkMsbMMcGQs try 1
+uploaded la-liga-401882784 tkMsbMMcGQs private Goalzy | جولزي thumb=True
+yt_upload: uploaded 3 of 3
