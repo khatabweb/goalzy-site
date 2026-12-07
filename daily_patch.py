@@ -559,6 +559,17 @@ def purge_external(site):
                 out = out.replace(o, "the data provider" if is_en else "مزود البيانات")
             if is_en:
                 out = out.replace("{N2}", "Egyptian Premier League")
+                # the redaction above leaves broken English behind: tidy the
+                # sentences it lands in, and the "Al Masry league" label
+                out = out.replace("the data provider API / the data provider", "the data provider API")
+                out = out.replace("from public the data provider data", "from public data")
+                out = out.replace("Al Masry league", "Egyptian Premier League")
+                out = out.replace("the data provider FC", "a sports news source")
+            else:
+                out = out.replace(u"مزود البيانات API / مزود البيانات",
+                                  u"مزود البيانات API")
+                out = out.replace(u"من بيانات مزود البيانات العامة",
+                                  u"من بيانات مزود البيانات")
             for o in NEWS_OUTLETS:
                 if o in out:
                     out = out.replace(o, "")
