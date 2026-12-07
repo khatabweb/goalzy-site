@@ -868,6 +868,32 @@ def patch_sitemap():
 
 # ---------------------------------------------------------------- main
 
+ADS_PUB = "ca-pub-8676438861052314"
+ADS_SCRIPT = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=%s"'
+              ' crossorigin="anonymous"></script>' % ADS_PUB)
+
+
+def inject_adsense():
+    """Put the AdSense loader in <head> of every Goalzy page. Goalzy pages only:
+    this script runs on the built site/ directory, which is goalzy.kw4s.com alone."""
+    files = glob.glob(os.path.join(SITE, "**", "*.html"), recursive=True)
+    added = 0
+    for p in files:
+        try:
+            t = open(p, encoding="utf-8").read()
+        except Exception:
+            continue
+        if "pagead2.googlesyndication.com" in t:
+            continue
+        if "</head>" not in t:
+            continue
+        t = t.replace("</head>", "  " + ADS_SCRIPT + "\n</head>", 1)
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(t)
+        added += 1
+    return added
+
+
 def main():
     if not os.path.isdir(SITE):
         print("adsense_patch: no site/ directory")
@@ -961,6 +987,10 @@ def main():
         content_patch.main()
     except Exception as exc:  # keep the deploy alive, but say so loudly in the log
         print("content_patch: FAILED %r" % (exc,))
+
+    # AdSense loader in <head> of Goalzy pages only (new article pages included)
+    ads = inject_adsense()
+    print("adsense_patch: adsense code added to %d pages (pub %s)" % (ads, ADS_PUB))
 
     return 0
 
