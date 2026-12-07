@@ -68,6 +68,10 @@ jobs:
         run: |
           set -o pipefail
           python3 goalzy.py --limit 5 2>&1 | tee build.log
+      - name: English homepage guard
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../en_home_patch.py || true
       - name: Drop stale renders
         working-directory: work
         run: find data/vids -name '*.mp4' -mmin +10 -delete 2>/dev/null || true
