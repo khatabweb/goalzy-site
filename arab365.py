@@ -252,6 +252,15 @@ def main():
                     new_html = insert_after_idx(html, idx2, "section", block)
                     if new_html is None:
                         new_html = insert_after_idx(html, idx2, "div", block)
+            if new_html is None:
+                # last resort: sit just before an already-injected block, else before the footer
+                m = re.search(r"<!--a365:", html)
+                if m:
+                    new_html = html[:m.start()] + block + html[m.start():]
+                else:
+                    fi = html.find("<footer")
+                    if fi > 0:
+                        new_html = html[:fi] + block + html[fi:]
             if new_html is not None:
                 html = new_html
         if html != before:
