@@ -1,4 +1,4 @@
-[goalzy] أخبار جديدة: 5 من 75 عنصرًا (23 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 5 من 75 عنصرًا (22 بعد إزالة التكرار)
 [goalzy] مباريات: 397 — دوريات بجداول: 16
 summary: beat dumped premier-league-401879213-g1.png (photo=True)
 summary: beat dumped premier-league-401879213-g2.png (photo=True)
@@ -66,37 +66,37 @@ summary: beat dumped la-liga-401882783-g5.png (photo=True)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 794 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 397 مباراة، 16 جدولًا
-=== upload step 2026-12-07T00:02:31Z ===
-total 26224
-drwxr-xr-x 2 runner runner   12288 Dec  7 00:00 .
+=== upload step 2026-12-07T00:24:42Z ===
+total 23572
+drwxr-xr-x 2 runner runner   12288 Dec  7 00:23 .
 drwxr-xr-x 5 runner runner    4096 Dec  6 19:11 ..
--rw-r--r-- 1 runner runner     263 Dec  6 23:58 caf-champions-league-401932156.caption.txt
--rw-r--r-- 1 runner runner   82728 Dec  6 23:58 caf-champions-league-401932156.jpg
--rw-r--r-- 1 runner runner    1511 Dec  6 23:58 caf-champions-league-401932156.json
--rw-r--r-- 1 runner runner  820912 Dec  6 23:58 caf-champions-league-401932156.mp4
--rw-r--r-- 1 runner runner     311 Dec  6 23:58 caf-champions-league-401932158.caption.txt
--rw-r--r-- 1 runner runner   83461 Dec  6 23:58 caf-champions-league-401932158.jpg
--rw-r--r-- 1 runner runner    1672 Dec  6 23:58 caf-champions-league-401932158.json
--rw-r--r-- 1 runner runner  868951 Dec  6 23:58 caf-champions-league-401932158.mp4
--rw-r--r-- 1 runner runner     315 Dec  6 23:58 caf-champions-league-401932159.caption.txt
--rw-r--r-- 1 runner runner   85481 Dec  6 23:58 caf-champions-league-401932159.jpg
--rw-r--r-- 1 runner runner    1842 Dec  6 23:58 caf-champions-league-401932159.json
--rw-r--r-- 1 runner runner 1082541 Dec  6 23:58 caf-champions-league-401932159.mp4
--rw-r--r-- 1 runner runner     329 Dec  6 23:59 caf-champions-league-401932175.caption.txt
--rw-r--r-- 1 runner runner   88849 Dec  6 23:59 caf-champions-league-401932175.jpg
--rw-r--r-- 1 runner runner    1703 Dec  6 23:59 caf-champions-league-401932175.json
--rw-r--r-- 1 runner runner 1058974 Dec  6 23:59 caf-champions-league-401932175.mp4
+-rw-r--r-- 1 runner runner     263 Dec  7 00:21 caf-champions-league-401932156.caption.txt
+-rw-r--r-- 1 runner runner   82728 Dec  7 00:21 caf-champions-league-401932156.jpg
+-rw-r--r-- 1 runner runner    1511 Dec  7 00:21 caf-champions-league-401932156.json
+-rw-r--r-- 1 runner runner  819362 Dec  7 00:21 caf-champions-league-401932156.mp4
+-rw-r--r-- 1 runner runner     311 Dec  7 00:22 caf-champions-league-401932158.caption.txt
+-rw-r--r-- 1 runner runner   83461 Dec  7 00:22 caf-champions-league-401932158.jpg
+-rw-r--r-- 1 runner runner    1672 Dec  7 00:22 caf-champions-league-401932158.json
+-rw-r--r-- 1 runner runner  867062 Dec  7 00:22 caf-champions-league-401932158.mp4
+-rw-r--r-- 1 runner runner     315 Dec  7 00:22 caf-champions-league-401932159.caption.txt
+-rw-r--r-- 1 runner runner   85481 Dec  7 00:22 caf-champions-league-401932159.jpg
+-rw-r--r-- 1 runner runner    1842 Dec  7 00:22 caf-champions-league-401932159.json
+-rw-r--r-- 1 runner runner 1077564 Dec  7 00:22 caf-champions-league-401932159.mp4
+-rw-r--r-- 1 runner runner     329 Dec  7 00:23 caf-champions-league-401932175.caption.txt
+-rw-r--r-- 1 runner runner   88849 Dec  7 00:23 caf-champions-league-401932175.jpg
+-rw-r--r-- 1 runner runner    1703 Dec  7 00:23 caf-champions-league-401932175.json
+-rw-r--r-- 1 runner runner 1061602 Dec  7 00:23 caf-champions-league-401932175.mp4
 -rw-r--r-- 1 runner runner     297 Dec  6 23:58 caf-champions-league-401932178.caption.txt
 -rw-r--r-- 1 runner runner   87014 Dec  6 23:58 caf-champions-league-401932178.jpg
 -rw-r--r-- 1 runner runner    1529 Dec  6 23:58 caf-champions-league-401932178.json
--rw-r--r-- 1 runner runner  442826 Dec  6 23:58 caf-champions-league-401932178.mp4
--rw-r--r-- 1 runner runner     296 Dec  6 23:59 caf-confederation-cup-401932101.caption.txt
--rw-r--r-- 1 runner runner   84732 Dec  6 23:59 caf-confederation-cup-401932101.jpg
--rw-r--r-- 1 runner runner    1924 Dec  6 23:59 caf-confederation-cup-401932101.json
--rw-r--r-- 1 runner runner 1277585 Dec  6 23:59 caf-confederation-cup-401932101.mp4
--rw-r--r-- 1 runner runner     337 Dec  6 23:59 caf-confederation-cup-401932102.caption.txt
--rw-r--r-- 1 runner runner   85511 Dec  6 23:59 caf-confederation-cup-401932102.jpg
--rw-r--r-- 1 runner runner    2352 Dec  6 23:59 caf-confederation-cup-401932102.json
+-rw-r--r-- 1 runner runner     296 Dec  7 00:22 caf-confederation-cup-401932101.caption.txt
+-rw-r--r-- 1 runner runner   84732 Dec  7 00:22 caf-confederation-cup-401932101.jpg
+-rw-r--r-- 1 runner runner    1924 Dec  7 00:22 caf-confederation-cup-401932101.json
+-rw-r--r-- 1 runner runner 1276354 Dec  7 00:22 caf-confederation-cup-401932101.mp4
+-rw-r--r-- 1 runner runner     337 Dec  7 00:22 caf-confederation-cup-401932102.caption.txt
+-rw-r--r-- 1 runner runner   85511 Dec  7 00:22 caf-confederation-cup-401932102.jpg
+-rw-r--r-- 1 runner runner    2352 Dec  7 00:22 caf-confederation-cup-401932102.json
+-rw-r--r-- 1 runner runner 1419501 Dec  7 00:22 caf-confederation-cup-401932102.mp4
 upload failed caf-champions-league-401932175 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
