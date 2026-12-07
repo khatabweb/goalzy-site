@@ -148,6 +148,9 @@ jobs:
         continue-on-error: true
         working-directory: work
         run: python3 ../en_blog_patch.py || true
+      - name: Homepage hreflang and language switch
+        working-directory: work
+        run: python3 ../hreflang_home_patch.py || true
       - name: About policy page
         working-directory: work
         run: python3 ../about_patch.py
