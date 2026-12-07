@@ -1,9 +1,7 @@
-[goalzy] أخبار جديدة: 4 من 75 عنصرًا (12 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Al Sharkeyah-ENPPI', 'Al Masry SC', 'Abo Qir Semad', 'Wadi Degla FC', 'Al Ittihad Alexandria', 'Al Ahly SC', 'Zamalek SC', 'Pyramids FC', 'ZED FC', 'Smouha SC', 'Modern Sport FC', 'Ghazl Al Mahalla', 'National Bank', 'El Gouna FC', 'Al Mokawloon Al Arab', "Tala'ea El Gaish", 'Olympic El Qanah FC', 'Petrojet-Suez']
+[goalzy] أخبار جديدة: 5 من 75 عنصرًا (13 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Al Ittihad Alexandria', 'Olympic El Qanah FC', 'Al Sharkeyah-ENPPI', 'Modern Sport FC', 'Petrojet-Suez', 'Wadi Degla FC', 'ZED FC', 'Al Ahly SC', 'Smouha SC', 'El Gouna FC', 'Pyramids FC', 'National Bank', 'Ghazl Al Mahalla', 'Abo Qir Semad', 'Zamalek SC', 'Al Mokawloon Al Arab', 'Al Masry SC', "Tala'ea El Gaish"]
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 397 — دوريات بجداول: 16
-summary: beat dumped premier-league-401879214-g1.png (photo=True)
-summary: beat dumped premier-league-401879214-g2.png (photo=True)
 photos: no P18 for Thierno Barry (Q108413798)
 summary: beat dumped premier-league-401879212-g1.png (photo=False)
 summary: beat dumped premier-league-401879212-g2.png (photo=True)
@@ -13,11 +11,6 @@ summary: beat dumped premier-league-401878748-g1.png (photo=True)
 photos: no P18 for Gabriel Magalhães (Q116269059)
 summary: beat dumped premier-league-401879209-g1.png (photo=True)
 summary: beat dumped premier-league-401879209-g2.png (photo=False)
-summary: beat dumped la-liga-401882783-g1.png (photo=True)
-summary: beat dumped la-liga-401882783-g2.png (photo=True)
-summary: beat dumped la-liga-401882783-g3.png (photo=True)
-summary: beat dumped la-liga-401882783-g4.png (photo=True)
-summary: beat dumped la-liga-401882783-g5.png (photo=True)
 summary: beat dumped la-liga-401882781-g1.png (photo=True)
 summary: beat dumped la-liga-401882781-g2.png (photo=True)
 summary: beat dumped la-liga-401882785-g1.png (photo=True)
@@ -53,7 +46,23 @@ summary: beat dumped serie-a-401875006-g3.png (photo=True)
 summary: beat dumped serie-a-401875006-g4.png (photo=True)
 summary: beat dumped serie-a-401874995-g1.png (photo=True)
 summary: beat dumped bundesliga-401884711-g1.png (photo=True)
-[goalzy] فيديو أصلي: جديد 1، منشور 38
+photos: no P18 for Francis-Ikechukwu Onyeka (Q130729966)
+photos: no P18 for Maurice Krattenmacher (Q124150768)
+photos: no P18 for Dzenan Pejcinovic (Q114868096)
+photos: no P18 for Lasse Günther (Q106451287)
+summary: beat dumped bundesliga-401884710-g1.png (photo=False)
+summary: beat dumped bundesliga-401884710-g2.png (photo=True)
+summary: beat dumped bundesliga-401884710-g3.png (photo=True)
+summary: beat dumped bundesliga-401884710-g4.png (photo=False)
+summary: beat dumped bundesliga-401884710-g5.png (photo=True)
+summary: beat dumped bundesliga-401884710-g6.png (photo=False)
+summary: beat dumped bundesliga-401884710-g7.png (photo=False)
+photos: no P18 for Rémi Himbert (Q134608562)
+photos: no P18 for Lucas Maronnier (Q134895329)
+summary: beat dumped ligue-1-401876377-g1.png (photo=False)
+summary: beat dumped ligue-1-401876377-g2.png (photo=False)
+summary: beat dumped ligue-1-401876377-g3.png (photo=False)
+[goalzy] فيديو أصلي: جديد 2، منشور 40
 [goalzy] فيديو: ملخصات رسمية مضمّنة 22 (جديد 0)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 14 مقال منشور
@@ -71,37 +80,37 @@ summary: beat dumped bundesliga-401884711-g1.png (photo=True)
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy] EN: 793 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 397 مباراة، 16 جدولًا
-=== upload step 2026-12-07T12:04:59Z ===
-total 24344
-drwxr-xr-x 2 runner runner   12288 Dec  7 12:03 .
+=== upload step 2026-12-07T12:13:51Z ===
+total 25004
+drwxr-xr-x 2 runner runner   12288 Dec  7 12:12 .
 drwxr-xr-x 5 runner runner    4096 Dec  7 09:42 ..
--rw-r--r-- 1 runner runner     266 Dec  7 12:01 bundesliga-401884711.caption.txt
--rw-r--r-- 1 runner runner   83415 Dec  7 12:01 bundesliga-401884711.jpg
--rw-r--r-- 1 runner runner    1560 Dec  7 12:01 bundesliga-401884711.json
--rw-r--r-- 1 runner runner  444064 Dec  7 12:01 bundesliga-401884711.mp4
--rw-r--r-- 1 runner runner     263 Dec  7 12:01 caf-champions-league-401932156.caption.txt
--rw-r--r-- 1 runner runner   82728 Dec  7 12:01 caf-champions-league-401932156.jpg
--rw-r--r-- 1 runner runner    1511 Dec  7 12:01 caf-champions-league-401932156.json
--rw-r--r-- 1 runner runner  820462 Dec  7 12:01 caf-champions-league-401932156.mp4
--rw-r--r-- 1 runner runner     311 Dec  7 12:02 caf-champions-league-401932158.caption.txt
--rw-r--r-- 1 runner runner   83461 Dec  7 12:02 caf-champions-league-401932158.jpg
--rw-r--r-- 1 runner runner    1672 Dec  7 12:02 caf-champions-league-401932158.json
--rw-r--r-- 1 runner runner  870083 Dec  7 12:02 caf-champions-league-401932158.mp4
--rw-r--r-- 1 runner runner     315 Dec  7 12:02 caf-champions-league-401932159.caption.txt
--rw-r--r-- 1 runner runner   85481 Dec  7 12:02 caf-champions-league-401932159.jpg
--rw-r--r-- 1 runner runner    1842 Dec  7 12:02 caf-champions-league-401932159.json
--rw-r--r-- 1 runner runner 1080731 Dec  7 12:02 caf-champions-league-401932159.mp4
--rw-r--r-- 1 runner runner     329 Dec  7 12:03 caf-champions-league-401932175.caption.txt
--rw-r--r-- 1 runner runner   88849 Dec  7 12:03 caf-champions-league-401932175.jpg
--rw-r--r-- 1 runner runner    1703 Dec  7 12:03 caf-champions-league-401932175.json
--rw-r--r-- 1 runner runner 1058619 Dec  7 12:03 caf-champions-league-401932175.mp4
+-rw-r--r-- 1 runner runner     270 Dec  7 12:09 bundesliga-401884710.caption.txt
+-rw-r--r-- 1 runner runner   83887 Dec  7 12:09 bundesliga-401884710.jpg
+-rw-r--r-- 1 runner runner    2146 Dec  7 12:09 bundesliga-401884710.json
+-rw-r--r-- 1 runner runner 1736074 Dec  7 12:09 bundesliga-401884710.mp4
+-rw-r--r-- 1 runner runner     266 Dec  7 12:09 bundesliga-401884711.caption.txt
+-rw-r--r-- 1 runner runner   83415 Dec  7 12:09 bundesliga-401884711.jpg
+-rw-r--r-- 1 runner runner    1560 Dec  7 12:09 bundesliga-401884711.json
+-rw-r--r-- 1 runner runner  445368 Dec  7 12:09 bundesliga-401884711.mp4
+-rw-r--r-- 1 runner runner     263 Dec  7 12:10 caf-champions-league-401932156.caption.txt
+-rw-r--r-- 1 runner runner   82728 Dec  7 12:10 caf-champions-league-401932156.jpg
+-rw-r--r-- 1 runner runner    1511 Dec  7 12:10 caf-champions-league-401932156.json
+-rw-r--r-- 1 runner runner  820151 Dec  7 12:10 caf-champions-league-401932156.mp4
+-rw-r--r-- 1 runner runner     311 Dec  7 12:10 caf-champions-league-401932158.caption.txt
+-rw-r--r-- 1 runner runner   83461 Dec  7 12:10 caf-champions-league-401932158.jpg
+-rw-r--r-- 1 runner runner    1672 Dec  7 12:10 caf-champions-league-401932158.json
+-rw-r--r-- 1 runner runner  868197 Dec  7 12:10 caf-champions-league-401932158.mp4
+-rw-r--r-- 1 runner runner     315 Dec  7 12:11 caf-champions-league-401932159.caption.txt
+-rw-r--r-- 1 runner runner   85481 Dec  7 12:11 caf-champions-league-401932159.jpg
+-rw-r--r-- 1 runner runner    1842 Dec  7 12:11 caf-champions-league-401932159.json
+-rw-r--r-- 1 runner runner 1080106 Dec  7 12:11 caf-champions-league-401932159.mp4
+-rw-r--r-- 1 runner runner     329 Dec  7 12:12 caf-champions-league-401932175.caption.txt
+-rw-r--r-- 1 runner runner   88849 Dec  7 12:12 caf-champions-league-401932175.jpg
+-rw-r--r-- 1 runner runner    1703 Dec  7 12:12 caf-champions-league-401932175.json
+-rw-r--r-- 1 runner runner 1059468 Dec  7 12:12 caf-champions-league-401932175.mp4
 -rw-r--r-- 1 runner runner     297 Dec  6 23:58 caf-champions-league-401932178.caption.txt
 -rw-r--r-- 1 runner runner   87014 Dec  6 23:58 caf-champions-league-401932178.jpg
 -rw-r--r-- 1 runner runner    1529 Dec  6 23:58 caf-champions-league-401932178.json
--rw-r--r-- 1 runner runner     296 Dec  7 12:02 caf-confederation-cup-401932101.caption.txt
--rw-r--r-- 1 runner runner   84732 Dec  7 12:02 caf-confederation-cup-401932101.jpg
--rw-r--r-- 1 runner runner    1924 Dec  7 12:02 caf-confederation-cup-401932101.json
--rw-r--r-- 1 runner runner 1283973 Dec  7 12:02 caf-confederation-cup-401932101.mp4
 upload failed caf-champions-league-401932175 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
