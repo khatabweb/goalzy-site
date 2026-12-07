@@ -295,6 +295,19 @@ def news_block(matches, is_en=False):
     cards = []
     for m in fins[:8]:
         slug = "%s-%s" % (m["league"], m["id"])
+        if is_en:
+            home = m.get("home_en") or m["home"]
+            away = m.get("away_en") or m["away"]
+            lg = m.get("league_en") or ""
+            title = "%s %s-%s %s" % (home, m.get("home_score"), m.get("away_score"), away)
+            line = "Full time: %s %s-%s %s in the %s." % (
+                home, m.get("home_score"), m.get("away_score"), away, lg)
+            cards.append('<a class="card" href="/en/matches/">'
+                         '<img src="%s" alt="%s" width="800" height="450" loading="lazy" '
+                         'style="width:100%%;height:auto;display:block;border-radius:10px">'
+                         '<h3>%s</h3><p class="meta">%s · FT</p><p>%s</p></a>'
+                         % (m["card"], esc(title), esc(title), esc(lg), esc(line)))
+            continue
         text = report_text(m)
         title = u"%s %s-%s %s" % (m["home"], m.get("home_score"), m.get("away_score"), m["away"])
         cards.append('<a class="card" href="/news/match-%s/">'
@@ -303,11 +316,11 @@ def news_block(matches, is_en=False):
                      '<h3>%s</h3><p class="meta">%s · %s</p><p>%s</p></a>'
                      % (slug, m["card"], esc(title), esc(title), esc(m["league_ar"]),
                         esc(m.get("detail") or ""), esc(text[:150])))
-    head = u"تقارير المباريات" if not is_en else "Match reports"
+    head = u"تقارير المباريات" if not is_en else "Latest results"
     sub = (u"تقرير تلقائي لكل مباراة انتهت، بصورة من المباراة نفسها."
-           if not is_en else "An automatic report for every finished match, with a match image.")
+           if not is_en else "Every finished match, with a match image and the full-time score.")
     more = (u'<p class="meta"><a href="/reports/">كل التقارير</a> · <a href="/matches/">مباريات اليوم</a></p>'
-            if not is_en else '<p class="meta"><a href="/reports/">All reports</a></p>')
+            if not is_en else '<p class="meta"><a href="/en/matches/">All matches and results</a></p>')
     return ('<section id="gz-news" style="margin:18px 0 6px">'
             '<h2 style="font-size:18px;margin:0 0 4px">%s</h2>'
             '<p class="meta" style="margin:0 0 10px">%s</p>'
@@ -339,14 +352,20 @@ def league_sections(matches, is_en=False):
         name = ms[0]["league_en"] if is_en else ms[0]["league_ar"]
         cards = []
         for m in ms:
+            home = (m.get("home_en") or m["home"]) if is_en else m["home"]
+            away = (m.get("away_en") or m["away"]) if is_en else m["away"]
             if m["state"] == "post":
-                label = u"%s %s-%s %s" % (m["home"], m.get("home_score"), m.get("away_score"), m["away"])
-                href = "/reports/%s-%s/" % (m["league"], m["id"])
+                label = u"%s %s-%s %s" % (home, m.get("home_score"), m.get("away_score"), away)
             elif m["state"] == "in":
-                label = u"%s %s %s" % (m["home"], m.get("clock") or m.get("detail") or "", m["away"])
-                href = "/matches/%s-%s/" % (MATCH_PAGE.get(m["league"], m["league"]), m["id"])
+                label = u"%s %s %s" % (home, m.get("clock") or m.get("detail") or "", away)
             else:
-                label = u"%s × %s · %s" % (m["home"], m["away"], cairo_time(m.get("date") or ""))
+                label = (u"%s v %s · %s" if is_en else u"%s × %s · %s") % (
+                    home, away, cairo_time(m.get("date") or ""))
+            if is_en:
+                href = "/en/matches/"
+            elif m["state"] == "post":
+                href = "/reports/%s-%s/" % (m["league"], m["id"])
+            else:
                 href = "/matches/%s-%s/" % (MATCH_PAGE.get(m["league"], m["league"]), m["id"])
             cards.append('<a class="card" href="%s">'
                          '<img src="%s" alt="%s" width="800" height="450" loading="lazy" '
@@ -357,8 +376,9 @@ def league_sections(matches, is_en=False):
         out.append('<section class="gz-lgsec" style="margin:18px 0 6px">'
                    '<h2 style="font-size:18px;margin:0 0 8px">%s</h2>'
                    '<div class="cards">%s</div>'
-                   '<p class="meta"><a href="/leagues/%s/">%s</a></p></section>'
-                   % (esc(name), "".join(cards), LEAGUE_PAGE.get(slug, ""), esc(more)))
+                   '<p class="meta"><a href="%sleagues/%s/">%s</a></p></section>'
+                   % (esc(name), "".join(cards), "/en/" if is_en else "/",
+                      LEAGUE_PAGE.get(slug, ""), esc(more)))
     return "".join(out)
 
 
@@ -539,9 +559,6 @@ def purge_external(site):
                 out = out.replace(o, "the data provider" if is_en else "مزود البيانات")
             if is_en:
                 out = out.replace("{N2}", "Egyptian Premier League")
-                out = out.replace("from public the data provider data", "from public data")
-                out = out.replace("the Egyptian Premier League league", "the Egyptian Premier League")
-                out = out.replace("from the data provider API / the data provider", "from the data provider API")
             for o in NEWS_OUTLETS:
                 if o in out:
                     out = out.replace(o, "")
@@ -1135,3 +1152,4 @@ try:
     main()
 except Exception as exc:
     print("daily: skipped (%s)" % exc)
+
