@@ -141,6 +141,36 @@ def article(comp, slug, label, league_path):
     return title, desc, u"".join(body)
 
 
+def other_articles():
+    """Every other article already on the site, newest first, so the index links them all."""
+    if not os.path.isdir(BLOG):
+        return []
+    cur = set(s for _src, s, _l, _p in LEAGUES)
+    out = []
+    for name in sorted(os.listdir(BLOG)):
+        d = os.path.join(BLOG, name)
+        if name in cur or not os.path.isdir(d):
+            continue
+        f = os.path.join(d, "index.html")
+        if not os.path.isfile(f):
+            continue
+        try:
+            h = io.open(f, encoding="utf-8").read()
+        except Exception:
+            continue
+        m = re.search(r"<title>([\s\S]*?)</title>", h)
+        title = re.sub(r"\s+", " ", m.group(1)).strip() if m else name
+        title = re.sub(r"\s*[|\-]\s*Goalzy\s*$", "", title)
+        md = re.search(r'<meta name="description" content="([^"]*)"', h)
+        desc = re.sub(r"\s+", " ", md.group(1)).strip() if md else u""
+        if len(desc) > 165:
+            desc = desc[:162].rstrip() + u"…"
+        dt = re.search(r"(\d{4}-\d{2}-\d{2})", name)
+        out.append((dt.group(1) if dt else u"", name, title, desc))
+    out.sort(key=lambda x: (x[0], x[1]), reverse=True)
+    return out
+
+
 def main():
     if not os.path.isfile(INDEX):
         print("blog_patch: %s not found, skipped" % INDEX)
@@ -182,6 +212,13 @@ def main():
         cards.append(u'<article class="card"><h3><a href="/blog/%s/">%s</a></h3><p>%s</p></article>'
                      % (slug, esc(title), esc(desc)))
     cards.append(u"</div></section>")
+    olds = other_articles()
+    if olds:
+        cards.append(u'<section class="panel"><h2>مقالات أخرى</h2><div class="grid">')
+        for _dt, name, title, desc in olds:
+            cards.append(u'<article class="card"><h3><a href="/blog/%s/">%s</a></h3><p>%s</p></article>'
+                         % (name, esc(title), esc(desc)))
+        cards.append(u"</div></section>")
     block = MARK_OPEN + u"".join(cards) + MARK_CLOSE
     if MARK_OPEN in index:
         new = re.sub(re.escape(MARK_OPEN) + r"[\s\S]*?" + re.escape(MARK_CLOSE), lambda m: block, index, count=1)
