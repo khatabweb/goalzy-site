@@ -534,8 +534,11 @@ def purge_external(site):
             out = re.sub(r'<p[^>]*>\s*لا نعرض بثًا مباشرًا[^<]*</p>',
                          '<p style="font-size:12px;color:#7f8c86">لا نعرض بثًا مباشرًا لأي مباراة محمية بحقوق.'
                          '</p>', out)
+            is_en = "/en/" in fp.replace(os.sep, "/")
             for o in ("ESPN", "FotMob", "OpenFoot"):
-                out = out.replace(o, "مزود البيانات")
+                out = out.replace(o, "the data provider" if is_en else "مزود البيانات")
+            if is_en:
+                out = out.replace("{N2}", "Egyptian Premier League")
             for o in NEWS_OUTLETS:
                 if o in out:
                     out = out.replace(o, "")
