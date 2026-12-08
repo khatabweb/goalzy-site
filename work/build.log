@@ -1,12 +1,7 @@
-[goalzy] أخبار جديدة: 5 من 75 عنصرًا (36 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Petrojet-Suez', 'Smouha SC', 'Ghazl Al Mahalla', 'ZED FC', 'Al Mokawloon Al Arab', 'Al Sharkeyah-ENPPI', 'Zamalek SC', 'Abo Qir Semad', 'Wadi Degla FC', 'Al Ittihad Alexandria', "Tala'ea El Gaish", 'Al Masry SC', 'Modern Sport FC', 'National Bank', 'Pyramids FC', 'Al Ahly SC', 'Olympic El Qanah FC', 'El Gouna FC']
+[goalzy] أخبار جديدة: 5 من 75 عنصرًا (35 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Modern Sport FC', 'ZED FC', 'Al Masry SC', 'National Bank', 'Wadi Degla FC', 'Al Ahly SC', 'Petrojet-Suez', 'Pyramids FC', 'Zamalek SC', 'Al Mokawloon Al Arab', 'Abo Qir Semad', 'Olympic El Qanah FC', 'El Gouna FC', "Tala'ea El Gaish", 'Al Ittihad Alexandria', 'Ghazl Al Mahalla', 'Smouha SC', 'Al Sharkeyah-ENPPI']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 410 — دوريات بجداول: 16
-photos: no P18 for Gabriel Magalhães (Q116269059)
-summary: beat dumped premier-league-401879209-g1.png (photo=True)
-summary: beat dumped premier-league-401879209-g2.png (photo=False)
-summary: beat dumped la-liga-401882785-g1.png (photo=True)
-summary: beat dumped la-liga-401882785-g2.png (photo=True)
 photos: no P18 for Pepelu (Q16237065)
 summary: beat dumped la-liga-401882782-g1.png (photo=False)
 summary: beat dumped la-liga-401882782-g2.png (photo=True)
@@ -33,10 +28,6 @@ summary: beat dumped la-liga-401882778-g4.png (photo=True)
 summary: beat dumped la-liga-401882778-g5.png (photo=True)
 summary: beat dumped la-liga-401882778-g6.png (photo=False)
 summary: beat dumped la-liga-401882778-g7.png (photo=False)
-summary: beat dumped serie-a-401875006-g1.png (photo=True)
-summary: beat dumped serie-a-401875006-g2.png (photo=True)
-summary: beat dumped serie-a-401875006-g3.png (photo=True)
-summary: beat dumped serie-a-401875006-g4.png (photo=True)
 summary: beat dumped serie-a-401874995-g1.png (photo=True)
 photos: no P18 for Kieron Bowie (Q107362893)
 summary: beat dumped serie-a-401875011-g1.png (photo=False)
@@ -47,35 +38,17 @@ summary: beat dumped serie-a-401875107-g1.png (photo=True)
 summary: beat dumped serie-a-401875107-g2.png (photo=False)
 summary: beat dumped serie-a-401875107-g3.png (photo=False)
 summary: beat dumped serie-a-401875107-g4.png (photo=True)
-summary: beat dumped bundesliga-401884711-g1.png (photo=True)
-photos: no P18 for Francis-Ikechukwu Onyeka (Q130729966)
-photos: no P18 for Maurice Krattenmacher (Q124150768)
-photos: no P18 for Dzenan Pejcinovic (Q114868096)
-photos: no P18 for Lasse Günther (Q106451287)
-summary: beat dumped bundesliga-401884710-g1.png (photo=False)
-summary: beat dumped bundesliga-401884710-g2.png (photo=True)
-summary: beat dumped bundesliga-401884710-g3.png (photo=True)
-summary: beat dumped bundesliga-401884710-g4.png (photo=False)
-summary: beat dumped bundesliga-401884710-g5.png (photo=True)
-summary: beat dumped bundesliga-401884710-g6.png (photo=False)
-summary: beat dumped bundesliga-401884710-g7.png (photo=False)
-photos: no P18 for Giovani Versini (Q135087775)
-photos: no P18 for Esteban Lepaul (Q124357777)
-photos: no P18 for Eliezer Mayenda (Q110186586)
-photos: no P18 for Gautier Lloris (Q22162727)
-summary: beat dumped ligue-1-401876380-g1.png (photo=False)
-summary: beat dumped ligue-1-401876380-g2.png (photo=False)
-summary: beat dumped ligue-1-401876380-g3.png (photo=False)
-summary: beat dumped ligue-1-401876380-g4.png (photo=False)
-summary: beat dumped ligue-1-401876380-g5.png (photo=True)
-summary: beat dumped ligue-1-401876380-g6.png (photo=True)
-summary: beat dumped ligue-1-401876380-g7.png (photo=False)
 summary: beat dumped ligue-1-401876383-g1.png (photo=True)
 photos: Michy Batshuayi -> outlet credit, trying commons search
 photos: no P18 for Julien Domingues (Q140599677)
 summary: beat dumped saudi-league-401900898-g1.png (photo=True)
 summary: beat dumped saudi-league-401900898-g2.png (photo=False)
-[goalzy] فيديو أصلي: جديد 5، منشور 46
+photos: no P18 for Jesús Castillo (Q110321491)
+summary: beat dumped caf-champions-league-401932159-g1.png (photo=False)
+summary: beat dumped caf-champions-league-401932159-g2.png (photo=True)
+summary: beat dumped caf-champions-league-401932159-g3.png (photo=False)
+summary: beat dumped caf-champions-league-401932159-g4.png (photo=False)
+[goalzy] فيديو أصلي: جديد 1، منشور 46
 [goalzy] فيديو: ملخصات رسمية مضمّنة 25 (جديد 0)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 15 مقال منشور
@@ -91,27 +64,26 @@ summary: beat dumped saudi-league-401900898-g2.png (photo=False)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 808 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 410 مباراة، 16 جدولًا
-=== upload step 2026-12-08T06:25:14Z ===
-total 18144
-drwxr-xr-x 2 runner runner   12288 Dec  8 06:23 .
+=== upload step 2026-12-08T09:22:48Z ===
+total 13168
+drwxr-xr-x 2 runner runner   12288 Dec  8 09:21 .
 drwxr-xr-x 5 runner runner    4096 Dec  7 09:42 ..
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
 -rw-r--r-- 1 runner runner    2146 Dec  8 06:22 bundesliga-401884710.json
--rw-r--r-- 1 runner runner 1734596 Dec  8 06:22 bundesliga-401884710.mp4
 -rw-r--r-- 1 runner runner     266 Dec  8 06:22 bundesliga-401884711.caption.txt
 -rw-r--r-- 1 runner runner   83415 Dec  8 06:22 bundesliga-401884711.jpg
 -rw-r--r-- 1 runner runner    1560 Dec  8 06:22 bundesliga-401884711.json
--rw-r--r-- 1 runner runner  444880 Dec  8 06:22 bundesliga-401884711.mp4
 -rw-r--r-- 1 runner runner     263 Dec  7 21:23 caf-champions-league-401932156.caption.txt
 -rw-r--r-- 1 runner runner   82728 Dec  7 21:23 caf-champions-league-401932156.jpg
 -rw-r--r-- 1 runner runner    1511 Dec  7 21:23 caf-champions-league-401932156.json
 -rw-r--r-- 1 runner runner     311 Dec  7 21:23 caf-champions-league-401932158.caption.txt
 -rw-r--r-- 1 runner runner   83461 Dec  7 21:23 caf-champions-league-401932158.jpg
 -rw-r--r-- 1 runner runner    1672 Dec  7 21:23 caf-champions-league-401932158.json
--rw-r--r-- 1 runner runner     315 Dec  7 21:23 caf-champions-league-401932159.caption.txt
--rw-r--r-- 1 runner runner   85481 Dec  7 21:23 caf-champions-league-401932159.jpg
--rw-r--r-- 1 runner runner    1842 Dec  7 21:23 caf-champions-league-401932159.json
+-rw-r--r-- 1 runner runner     323 Dec  8 09:21 caf-champions-league-401932159.caption.txt
+-rw-r--r-- 1 runner runner   78966 Dec  8 09:21 caf-champions-league-401932159.jpg
+-rw-r--r-- 1 runner runner    1869 Dec  8 09:21 caf-champions-league-401932159.json
+-rw-r--r-- 1 runner runner 1060907 Dec  8 09:21 caf-champions-league-401932159.mp4
 -rw-r--r-- 1 runner runner     329 Dec  7 21:24 caf-champions-league-401932175.caption.txt
 -rw-r--r-- 1 runner runner   88849 Dec  7 21:24 caf-champions-league-401932175.jpg
 -rw-r--r-- 1 runner runner    1703 Dec  7 21:24 caf-champions-league-401932175.json
@@ -122,9 +94,8 @@ drwxr-xr-x 5 runner runner    4096 Dec  7 09:42 ..
 -rw-r--r-- 1 runner runner   84732 Dec  7 21:24 caf-confederation-cup-401932101.jpg
 -rw-r--r-- 1 runner runner    1924 Dec  7 21:24 caf-confederation-cup-401932101.json
 -rw-r--r-- 1 runner runner     337 Dec  7 21:23 caf-confederation-cup-401932102.caption.txt
-thumb ok 4NW0Oj3b4J0 try 1
-uploaded ligue-1-401876380 4NW0Oj3b4J0 private Goalzy | جولزي thumb=True
-upload failed bundesliga-401884710 HTTP Error 400: Bad Request {
+-rw-r--r-- 1 runner runner   85511 Dec  7 21:23 caf-confederation-cup-401932102.jpg
+upload failed caf-champions-league-401932159 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
     "message": "The user has exceeded the number of videos they may upload.",
@@ -152,4 +123,18 @@ upload failed la-liga-401882782 HTTP Error 400: Bad Request {
   }
 }
 
-yt_upload: uploaded 1 of 3
+upload failed saudi-league-401900898 HTTP Error 400: Bad Request {
+  "error": {
+    "code": 400,
+    "message": "The user has exceeded the number of videos they may upload.",
+    "errors": [
+      {
+        "message": "The user has exceeded the number of videos they may upload.",
+        "domain": "youtube.video",
+        "reason": "uploadLimitExceeded"
+      }
+    ]
+  }
+}
+
+yt_upload: uploaded 0 of 3
