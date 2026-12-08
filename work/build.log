@@ -1,7 +1,7 @@
-[goalzy] أخبار جديدة: 5 من 75 عنصرًا (40 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['El Gouna FC', 'Al Ahly SC', 'Modern Sport FC', 'Petrojet-Suez', 'Abo Qir Semad', 'Olympic El Qanah FC', "Tala'ea El Gaish", 'Al Sharkeyah-ENPPI', 'Pyramids FC', 'Al Ittihad Alexandria', 'National Bank', 'Smouha SC', 'Zamalek SC', 'ZED FC', 'Wadi Degla FC', 'Al Mokawloon Al Arab', 'Al Masry SC', 'Ghazl Al Mahalla']
+[goalzy] أخبار جديدة: 5 من 75 عنصرًا (39 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Ghazl Al Mahalla', 'Zamalek SC', 'Petrojet-Suez', 'Wadi Degla FC', 'Modern Sport FC', 'Abo Qir Semad', 'ZED FC', 'Pyramids FC', 'Al Masry SC', 'Al Ahly SC', 'Olympic El Qanah FC', 'National Bank', 'El Gouna FC', 'Smouha SC', 'Al Mokawloon Al Arab', 'Al Sharkeyah-ENPPI', 'Al Ittihad Alexandria', "Tala'ea El Gaish"]
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
-[goalzy] مباريات: 398 — دوريات بجداول: 16
+[goalzy] مباريات: 410 — دوريات بجداول: 16
 photos: no P18 for Thierno Barry (Q108413798)
 summary: beat dumped premier-league-401879212-g1.png (photo=False)
 summary: beat dumped premier-league-401879212-g2.png (photo=True)
@@ -31,6 +31,16 @@ summary: beat dumped la-liga-401882784-g8.png (photo=True)
 summary: beat dumped la-liga-401882784-g9.png (photo=True)
 summary: beat dumped la-liga-401882784-g10.png (photo=True)
 summary: beat dumped la-liga-401882784-g11.png (photo=True)
+photos: no P18 for Enrique Salas (Q115866155)
+photos: no P18 for Peque (Q6782102)
+photos: no P18 for Isaac Romero (Q124256126)
+summary: beat dumped la-liga-401882778-g1.png (photo=True)
+summary: beat dumped la-liga-401882778-g2.png (photo=False)
+summary: beat dumped la-liga-401882778-g3.png (photo=True)
+summary: beat dumped la-liga-401882778-g4.png (photo=True)
+summary: beat dumped la-liga-401882778-g5.png (photo=True)
+summary: beat dumped la-liga-401882778-g6.png (photo=False)
+summary: beat dumped la-liga-401882778-g7.png (photo=False)
 summary: beat dumped serie-a-401875017-g1.png (photo=True)
 summary: beat dumped serie-a-401875017-g2.png (photo=True)
 summary: beat dumped serie-a-401875017-g3.png (photo=True)
@@ -49,22 +59,15 @@ photos: no P18 for Kieron Bowie (Q107362893)
 summary: beat dumped serie-a-401875011-g1.png (photo=False)
 summary: beat dumped serie-a-401875011-g2.png (photo=True)
 summary: beat dumped serie-a-401875011-g3.png (photo=True)
-summary: beat dumped bundesliga-401884711-g1.png (photo=True)
-photos: no P18 for Francis-Ikechukwu Onyeka (Q130729966)
-photos: no P18 for Maurice Krattenmacher (Q124150768)
-photos: no P18 for Dzenan Pejcinovic (Q114868096)
-photos: no P18 for Lasse Günther (Q106451287)
-summary: beat dumped bundesliga-401884710-g1.png (photo=False)
-summary: beat dumped bundesliga-401884710-g2.png (photo=True)
-summary: beat dumped bundesliga-401884710-g3.png (photo=True)
-summary: beat dumped bundesliga-401884710-g4.png (photo=False)
-summary: beat dumped bundesliga-401884710-g5.png (photo=True)
-summary: beat dumped bundesliga-401884710-g6.png (photo=False)
-summary: beat dumped bundesliga-401884710-g7.png (photo=False)
-[goalzy] فيديو أصلي: جديد 1، منشور 41
-[goalzy] فيديو: ملخصات رسمية مضمّنة 23 (جديد 1)
-[goalzy] مدونة: مقالات جديدة []
-[goalzy] مدونة: 14 مقال منشور
+photos: no P18 for Mateo Pellegrino (Q106308522)
+summary: beat dumped serie-a-401875107-g1.png (photo=True)
+summary: beat dumped serie-a-401875107-g2.png (photo=False)
+summary: beat dumped serie-a-401875107-g3.png (photo=False)
+summary: beat dumped serie-a-401875107-g4.png (photo=True)
+[goalzy] فيديو أصلي: جديد 2، منشور 43
+[goalzy] فيديو: ملخصات رسمية مضمّنة 25 (جديد 2)
+[goalzy] مدونة: مقالات جديدة ['saudi-league-table-analysis-2026-12-08']
+[goalzy] مدونة: 15 مقال منشور
 [goalzy] EN pages skipped (incomplete translation): 1
 [goalzy]   /: arabic left ['مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy', 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعالمية. مجاني وبلا إعلانات، ويُحدَّث تلقائيًا كل 3 ساعات.', 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy']
 [goalzy]   RESIDUAL 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'  e.g. 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'
@@ -75,43 +78,43 @@ summary: beat dumped bundesliga-401884710-g7.png (photo=False)
 [goalzy]   RESIDUAL 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات'  e.g. 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعال'  e.g. 'مواعيد المباريات بتوقيت القاهرة، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية وا'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
-[goalzy] EN: 795 pages, 60 articles, sections ['europe', 'world']
-[goalzy] تم البناء: 80 خبرًا، 398 مباراة، 16 جدولًا
-=== upload step 2026-12-07T21:26:39Z ===
-total 25116
-drwxr-xr-x 2 runner runner   12288 Dec  7 21:24 .
+[goalzy] EN: 808 pages, 60 articles, sections ['europe', 'world']
+[goalzy] تم البناء: 80 خبرًا، 410 مباراة، 16 جدولًا
+=== upload step 2026-12-08T00:25:54Z ===
+total 17524
+drwxr-xr-x 2 runner runner   12288 Dec  8 00:24 .
 drwxr-xr-x 5 runner runner    4096 Dec  7 09:42 ..
 -rw-r--r-- 1 runner runner     270 Dec  7 21:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  7 21:22 bundesliga-401884710.jpg
 -rw-r--r-- 1 runner runner    2146 Dec  7 21:22 bundesliga-401884710.json
--rw-r--r-- 1 runner runner 1734209 Dec  7 21:22 bundesliga-401884710.mp4
 -rw-r--r-- 1 runner runner     266 Dec  7 21:21 bundesliga-401884711.caption.txt
 -rw-r--r-- 1 runner runner   83415 Dec  7 21:21 bundesliga-401884711.jpg
 -rw-r--r-- 1 runner runner    1560 Dec  7 21:21 bundesliga-401884711.json
--rw-r--r-- 1 runner runner  444934 Dec  7 21:21 bundesliga-401884711.mp4
 -rw-r--r-- 1 runner runner     263 Dec  7 21:23 caf-champions-league-401932156.caption.txt
 -rw-r--r-- 1 runner runner   82728 Dec  7 21:23 caf-champions-league-401932156.jpg
 -rw-r--r-- 1 runner runner    1511 Dec  7 21:23 caf-champions-league-401932156.json
--rw-r--r-- 1 runner runner  820685 Dec  7 21:23 caf-champions-league-401932156.mp4
 -rw-r--r-- 1 runner runner     311 Dec  7 21:23 caf-champions-league-401932158.caption.txt
 -rw-r--r-- 1 runner runner   83461 Dec  7 21:23 caf-champions-league-401932158.jpg
 -rw-r--r-- 1 runner runner    1672 Dec  7 21:23 caf-champions-league-401932158.json
--rw-r--r-- 1 runner runner  871239 Dec  7 21:23 caf-champions-league-401932158.mp4
 -rw-r--r-- 1 runner runner     315 Dec  7 21:23 caf-champions-league-401932159.caption.txt
 -rw-r--r-- 1 runner runner   85481 Dec  7 21:23 caf-champions-league-401932159.jpg
 -rw-r--r-- 1 runner runner    1842 Dec  7 21:23 caf-champions-league-401932159.json
--rw-r--r-- 1 runner runner 1082153 Dec  7 21:23 caf-champions-league-401932159.mp4
 -rw-r--r-- 1 runner runner     329 Dec  7 21:24 caf-champions-league-401932175.caption.txt
 -rw-r--r-- 1 runner runner   88849 Dec  7 21:24 caf-champions-league-401932175.jpg
 -rw-r--r-- 1 runner runner    1703 Dec  7 21:24 caf-champions-league-401932175.json
--rw-r--r-- 1 runner runner 1057271 Dec  7 21:24 caf-champions-league-401932175.mp4
 -rw-r--r-- 1 runner runner     297 Dec  6 23:58 caf-champions-league-401932178.caption.txt
 -rw-r--r-- 1 runner runner   87014 Dec  6 23:58 caf-champions-league-401932178.jpg
 -rw-r--r-- 1 runner runner    1529 Dec  6 23:58 caf-champions-league-401932178.json
-thumb ok 6O1N_0pzHk8 try 1
-uploaded caf-champions-league-401932175 6O1N_0pzHk8 private Goalzy | جولزي thumb=True
-thumb ok _dTnutx-mpM try 1
-uploaded caf-confederation-cup-401932105 _dTnutx-mpM private Goalzy | جولزي thumb=True
-thumb ok tkMsbMMcGQs try 1
-uploaded la-liga-401882784 tkMsbMMcGQs private Goalzy | جولزي thumb=True
+-rw-r--r-- 1 runner runner     296 Dec  7 21:24 caf-confederation-cup-401932101.caption.txt
+-rw-r--r-- 1 runner runner   84732 Dec  7 21:24 caf-confederation-cup-401932101.jpg
+-rw-r--r-- 1 runner runner    1924 Dec  7 21:24 caf-confederation-cup-401932101.json
+-rw-r--r-- 1 runner runner     337 Dec  7 21:23 caf-confederation-cup-401932102.caption.txt
+-rw-r--r-- 1 runner runner   85511 Dec  7 21:23 caf-confederation-cup-401932102.jpg
+-rw-r--r-- 1 runner runner    2352 Dec  7 21:23 caf-confederation-cup-401932102.json
+thumb ok Tfvdre5c1uY try 1
+uploaded la-liga-401882778 Tfvdre5c1uY private Goalzy | جولزي thumb=True
+thumb ok Md6EJFoTA4Y try 1
+uploaded serie-a-401875107 Md6EJFoTA4Y private Goalzy | جولزي thumb=True
+thumb ok EvVF_QUkBFY try 1
+uploaded serie-a-401875006 EvVF_QUkBFY private Goalzy | جولزي thumb=True
 yt_upload: uploaded 3 of 3
