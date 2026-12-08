@@ -1,5 +1,5 @@
-[goalzy] أخبار جديدة: 5 من 75 عنصرًا (39 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Petrojet-Suez', 'Al Mokawloon Al Arab', 'Wadi Degla FC', 'Modern Sport FC', 'Al Ittihad Alexandria', 'Olympic El Qanah FC', 'Zamalek SC', 'El Gouna FC', "Tala'ea El Gaish", 'Abo Qir Semad', 'Al Ahly SC', 'National Bank', 'Pyramids FC', 'ZED FC', 'Al Sharkeyah-ENPPI', 'Al Masry SC', 'Ghazl Al Mahalla', 'Smouha SC']
+[goalzy] أخبار جديدة: 5 من 75 عنصرًا (34 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Olympic El Qanah FC', 'National Bank', 'Al Ahly SC', 'Smouha SC', 'Al Masry SC', "Tala'ea El Gaish", 'Modern Sport FC', 'Abo Qir Semad', 'El Gouna FC', 'Wadi Degla FC', 'Al Ittihad Alexandria', 'Pyramids FC', 'Petrojet-Suez', 'Zamalek SC', 'Al Sharkeyah-ENPPI', 'Ghazl Al Mahalla', 'Al Mokawloon Al Arab', 'ZED FC']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 410 — دوريات بجداول: 16
 photos: no P18 for Enrique Salas (Q115866155)
@@ -41,8 +41,8 @@ summary: beat dumped saudi-league-401900898-g2.png (photo=False)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 808 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 410 مباراة، 16 جدولًا
-=== upload step 2026-12-08T15:22:40Z ===
-total 7884
+=== upload step 2026-12-08T18:22:05Z ===
+total 7888
 drwxr-xr-x 2 runner runner   12288 Dec  8 12:20 .
 drwxr-xr-x 5 runner runner    4096 Dec  7 09:42 ..
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
