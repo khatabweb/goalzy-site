@@ -1,5 +1,5 @@
-total 12364
-drwxr-xr-x 2 runner runner   12288 Dec  8 11:01 .
+total 7884
+drwxr-xr-x 2 runner runner   12288 Dec  8 12:20 .
 drwxr-xr-x 5 runner runner    4096 Dec  7 09:42 ..
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
@@ -16,7 +16,6 @@ drwxr-xr-x 5 runner runner    4096 Dec  7 09:42 ..
 -rw-r--r-- 1 runner runner     323 Dec  8 11:01 caf-champions-league-401932159.caption.txt
 -rw-r--r-- 1 runner runner   78966 Dec  8 11:01 caf-champions-league-401932159.jpg
 -rw-r--r-- 1 runner runner    1869 Dec  8 11:01 caf-champions-league-401932159.json
--rw-r--r-- 1 runner runner 1063171 Dec  8 11:01 caf-champions-league-401932159.mp4
 -rw-r--r-- 1 runner runner     329 Dec  7 21:24 caf-champions-league-401932175.caption.txt
 -rw-r--r-- 1 runner runner   88849 Dec  7 21:24 caf-champions-league-401932175.jpg
 -rw-r--r-- 1 runner runner    1703 Dec  7 21:24 caf-champions-league-401932175.json
@@ -28,20 +27,7 @@ drwxr-xr-x 5 runner runner    4096 Dec  7 09:42 ..
 -rw-r--r-- 1 runner runner    1924 Dec  7 21:24 caf-confederation-cup-401932101.json
 -rw-r--r-- 1 runner runner     337 Dec  7 21:23 caf-confederation-cup-401932102.caption.txt
 -rw-r--r-- 1 runner runner   85511 Dec  7 21:23 caf-confederation-cup-401932102.jpg
-upload failed caf-champions-league-401932159 HTTP Error 400: Bad Request {
-  "error": {
-    "code": 400,
-    "message": "The user has exceeded the number of videos they may upload.",
-    "errors": [
-      {
-        "message": "The user has exceeded the number of videos they may upload.",
-        "domain": "youtube.video",
-        "reason": "uploadLimitExceeded"
-      }
-    ]
-  }
-}
-
+-rw-r--r-- 1 runner runner    2352 Dec  7 21:23 caf-confederation-cup-401932102.json
 upload failed saudi-league-401900898 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
@@ -56,18 +42,4 @@ upload failed saudi-league-401900898 HTTP Error 400: Bad Request {
   }
 }
 
-upload failed ligue-1-401876383 HTTP Error 400: Bad Request {
-  "error": {
-    "code": 400,
-    "message": "The user has exceeded the number of videos they may upload.",
-    "errors": [
-      {
-        "message": "The user has exceeded the number of videos they may upload.",
-        "domain": "youtube.video",
-        "reason": "uploadLimitExceeded"
-      }
-    ]
-  }
-}
-
-yt_upload: uploaded 0 of 3
+yt_upload: uploaded 0 of 1

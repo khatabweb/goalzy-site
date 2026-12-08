@@ -1,19 +1,7 @@
-[goalzy] أخبار جديدة: 5 من 75 عنصرًا (39 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Al Ahly SC', 'Abo Qir Semad', 'ZED FC', 'El Gouna FC', 'Al Mokawloon Al Arab', 'Smouha SC', "Tala'ea El Gaish", 'Petrojet-Suez', 'Al Sharkeyah-ENPPI', 'Pyramids FC', 'Al Ittihad Alexandria', 'Ghazl Al Mahalla', 'Zamalek SC', 'National Bank', 'Olympic El Qanah FC', 'Modern Sport FC', 'Wadi Degla FC', 'Al Masry SC']
+[goalzy] أخبار جديدة: 5 من 75 عنصرًا (33 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Al Ahly SC', 'Smouha SC', 'National Bank', 'Olympic El Qanah FC', 'Al Masry SC', 'ZED FC', 'Zamalek SC', "Tala'ea El Gaish", 'Modern Sport FC', 'Al Mokawloon Al Arab', 'Petrojet-Suez', 'Pyramids FC', 'Al Ittihad Alexandria', 'El Gouna FC', 'Ghazl Al Mahalla', 'Al Sharkeyah-ENPPI', 'Abo Qir Semad', 'Wadi Degla FC']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 410 — دوريات بجداول: 16
-photos: no P18 for Nelson Deossa (Q113330923)
-summary: beat dumped la-liga-401882784-g1.png (photo=True)
-summary: beat dumped la-liga-401882784-g2.png (photo=True)
-summary: beat dumped la-liga-401882784-g3.png (photo=True)
-summary: beat dumped la-liga-401882784-g4.png (photo=True)
-summary: beat dumped la-liga-401882784-g5.png (photo=True)
-summary: beat dumped la-liga-401882784-g6.png (photo=False)
-summary: beat dumped la-liga-401882784-g7.png (photo=True)
-summary: beat dumped la-liga-401882784-g8.png (photo=True)
-summary: beat dumped la-liga-401882784-g9.png (photo=True)
-summary: beat dumped la-liga-401882784-g10.png (photo=True)
-summary: beat dumped la-liga-401882784-g11.png (photo=True)
 photos: no P18 for Enrique Salas (Q115866155)
 photos: no P18 for Peque (Q6782102)
 photos: no P18 for Isaac Romero (Q124256126)
@@ -24,7 +12,6 @@ summary: beat dumped la-liga-401882778-g4.png (photo=True)
 summary: beat dumped la-liga-401882778-g5.png (photo=True)
 summary: beat dumped la-liga-401882778-g6.png (photo=False)
 summary: beat dumped la-liga-401882778-g7.png (photo=False)
-summary: beat dumped serie-a-401874995-g1.png (photo=True)
 photos: no P18 for Kieron Bowie (Q107362893)
 summary: beat dumped serie-a-401875011-g1.png (photo=False)
 summary: beat dumped serie-a-401875011-g2.png (photo=True)
@@ -34,16 +21,10 @@ summary: beat dumped serie-a-401875107-g1.png (photo=True)
 summary: beat dumped serie-a-401875107-g2.png (photo=False)
 summary: beat dumped serie-a-401875107-g3.png (photo=False)
 summary: beat dumped serie-a-401875107-g4.png (photo=True)
-summary: beat dumped ligue-1-401876383-g1.png (photo=True)
 photos: Michy Batshuayi -> outlet credit, trying commons search
 photos: no P18 for Julien Domingues (Q140599677)
 summary: beat dumped saudi-league-401900898-g1.png (photo=True)
 summary: beat dumped saudi-league-401900898-g2.png (photo=False)
-photos: no P18 for Jesús Castillo (Q110321491)
-summary: beat dumped caf-champions-league-401932159-g1.png (photo=False)
-summary: beat dumped caf-champions-league-401932159-g2.png (photo=True)
-summary: beat dumped caf-champions-league-401932159-g3.png (photo=False)
-summary: beat dumped caf-champions-league-401932159-g4.png (photo=False)
 [goalzy] فيديو أصلي: جديد 0، منشور 46
 [goalzy] فيديو: ملخصات رسمية مضمّنة 25 (جديد 0)
 [goalzy] مدونة: مقالات جديدة []
@@ -60,9 +41,9 @@ summary: beat dumped caf-champions-league-401932159-g4.png (photo=False)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 808 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 410 مباراة، 16 جدولًا
-=== upload step 2026-12-08T11:03:08Z ===
-total 12364
-drwxr-xr-x 2 runner runner   12288 Dec  8 11:01 .
+=== upload step 2026-12-08T12:21:55Z ===
+total 7884
+drwxr-xr-x 2 runner runner   12288 Dec  8 12:20 .
 drwxr-xr-x 5 runner runner    4096 Dec  7 09:42 ..
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
@@ -79,7 +60,6 @@ drwxr-xr-x 5 runner runner    4096 Dec  7 09:42 ..
 -rw-r--r-- 1 runner runner     323 Dec  8 11:01 caf-champions-league-401932159.caption.txt
 -rw-r--r-- 1 runner runner   78966 Dec  8 11:01 caf-champions-league-401932159.jpg
 -rw-r--r-- 1 runner runner    1869 Dec  8 11:01 caf-champions-league-401932159.json
--rw-r--r-- 1 runner runner 1063171 Dec  8 11:01 caf-champions-league-401932159.mp4
 -rw-r--r-- 1 runner runner     329 Dec  7 21:24 caf-champions-league-401932175.caption.txt
 -rw-r--r-- 1 runner runner   88849 Dec  7 21:24 caf-champions-league-401932175.jpg
 -rw-r--r-- 1 runner runner    1703 Dec  7 21:24 caf-champions-league-401932175.json
@@ -91,20 +71,7 @@ drwxr-xr-x 5 runner runner    4096 Dec  7 09:42 ..
 -rw-r--r-- 1 runner runner    1924 Dec  7 21:24 caf-confederation-cup-401932101.json
 -rw-r--r-- 1 runner runner     337 Dec  7 21:23 caf-confederation-cup-401932102.caption.txt
 -rw-r--r-- 1 runner runner   85511 Dec  7 21:23 caf-confederation-cup-401932102.jpg
-upload failed caf-champions-league-401932159 HTTP Error 400: Bad Request {
-  "error": {
-    "code": 400,
-    "message": "The user has exceeded the number of videos they may upload.",
-    "errors": [
-      {
-        "message": "The user has exceeded the number of videos they may upload.",
-        "domain": "youtube.video",
-        "reason": "uploadLimitExceeded"
-      }
-    ]
-  }
-}
-
+-rw-r--r-- 1 runner runner    2352 Dec  7 21:23 caf-confederation-cup-401932102.json
 upload failed saudi-league-401900898 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
@@ -119,18 +86,4 @@ upload failed saudi-league-401900898 HTTP Error 400: Bad Request {
   }
 }
 
-upload failed ligue-1-401876383 HTTP Error 400: Bad Request {
-  "error": {
-    "code": 400,
-    "message": "The user has exceeded the number of videos they may upload.",
-    "errors": [
-      {
-        "message": "The user has exceeded the number of videos they may upload.",
-        "domain": "youtube.video",
-        "reason": "uploadLimitExceeded"
-      }
-    ]
-  }
-}
-
-yt_upload: uploaded 0 of 3
+yt_upload: uploaded 0 of 1
