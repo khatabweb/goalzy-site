@@ -1,5 +1,5 @@
-[goalzy] أخبار جديدة: 5 من 75 عنصرًا (39 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Ghazl Al Mahalla', 'Zamalek SC', 'Petrojet-Suez', 'Wadi Degla FC', 'Modern Sport FC', 'Abo Qir Semad', 'ZED FC', 'Pyramids FC', 'Al Masry SC', 'Al Ahly SC', 'Olympic El Qanah FC', 'National Bank', 'El Gouna FC', 'Smouha SC', 'Al Mokawloon Al Arab', 'Al Sharkeyah-ENPPI', 'Al Ittihad Alexandria', "Tala'ea El Gaish"]
+[goalzy] أخبار جديدة: 5 من 75 عنصرًا (37 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['El Gouna FC', 'Modern Sport FC', 'Petrojet-Suez', 'Al Ittihad Alexandria', 'Olympic El Qanah FC', "Tala'ea El Gaish", 'Al Ahly SC', 'Smouha SC', 'Al Mokawloon Al Arab', 'ZED FC', 'Al Masry SC', 'Wadi Degla FC', 'Pyramids FC', 'Al Sharkeyah-ENPPI', 'Ghazl Al Mahalla', 'Zamalek SC', 'National Bank', 'Abo Qir Semad']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 410 — دوريات بجداول: 16
 photos: no P18 for Thierno Barry (Q108413798)
@@ -64,9 +64,9 @@ summary: beat dumped serie-a-401875107-g1.png (photo=True)
 summary: beat dumped serie-a-401875107-g2.png (photo=False)
 summary: beat dumped serie-a-401875107-g3.png (photo=False)
 summary: beat dumped serie-a-401875107-g4.png (photo=True)
-[goalzy] فيديو أصلي: جديد 2، منشور 43
-[goalzy] فيديو: ملخصات رسمية مضمّنة 25 (جديد 2)
-[goalzy] مدونة: مقالات جديدة ['saudi-league-table-analysis-2026-12-08']
+[goalzy] فيديو أصلي: جديد 0، منشور 43
+[goalzy] فيديو: ملخصات رسمية مضمّنة 25 (جديد 0)
+[goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 15 مقال منشور
 [goalzy] EN pages skipped (incomplete translation): 1
 [goalzy]   /: arabic left ['مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy', 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعالمية. مجاني وبلا إعلانات، ويُحدَّث تلقائيًا كل 3 ساعات.', 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy']
@@ -80,7 +80,7 @@ summary: beat dumped serie-a-401875107-g4.png (photo=True)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 808 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 410 مباراة، 16 جدولًا
-=== upload step 2026-12-08T00:25:54Z ===
+=== upload step 2026-12-08T03:24:33Z ===
 total 17524
 drwxr-xr-x 2 runner runner   12288 Dec  8 00:24 .
 drwxr-xr-x 5 runner runner    4096 Dec  7 09:42 ..
@@ -111,10 +111,10 @@ drwxr-xr-x 5 runner runner    4096 Dec  7 09:42 ..
 -rw-r--r-- 1 runner runner     337 Dec  7 21:23 caf-confederation-cup-401932102.caption.txt
 -rw-r--r-- 1 runner runner   85511 Dec  7 21:23 caf-confederation-cup-401932102.jpg
 -rw-r--r-- 1 runner runner    2352 Dec  7 21:23 caf-confederation-cup-401932102.json
-thumb ok Tfvdre5c1uY try 1
-uploaded la-liga-401882778 Tfvdre5c1uY private Goalzy | جولزي thumb=True
-thumb ok Md6EJFoTA4Y try 1
-uploaded serie-a-401875107 Md6EJFoTA4Y private Goalzy | جولزي thumb=True
-thumb ok EvVF_QUkBFY try 1
-uploaded serie-a-401875006 EvVF_QUkBFY private Goalzy | جولزي thumb=True
+thumb ok slgu32DeSBs try 1
+uploaded serie-a-401875029 slgu32DeSBs private Goalzy | جولزي thumb=True
+thumb ok 5dOVS_AlWmE try 1
+uploaded serie-a-401875017 5dOVS_AlWmE private Goalzy | جولزي thumb=True
+thumb ok NF4kpmHruV4 try 1
+uploaded serie-a-401875011 NF4kpmHruV4 private Goalzy | جولزي thumb=True
 yt_upload: uploaded 3 of 3
