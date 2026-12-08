@@ -1,7 +1,7 @@
-[goalzy] أخبار جديدة: 5 من 75 عنصرًا (39 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Al Masry SC', 'Zamalek SC', 'National Bank', 'Abo Qir Semad', 'Al Sharkeyah-ENPPI', 'Olympic El Qanah FC', 'Al Mokawloon Al Arab', 'Al Ittihad Alexandria', "Tala'ea El Gaish", 'Pyramids FC', 'Wadi Degla FC', 'ZED FC', 'Modern Sport FC', 'Al Ahly SC', 'El Gouna FC', 'Ghazl Al Mahalla', 'Smouha SC', 'Petrojet-Suez']
+[goalzy] أخبار جديدة: 5 من 75 عنصرًا (33 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Wadi Degla FC', 'Abo Qir Semad', "Tala'ea El Gaish", 'Al Sharkeyah-ENPPI', 'El Gouna FC', 'Ghazl Al Mahalla', 'Smouha SC', 'ZED FC', 'Modern Sport FC', 'Al Mokawloon Al Arab', 'Olympic El Qanah FC', 'National Bank', 'Zamalek SC', 'Al Ittihad Alexandria', 'Pyramids FC', 'Petrojet-Suez', 'Al Masry SC', 'Al Ahly SC']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
-[goalzy] مباريات: 410 — دوريات بجداول: 16
+[goalzy] مباريات: 412 — دوريات بجداول: 16
 photos: no P18 for Gianni Stensness (Q62017452)
 summary: beat dumped champions-league-401915290-g1.png (photo=True)
 summary: beat dumped champions-league-401915290-g2.png (photo=True)
@@ -17,6 +17,30 @@ summary: beat dumped champions-league-401915372-g3.png (photo=False)
 summary: beat dumped champions-league-401915372-g4.png (photo=False)
 summary: beat dumped champions-league-401915372-g5.png (photo=True)
 summary: beat dumped champions-league-401915372-g6.png (photo=True)
+photos: no P18 for Zini (Q108451955)
+summary: beat dumped champions-league-401915289-g1.png (photo=True)
+summary: beat dumped champions-league-401915289-g2.png (photo=True)
+summary: beat dumped champions-league-401915289-g3.png (photo=True)
+summary: beat dumped champions-league-401915289-g4.png (photo=False)
+summary: beat dumped champions-league-401915289-g5.png (photo=True)
+summary: beat dumped champions-league-401915289-g6.png (photo=False)
+summary: beat dumped champions-league-401915286-g1.png (photo=True)
+summary: beat dumped champions-league-401915286-g2.png (photo=True)
+summary: beat dumped champions-league-401915285-g1.png (photo=True)
+summary: beat dumped champions-league-401915285-g2.png (photo=True)
+summary: beat dumped champions-league-401915285-g3.png (photo=True)
+photos: no P18 for David Jurásek (Q96070453)
+photos: no P18 for Lennart Karl (Q130776450)
+summary: beat dumped champions-league-401915284-g1.png (photo=True)
+summary: beat dumped champions-league-401915284-g2.png (photo=False)
+summary: beat dumped champions-league-401915284-g3.png (photo=True)
+summary: beat dumped champions-league-401915284-g4.png (photo=False)
+summary: beat dumped champions-league-401915284-g5.png (photo=False)
+summary: beat dumped champions-league-401915284-g6.png (photo=True)
+summary: beat dumped champions-league-401915284-g7.png (photo=True)
+summary: beat dumped champions-league-401915284-g8.png (photo=True)
+summary: beat dumped champions-league-401915371-g1.png (photo=True)
+summary: beat dumped champions-league-401915371-g2.png (photo=True)
 photos: no P18 for Enrique Salas (Q115866155)
 photos: no P18 for Peque (Q6782102)
 photos: no P18 for Isaac Romero (Q124256126)
@@ -40,10 +64,10 @@ photos: Michy Batshuayi -> outlet credit, trying commons search
 photos: no P18 for Julien Domingues (Q140599677)
 summary: beat dumped saudi-league-401900898-g1.png (photo=True)
 summary: beat dumped saudi-league-401900898-g2.png (photo=False)
-[goalzy] فيديو أصلي: جديد 2، منشور 48
+[goalzy] فيديو أصلي: جديد 6، منشور 54
 [goalzy] فيديو: ملخصات رسمية مضمّنة 25 (جديد 0)
-[goalzy] مدونة: مقالات جديدة []
-[goalzy] مدونة: 15 مقال منشور
+[goalzy] مدونة: مقالات جديدة ['premier-league-table-analysis-2026-12-09']
+[goalzy] مدونة: 16 مقال منشور
 [goalzy] EN pages skipped (incomplete translation): 1
 [goalzy]   /: arabic left ['مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy', 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعالمية. مجاني وبلا إعلانات، ويُحدَّث تلقائيًا كل 3 ساعات.', 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy']
 [goalzy]   RESIDUAL 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'  e.g. 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'
@@ -54,11 +78,11 @@ summary: beat dumped saudi-league-401900898-g2.png (photo=False)
 [goalzy]   RESIDUAL 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات'  e.g. 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعال'  e.g. 'مواعيد المباريات بتوقيت القاهرة، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية وا'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
-[goalzy] EN: 808 pages, 60 articles, sections ['europe', 'world']
-[goalzy] تم البناء: 80 خبرًا، 410 مباراة، 16 جدولًا
-=== upload step 2026-12-08T21:23:41Z ===
-total 11016
-drwxr-xr-x 2 runner runner   12288 Dec  8 21:20 .
+[goalzy] EN: 811 pages, 60 articles, sections ['europe', 'world']
+[goalzy] تم البناء: 80 خبرًا، 412 مباراة، 16 جدولًا
+=== upload step 2026-12-08T23:43:13Z ===
+total 17792
+drwxr-xr-x 2 runner runner   12288 Dec  8 23:40 .
 drwxr-xr-x 5 runner runner    4096 Dec  7 09:42 ..
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
@@ -87,46 +111,10 @@ drwxr-xr-x 5 runner runner    4096 Dec  7 09:42 ..
 -rw-r--r-- 1 runner runner     337 Dec  7 21:23 caf-confederation-cup-401932102.caption.txt
 -rw-r--r-- 1 runner runner   85511 Dec  7 21:23 caf-confederation-cup-401932102.jpg
 -rw-r--r-- 1 runner runner    2352 Dec  7 21:23 caf-confederation-cup-401932102.json
-upload failed champions-league-401915372 HTTP Error 400: Bad Request {
-  "error": {
-    "code": 400,
-    "message": "The user has exceeded the number of videos they may upload.",
-    "errors": [
-      {
-        "message": "The user has exceeded the number of videos they may upload.",
-        "domain": "youtube.video",
-        "reason": "uploadLimitExceeded"
-      }
-    ]
-  }
-}
-
-upload failed champions-league-401915290 HTTP Error 400: Bad Request {
-  "error": {
-    "code": 400,
-    "message": "The user has exceeded the number of videos they may upload.",
-    "errors": [
-      {
-        "message": "The user has exceeded the number of videos they may upload.",
-        "domain": "youtube.video",
-        "reason": "uploadLimitExceeded"
-      }
-    ]
-  }
-}
-
-upload failed saudi-league-401900898 HTTP Error 400: Bad Request {
-  "error": {
-    "code": 400,
-    "message": "The user has exceeded the number of videos they may upload.",
-    "errors": [
-      {
-        "message": "The user has exceeded the number of videos they may upload.",
-        "domain": "youtube.video",
-        "reason": "uploadLimitExceeded"
-      }
-    ]
-  }
-}
-
-yt_upload: uploaded 0 of 3
+thumb ok ojh78mEszwU try 1
+uploaded champions-league-401915284 ojh78mEszwU private Goalzy | جولزي thumb=True
+thumb ok im8QNXq-s-w try 1
+uploaded champions-league-401915289 im8QNXq-s-w private Goalzy | جولزي thumb=True
+thumb ok PGnIWtoXH38 try 1
+uploaded champions-league-401915372 PGnIWtoXH38 private Goalzy | جولزي thumb=True
+yt_upload: uploaded 3 of 3
