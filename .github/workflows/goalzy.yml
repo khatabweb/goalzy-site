@@ -151,10 +151,6 @@ jobs:
       - name: AdSense readiness (policy pages, footer links)
         working-directory: work
         run: python3 ../adsense_patch.py
-      - name: Adsterra banner slots
-        continue-on-error: true
-        working-directory: work
-        run: python3 ../adsterra_patch.py
       - name: Homepage hreflang and language switch
         working-directory: work
         run: python3 ../hreflang_home_patch.py || true
@@ -170,6 +166,10 @@ jobs:
         continue-on-error: true
         working-directory: work
         run: python3 ../home_patch.py || true
+      - name: Adsterra banner slots
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../adsterra_patch.py
       - name: Deploy to Cloudflare Pages
         working-directory: work
         env:
