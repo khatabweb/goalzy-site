@@ -17,6 +17,12 @@ LEAGUES = [
     ("jordan", u"الدوري الأردني للمحترفين"),
 ]
 
+LEAGUES_EN = [
+    ("iraq", u"Iraq Stars League"),
+    ("qatar", u"Qatar Stars League"),
+    ("jordan", u"Jordanian Pro League"),
+]
+
 
 def marked(key, html):
     return "<!--%s-->%s<!--/%s-->" % (key, html, key)
@@ -34,6 +40,39 @@ def block(headline, live):
     return ('<section class="panel" style="margin-top:18px"><h2>%s</h2><div class="grid">%s</div>'
             '<p class="meta">تابع أيضاً <a href="/countries/">الدول العربية</a> و'
             '<a href="/standings/">ترتيب الدوريات</a>.</p></section>' % (headline, cards))
+
+
+def block_en(headline, live):
+    cards = "".join(
+        '<a class="card" href="/en/countries/%s/"><h3>%s</h3>'
+        '<p class="meta">Table, results and scorers</p></a>' % (slug, name)
+        for slug, name in live)
+    return ('<section class="panel" style="margin-top:18px"><h2>%s</h2><div class="grid">%s</div>'
+            '<p class="meta">See also <a href="/en/countries/">Arab leagues by country</a> and '
+            '<a href="/en/standings/">league standings</a>.</p></section>' % (headline, cards))
+
+
+def insert_home_en(html, blk):
+    key = "arablinks-home-en"
+    html = strip_marked(html, key)
+    i = html.find(u"Explore Goalzy")
+    j = html.rfind("<section", 0, i) if i > 0 else -1
+    if j < 0:
+        j = html.find("</main>")
+    if j < 0:
+        return html
+    return html[:j] + marked(key, blk) + html[j:]
+
+
+def insert_standings_en(html, blk):
+    key = "arablinks-standings-en"
+    html = strip_marked(html, key)
+    j = html.find("</main>")
+    if j < 0:
+        j = html.find("<footer")
+    if j < 0:
+        return html
+    return html[:j] + marked(key, blk) + html[j:]
 
 
 def insert_home(html, blk):
@@ -68,17 +107,23 @@ def main():
     if not live:
         print("arab_links: no Arab country pages built, skipped")
         return
-    jobs = ((os.path.join(SITE, "index.html"), insert_home,
-             u"دوريات عربية: العراق وقطر والأردن"),
-            (os.path.join(SITE, "standings", "index.html"), insert_standings,
-             u"ترتيب الدوريات العربية: العراق وقطر والأردن"))
+    live_en = [(s, n) for s, n in LEAGUES_EN
+               if os.path.isfile(os.path.join(SITE, "en", "countries", s, "index.html"))]
+    jobs = [(os.path.join(SITE, "index.html"), insert_home, block,
+             u"دوريات عربية: العراق وقطر والأردن", live),
+            (os.path.join(SITE, "standings", "index.html"), insert_standings, block,
+             u"ترتيب الدوريات العربية: العراق وقطر والأردن", live),
+            (os.path.join(SITE, "en", "index.html"), insert_home_en, block_en,
+             u"Arab leagues: Iraq, Qatar and Jordan", live_en),
+            (os.path.join(SITE, "en", "standings", "index.html"), insert_standings_en, block_en,
+             u"Arab league standings: Iraq, Qatar and Jordan", live_en)]
     done = []
-    for path, fn, head in jobs:
-        if not os.path.isfile(path):
-            print("arab_links: %s not built, skipped" % path)
+    for path, fn, mkblock, head, items in jobs:
+        if not items or not os.path.isfile(path):
+            print("arab_links: %s skipped (no pages or not built)" % path)
             continue
         html = io.open(path, encoding="utf-8").read()
-        new = fn(html, block(head, live))
+        new = fn(html, mkblock(head, items))
         if new != html:
             io.open(path, "w", encoding="utf-8").write(new)
             done.append(path)
