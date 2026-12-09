@@ -221,6 +221,12 @@ def _crest_node(uri, name, x):
 
 def make_card(site, m):
     """Our own 800x450 match image: both crests, score, competition, stadium-style background."""
+    m["card_en"] = ""
+    if m.get("home_en"):
+        try:
+            m["card_en"] = render_card(site, m, True)
+        except Exception as exc:
+            print("daily: english card failed (%s)" % exc)
     try:
         return render_card(site, m)
     except Exception as exc:
@@ -306,7 +312,7 @@ def news_block(matches, is_en=False):
                          '<img src="%s" alt="%s" width="800" height="450" loading="lazy" '
                          'style="width:100%%;height:auto;display:block;border-radius:10px">'
                          '<h3>%s</h3><p class="meta">%s · FT</p><p>%s</p></a>'
-                         % (m["card"], esc(title), esc(title), esc(lg), esc(line)))
+                         % (m.get("card_en") or m["card"], esc(title), esc(title), esc(lg), esc(line)))
             continue
         text = report_text(m)
         title = u"%s %s-%s %s" % (m["home"], m.get("home_score"), m.get("away_score"), m["away"])
@@ -685,8 +691,12 @@ def _fit(draw, text, font_path, max_w, max_lines, start=40, low=16):
     return _font(font_path, low), [text]
 
 
-def render_card(site, m):
-    """Our own match image as a PNG, drawn with explicit geometry so nothing can clip."""
+def render_card(site, m, is_en=False):
+    """Our own match image as a PNG, drawn with explicit geometry so nothing can clip.
+
+    is_en draws the English edition of the same card (English competition and
+    team names, FT / kick-off in English) next to the Arabic one.
+    """
     from PIL import Image, ImageDraw
     W, H = CARD_W, CARD_H
     img = Image.new("RGB", (W, H))
@@ -710,8 +720,8 @@ def render_card(site, m):
 
     pad = 40
     # competition chip, top right (RTL page) with fixed padding
-    chip_txt = m["league_ar"]
-    cf = _font(AR_FONT, 18)
+    chip_txt = (m.get("league_en") or m["league_ar"]) if is_en else m["league_ar"]
+    cf = _font(LAT_FONT if is_en else AR_FONT, 18)
     cw = d.textlength(chip_txt, font=cf) + 28
     d.rounded_rectangle([W - pad - cw, pad - 8, W - pad, pad + 26], radius=17, fill=(0, 0, 0))
     d.text((W - pad - cw / 2, pad + 9), chip_txt, font=cf, fill=(235, 235, 235), anchor="mm")
@@ -744,20 +754,28 @@ def render_card(site, m):
         big = "%s - %s" % (m.get("home_score"), m.get("away_score"))
     bf = _font(LAT_FONT, 84)
     d.text((W / 2, 190), big, font=bf, fill=(255, 255, 255), anchor="mm")
-    if m["state"] == "in":
+    if is_en:
+        if m["state"] == "in":
+            sub = (m.get("clock") or "").replace("'", "")
+        elif m["state"] == "post":
+            sub = "FT"
+        else:
+            sub = "Cairo time"
+    elif m["state"] == "in":
         sub = (m.get("clock") or "").replace("'", "")
         sub = (u"د " + sub) if sub else (m.get("detail") or "")
     elif m["state"] == "post":
         sub = u"انتهت"
     else:
         sub = u"بتوقيت القاهرة"
-    sf = _font(AR_FONT, 20)
+    sf = _font(LAT_FONT if is_en else AR_FONT, 20)
     d.text((W / 2, 246), sub, font=sf, fill=(255, 214, 102), anchor="mm")
 
     # team names: full text, auto-fitted, never clipped
     name_w = 240
     for side, cx in (("home", 180), ("away", W - 180)):
-        f, lines = _fit(d, m.get(side) or "", AR_FONT, name_w, 2, start=30, low=15)
+        nm = ((m.get(side + "_en") or m.get(side)) if is_en else m.get(side)) or ""
+        f, lines = _fit(d, nm, LAT_FONT if is_en else AR_FONT, name_w, 2, start=30, low=15)
         y = 330
         for line in lines:
             d.text((cx, y), line, font=f, fill=(255, 255, 255), anchor="mm")
@@ -768,8 +786,9 @@ def render_card(site, m):
     d.text((pad, H - pad), dt, font=df, fill=(205, 205, 205), anchor="ls")
     wf = _font(LAT_FONT, 15)
     d.text((W - pad, H - pad), "Goalzy", font=wf, fill=(210, 210, 210), anchor="rs")
-    rel = "/assets/cards/%s-%s.png" % (m["league"], m["id"])
-    fp = os.path.join(site, "assets", "cards", "%s-%s.png" % (m["league"], m["id"]))
+    stem = ("en-%s-%s" % (m["league"], m["id"])) if is_en else ("%s-%s" % (m["league"], m["id"]))
+    rel = "/assets/cards/%s.png" % stem
+    fp = os.path.join(site, "assets", "cards", "%s.png" % stem)
     os.makedirs(os.path.dirname(fp), exist_ok=True)
     img.save(fp, "PNG", optimize=True)
     return rel
@@ -1188,5 +1207,6 @@ try:
     main()
 except Exception as exc:
     print("daily: skipped (%s)" % exc)
+
 
 
