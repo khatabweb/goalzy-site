@@ -345,12 +345,12 @@ def sidebar(site, is_en):
     if is_en:
         news_files = ["en/blog/index.html"]
         blog_files = ["en/blog/index.html"]
-        t_news, t_rank = "Football news", "Most viewed"
+        t_news, t_rank = "Football news", "Top stories"
         m_news, m_rank = "All news", "All articles"
     else:
         news_files = ["news/index.html", "reports/index.html"]
         blog_files = ["blog/index.html"]
-        t_news, t_rank = u"أخبار الكرة", u"الأكثر مشاهدة"
+        t_news, t_rank = u"أخبار الكرة", u"الأبرز"
         m_news, m_rank = u"كل الأخبار", u"كل التقارير"
     card_re = r'<a class="card" href="([^"]+)"[^>]*>(.*?)</a>'
     blog_re = r'<article class="card">\s*<h3><a href="([^"]+)">(.*?)</a></h3>(.*?)</article>'
