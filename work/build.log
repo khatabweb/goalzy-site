@@ -1,5 +1,5 @@
-[goalzy] أخبار جديدة: 5 من 75 عنصرًا (33 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['El Gouna FC', 'Wadi Degla FC', 'Olympic El Qanah FC', 'Zamalek SC', 'Petrojet-Suez', 'Al Sharkeyah-ENPPI', 'Ghazl Al Mahalla', 'Al Masry SC', "Tala'ea El Gaish", 'Abo Qir Semad', 'Modern Sport FC', 'National Bank', 'ZED FC', 'Al Mokawloon Al Arab', 'Smouha SC', 'Pyramids FC', 'Al Ahly SC', 'Al Ittihad Alexandria']
+[goalzy] أخبار جديدة: 5 من 75 عنصرًا (29 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Modern Sport FC', 'Olympic El Qanah FC', 'El Gouna FC', 'Al Masry SC', 'Al Mokawloon Al Arab', 'Al Sharkeyah-ENPPI', 'Al Ittihad Alexandria', 'Wadi Degla FC', 'Zamalek SC', 'Ghazl Al Mahalla', 'Pyramids FC', "Tala'ea El Gaish", 'Smouha SC', 'Al Ahly SC', 'Abo Qir Semad', 'National Bank', 'Petrojet-Suez', 'ZED FC']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 412 — دوريات بجداول: 16
 photos: no P18 for Gianni Stensness (Q62017452)
@@ -64,10 +64,6 @@ summary: beat dumped serie-a-401875107-g2.png (photo=False)
 summary: beat dumped serie-a-401875107-g3.png (photo=False)
 summary: beat dumped serie-a-401875107-g4.png (photo=True)
 [goalzy] فيديو أصلي: جديد 0، منشور 55
-[goalzy] فيديو: تعذّر جلب خلاصة Premier League: HTTP Error 503: Service Unavailable
-[goalzy] فيديو: تعذّر جلب خلاصة LALIGA EA SPORTS: HTTP Error 503: Service Unavailable
-[goalzy] فيديو: تعذّر جلب خلاصة Bundesliga: HTTP Error 503: Service Unavailable
-[goalzy] فيديو: تعذّر جلب خلاصة Serie A: HTTP Error 503: Service Unavailable
 [goalzy] فيديو: ملخصات رسمية مضمّنة 25 (جديد 0)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 16 مقال منشور
@@ -83,9 +79,9 @@ summary: beat dumped serie-a-401875107-g4.png (photo=True)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 811 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 412 مباراة، 16 جدولًا
-=== upload step 2026-12-09T06:24:38Z ===
-total 18188
-drwxr-xr-x 2 runner runner   12288 Dec  9 06:23 .
+=== upload step 2026-12-09T09:24:40Z ===
+total 18200
+drwxr-xr-x 2 runner runner   16384 Dec  9 06:23 .
 drwxr-xr-x 5 runner runner    4096 Dec  7 09:42 ..
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
@@ -114,6 +110,4 @@ drwxr-xr-x 5 runner runner    4096 Dec  7 09:42 ..
 -rw-r--r-- 1 runner runner     337 Dec  7 21:23 caf-confederation-cup-401932102.caption.txt
 -rw-r--r-- 1 runner runner   85511 Dec  7 21:23 caf-confederation-cup-401932102.jpg
 -rw-r--r-- 1 runner runner    2352 Dec  7 21:23 caf-confederation-cup-401932102.json
-thumb ok KDsnF53egh4 try 1
-uploaded champions-league-401915288 KDsnF53egh4 private Goalzy | جولزي thumb=True
-yt_upload: uploaded 1 of 1
+yt_upload: nothing new to upload (sidecars=56, registry=36, force=-)
