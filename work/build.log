@@ -1,5 +1,5 @@
-[goalzy] أخبار جديدة: 5 من 75 عنصرًا (23 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Al Mokawloon Al Arab', 'Al Ahly SC', 'Olympic El Qanah FC', 'Wadi Degla FC', 'Pyramids FC', 'El Gouna FC', 'Modern Sport FC', 'Al Ittihad Alexandria', 'Petrojet-Suez', 'ZED FC', 'Ghazl Al Mahalla', 'Al Masry SC', 'Zamalek SC', "Tala'ea El Gaish", 'Abo Qir Semad', 'Smouha SC', 'National Bank', 'Al Sharkeyah-ENPPI']
+[goalzy] أخبار جديدة: 5 من 75 عنصرًا (22 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Al Ittihad Alexandria', 'Wadi Degla FC', 'Al Sharkeyah-ENPPI', 'Al Masry SC', "Tala'ea El Gaish", 'Abo Qir Semad', 'Petrojet-Suez', 'Zamalek SC', 'Smouha SC', 'Al Mokawloon Al Arab', 'Modern Sport FC', 'Olympic El Qanah FC', 'Al Ahly SC', 'ZED FC', 'National Bank', 'Ghazl Al Mahalla', 'El Gouna FC', 'Pyramids FC']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 412 — دوريات بجداول: 16
 photos: no P18 for Gianni Stensness (Q62017452)
@@ -18,7 +18,7 @@ summary: beat dumped champions-league-401915372-g4.png (photo=False)
 summary: beat dumped champions-league-401915372-g5.png (photo=True)
 summary: beat dumped champions-league-401915372-g6.png (photo=True)
 photos: no P18 for Zini (Q108451955)
-summary: beat dumped champions-league-401915289-g1.png (photo=False)
+summary: beat dumped champions-league-401915289-g1.png (photo=True)
 summary: beat dumped champions-league-401915289-g2.png (photo=True)
 summary: beat dumped champions-league-401915289-g3.png (photo=True)
 summary: beat dumped champions-league-401915289-g4.png (photo=False)
@@ -32,10 +32,10 @@ summary: beat dumped champions-league-401915285-g3.png (photo=True)
 photos: no P18 for Lennart Karl (Q130776450)
 summary: beat dumped champions-league-401915284-g1.png (photo=True)
 summary: beat dumped champions-league-401915284-g2.png (photo=True)
-summary: beat dumped champions-league-401915284-g3.png (photo=True)
+summary: beat dumped champions-league-401915284-g3.png (photo=False)
 summary: beat dumped champions-league-401915284-g4.png (photo=True)
 summary: beat dumped champions-league-401915284-g5.png (photo=False)
-summary: beat dumped champions-league-401915284-g6.png (photo=True)
+summary: beat dumped champions-league-401915284-g6.png (photo=False)
 summary: beat dumped champions-league-401915284-g7.png (photo=True)
 summary: beat dumped champions-league-401915284-g8.png (photo=True)
 summary: beat dumped champions-league-401915371-g1.png (photo=True)
@@ -60,8 +60,8 @@ summary: beat dumped champions-league-401915287-g3.png (photo=True)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 811 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 412 مباراة، 16 جدولًا
-=== upload step 2026-12-09T15:16:15Z ===
-total 14952
+=== upload step 2026-12-09T15:26:53Z ===
+total 14984
 drwxr-xr-x 2 runner runner   16384 Dec  9 12:11 .
 drwxr-xr-x 5 runner runner    4096 Dec  7 09:42 ..
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
