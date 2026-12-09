@@ -705,15 +705,44 @@ def others_block_en(live, slug):
             % items)
 
 
+def analysis_para_en(cfg, table):
+    """One short paragraph read off the table itself, for the English page."""
+    rows = sorted(table, key=lambda r: _num(r.get("intRank"), 99))
+    if len(rows) < 6:
+        return ""
+    league = cfg["league_en"]
+    gf = lambda r: _num(r.get("intGoalsFor"))
+    ga = lambda r: _num(r.get("intGoalsAgainst"), 999)
+    if not any(gf(r) for r in rows):
+        return ""
+    atk = max(rows, key=gf)
+    dfn = min(rows, key=ga)
+    top, bot = rows[0], rows[-1]
+    tp, bp = _num(top.get("intPoints")), _num(bot.get("intPoints"))
+    out = (u"The best attack in the %s so far is %s with %d goal%s; the tightest defence is "
+           u"%s, who have conceded %d." % (league, team_en(atk.get("strTeam")), gf(atk),
+                                            "" if gf(atk) == 1 else "s", team_en(dfn.get("strTeam")),
+                                            ga(dfn)))
+    if bp and tp > bp:
+        out += (u" At the bottom, %s have %d point%s, %d behind the leaders."
+                % (team_en(bot.get("strTeam")), bp, "" if bp == 1 else "s", tp - bp))
+    return out
+
+
 def build_country_en(site, head, tail, cfg, table, past, nxt, wiki=None, live=None):
     slug = cfg["slug"]
     url_en = "%s/en/countries/%s/" % (BASE, slug)
     url_ar = "%s/countries/%s/" % (BASE, slug)
     body = []
-    body.append('<div class="section-head"><h1 style="margin:0;font-size:22px">%s — %s</h1></div>'
-                % (esc(cfg["league_en"]), esc(cfg["en"])))
-    body.append('<p class="meta">%s table, results and fixtures, updated automatically.</p>'
-                % esc(cfg["league_en"]))
+    season = season_now_en()
+    body.append('<div class="section-head"><h1 style="margin:0;font-size:22px">%s</h1></div>'
+                % esc(u"%s %s table — %s" % (cfg["league_en"], season, cfg["en"])))
+    if slug in FULL_DATA:
+        body.append('<p class="meta">%s table, results, fixtures and scorers, updated automatically.</p>'
+                    % esc(cfg["league_en"]))
+    else:
+        body.append('<p class="meta">%s table, updated automatically.</p>'
+                    % esc(cfg["league_en"]))
     body.append('<section class="panel"><h2>%s table %s</h2>%s</section>'
                 % (esc(cfg["league_en"]), season_now_en(),
                    standings_table(table, is_en=True, name_fn=team_en)))
@@ -733,6 +762,9 @@ def build_country_en(site, head, tail, cfg, table, past, nxt, wiki=None, live=No
     title, desc, intro = country_seo_en(cfg, table)
     if intro:
         body.insert(1, '<p class="meta" style="max-width:900px">%s</p>' % esc(intro))
+    analysis_en = analysis_para_en(cfg, table)
+    if analysis_en:
+        body.insert(2, '<p class="meta" style="max-width:900px">%s</p>' % esc(analysis_en))
     if live:
         body.append(others_block_en(live, slug))
     body.append('<p class="meta"><a href="%s">النسخة العربية</a></p>' % url_ar)
