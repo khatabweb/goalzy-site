@@ -22,7 +22,9 @@ import re
 SITE = "site"
 
 KEY_300 = "12e04fe7cb16ef3274de8dc250a53690"
+ZONE_300 = "12542318"   # Adcash Display 300x250
 KEY_728 = "1743d76d0dbd288ad030ea14f8c2de25"
+ZONE_728 = "12542310"   # Adcash Display 728x90
 HOST = "https://czernik.org/22/"
 
 CSS = (
@@ -35,36 +37,84 @@ CSS = (
     "</style>"
 )
 
-COLLAPSE_INARTICLE = (
-    "<script>setTimeout(function(){var c=document.getElementById('gz-ad-inarticle');"
-    "if(c&&!c.querySelector('iframe')&&!c.querySelector('img')){c.style.display='none';}},6000);</script>"
-)
-
-COLLAPSE_BOTTOM = (
-    "<script>setTimeout(function(){var c=document.getElementById('gz-ad-bottom');"
-    "if(c&&!c.querySelector('iframe')&&!c.querySelector('img')){c.style.display='none';}},6000);</script>"
-)
+CHAIN_JS = """
+<script>(function(){
+var c=document.getElementById('%(id)s');
+if(!c)return;
+var has=function(){return !!(c.querySelector('iframe')||c.querySelector('img'));};
+var hide=function(){if(!has()){c.style.display='none';}};
+var s1=document.createElement('script');
+s1.text="atOptions={'key':'%(akey)s','format':'iframe','height':%(ah)s,'width':%(aw)s,'params':{}};";
+c.appendChild(s1);
+var s2=document.createElement('script');s2.async=true;s2.src='%(host)s%(akey)s';c.appendChild(s2);
+setTimeout(function(){
+  if(has())return;
+  c.innerHTML='';
+  var fire=function(){
+    try{
+      var wrap=document.createElement('div');
+      c.appendChild(wrap);
+      var t=document.createElement('script');
+      t.text="aclib.runBanner({zoneId:'%(zone)s'});";
+      wrap.appendChild(t);
+    }catch(e){}
+  };
+  if(window.aclib){fire();}
+  else{
+    var lib=document.getElementById('aclib');
+    if(!lib){
+      lib=document.createElement('script');
+      lib.id='aclib';lib.type='text/javascript';
+      lib.src='//acscdn.com/script/aclib.js';lib.async=true;
+      lib.addEventListener('load',fire);
+      document.head.appendChild(lib);
+    }else{
+      lib.addEventListener('load',fire);
+      setTimeout(fire,300);
+    }
+  }
+  setTimeout(function(){
+    if(has()){c.style.display='';return;}
+    hide();
+  },5000);
+},6000);
+setTimeout(hide,13000);
+})();</script>
+"""
 
 INARTICLE = (
-    "<div class=\"gz-ad\" data-gz-ad=\"1\" data-slot=\"inarticle\" id=\"gz-ad-inarticle\">"
-    "<script>atOptions={'key':'%s','format':'iframe','height':250,'width':300,'params':{}};</script>"
-    "<script data-cfasync=\"false\" src=\"%s%s\"></script>"
-    "</div>"
-    "%s" % (KEY_300, HOST, KEY_300, COLLAPSE_INARTICLE)
+    "<div class=\"gz-ad\" data-gz-ad=\"1\" data-slot=\"inarticle\" id=\"gz-ad-inarticle\"></div>"
+    + CHAIN_JS % {"id": "gz-ad-inarticle", "akey": KEY_300, "ah": 250, "aw": 300,
+                  "host": HOST, "zone": ZONE_300}
 )
 
 BOTTOM = (
     "<div class=\"gz-ad\" data-gz-ad=\"1\" data-slot=\"bottom\" id=\"gz-ad-bottom\"></div>"
-    "<script>(function(){var c=document.getElementById('gz-ad-bottom');if(!c)return;"
+    "<script>(function(){"
+    "var c=document.getElementById('gz-ad-bottom');if(!c)return;"
     "var wide=window.innerWidth>=760;"
-    "var a=document.createElement('script');"
-    "a.text=wide?\"atOptions={'key':'%s','format':'iframe','height':90,'width':728,'params':{}};\""
-    ":\"atOptions={'key':'%s','format':'iframe','height':250,'width':300,'params':{}};\";"
-    "c.appendChild(a);"
-    "var s=document.createElement('script');s.async=true;"
-    "s.src='%s'+(wide?'%s':'%s');c.appendChild(s);})();</script>"
-    "%s"
-    % (KEY_728, KEY_300, HOST, KEY_728, KEY_300, COLLAPSE_BOTTOM)
+    "var key=wide?'%s':'%s',zone=wide?'%s':'%s',h=wide?90:250,w=wide?728:300;"
+    "var has=function(){return !!(c.querySelector('iframe')||c.querySelector('img'));};"
+    "var hide=function(){if(!has()){c.style.display='none';}};"
+    "var s1=document.createElement('script');"
+    "s1.text=\"atOptions={'key':'\"+key+\"','format':'iframe','height':\"+h+\"','width':\"+w+\"','params':{}};\";"
+    "c.appendChild(s1);"
+    "var s2=document.createElement('script');s2.async=true;s2.src='%s'+key;c.appendChild(s2);"
+    "setTimeout(function(){"
+    "  if(has())return;"
+    "  c.innerHTML='';"
+    "  var fire=function(){try{var wrap=document.createElement('div');c.appendChild(wrap);"
+    "    var t=document.createElement('script');t.text=\"aclib.runBanner({zoneId:'\"+zone+\"'});\";wrap.appendChild(t);}catch(e){}};"
+    "  if(window.aclib){fire();}"
+    "  else{var lib=document.getElementById('aclib');"
+    "    if(!lib){lib=document.createElement('script');lib.id='aclib';lib.type='text/javascript';"
+    "      lib.src='//acscdn.com/script/aclib.js';lib.async=true;lib.addEventListener('load',fire);document.head.appendChild(lib);}"
+    "    else{lib.addEventListener('load',fire);setTimeout(fire,300);}}"
+    "  setTimeout(function(){if(has()){c.style.display='';return;}hide();},5000);"
+    "},6000);"
+    "setTimeout(hide,13000);"
+    "})();</script>"
+    % (KEY_728, KEY_300, ZONE_728, ZONE_300, HOST)
 )
 
 
