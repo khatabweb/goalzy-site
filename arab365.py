@@ -35,12 +35,25 @@ TARGETS = [
     {"slug": "kuwait-premier-league", "page": "countries/kuwait",
      "goals": True, "fixtures": True, "scorers": True, "table_h2": "ترتيب"},
     {"slug": "qatar-stars-league", "page": "countries/qatar",
-     "goals": True, "fixtures": True, "scorers": True, "table_h2": "ترتيب"},
+     "results": True, "goals": True, "fixtures": True, "scorers": True, "table_h2": "ترتيب"},
+    {"slug": "iraq-stars-league", "page": "countries/iraq", "label": "الدوري العراقي الممتاز",
+     "results": True, "goals": True, "fixtures": True, "scorers": True, "table_h2": "ترتيب"},
+    {"slug": "jordan-pro-league", "page": "countries/jordan", "label": "الدوري الأردني للمحترفين",
+     "results": True, "goals": True, "fixtures": True, "scorers": True, "table_h2": "ترتيب"},
     {"slug": "caf-champions-league", "page": "leagues/caf-champions-league",
      "goals": True, "results_h2": "نتائج"},
     {"slug": "caf-confederation-cup", "page": "leagues/caf-confederation-cup",
      "goals": True, "results_h2": "نتائج"},
 ]
+
+
+# 365scores spells a few clubs differently from the table on the same page; keep one spelling.
+TEAM_FIX = {"نوروز": "نيروز", "الحسين إربد": "الحسين", "الحسين اربد": "الحسين"}
+
+
+def tname(name):
+    name = (name or "").strip()
+    return TEAM_FIX.get(name, name)
 
 
 def esc(s):
@@ -106,6 +119,23 @@ def insert_before_idx(html, idx, tag, block):
     return html[:b[0]] + block + html[b[0]:]
 
 
+def results_block(comp):
+    done = [m for m in comp.get("matches") or [] if m.get("status") == "finished"
+            and (m.get("home") or {}).get("score") is not None]
+    done.sort(key=lambda m: (m.get("kickoff") or "", m.get("id") or ""))
+    done = done[-10:]
+    if not done:
+        return None
+    rows = "".join(
+        '<li><span class="a365d">%s</span> %s <b>%s - %s</b> %s <span class="a365r">%s</span></li>'
+        % (esc(m.get("date")), esc(tname((m.get("home") or {}).get("name"))),
+           esc((m.get("home") or {}).get("score")), esc((m.get("away") or {}).get("score")),
+           esc(tname((m.get("away") or {}).get("name"))), esc(m.get("round") or ""))
+        for m in reversed(done))
+    return ('<div class="panel a365"><h2>آخر النتائج</h2><ul class="a365f">%s</ul>%s</div>'
+            % (rows, SRC_NOTE))
+
+
 def goals_block(comp):
     done = [m for m in comp.get("matches") or []
             if m.get("status") == "finished" and (m.get("goals") or [])]
@@ -120,13 +150,13 @@ def goals_block(comp):
         goals = "".join(
             '<li><span class="a365min">%s</span> %s <span class="a365t">(%s)</span></li>'
             % (esc(g.get("minute")), esc(g.get("player")),
-               esc(home.get("name") if g.get("team") == "home" else away.get("name")))
+               esc(tname(home.get("name") if g.get("team") == "home" else away.get("name"))))
             for g in (m.get("goals") or []))
         rows.append(
             '<div class="a365m"><div class="a365s"><b>%s</b> <span>%s - %s</span> <b>%s</b>'
             ' <span class="a365d">%s</span></div><ul class="a365g">%s</ul></div>'
-            % (esc(home.get("name")), esc(home.get("score")), esc(away.get("score")),
-               esc(away.get("name")), esc(m.get("date") or ""), goals))
+            % (esc(tname(home.get("name"))), esc(home.get("score")), esc(away.get("score")),
+               esc(tname(away.get("name"))), esc(m.get("date") or ""), goals))
     return ('<div class="panel a365"><h2>أهداف آخر المباريات بالدقائق</h2>'
             '<p class="meta">%s — كل هدف بدقيقته وصاحبه.</p>%s%s</div>'
             % (esc(comp.get("name")), "".join(rows), SRC_NOTE))
@@ -140,8 +170,8 @@ def fixtures_block(comp):
         return None
     rows = "".join(
         '<li><span class="a365d">%s %s</span> %s × %s <span class="a365r">%s</span></li>'
-        % (esc(m.get("date")), esc(m.get("time")), esc((m.get("home") or {}).get("name")),
-           esc((m.get("away") or {}).get("name")), esc(m.get("round") or ""))
+        % (esc(m.get("date")), esc(m.get("time")), esc(tname((m.get("home") or {}).get("name"))),
+           esc(tname((m.get("away") or {}).get("name"))), esc(m.get("round") or ""))
         for m in nxt)
     return ('<div class="panel a365"><h2>المباريات القادمة</h2><ul class="a365f">%s</ul>%s</div>'
             % (rows, SRC_NOTE))
@@ -155,7 +185,7 @@ def scorers_block(comp, link=None):
         else ('هدافو %s' % esc(comp.get("name")))
     rows = "".join(
         '<tr><td>%s</td><td class="a365p">%s</td><td>%s</td><td><b>%s</b></td></tr>'
-        % (esc(s.get("rank")), esc(s.get("player")), esc(s.get("team")), esc(s.get("goals")))
+        % (esc(s.get("rank")), esc(s.get("player")), esc(tname(s.get("team"))), esc(s.get("goals")))
         for s in sc)
     return ('<div class="panel a365"><h2>%s</h2><div class="table-wrap"><table class="standings">'
             '<thead><tr><th>#</th><th>اللاعب</th><th>الفريق</th><th>أهداف</th></tr></thead>'
@@ -216,6 +246,8 @@ def main():
         if not comp:
             print("arab365: %s missing from adapter output" % t["slug"])
             continue
+        if t.get("label"):
+            comp = dict(comp, name=t["label"])
         path = os.path.join(SITE, t["page"], "index.html")
         if not os.path.isfile(path):
             print("arab365: %s not built, skipped" % t["page"])
@@ -223,6 +255,11 @@ def main():
         html = io.open(path, encoding="utf-8").read()
         before = html
         parts = []
+        if t.get("results"):
+            rb = results_block(comp)
+            if rb:
+                html = strip_marks(html, "res:" + t["slug"])
+                parts.append(("res:" + t["slug"], rb))
         if t.get("goals"):
             gb = goals_block(comp)
             if gb:
@@ -292,3 +329,4 @@ if __name__ == "__main__":
         main()
     except Exception as exc:
         print("arab365: skipped (%s)" % exc)
+
