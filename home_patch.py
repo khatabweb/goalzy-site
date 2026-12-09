@@ -77,7 +77,8 @@ HM_CSS = """
 #mc.hm-box .mc-t span{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #mc.hm-box .mc-t{font-size:12px}
 #mc.hm-box .mc-t img{width:18px;height:18px;flex:0 0 18px}
-#mc.hm-box .mc-mono{width:18px;height:18px;font-size:10px}
+#mc.hm-box .mc-mono{flex:0 0 22px;width:22px;height:22px;font-size:11px;font-weight:800;
+  background:var(--g,#14804a);color:#fff;display:inline-flex;align-items:center;justify-content:center}
 #mc.hm-box .mc-sc{font-size:14px}
 #mc.hm-box .mc-pill{font-size:10.5px;padding:0 7px}
 #mc.hm-box .mc-time{font-size:11px}
@@ -176,15 +177,48 @@ def home_items(old_main):
     return out
 
 
+def img_ok(site, src):
+    """True only for a real raster image we actually ship (no generated SVG cover)."""
+    if not src or not src.startswith("/"):
+        return False
+    if not re.search(r"\.(png|jpe?g|webp)$", src, re.I):
+        return False
+    return os.path.isfile(os.path.join(site, src.lstrip("/")))
+
+
+def slide_pool(site, items, is_en, limit=5):
+    """Items that carry a real image; topped up from our own news/report cards."""
+    seen, pool = set(), []
+    for it in items:
+        if it[0] and img_ok(site, it[3]) and it[0] not in seen:
+            seen.add(it[0])
+            pool.append(it)
+    if len(pool) < limit:
+        rels = (["en/news/index.html", "en/blog/index.html"] if is_en
+                else ["news/index.html", "reports/index.html", "blog/index.html"])
+        for rel in rels:
+            for it in mc.card_items(os.path.join(site, rel), 12, r'<a class="card" href="([^"]+)"[^>]*>(.*?)</a>') \
+                    + mc.blog_items(os.path.join(site, rel), 12):
+                if it[0] in seen or not img_ok(site, it[3]):
+                    continue
+                seen.add(it[0])
+                pool.append(it)
+                if len(pool) >= limit:
+                    break
+            if len(pool) >= limit:
+                break
+    return pool
+
+
 def slider(items, is_en, n=5):
-    slides = [i for i in items if i[1]][:n]
+    slides = [i for i in items if i[1] and i[3]][:n]
     if len(slides) < 3:
         return ""
     out = ['<div class="hm-slider"><div class="hm-track">']
     for href, title, meta, img in slides:
         tag = meta.split(u"·")[0].strip() if meta else ""
-        pic = ('<img src="%s" alt="%s" loading="lazy" width="800" height="450" referrerpolicy="no-referrer">'
-               % (esc(img), esc(title))) if img else ""
+        pic = ('<img src="%s" alt="" loading="lazy" width="800" height="450" referrerpolicy="no-referrer">'
+               % esc(img)) if img else ""
         cap = '<div class="hm-cap">%s<h2>%s</h2></div>' % (
             ('<span class="hm-tag">%s</span>' % esc(tag)) if tag else "", esc(title))
         if href:
@@ -329,8 +363,11 @@ def build_main(old_main, site, by_day, days, today, is_en, idx):
     # a short news pool (the English edition has few cards) keeps a slider of
     # three and still fills the list below it
     n_slide = 5 if len(items) >= 10 else 3
+    slides = slide_pool(site, items, is_en, n_slide)
+    if len(slides) < 3:
+        slides = [i for i in items if i[1] and i[3]][:n_slide]
     skip = min(n_slide, max(1, len(items) - 4))
-    blocks = [slider(items, is_en, n_slide)]
+    blocks = [slider(slides, is_en, n_slide)]
     news = news_box(items, is_en, skip)
     matches = matches_box(by_day, days, today, site, is_en, idx)
     if news or matches:
