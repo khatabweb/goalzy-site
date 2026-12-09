@@ -162,6 +162,10 @@ jobs:
         continue-on-error: true
         working-directory: work
         run: python3 ../matchcenter_patch.py || true
+      - name: Homepage layout (front page blocks)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../home_patch.py || true
       - name: Deploy to Cloudflare Pages
         working-directory: work
         env:
@@ -199,5 +203,6 @@ jobs:
             sleep 5
           done
           echo "state push failed after 3 tries (non-fatal: next run rebuilds from the previous state)"
+
 
 
