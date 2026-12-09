@@ -1,5 +1,5 @@
-total 16564
-drwxr-xr-x 2 runner runner   16384 Dec  9 20:38 .
+total 18116
+drwxr-xr-x 2 runner runner   16384 Dec  9 20:53 .
 drwxr-xr-x 5 runner runner    4096 Dec  7 09:42 ..
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
@@ -28,7 +28,7 @@ drwxr-xr-x 5 runner runner    4096 Dec  7 09:42 ..
 -rw-r--r-- 1 runner runner     337 Dec  7 21:23 caf-confederation-cup-401932102.caption.txt
 -rw-r--r-- 1 runner runner   85511 Dec  7 21:23 caf-confederation-cup-401932102.jpg
 -rw-r--r-- 1 runner runner    2352 Dec  7 21:23 caf-confederation-cup-401932102.json
-upload failed champions-league-401915282 HTTP Error 400: Bad Request {
+upload failed la-liga-401882849 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
     "message": "The user has exceeded the number of videos they may upload.",
@@ -42,6 +42,63 @@ upload failed champions-league-401915282 HTTP Error 400: Bad Request {
   }
 }
 
+thumb failed PEG0KOi9O5k try 1/4 HTTP Error 429: Too Many Requests {
+  "error": {
+    "code": 429,
+    "message": "The user has uploaded too many thumbnails recently. Please try the request again later.",
+    "errors": [
+      {
+        "message": "The user has uploaded too many thumbnails recently. Please try the request again later.",
+        "domain": "youtube.thumbnail",
+        "reason": "uploadRateLimitExceeded"
+      }
+    ]
+  }
+}
+
+thumb failed PEG0KOi9O5k try 2/4 HTTP Error 429: Too Many Requests {
+  "error": {
+    "code": 429,
+    "message": "The user has uploaded too many thumbnails recently. Please try the request again later.",
+    "errors": [
+      {
+        "message": "The user has uploaded too many thumbnails recently. Please try the request again later.",
+        "domain": "youtube.thumbnail",
+        "reason": "uploadRateLimitExceeded"
+      }
+    ]
+  }
+}
+
+thumb failed PEG0KOi9O5k try 3/4 HTTP Error 429: Too Many Requests {
+  "error": {
+    "code": 429,
+    "message": "The user has uploaded too many thumbnails recently. Please try the request again later.",
+    "errors": [
+      {
+        "message": "The user has uploaded too many thumbnails recently. Please try the request again later.",
+        "domain": "youtube.thumbnail",
+        "reason": "uploadRateLimitExceeded"
+      }
+    ]
+  }
+}
+
+thumb failed PEG0KOi9O5k try 4/4 HTTP Error 429: Too Many Requests {
+  "error": {
+    "code": 429,
+    "message": "The user has uploaded too many thumbnails recently. Please try the request again later.",
+    "errors": [
+      {
+        "message": "The user has uploaded too many thumbnails recently. Please try the request again later.",
+        "domain": "youtube.thumbnail",
+        "reason": "uploadRateLimitExceeded"
+      }
+    ]
+  }
+}
+
+uploaded champions-league-401915282 PEG0KOi9O5k private Goalzy | جولزي thumb=False
 upload failed champions-league-401915283 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
@@ -56,4 +113,4 @@ upload failed champions-league-401915283 HTTP Error 400: Bad Request {
   }
 }
 
-yt_upload: uploaded 0 of 2
+yt_upload: uploaded 1 of 3

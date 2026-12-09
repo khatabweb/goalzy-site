@@ -1,5 +1,5 @@
-[goalzy] أخبار جديدة: 5 من 75 عنصرًا (23 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Zamalek SC', 'Olympic El Qanah FC', 'Modern Sport FC', 'El Gouna FC', 'Al Ahly SC', 'National Bank', 'Wadi Degla FC', "Tala'ea El Gaish", 'Smouha SC', 'Abo Qir Semad', 'Al Masry SC', 'Pyramids FC', 'Al Mokawloon Al Arab', 'Ghazl Al Mahalla', 'Al Ittihad Alexandria', 'Al Sharkeyah-ENPPI', 'Petrojet-Suez', 'ZED FC']
+[goalzy] أخبار جديدة: 5 من 75 عنصرًا (20 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Al Mokawloon Al Arab', 'Abo Qir Semad', 'Al Ittihad Alexandria', 'National Bank', 'Petrojet-Suez', 'Smouha SC', 'Ghazl Al Mahalla', 'Modern Sport FC', 'Wadi Degla FC', 'Al Sharkeyah-ENPPI', "Tala'ea El Gaish", 'Al Ahly SC', 'Pyramids FC', 'Olympic El Qanah FC', 'El Gouna FC', 'ZED FC', 'Al Masry SC', 'Zamalek SC']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 412 — دوريات بجداول: 16
 photos: no P18 for Gianni Stensness (Q62017452)
@@ -49,7 +49,13 @@ photos: no P18 for Marlon Gomes (Q115729920)
 summary: beat dumped champions-league-401915282-g1.png (photo=False)
 summary: beat dumped champions-league-401915282-g2.png (photo=False)
 summary: beat dumped champions-league-401915282-g3.png (photo=True)
-[goalzy] فيديو أصلي: جديد 2، منشور 57
+photos: no P18 for Álex Berenguer (Q18022026)
+summary: beat dumped la-liga-401882849-g1.png (photo=True)
+summary: beat dumped la-liga-401882849-g2.png (photo=True)
+summary: beat dumped la-liga-401882849-g3.png (photo=True)
+summary: beat dumped la-liga-401882849-g4.png (photo=True)
+summary: beat dumped la-liga-401882849-g5.png (photo=False)
+[goalzy] فيديو أصلي: جديد 1، منشور 58
 [goalzy] فيديو: ملخصات رسمية مضمّنة 25 (جديد 0)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 16 مقال منشور
@@ -65,9 +71,9 @@ summary: beat dumped champions-league-401915282-g3.png (photo=True)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 811 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 412 مباراة، 16 جدولًا
-=== upload step 2026-12-09T20:40:48Z ===
-total 16564
-drwxr-xr-x 2 runner runner   16384 Dec  9 20:38 .
+=== upload step 2026-12-09T20:57:57Z ===
+total 18116
+drwxr-xr-x 2 runner runner   16384 Dec  9 20:53 .
 drwxr-xr-x 5 runner runner    4096 Dec  7 09:42 ..
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
@@ -96,7 +102,7 @@ drwxr-xr-x 5 runner runner    4096 Dec  7 09:42 ..
 -rw-r--r-- 1 runner runner     337 Dec  7 21:23 caf-confederation-cup-401932102.caption.txt
 -rw-r--r-- 1 runner runner   85511 Dec  7 21:23 caf-confederation-cup-401932102.jpg
 -rw-r--r-- 1 runner runner    2352 Dec  7 21:23 caf-confederation-cup-401932102.json
-upload failed champions-league-401915282 HTTP Error 400: Bad Request {
+upload failed la-liga-401882849 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
     "message": "The user has exceeded the number of videos they may upload.",
@@ -110,6 +116,63 @@ upload failed champions-league-401915282 HTTP Error 400: Bad Request {
   }
 }
 
+thumb failed PEG0KOi9O5k try 1/4 HTTP Error 429: Too Many Requests {
+  "error": {
+    "code": 429,
+    "message": "The user has uploaded too many thumbnails recently. Please try the request again later.",
+    "errors": [
+      {
+        "message": "The user has uploaded too many thumbnails recently. Please try the request again later.",
+        "domain": "youtube.thumbnail",
+        "reason": "uploadRateLimitExceeded"
+      }
+    ]
+  }
+}
+
+thumb failed PEG0KOi9O5k try 2/4 HTTP Error 429: Too Many Requests {
+  "error": {
+    "code": 429,
+    "message": "The user has uploaded too many thumbnails recently. Please try the request again later.",
+    "errors": [
+      {
+        "message": "The user has uploaded too many thumbnails recently. Please try the request again later.",
+        "domain": "youtube.thumbnail",
+        "reason": "uploadRateLimitExceeded"
+      }
+    ]
+  }
+}
+
+thumb failed PEG0KOi9O5k try 3/4 HTTP Error 429: Too Many Requests {
+  "error": {
+    "code": 429,
+    "message": "The user has uploaded too many thumbnails recently. Please try the request again later.",
+    "errors": [
+      {
+        "message": "The user has uploaded too many thumbnails recently. Please try the request again later.",
+        "domain": "youtube.thumbnail",
+        "reason": "uploadRateLimitExceeded"
+      }
+    ]
+  }
+}
+
+thumb failed PEG0KOi9O5k try 4/4 HTTP Error 429: Too Many Requests {
+  "error": {
+    "code": 429,
+    "message": "The user has uploaded too many thumbnails recently. Please try the request again later.",
+    "errors": [
+      {
+        "message": "The user has uploaded too many thumbnails recently. Please try the request again later.",
+        "domain": "youtube.thumbnail",
+        "reason": "uploadRateLimitExceeded"
+      }
+    ]
+  }
+}
+
+uploaded champions-league-401915282 PEG0KOi9O5k private Goalzy | جولزي thumb=False
 upload failed champions-league-401915283 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
@@ -124,4 +187,4 @@ upload failed champions-league-401915283 HTTP Error 400: Bad Request {
   }
 }
 
-yt_upload: uploaded 0 of 2
+yt_upload: uploaded 1 of 3
