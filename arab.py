@@ -8,6 +8,7 @@ source returns a real table and real fixtures. Never writes a placeholder page.
 Writes site/assets/arab-status.json with what each country got, so the result
 of every build is inspectable.
 """
+import datetime
 import html as html_mod
 import io
 import json
@@ -26,6 +27,10 @@ WIKI_UA = {"User-Agent": "GoalzyBot/1.0 (https://goalzy.kw4s.com; kw4s.com@gmail
 PAUSE = 2.5
 BUDGET = 900  # seconds for the whole module; remaining countries are skipped, never published empty
 
+# Country pages the 365scores render (arab365.py) also fills with results, goals, fixtures and
+# scorers, so their intro line can promise more than the table.
+FULL_DATA = ("saudi", "uae", "kuwait", "qatar", "iraq", "jordan")
+
 # priority order: Kuwait, UAE, Qatar, Bahrain, Oman, Jordan, Iraq, Algeria, Morocco, Tunisia, then the rest
 COUNTRIES = [
     {"slug": "saudi", "ar": u"السعودية", "league_ar": u"دوري روشن السعودي", "espn": "ksa.1", "season": "2026-2027", "en": u"Saudi Arabia", "league_en": u"Saudi Pro League"},
@@ -37,7 +42,7 @@ COUNTRIES = [
     {"slug": "jordan", "ar": u"الأردن", "league_ar": u"الدوري الأردني للمحترفين", "tsdb": "", "season": "2026-2027", "wiki": "en|2026–27 Jordanian Pro League", "en": u"Jordan", "league_en": u"Jordanian Pro League"},
     {"slug": "iraq", "ar": u"العراق", "league_ar": u"الدوري العراقي الممتاز", "tsdb": "", "season": "2026-2027", "wiki": "en|2026–27 Iraq Stars League", "en": u"Iraq", "league_en": u"Iraq Stars League"},
     {"slug": "algeria", "ar": u"الجزائر", "league_ar": u"الدوري الجزائري المحترف الأول", "tsdb": "", "season": "2026-2027", "wiki": "en|2026–27 Algerian Ligue Professionnelle 1", "en": u"Algeria", "league_en": u"Algerian Ligue Professionnelle 1"},
-    {"slug": "morocco", "ar": u"المغرب", "league_ar": u"البطولة الوطنية المغربية", "tsdb": "", "season": "2026-2027", "wiki": "en|2026–27 Botola Pro", "en": u"Morocco", "league_en": u"Botola Pro"},
+    {"slug": "morocco", "ar": u"المغرب", "league_ar": u"البطولة المغربية للمحترفين", "tsdb": "", "season": "2026-2027", "wiki": "en|2026–27 Botola Pro", "en": u"Morocco", "league_en": u"Botola Pro"},
     {"slug": "tunisia", "ar": u"تونس", "league_ar": u"الرابطة التونسية المحترفة الأولى", "tsdb": "", "season": "2026-2027", "wiki": "en|2026–27 Tunisian Ligue Professionnelle 1", "en": u"Tunisia", "league_en": u"Tunisian Ligue Professionnelle 1"},
     {"slug": "sudan", "ar": u"السودان", "league_ar": u"الدوري السوداني الممتاز", "tsdb": "", "season": "2026-2027", "en": u"Sudan", "league_en": u"Sudan Premier League"},
     {"slug": "libya", "ar": u"ليبيا", "league_ar": u"الدوري الليبي الممتاز", "tsdb": "", "season": "2026-2027", "en": u"Libya", "league_en": u"Libyan Premier League"},
@@ -411,6 +416,35 @@ def wiki_standings(lang, page):
 BASE = "https://goalzy.kw4s.com"
 
 
+def season_now():
+    """The season the site is publishing right now: a European-style season starts in July."""
+    d = datetime.date.today()
+    y = d.year if d.month >= 7 else d.year - 1
+    return u"%d/%d" % (y, y + 1)
+
+
+def wiki_season():
+    """The 2026-27 style season label Wikipedia uses in article titles."""
+    d = datetime.date.today()
+    y = d.year if d.month >= 7 else d.year - 1
+    return u"%d\u2013%02d" % (y, (y + 1) % 100)
+
+
+def shift_wiki(spec):
+    """Keep the season inside a wiki spec current: "en|2026-27 Iraq Stars League"."""
+    if not spec:
+        return spec
+    lang, page = spec.split("|", 1)
+    page = re.sub(u"^\\d{4}[\u2013\\-]\\d{2}", wiki_season(), page)
+    return lang + "|" + page
+
+
+def season_now_en():
+    d = datetime.date.today()
+    y = d.year if d.month >= 7 else d.year - 1
+    return u"%d/%d" % (y, (y + 1) % 100)
+
+
 def _pl(n, one, two, few, many):
     n = abs(int(n))
     if n == 1:
@@ -433,7 +467,7 @@ def country_seo(cfg, table):
     """Unique title, description and intro derived from the real table."""
     rows = sorted(table, key=lambda r: _num(r.get("intRank"), 99))
     league = cfg["league_ar"]
-    season = "2026/2027"
+    season = season_now()
     title = u"ترتيب %s %s — جدول الترتيب والنتائج | Goalzy" % (league, season)
     intro = ""
     desc = u"جدول ترتيب %s محدَّث تلقائياً مع النقاط والمباريات، وأسماء الأندية بالعربية. Goalzy جولزي." % league
@@ -490,13 +524,48 @@ def others_block(live, slug):
             % items)
 
 
+def goals_ar(n):
+    n = abs(int(n))
+    if n == 1:
+        return u"هدف واحد"
+    if n == 2:
+        return u"هدفين"
+    if 3 <= n <= 10:
+        return u"%d أهداف" % n
+    return u"%d هدفاً" % n
+
+
+def analysis_para(cfg, table):
+    """One short paragraph read off the table itself: best attack, best defence, the bottom."""
+    rows = sorted(table, key=lambda r: _num(r.get("intRank"), 99))
+    if len(rows) < 6:
+        return ""
+    league = cfg["league_ar"]
+    gf = lambda r: _num(r.get("intGoalsFor"))
+    ga = lambda r: _num(r.get("intGoalsAgainst"), 999)
+    if not any(gf(r) for r in rows):
+        return ""
+    atk = max(rows, key=gf)
+    dfn = min(rows, key=ga)
+    top, bot = rows[0], rows[-1]
+    tp, bp = _num(top.get("intPoints")), _num(bot.get("intPoints"))
+    pts = lambda k: _pl(k, u"نقطة", u"نقطتين", u"نقاط", u"نقطة")
+    out = u"أقوى هجوم في %s حتى الآن: %s سجّل %s، وأفضل دفاع: %s استقبل %s." % (
+        league, team_ar(atk.get("strTeam")), goals_ar(gf(atk)),
+        team_ar(dfn.get("strTeam")), goals_ar(ga(dfn)))
+    if bp and tp > bp:
+        out += u" وفي القاع يحتل %s المركز الأخير بـ%s %s، بفارق %s %s عن المتصدر." % (
+            team_ar(bot.get("strTeam")), bp, pts(bp), tp - bp, pts(tp - bp))
+    return out
+
+
 def build_country(site, head, tail, cfg, table, past, nxt, wiki=None, live=None, alt_en=False):
     slug = cfg["slug"]
     body = []
-    body.append('<div class="section-head"><h1 style="margin:0;font-size:22px">%s — %s</h1></div>'
-                % (esc(cfg["league_ar"]), esc(cfg["ar"])))
-    if past or nxt:
-        body.append('<p class="meta">%s · جدول الدوري وآخر النتائج والمباريات القادمة، تُحدَّث تلقائيًا.</p>'
+    body.append('<div class="section-head"><h1 style="margin:0;font-size:22px">%s</h1></div>'
+                % esc(u"ترتيب %s %s — %s" % (cfg["league_ar"], season_now(), cfg["ar"])))
+    if past or nxt or slug in FULL_DATA:
+        body.append('<p class="meta">%s · الجدول والنتائج والهدافون والمباريات القادمة، تُحدَّث تلقائيًا.</p>'
                     % esc(cfg["league_ar"]))
     else:
         body.append('<p class="meta">%s · جدول الترتيب، يُحدَّث تلقائيًا.</p>' % esc(cfg["league_ar"]))
@@ -519,6 +588,9 @@ def build_country(site, head, tail, cfg, table, past, nxt, wiki=None, live=None,
     title, desc, intro = country_seo(cfg, table)
     if intro:
         body.insert(1, '<p class="meta" style="max-width:900px">%s</p>' % esc(intro))
+    analysis = analysis_para(cfg, table)
+    if analysis:
+        body.insert(2, '<p class="meta" style="max-width:900px">%s</p>' % esc(analysis))
     if live:
         body.append(others_block(live, slug))
     crumbs = '<a href="/">الرئيسية</a> / <a href="/countries/">الدول العربية</a> / %s' % esc(cfg["ar"])
@@ -557,9 +629,10 @@ def country_seo_en(cfg, table):
     """English title, description and intro, built from the real table."""
     rows = sorted(table, key=lambda r: _num(r.get("intRank"), 99))
     league = cfg["league_en"]
-    title = u"%s 2026/27 Table, Standings and Results | Goalzy" % league
-    desc = (u"%s 2026/27 table: points, games played, goal difference and the latest results, "
-            u"updated automatically after every round." % league)
+    season = season_now_en()
+    title = u"%s %s Table, Standings and Results | Goalzy" % (league, season)
+    desc = (u"%s %s table: points, games played, goal difference and the latest results, "
+            u"updated automatically after every round." % (league, season))
     intro = ""
     if len(rows) >= 2:
         a, b = rows[0], rows[1]
@@ -577,8 +650,9 @@ def country_seo_en(cfg, table):
             lead += u"level on points with %s. " % bn
         intro = (lead + u"The %d-club table below is rebuilt after each round from the league's "
                  u"published standings, and the latest and next fixtures are listed under it." % n)
-        desc = (u"%s 2026/27: %s top the table on %d point%s, %s second on %d. Full standings, "
-                u"recent results and upcoming fixtures." % (league, an, ap, "" if ap == 1 else "s", bn, bp))
+        desc = (u"%s %s: %s top the table on %d point%s, %s second on %d. Full standings, "
+                u"recent results and upcoming fixtures."
+                % (league, season, an, ap, "" if ap == 1 else "s", bn, bp))
     return title, desc, intro
 
 
@@ -620,8 +694,9 @@ def build_country_en(site, head, tail, cfg, table, past, nxt, wiki=None, live=No
                 % (esc(cfg["league_en"]), esc(cfg["en"])))
     body.append('<p class="meta">%s table, results and fixtures, updated automatically.</p>'
                 % esc(cfg["league_en"]))
-    body.append('<section class="panel"><h2>%s table 2026/27</h2>%s</section>'
-                % (esc(cfg["league_en"]), standings_table(table, is_en=True, name_fn=team_en)))
+    body.append('<section class="panel"><h2>%s table %s</h2>%s</section>'
+                % (esc(cfg["league_en"]), season_now_en(),
+                   standings_table(table, is_en=True, name_fn=team_en)))
     if past:
         body.append('<section class="panel"><h2>Latest results</h2><ul class="evlist">%s</ul></section>'
                     % "".join(event_row(e, is_en=True, name_fn=team_en) for e in past[:12]))
@@ -812,6 +887,8 @@ def main():
     pending = []
     started = time.time()
     for cfg in COUNTRIES:
+        if cfg.get("wiki"):
+            cfg["wiki"] = shift_wiki(cfg["wiki"])
         if cfg.get("espn"):
             trows, s1 = espn_table(cfg["espn"])
             if s1 != "ok" or len(trows) < 6:
@@ -922,3 +999,4 @@ try:
     main()
 except Exception as exc:
     print("arab: skipped (%s)" % exc)
+
