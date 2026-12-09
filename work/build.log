@@ -1,5 +1,5 @@
-[goalzy] أخبار جديدة: 5 من 75 عنصرًا (26 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Smouha SC', 'Olympic El Qanah FC', 'Abo Qir Semad', "Tala'ea El Gaish", 'Zamalek SC', 'Modern Sport FC', 'El Gouna FC', 'Petrojet-Suez', 'Wadi Degla FC', 'Al Ahly SC', 'ZED FC', 'Al Ittihad Alexandria', 'Al Sharkeyah-ENPPI', 'National Bank', 'Al Masry SC', 'Pyramids FC', 'Al Mokawloon Al Arab', 'Ghazl Al Mahalla']
+[goalzy] أخبار جديدة: 5 من 75 عنصرًا (25 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Olympic El Qanah FC', 'Smouha SC', 'Modern Sport FC', 'Al Ittihad Alexandria', 'Petrojet-Suez', 'ZED FC', 'Wadi Degla FC', 'Al Sharkeyah-ENPPI', 'Al Ahly SC', 'Al Mokawloon Al Arab', 'El Gouna FC', 'Pyramids FC', 'Ghazl Al Mahalla', 'National Bank', 'Zamalek SC', "Tala'ea El Gaish", 'Abo Qir Semad', 'Al Masry SC']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 412 — دوريات بجداول: 16
 photos: no P18 for Gianni Stensness (Q62017452)
@@ -41,7 +41,7 @@ summary: beat dumped champions-league-401915284-g8.png (photo=True)
 summary: beat dumped champions-league-401915371-g1.png (photo=True)
 summary: beat dumped champions-league-401915371-g2.png (photo=True)
 photos: no P18 for Nicolo Tresoldi (Q113111974)
-summary: beat dumped champions-league-401915287-g1.png (photo=True)
+summary: beat dumped champions-league-401915287-g1.png (photo=False)
 summary: beat dumped champions-league-401915287-g2.png (photo=False)
 summary: beat dumped champions-league-401915287-g3.png (photo=True)
 [goalzy] فيديو أصلي: جديد 0، منشور 55
@@ -60,8 +60,8 @@ summary: beat dumped champions-league-401915287-g3.png (photo=True)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 811 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 412 مباراة، 16 جدولًا
-=== upload step 2026-12-09T14:55:46Z ===
-total 15040
+=== upload step 2026-12-09T15:03:01Z ===
+total 15008
 drwxr-xr-x 2 runner runner   16384 Dec  9 12:11 .
 drwxr-xr-x 5 runner runner    4096 Dec  7 09:42 ..
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
