@@ -176,8 +176,8 @@ def home_items(old_main):
     return out
 
 
-def slider(items, is_en):
-    slides = [i for i in items if i[1]][:5]
+def slider(items, is_en, n=5):
+    slides = [i for i in items if i[1]][:n]
     if len(slides) < 3:
         return ""
     out = ['<div class="hm-slider"><div class="hm-track">']
@@ -312,12 +312,16 @@ def build_main(old_main, site, by_day, days, today, is_en, idx):
     head = re.search(r'<div class="home-head">.*?</div>', old_main, re.S)
     head_html = head.group(0) if head else ""
     items = home_items(old_main)
-    blocks = [slider(items, is_en)]
-    grid = ('<div class="hm-grid"><div>%s</div><aside class="hm-side">%s%s</aside></div>'
-            % (news_box(items, is_en), matches_box(by_day, days, today, site, is_en, idx),
-               rank_box(items, is_en)))
-    if matches_box(by_day, days, today, site, is_en, idx) or news_box(items, is_en):
-        blocks.append(grid)
+    # a short news pool (the English edition has few cards) keeps a slider of
+    # three and still fills the list below it
+    n_slide = 5 if len(items) >= 10 else 3
+    skip = min(n_slide, max(1, len(items) - 4))
+    blocks = [slider(items, is_en, n_slide)]
+    news = news_box(items, is_en, skip)
+    matches = matches_box(by_day, days, today, site, is_en, idx)
+    if news or matches:
+        blocks.append('<div class="hm-grid"><div>%s</div><aside class="hm-side">%s%s</aside></div>'
+                      % (news, matches, rank_box(items, is_en)))
     blocks.append(chips(site, is_en))
     blocks.append(videos(site, is_en))
 
