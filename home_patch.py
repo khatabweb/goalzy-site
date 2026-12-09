@@ -1,0 +1,382 @@
+# -*- coding: utf-8 -*-
+"""Homepage layout for / and /en/ on goalzy.kw4s.com.
+
+Rebuilds only the <main> content in the shape of a sports portal front page:
+a five-card hero slider, a news list with league tags beside a sidebar that
+holds a yesterday/today/tomorrow match box and a numbered highlights box, a
+competition chip strip and a videos strip. Everything the build already wrote
+outside <main> (head, title, canonical, schema, nav, footer) is left alone, and
+the sections that carry the internal links are kept below the new blocks.
+
+Every step is guarded: if a page or a data source is missing the page is left
+untouched and the build carries on.
+"""
+
+import io
+import os
+import re
+import sys
+import datetime
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import matchcenter_patch as mc  # noqa: E402  (shares leagues, crests, row markup)
+
+HM_CSS = """
+.hm-slider{position:relative;margin:0 0 16px}
+.hm-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
+  scrollbar-width:none;border-radius:16px}
+.hm-track::-webkit-scrollbar{display:none}
+.hm-slide{position:relative;flex:0 0 100%;scroll-snap-align:start;border-radius:16px;
+  overflow:hidden;background:#0b2018;color:#fff;text-decoration:none;min-height:230px;
+  display:flex;align-items:flex-end}
+.hm-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.hm-slide .hm-cap{position:relative;z-index:2;padding:16px 18px;width:100%;
+  background:linear-gradient(180deg,rgba(6,24,18,0) 0%,rgba(6,24,18,.92) 62%)}
+.hm-slide h2{margin:6px 0 0;font-size:22px;line-height:1.35;color:#fff;font-weight:800}
+.hm-tag{display:inline-block;background:var(--g,#14804a);color:#fff;border-radius:6px;
+  padding:2px 8px;font-size:11.5px;font-weight:700}
+.hm-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:36px;height:36px;
+  border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#0b2018;font-size:17px;
+  cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center}
+.hm-nav.prev{inset-inline-start:10px}
+.hm-nav.next{inset-inline-end:10px}
+.hm-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start;margin:0 0 16px}
+.hm-box{background:#fff;border:1px solid var(--ln,#e3e8e5);border-radius:14px;overflow:hidden;margin:0 0 16px}
+.hm-box-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;
+  border-bottom:1px solid var(--ln,#e3e8e5)}
+.hm-box-h h2{margin:0;font-size:15.5px;border-inline-start:3px solid var(--g,#14804a);padding-inline-start:8px}
+.hm-box-h a{font-size:12px;color:var(--g,#14804a)}
+.hm-news{list-style:none;margin:0;padding:4px 0}
+.hm-news li + li{border-top:1px solid #f1f3f2}
+.hm-news a{display:flex;gap:11px;align-items:center;padding:9px 12px;color:inherit;text-decoration:none}
+.hm-news img{flex:0 0 104px;width:104px;height:60px;object-fit:cover;border-radius:8px;background:var(--gs,#eef3f0)}
+.hm-news b{display:block;font-size:14px;font-weight:700;line-height:1.45}
+.hm-news .hm-meta{display:block;margin-top:4px;font-size:11.5px;color:var(--mut,#6b7a72)}
+.hm-news a:hover b{color:var(--gd,#0f6b3d)}
+.hm-tabs{display:flex;gap:6px;padding:8px 10px 0}
+.hm-tab{flex:1;border:1px solid var(--ln,#e3e8e5);background:#f7faf8;border-radius:8px;padding:6px 0;
+  font-size:12.5px;font-family:inherit;cursor:pointer;color:#33463c}
+.hm-tab.on{background:var(--g,#14804a);border-color:var(--g,#14804a);color:#fff;font-weight:700}
+.hm-day{padding:6px 0 2px}
+.hm-lg{font-size:12px;font-weight:700;color:#0b2018;background:#f2f6f3;padding:5px 12px;margin:6px 0 0}
+.hm-rank{list-style:none;margin:0;padding:6px 10px}
+.hm-rank li + li{border-top:1px solid #f1f3f2}
+.hm-rank a{display:flex;gap:9px;align-items:flex-start;padding:8px 2px;font-size:13px;line-height:1.5;color:inherit;text-decoration:none}
+.hm-rk{flex:0 0 20px;font-weight:800;color:var(--g,#14804a);font-size:15px}
+.hm-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.hm-chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--ln,#e3e8e5);
+  border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;color:#173a2a;text-decoration:none}
+.hm-chip:hover{border-color:var(--g,#14804a);color:var(--g,#14804a)}
+.hm-vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.hm-vid{display:block;background:#fff;border:1px solid var(--ln,#e3e8e5);border-radius:12px;overflow:hidden;
+  text-decoration:none;color:inherit}
+.hm-vid img{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover;background:#0b2018}
+.hm-vid b{display:block;padding:8px 10px 11px;font-size:13px;line-height:1.45;font-weight:700}
+#mc.hm-box .mc-m{grid-template-columns:minmax(0,1fr) 74px minmax(0,1fr);gap:6px;padding:7px 10px}
+#mc.hm-box .mc-t span{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mc.hm-box .mc-t{font-size:12px}
+#mc.hm-box .mc-t img{width:18px;height:18px;flex:0 0 18px}
+#mc.hm-box .mc-mono{width:18px;height:18px;font-size:10px}
+#mc.hm-box .mc-sc{font-size:14px}
+#mc.hm-box .mc-pill{font-size:10.5px;padding:0 7px}
+#mc.hm-box .mc-time{font-size:11px}
+@media (max-width:980px){
+  .hm-grid{grid-template-columns:1fr}
+  .hm-side{order:-1}
+  .hm-slide h2{font-size:17px}
+  .hm-vids{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:620px){
+  .hm-news img{flex-basis:84px;width:84px;height:50px}
+  .hm-news b{font-size:13px}
+}
+"""
+
+HM_JS = """
+<script>
+(function(){
+  var t=document.querySelector('.hm-track');
+  if(t){
+    var step=function(){return t.querySelector('.hm-slide').getBoundingClientRect().width+14;};
+    var p=document.querySelector('.hm-nav.prev'), n=document.querySelector('.hm-nav.next');
+    if(p) p.addEventListener('click',function(){t.scrollBy({left:-step(),behavior:'smooth'});});
+    if(n) n.addEventListener('click',function(){t.scrollBy({left:step(),behavior:'smooth'});});
+  }
+  var box=document.getElementById('hm-matches');
+  if(box){
+    var show=function(day){
+      box.querySelectorAll('.hm-day').forEach(function(d){ d.hidden = d.getAttribute('data-day')!==day; });
+    };
+    box.querySelectorAll('.hm-tab').forEach(function(b){
+      b.addEventListener('click',function(){
+        box.querySelectorAll('.hm-tab').forEach(function(x){x.classList.remove('on');});
+        b.classList.add('on'); show(b.getAttribute('data-day'));
+      });
+    });
+    var first=box.querySelector('.hm-tab');
+    if(first) show(first.getAttribute('data-day'));
+  }
+})();
+</script>
+"""
+
+
+ARAB_EN = {
+    "egypt-premier-league": "Egyptian Premier League",
+    "saudi-pro-league": "Saudi Pro League",
+    "uae-pro-league": "UAE Pro League",
+    "kuwait-premier-league": "Kuwaiti Premier League",
+    "qatar-stars-league": "Qatar Stars League",
+    "caf-champions-league": "CAF Champions League",
+    "caf-confederation-cup": "CAF Confederation Cup",
+}
+
+LBL = {}
+for _slug, _a, _e, _sl, _o in mc.LEAGUES:
+    LBL[_slug] = (_a, _e)
+for _slug, _a, _o, _c in mc.ARAB:
+    LBL[_slug] = (_a, ARAB_EN.get(_slug, _a))
+
+
+def league_label(slug, is_en):
+    pair = LBL.get(slug)
+    if not pair:
+        return slug
+    return pair[1] if is_en else pair[0]
+
+
+def esc(s):
+    return mc.esc(s)
+
+
+def strip_tags(s):
+    return re.sub(r"<[^>]+>", "", s or "").strip()
+
+
+def home_items(old_main):
+    """The news cards the build already wrote, as (href, title, meta, img)."""
+    out, seen = [], set()
+    for m in re.finditer(r'<a class="card" href="([^"]+)"[^>]*>(.*?)</a>', old_main, re.S):
+        href, inner = m.group(1), m.group(2)
+        t = re.search(r"<h3[^>]*>(.*?)</h3>", inner, re.S)
+        meta = re.search(r'<p class="meta"[^>]*>(.*?)</p>', inner, re.S)
+        img = re.search(r'<img[^>]+src="([^"]+)"', inner)
+        title = strip_tags(t.group(1)) if t else ""
+        if not title or href in seen or not href.startswith("/"):
+            continue
+        seen.add(href)
+        out.append((href, title, strip_tags(meta.group(1)) if meta else "",
+                    img.group(1) if img else ""))
+    # the hero block holds the freshest stories; put them in front
+    for m in re.finditer(r'<span class="(?:hero-main|item)">\s*<img src="([^"]+)"[^>]*alt="([^"]*)"', old_main, re.S):
+        img, title = m.group(1), m.group(2)
+        if title and title not in [o[1] for o in out]:
+            out.insert(0, ("", title, "", img))
+    return out
+
+
+def slider(items, is_en):
+    slides = [i for i in items if i[1]][:5]
+    if len(slides) < 3:
+        return ""
+    out = ['<div class="hm-slider"><div class="hm-track">']
+    for href, title, meta, img in slides:
+        tag = meta.split(u"·")[0].strip() if meta else ""
+        pic = ('<img src="%s" alt="%s" loading="lazy" width="800" height="450" referrerpolicy="no-referrer">'
+               % (esc(img), esc(title))) if img else ""
+        cap = '<div class="hm-cap">%s<h2>%s</h2></div>' % (
+            ('<span class="hm-tag">%s</span>' % esc(tag)) if tag else "", esc(title))
+        if href:
+            out.append('<a class="hm-slide" href="%s">%s%s</a>' % (esc(href), pic, cap))
+        else:
+            out.append('<div class="hm-slide">%s%s</div>' % (pic, cap))
+    out.append("</div>")
+    out.append('<button class="hm-nav prev" type="button" aria-label="%s">&#8250;</button>'
+               % ("Previous" if is_en else u"السابق"))
+    out.append('<button class="hm-nav next" type="button" aria-label="%s">&#8249;</button>'
+               % ("Next" if is_en else u"التالي"))
+    out.append("</div>")
+    return "".join(out)
+
+
+def news_box(items, is_en, skip=5):
+    rows = [i for i in items if i[0]][skip:skip + 10]
+    if not rows:
+        return ""
+    li = []
+    for href, title, meta, img in rows:
+        pic = '<img src="%s" alt="" loading="lazy" width="208" height="120">' % esc(img) if img else ""
+        tag = esc(meta) if meta else ""
+        li.append('<li><a href="%s">%s<div><b>%s</b>%s</div></a></li>'
+                  % (esc(href), pic, esc(title),
+                     ('<small class="hm-meta">%s</small>' % tag) if tag else ""))
+    return ('<div class="hm-box"><div class="hm-box-h"><h2>%s</h2><a href="%s">%s</a></div>'
+            '<ul class="hm-news">%s</ul></div>'
+            % ("Latest news" if is_en else u"أحدث الأخبار",
+               "/en/news/" if is_en else "/news/",
+               "All news" if is_en else u"كل الأخبار", "".join(li)))
+
+
+def matches_box(by_day, days, today, site, is_en, idx):
+    tabs, secs = [], []
+    labels = ([(u"أمس", u"أمس"), (u"اليوم", u"اليوم"), (u"غدًا", u"غدًا")] if not is_en
+              else [("Yesterday", "Yesterday"), ("Today", "Today"), ("Tomorrow", "Tomorrow")])
+    for n, d in enumerate(days):
+        rows = by_day.get(d) or []
+        if not rows:
+            continue
+        body, last = [], None
+        for m in rows[:40]:
+            if m["league"] != last:
+                last = m["league"]
+                lbl = league_label(m["league"], is_en)
+                body.append('<div class="hm-lg">%s</div>' % esc(lbl))
+            body.append(mc.match_row(m, site, is_en, idx))
+        tab_label = labels[n][0] if n < len(labels) else d.isoformat()
+        tabs.append('<button class="hm-tab%s" type="button" data-day="%s">%s</button>'
+                    % (" on" if d == today else "", d.isoformat(), esc(tab_label)))
+        secs.append('<div class="hm-day" data-day="%s"%s>%s</div>'
+                    % (d.isoformat(), "" if d == today else " hidden", "".join(body)))
+    if not secs:
+        return ""
+    return ('<div class="hm-box" id="mc"><div class="hm-box-h"><h2>%s</h2>'
+            '<a href="%s">%s</a></div><div class="hm-tabs">%s</div>%s</div>'
+            % ("Key matches" if is_en else u"أهم المباريات",
+               "/en/matches/" if is_en else "/matches/",
+               "All matches" if is_en else u"كل المباريات",
+               "".join(tabs), "".join(secs)))
+
+
+def rank_box(items, is_en):
+    rows = [i for i in items if i[0]][:6]
+    if not rows:
+        return ""
+    li = "".join('<li><a href="%s"><span class="hm-rk">%d</span><b>%s</b></a></li>'
+                 % (esc(h), n + 1, esc(t)) for n, (h, t, _m, _i) in enumerate(rows))
+    return ('<div class="hm-box"><div class="hm-box-h"><h2>%s</h2><a href="%s">%s</a></div>'
+            '<ol class="hm-rank">%s</ol></div>'
+            % ("Top stories" if is_en else u"الأبرز",
+               "/en/blog/" if is_en else "/reports/",
+               "All articles" if is_en else u"كل التقارير", li))
+
+
+def chips(site, is_en):
+    seen, out = set(), []
+    for slug, ar_lbl, en_lbl, slugs, _order in mc.LEAGUES:
+        cands = slugs or []
+        if is_en:
+            cands = [c.replace("/leagues/", "/en/leagues/").replace("/countries/", "/en/countries/")
+                     for c in cands]
+        href = mc.first_page(site, cands)
+        lbl = en_lbl if is_en else ar_lbl
+        if not href or href in seen or not lbl:
+            continue
+        seen.add(href)
+        out.append('<a class="hm-chip" href="%s">%s</a>' % (esc(href), esc(lbl)))
+        if len(out) >= 12:
+            break
+    if not out:
+        return ""
+    more = "/en/leagues/" if is_en else "/leagues/"
+    out.append('<a class="hm-chip" href="%s">%s</a>' % (more, "All competitions" if is_en else u"كل البطولات"))
+    return '<div class="hm-chips">%s</div>' % "".join(out)
+
+
+def videos(site, is_en):
+    path = os.path.join(site, "videos", "index.html")
+    try:
+        src = io.open(path, encoding="utf-8").read()
+    except Exception:
+        return ""
+    cards, seen = [], set()
+    for m in re.finditer(r'<h3 class="vz-title">(.*?)</h3>\s*<div[^>]*>\s*<iframe[^>]+src="[^"]*embed/([A-Za-z0-9_-]{6,})"',
+                         src, re.S):
+        title, vid = strip_tags(m.group(1)), m.group(2)
+        if not title or vid in seen:
+            continue
+        seen.add(vid)
+        cards.append('<a class="hm-vid" href="/videos/"><img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" '
+                     'alt="" loading="lazy" width="480" height="270"><b>%s</b></a>' % (esc(vid), esc(title)))
+        if len(cards) >= 4:
+            break
+    if not cards:
+        return ""
+    return ('<div class="hm-box"><div class="hm-box-h"><h2>%s</h2><a href="/videos/">%s</a></div>'
+            '<div style="padding:12px"><div class="hm-vids">%s</div></div></div>'
+            % ("Videos" if is_en else u"فيديوهات", "All videos" if is_en else u"كل الفيديوهات",
+               "".join(cards)))
+
+
+def build_main(old_main, site, by_day, days, today, is_en, idx):
+    head = re.search(r'<div class="home-head">.*?</div>', old_main, re.S)
+    head_html = head.group(0) if head else ""
+    items = home_items(old_main)
+    blocks = [slider(items, is_en)]
+    grid = ('<div class="hm-grid"><div>%s</div><aside class="hm-side">%s%s</aside></div>'
+            % (news_box(items, is_en), matches_box(by_day, days, today, site, is_en, idx),
+               rank_box(items, is_en)))
+    if matches_box(by_day, days, today, site, is_en, idx) or news_box(items, is_en):
+        blocks.append(grid)
+    blocks.append(chips(site, is_en))
+    blocks.append(videos(site, is_en))
+
+    tail = ""
+    m = re.search(r'<section class="(?:mleague|panel)"', old_main)
+    if m:
+        tail = old_main[m.start():]
+        tail = re.sub(r"</main>\s*$", "", tail)
+    prefix = ""
+    t = re.search(r'<section id="gz-today">.*?(?=<section id="gz-news">|<section class="gz-lgsec")', old_main, re.S)
+    if t:
+        prefix = t.group(0)
+    return ('<div class="wrap">%s%s%s%s</div>' % (head_html, "".join(blocks), prefix, tail),
+            mc.STYLE + "<style>" + HM_CSS + "</style>" + HM_JS)
+
+
+def patch_file(path, site, by_day, days, today, is_en, idx):
+    try:
+        src = io.open(path, encoding="utf-8").read()
+    except Exception:
+        return False
+    m = re.search(r"<main[^>]*>", src)
+    e = src.find("</main>")
+    if not m or e < 0:
+        return False
+    old = src[m.end():e]
+    if "hm-grid" in old:
+        return False
+    built = build_main(old, site, by_day, days, today, is_en, idx)
+    if not built:
+        return False
+    body, style = built
+    if style and "hm-slider" not in src:
+        body = body + style
+    io.open(path, "w", encoding="utf-8").write(src[:m.end()] + body + src[e:])
+    return True
+
+
+def main():
+    site = "site"
+    if not os.path.isdir(site):
+        print("home: site/ not found, skipped")
+        return
+    today = mc.cairo_dt(datetime.datetime.now(datetime.timezone.utc).isoformat()).date()
+    days = [today + datetime.timedelta(days=n) for n in (-1, 0, 1)]
+    arab_doc = mc.load_arab(["arab-leagues.json", os.path.join("..", "arab-leagues.json"),
+                             os.path.join(site, "..", "arab-leagues.json")])
+    idx = {"matches": mc.page_index(site, "matches"), "reports": mc.page_index(site, "reports")}
+    by_day = mc.collect(days, arab_doc, True)
+    total = sum(len(v) for v in by_day.values())
+    done = 0
+    for rel, is_en in (("index.html", False), ("en/index.html", True)):
+        if patch_file(os.path.join(site, rel), site, by_day, days, today, is_en, idx):
+            done += 1
+    print("home: %d matches over %d days, pages rebuilt %d" % (total, len(days), done))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as exc:
+        print("home: skipped (%s)" % exc)
