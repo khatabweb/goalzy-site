@@ -210,6 +210,30 @@ def slide_pool(site, items, is_en, limit=5):
     return pool
 
 
+def en_slides(site, by_day, days, limit=5):
+    """English slides from the English match cards the build now draws (en-<league>-<id>.png)."""
+    out = []
+    for d in sorted(by_day.keys(), reverse=True):
+        for m in by_day.get(d) or []:
+            if m.get("state") not in ("post", "in"):
+                continue
+            rel = "/assets/cards/en-%s-%s.png" % (m["league"], m["id"])
+            if not os.path.isfile(os.path.join(site, rel.lstrip("/"))):
+                continue
+            home = m.get("home_en") or m["home"]
+            away = m.get("away_en") or m["away"]
+            if m.get("state") == "post":
+                title = "%s %s-%s %s" % (home, m.get("home_score"), m.get("away_score"), away)
+            else:
+                title = "%s vs %s" % (home, away)
+            out.append(("/en/matches/", title, league_label(m["league"], True), rel))
+            if len(out) >= limit:
+                break
+        if len(out) >= limit:
+            break
+    return out
+
+
 def slider(items, is_en, n=5):
     slides = [i for i in items if i[1] and i[3]][:n]
     if len(slides) < 3:
@@ -363,7 +387,9 @@ def build_main(old_main, site, by_day, days, today, is_en, idx):
     # a short news pool (the English edition has few cards) keeps a slider of
     # three and still fills the list below it
     n_slide = 5 if len(items) >= 10 else 3
-    slides = slide_pool(site, items, is_en, n_slide)
+    slides = en_slides(site, by_day, days, n_slide) if is_en else []
+    if not slides:
+        slides = slide_pool(site, items, is_en, n_slide)
     if len(slides) < 3:
         slides = [i for i in items if i[1] and i[3]][:n_slide]
     skip = min(n_slide, max(1, len(items) - 4))
