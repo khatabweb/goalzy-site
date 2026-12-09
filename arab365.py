@@ -34,7 +34,7 @@ TARGETS = [
      "goals": True, "fixtures": True, "scorers": True, "table_h2": "ترتيب"},
     {"slug": "kuwait-premier-league", "page": "countries/kuwait",
      "goals": True, "fixtures": True, "scorers": True, "table_h2": "ترتيب"},
-    {"slug": "qatar-stars-league", "page": "countries/qatar",
+    {"slug": "qatar-stars-league", "page": "countries/qatar", "label": "دوري نجوم قطر",
      "results": True, "goals": True, "fixtures": True, "scorers": True, "table_h2": "ترتيب"},
     {"slug": "iraq-stars-league", "page": "countries/iraq", "label": "الدوري العراقي الممتاز",
      "results": True, "goals": True, "fixtures": True, "scorers": True, "table_h2": "ترتيب"},
