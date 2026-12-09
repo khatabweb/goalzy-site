@@ -29,6 +29,9 @@ from datetime import datetime, timedelta, timezone
 BASE = "https://webws.365scores.com/web"
 UA = "Mozilla/5.0 (compatible; Goalzy/1.0; +https://goalzy.pages.dev)"
 LANG = 27          # Arabic locale: team, player and competition names come back in Arabic
+EN_LANG = 1        # English locale, used only for the English pages
+# Competitions whose English page carries results, fixtures and scorers too.
+EN_SLUGS = ("qatar-stars-league", "iraq-stars-league", "jordan-pro-league")
 TZ = "Africa/Cairo"
 COUNTRY = 63       # Egypt (365scores country id used by their web client)
 SLEEP = 0.4        # polite gap between requests
@@ -177,9 +180,9 @@ def _goals(game_id, cache):
     return payload
 
 
-def _top_scorers(comp_id, team_names, limit=15):
+def _top_scorers(comp_id, team_names, limit=15, lang=LANG):
     """League top scorers (الأهداف leaderboard). typeId 1 = goals, 10 = penalties scored."""
-    data = _get("/stats/", {"appTypeId": 5, "langId": LANG, "timezoneName": TZ,
+    data = _get("/stats/", {"appTypeId": 5, "langId": lang, "timezoneName": TZ,
                             "userCountryId": COUNTRY, "competitions": comp_id})
     blocks = (data.get("stats") or {}).get("athletesStats") or []
     if isinstance(blocks, dict):        # shape is {tables: [...], filters: [...]}
@@ -206,6 +209,45 @@ def _top_scorers(comp_id, team_names, limit=15):
         })
     for i, row in enumerate(out, 1):
         row["rank"] = i
+    return out
+
+
+def _en_pack(comp):
+    """Same matches and scorers as the Arabic pack, with English names (langId 1).
+
+    Used only by the English pages, which must not carry Arabic club or player names.
+    """
+    def params():
+        return {"appTypeId": 5, "langId": EN_LANG, "timezoneName": TZ,
+                "userCountryId": COUNTRY, "competitions": comp["id"]}
+
+    out = {"matches": [], "top_scorers": []}
+    games = {}
+    for path in ("/games/results/", "/games/fixtures/"):
+        data = _get(path, params())
+        time.sleep(SLEEP)
+        for g in data.get("games") or []:
+            games[str(g.get("id"))] = g
+    for gid in sorted(games, key=lambda k: games[k].get("startTime") or ""):
+        out["matches"].append(_match(games[gid]))
+    teams = {}
+    try:
+        st = _get("/standings/", params())
+        time.sleep(SLEEP)
+        for block in (st.get("standings") or [])[:1]:
+            for row in block.get("rows") or []:
+                c = row.get("competitor") or {}
+                teams[c.get("id")] = c.get("name")
+    except Exception:
+        pass
+    for m in out["matches"]:
+        teams.setdefault(m["home"]["id"], m["home"]["name"])
+        teams.setdefault(m["away"]["id"], m["away"]["name"])
+    try:
+        out["top_scorers"] = _top_scorers(comp["id"], teams, lang=EN_LANG)
+        time.sleep(SLEEP)
+    except Exception as exc:
+        out["scorers_error"] = str(exc)
     return out
 
 
@@ -289,6 +331,12 @@ def build(only=None, scorer_days=3, cache_path=None, max_detail=80, verbose=True
         except Exception as exc:
             entry["top_scorers"] = []
             entry["top_scorers_error"] = str(exc)
+        if comp["slug"] in EN_SLUGS:
+            try:
+                entry["en"] = _en_pack(comp)
+            except Exception as exc:
+                entry["en"] = None
+                entry["en_error"] = str(exc)
         doc["competitions"].append(entry)
         if verbose:
             print("%-24s %-22s %s" % (comp["slug"], entry["name"], entry["counts"]))
