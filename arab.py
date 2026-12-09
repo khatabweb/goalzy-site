@@ -478,20 +478,20 @@ def country_seo(cfg, table):
         apl = _num(a.get("intPlayed"))
         gap = ap - bp
         n = len(rows)
-        pts = lambda k: _pl(k, u"نقطة", u"نقطتان", u"نقاط", u"نقطة")
-        intro = (u"يتصدر %s جدول %s برصيد %s %s بعد %s %s، "
-                 u"ويأتي %s في المركز الثاني بـ%s %s%s. يضم الدوري %s %s، "
+        pts = lambda k: pt_plain(k)
+        intro = (u"يتصدر %s جدول %s برصيد %s بعد %s %s، "
+                 u"ويأتي %s في المركز الثاني %s%s. يضم الدوري %s %s، "
                  u"والجدول أدناه يُحدَّث تلقائياً بعد كل جولة."
-                 % (an, league, ap, pts(ap), apl,
+                 % (an, league, pt_plain(ap), apl,
                     _pl(apl, u"مباراة", u"مباراتين", u"مباريات", u"مباراة"),
-                    bn, bp, pts(bp),
+                    bn, pt_bi(bp),
                     (u" بفارق " + (u"نقطة واحدة" if gap == 1 else u"نقطتين" if gap == 2
                                   else (u"%s نقاط" % gap if gap <= 10 else u"%s نقطة" % gap)))
                     if gap > 0 else u"",
                     n, _pl(n, u"نادياً", u"نادياً", u"أندية", u"نادياً")))
-        desc = (u"ترتيب %s %s: %s في الصدارة بـ%s %s، ويليه %s بـ%s %s. "
+        desc = (u"ترتيب %s %s: %s في الصدارة %s، ويليه %s %s. "
                 u"جدول كامل بالنقاط والمباريات وأسماء الأندية بالعربية."
-                % (league, season, an, ap, pts(ap), bn, bp, pts(bp)))
+                % (league, season, an, pt_bi(ap), bn, pt_bi(bp)))
     return title, desc, intro
 
 
@@ -524,6 +524,26 @@ def others_block(live, slug):
             % items)
 
 
+def pt_plain(n):
+    n = abs(int(n))
+    if n == 1:
+        return u"نقطة واحدة"
+    if n == 2:
+        return u"نقطتين"
+    if 3 <= n <= 10:
+        return u"%d نقاط" % n
+    return u"%d نقطة" % n
+
+
+def pt_bi(n):
+    n = abs(int(n))
+    if n == 1:
+        return u"بنقطة واحدة"
+    if n == 2:
+        return u"بنقطتين"
+    return u"بـ" + pt_plain(n)
+
+
 def goals_ar(n):
     n = abs(int(n))
     if n == 1:
@@ -549,13 +569,13 @@ def analysis_para(cfg, table):
     dfn = min(rows, key=ga)
     top, bot = rows[0], rows[-1]
     tp, bp = _num(top.get("intPoints")), _num(bot.get("intPoints"))
-    pts = lambda k: _pl(k, u"نقطة", u"نقطتين", u"نقاط", u"نقطة")
+    pts = lambda k: pt_plain(k)
     out = u"أقوى هجوم في %s حتى الآن: %s سجّل %s، وأفضل دفاع: %s استقبل %s." % (
         league, team_ar(atk.get("strTeam")), goals_ar(gf(atk)),
         team_ar(dfn.get("strTeam")), goals_ar(ga(dfn)))
     if bp and tp > bp:
-        out += u" وفي القاع يحتل %s المركز الأخير بـ%s %s، بفارق %s %s عن المتصدر." % (
-            team_ar(bot.get("strTeam")), bp, pts(bp), tp - bp, pts(tp - bp))
+        out += u" وفي القاع يحتل %s المركز الأخير %s، بفارق %s عن المتصدر." % (
+            team_ar(bot.get("strTeam")), pt_bi(bp), pt_plain(tp - bp))
     return out
 
 
