@@ -35,11 +35,23 @@ CSS = (
     "</style>"
 )
 
+COLLAPSE_INARTICLE = (
+    "<script>(function(){var c=document.currentScript.closest('.gz-ad');"
+    "setTimeout(function(){if(c&&!c.querySelector('iframe')&&!c.querySelector('img')){"
+    "c.style.display='none';}},6000);})();</script>"
+)
+
+COLLAPSE_BOTTOM = (
+    "<script>setTimeout(function(){var c=document.getElementById('gz-ad-bottom');"
+    "if(c&&!c.querySelector('iframe')&&!c.querySelector('img')){c.style.display='none';}},6000);</script>"
+)
+
 INARTICLE = (
     "<div class=\"gz-ad\" data-gz-ad=\"1\" data-slot=\"inarticle\">"
     "<script>atOptions={'key':'%s','format':'iframe','height':250,'width':300,'params':{}};</script>"
     "<script data-cfasync=\"false\" src=\"%s%s\"></script>"
-    "</div>" % (KEY_300, HOST, KEY_300)
+    "</div>"
+    "%s" % (KEY_300, HOST, KEY_300, COLLAPSE_INARTICLE)
 )
 
 BOTTOM = (
@@ -52,7 +64,8 @@ BOTTOM = (
     "c.appendChild(a);"
     "var s=document.createElement('script');s.async=true;"
     "s.src='%s'+(wide?'%s':'%s');c.appendChild(s);})();</script>"
-    % (KEY_728, KEY_300, HOST, KEY_728, KEY_300)
+    "%s"
+    % (KEY_728, KEY_300, HOST, KEY_728, KEY_300, COLLAPSE_BOTTOM)
 )
 
 
