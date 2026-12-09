@@ -502,8 +502,25 @@ def build_teams(site, matches, table):
     return made
 
 
-NEWS_OUTLETS = ("اليوم السابع", "في الجول", "كووورة", "بطولات", "يالاكورة", "hihi2", "filgoal", "btolat",
-                "المصري اليوم", "الوطن", "الشروق", "اليوم", "سبورت 360", "العربية", "سكاي نيوز")
+NEWS_OUTLETS = ("اليوم السابع", "المصري اليوم", "في الجول", "كووورة", "يالاكورة", "hihi2",
+                "filgoal", "btolat", "سبورت 360", "سكاي نيوز")
+# These are also ordinary Arabic words ("مباريات اليوم", "الدول العربية", "البطولة الوطنية"),
+# so they are only removed where they read as a source label, never inside a normal sentence.
+OUTLET_WORDS = ("اليوم", "العربية", "الوطن", "الشروق", "بطولات")
+SOURCE_MARK = u"(?:المصدر\\s*:?|صحيفة|موقع|قناة|شبكة|وكالة|بحسب|حسب|نقلا?ً?\\s*عن)"
+OUTLET_WORD_RE = re.compile(u"(" + SOURCE_MARK + u")\\s*(?:ال)?(?:"
+                            + "|".join(OUTLET_WORDS)
+                            + u")(?![\\u0621-\\u064a])\\s*")
+
+
+def strip_outlet_words(html):
+    """Drop an outlet name only where it is used as the source of a sentence."""
+    def sub(m):
+        nxt = m.string[m.end():m.end() + 1]
+        if nxt and nxt not in u".،؛:!؟)]</":
+            return m.group(1) + u" "
+        return m.group(1)
+    return OUTLET_WORD_RE.sub(sub, html)
 
 
 def purge_external(site):
@@ -573,6 +590,7 @@ def purge_external(site):
             for o in NEWS_OUTLETS:
                 if o in out:
                     out = out.replace(o, "")
+            out = strip_outlet_words(out)
             if out != src:
                 io.open(fp, "w", encoding="utf-8").write(out)
                 cleaned += 1
@@ -1170,4 +1188,5 @@ try:
     main()
 except Exception as exc:
     print("daily: skipped (%s)" % exc)
+
 
