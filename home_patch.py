@@ -310,7 +310,13 @@ def videos(site, is_en):
 
 def build_main(old_main, site, by_day, days, today, is_en, idx):
     head = re.search(r'<div class="home-head">.*?</div>', old_main, re.S)
-    head_html = head.group(0) if head else ""
+    if head:
+        head_html = head.group(0)
+    else:
+        # the English page keeps the h1 straight inside the wrap: keep it (and
+        # its intro line) at the top of the rebuilt page
+        h1 = re.search(r'<h1[^>]*>.*?</h1>(?:\s*<p[^>]*>.*?</p>)?', old_main, re.S)
+        head_html = h1.group(0) if h1 else ""
     items = home_items(old_main)
     if len(items) < 8:
         # the English front page carries only a handful of cards; fill the list
