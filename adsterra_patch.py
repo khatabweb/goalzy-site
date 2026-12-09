@@ -36,9 +36,8 @@ CSS = (
 )
 
 COLLAPSE_INARTICLE = (
-    "<script>(function(){var c=document.currentScript.closest('.gz-ad');"
-    "setTimeout(function(){if(c&&!c.querySelector('iframe')&&!c.querySelector('img')){"
-    "c.style.display='none';}},6000);})();</script>"
+    "<script>setTimeout(function(){var c=document.getElementById('gz-ad-inarticle');"
+    "if(c&&!c.querySelector('iframe')&&!c.querySelector('img')){c.style.display='none';}},6000);</script>"
 )
 
 COLLAPSE_BOTTOM = (
@@ -47,7 +46,7 @@ COLLAPSE_BOTTOM = (
 )
 
 INARTICLE = (
-    "<div class=\"gz-ad\" data-gz-ad=\"1\" data-slot=\"inarticle\">"
+    "<div class=\"gz-ad\" data-gz-ad=\"1\" data-slot=\"inarticle\" id=\"gz-ad-inarticle\">"
     "<script>atOptions={'key':'%s','format':'iframe','height':250,'width':300,'params':{}};</script>"
     "<script data-cfasync=\"false\" src=\"%s%s\"></script>"
     "</div>"
