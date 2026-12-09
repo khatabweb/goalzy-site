@@ -40,6 +40,8 @@ COMPETITIONS = [
     {"slug": "uae-pro-league",        "id": 549,  "group": "gulf",  "country": "الإمارات"},
     {"slug": "kuwait-premier-league", "id": 5473, "group": "gulf",  "country": "الكويت"},
     {"slug": "qatar-stars-league",    "id": 408,  "group": "gulf",  "country": "قطر"},
+    {"slug": "iraq-stars-league",     "id": 6822, "group": "arab",  "country": "العراق"},
+    {"slug": "jordan-pro-league",     "id": 565,  "group": "arab",  "country": "الأردن"},
     {"slug": "caf-champions-league",  "id": 624,  "group": "caf",   "country": "أفريقيا"},
     {"slug": "caf-confederation-cup", "id": 627,  "group": "caf",   "country": "أفريقيا"},
 ]
@@ -320,3 +322,4 @@ def main(argv=None):
 
 if __name__ == "__main__":
     sys.exit(main())
+
