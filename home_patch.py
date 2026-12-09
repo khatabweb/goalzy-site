@@ -312,6 +312,14 @@ def build_main(old_main, site, by_day, days, today, is_en, idx):
     head = re.search(r'<div class="home-head">.*?</div>', old_main, re.S)
     head_html = head.group(0) if head else ""
     items = home_items(old_main)
+    if len(items) < 8:
+        # the English front page carries only a handful of cards; fill the list
+        # from our own articles so the column is not nearly empty
+        seen = set(i[0] for i in items)
+        for it in mc.blog_items(os.path.join(site, "en/blog/index.html" if is_en else "blog/index.html"), 12):
+            if it[0] not in seen:
+                items.append(it)
+                seen.add(it[0])
     # a short news pool (the English edition has few cards) keeps a slider of
     # three and still fills the list below it
     n_slide = 5 if len(items) >= 10 else 3
