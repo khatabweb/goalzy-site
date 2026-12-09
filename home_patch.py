@@ -92,6 +92,9 @@ HM_CSS = """
   .hm-news img{flex-basis:84px;width:84px;height:50px}
   .hm-news b{font-size:13px}
 }
+@media (max-width:767.98px){
+  .hm-slide .hm-cap{display:none}
+}
 """
 
 HM_JS = """
