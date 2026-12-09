@@ -53,6 +53,16 @@ ARAB = [
     ("caf-confederation-cup", u"كأس الكونفدرالية الأفريقية", 0.7, ["/leagues/caf-confederation-cup/"]),
 ]
 
+ARAB_EN = {
+    "egypt-premier-league": "Egyptian Premier League",
+    "saudi-pro-league": "Saudi Pro League",
+    "uae-pro-league": "UAE Pro League",
+    "kuwait-premier-league": "Kuwaiti Premier League",
+    "qatar-stars-league": "Qatar Stars League",
+    "caf-champions-league": "CAF Champions League",
+    "caf-confederation-cup": "CAF Confederation Cup",
+}
+
 DAY_SPAN = (-2, -1, 0, 1, 2)
 MAX_PER_DAY = 160
 
@@ -654,7 +664,8 @@ def build_main(old_main, site, by_day, days, today, is_en, idx):
             if m2["league"] not in present:
                 present.append(m2["league"])
     order_of = dict([(s, o) for (s, _a, _e, _sl, o) in LEAGUES] + [(s, o) for (s, _a, o, _c) in ARAB])
-    label_of = dict([(s, (a, e)) for (s, a, e, _sl, _o) in LEAGUES] + [(s, (a, a)) for (s, a, _o, _c) in ARAB])
+    label_of = dict([(s, (a, e)) for (s, a, e, _sl, _o) in LEAGUES]
+                    + [(s, (a, ARAB_EN.get(s, a))) for (s, a, _o, _c) in ARAB])
     opts = ['<option value="all">%s</option>' % ("All competitions" if is_en else u"كل البطولات")]
     for slug in sorted(present, key=lambda s: order_of.get(s, 99)):
         lbl = label_of.get(slug, (slug, slug))[1 if is_en else 0]
@@ -724,7 +735,8 @@ def main():
           % (total, len(days), done, len((arab_doc or {}).get("competitions") or [])))
 
 
-try:
-    main()
-except Exception as exc:
-    print("matchcenter: skipped (%s)" % exc)
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as exc:
+        print("matchcenter: skipped (%s)" % exc)
