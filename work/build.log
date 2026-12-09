@@ -1,5 +1,5 @@
-[goalzy] أخبار جديدة: 5 من 75 عنصرًا (19 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Al Masry SC', 'Abo Qir Semad', 'National Bank', 'Pyramids FC', 'Ghazl Al Mahalla', 'Smouha SC', 'Modern Sport FC', 'Olympic El Qanah FC', 'Wadi Degla FC', 'ZED FC', 'El Gouna FC', 'Al Ahly SC', 'Petrojet-Suez', 'Al Mokawloon Al Arab', 'Zamalek SC', 'Al Sharkeyah-ENPPI', "Tala'ea El Gaish", 'Al Ittihad Alexandria']
+[goalzy] أخبار جديدة: 5 من 75 عنصرًا (21 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Zamalek SC', "Tala'ea El Gaish", 'National Bank', 'ZED FC', 'Al Sharkeyah-ENPPI', 'El Gouna FC', 'Al Mokawloon Al Arab', 'Abo Qir Semad', 'Wadi Degla FC', 'Modern Sport FC', 'Al Masry SC', 'Ghazl Al Mahalla', 'Petrojet-Suez', 'Olympic El Qanah FC', 'Al Ahly SC', 'Smouha SC', 'Pyramids FC', 'Al Ittihad Alexandria']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 412 — دوريات بجداول: 16
 photos: no P18 for Gianni Stensness (Q62017452)
@@ -44,7 +44,12 @@ photos: no P18 for Nicolo Tresoldi (Q113111974)
 summary: beat dumped champions-league-401915287-g1.png (photo=True)
 summary: beat dumped champions-league-401915287-g2.png (photo=False)
 summary: beat dumped champions-league-401915287-g3.png (photo=True)
-[goalzy] فيديو أصلي: جديد 0، منشور 55
+photos: no P18 for Alisson Santana (Q120493390)
+photos: no P18 for Marlon Gomes (Q115729920)
+summary: beat dumped champions-league-401915282-g1.png (photo=False)
+summary: beat dumped champions-league-401915282-g2.png (photo=False)
+summary: beat dumped champions-league-401915282-g3.png (photo=True)
+[goalzy] فيديو أصلي: جديد 2، منشور 57
 [goalzy] فيديو: ملخصات رسمية مضمّنة 25 (جديد 0)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 16 مقال منشور
@@ -60,9 +65,9 @@ summary: beat dumped champions-league-401915287-g3.png (photo=True)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 811 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 412 مباراة، 16 جدولًا
-=== upload step 2026-12-09T19:15:52Z ===
-total 15028
-drwxr-xr-x 2 runner runner   16384 Dec  9 17:16 .
+=== upload step 2026-12-09T20:33:36Z ===
+total 16560
+drwxr-xr-x 2 runner runner   16384 Dec  9 20:31 .
 drwxr-xr-x 5 runner runner    4096 Dec  7 09:42 ..
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
@@ -91,4 +96,32 @@ drwxr-xr-x 5 runner runner    4096 Dec  7 09:42 ..
 -rw-r--r-- 1 runner runner     337 Dec  7 21:23 caf-confederation-cup-401932102.caption.txt
 -rw-r--r-- 1 runner runner   85511 Dec  7 21:23 caf-confederation-cup-401932102.jpg
 -rw-r--r-- 1 runner runner    2352 Dec  7 21:23 caf-confederation-cup-401932102.json
-yt_upload: nothing new to upload (sidecars=56, registry=36, force=-)
+upload failed champions-league-401915282 HTTP Error 400: Bad Request {
+  "error": {
+    "code": 400,
+    "message": "The user has exceeded the number of videos they may upload.",
+    "errors": [
+      {
+        "message": "The user has exceeded the number of videos they may upload.",
+        "domain": "youtube.video",
+        "reason": "uploadLimitExceeded"
+      }
+    ]
+  }
+}
+
+upload failed champions-league-401915283 HTTP Error 400: Bad Request {
+  "error": {
+    "code": 400,
+    "message": "The user has exceeded the number of videos they may upload.",
+    "errors": [
+      {
+        "message": "The user has exceeded the number of videos they may upload.",
+        "domain": "youtube.video",
+        "reason": "uploadLimitExceeded"
+      }
+    ]
+  }
+}
+
+yt_upload: uploaded 0 of 2
