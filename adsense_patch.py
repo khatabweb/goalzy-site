@@ -114,6 +114,9 @@ def ar_privacy():
 
 <h3>الإعلانات وموردون خارجيون</h3>
 <p>يعتمد الموقع في تمويله على الإعلانات. وقد يستخدم موردون خارجيون، ومنهم Google، ملفات تعريف الارتباط لعرض إعلانات بناءً على زيارات المستخدم السابقة لهذا الموقع أو لمواقع أخرى. ويتيح استخدام Google لملفات تعريف الارتباط الإعلانية لها ولشركائها عرض إعلانات لمستخدمي هذا الموقع بناءً على زيارتهم له و/أو لمواقع أخرى على الإنترنت.</p>
+
+<h3>شريك الإعلانات: Adsterra</h3>
+<p>جزء من إعلانات الموقع يقدّمه شريك إعلاني خارجي اسمه <b>Adsterra</b> (Adsterra Network). تستخدم Adsterra ملفات تعريف الارتباط ومعرّفات مشابهة لقياس مرات الظهور والنقرات ولعرض إعلانات تناسب اهتمامات الزائر، وقد تصل إلى معلومات تقنية مثل عنوان IP ونوع الجهاز والمتصفح. لا نرسل إلى Adsterra اسمك أو بريدك أو رقم هاتفك، ولا نبيع بياناتك الشخصية. تفاصيل ممارسات Adsterra في سياسة الخصوصية على موقعها، ويمكنك حظر ملفات تعريف الارتباط الإعلانية من إعدادات متصفحك.</p>
 <ul>
 <li>يمكنك إلغاء الاشتراك في الإعلانات المخصصة من <a href=\"""" + GOOGLE_ADS_SETTINGS + u"""\" rel="nofollow noopener" target="_blank">إعدادات إعلانات Google</a>.</li>
 <li>ويمكنك إلغاء الاشتراك في استخدام موردين خارجيين آخرين لملفات تعريف الارتباط في الإعلانات المخصصة عبر <a href=\"""" + ABOUT_ADS + u"""\" rel="nofollow noopener" target="_blank">www.aboutads.info</a>.</li>
@@ -223,6 +226,7 @@ def ar_cookies():
 <li><b>ضرورية:</b> تُبقي الصفحة تعمل بشكل صحيح (مثل تفضيل اللغة بين النسخة العربية والإنجليزية وحماية النماذج من الإساءة). لا تحتاج موافقة لأن الموقع لا يعمل بدونها.</li>
 <li><b>قياس الاستخدام:</b> أرقام مجمّعة عن الزيارات والصفحات الأكثر قراءة، لتحسين المحتوى والسرعة.</li>
 <li><b>إعلانات:</b> يضعها موردون خارجيون، ومنهم Google، لعرض إعلانات مناسبة ولقياس أدائها، وقد تعتمد على زياراتك السابقة لهذا الموقع أو لمواقع أخرى.</li>
+<li><b>Adsterra:</b> شبكة إعلانية خارجية تعرض جزءًا من إعلانات الموقع، وتستخدم ملفات تعريف ارتباط لقياس الظهور والنقر ولتخصيص الإعلانات.</li>
 </ul>
 
 <h3>ملفات Google الإعلانية</h3>
@@ -310,6 +314,9 @@ def en_privacy():
 
 <h3>Advertising and third-party vendors</h3>
 <p>The site is funded by advertising. Third-party vendors, including Google, may use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to our users based on their visit to our site and/or other sites on the Internet.</p>
+
+<h3>Advertising partner: Adsterra</h3>
+<p>Part of the site's advertising is delivered by an external ad network, <b>Adsterra</b> (Adsterra Network). Adsterra uses cookies and similar identifiers to measure impressions and clicks and to show ads that fit a visitor's interests, and it may receive technical information such as IP address, device type and browser. We do not send Adsterra your name, email address or phone number, and we do not sell your personal data. Adsterra's own privacy policy on its website explains its practices, and you can block advertising cookies in your browser settings.</p>
 <ul>
 <li>You may opt out of personalised advertising by visiting <a href=\"""" + GOOGLE_ADS_SETTINGS + u"""\" rel="nofollow noopener" target="_blank">Google Ads Settings</a>.</li>
 <li>You may opt out of a third-party vendor's use of cookies for personalised advertising by visiting <a href=\"""" + ABOUT_ADS + u"""\" rel="nofollow noopener" target="_blank">www.aboutads.info</a>.</li>
@@ -419,6 +426,7 @@ def en_cookies():
 <li><b>Essential:</b> keep the page working correctly, such as remembering the Arabic or English version and protecting forms from abuse. These need no consent because the site cannot work without them.</li>
 <li><b>Measurement:</b> aggregate numbers about visits and the most-read pages, used to improve content and speed.</li>
 <li><b>Advertising:</b> set by third-party vendors, including Google, to show relevant ads and measure their performance, and they may rely on your earlier visits to this or other sites.</li>
+<li><b>Adsterra:</b> an external ad network that serves part of the site's ads and uses cookies to measure impressions and clicks and to personalise advertising.</li>
 </ul>
 
 <h3>Google advertising cookies</h3>
