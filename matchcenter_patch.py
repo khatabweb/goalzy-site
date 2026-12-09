@@ -322,12 +322,31 @@ def card_items(path, limit, pattern):
     return out
 
 
+def blog_items(path, limit):
+    """Article cards written by the blog build: <article class="card"><h3><a href=..>T</a></h3>."""
+    out = []
+    try:
+        src = io.open(path, encoding="utf-8").read()
+    except Exception:
+        return out
+    pat = r'<article class="card">\s*<h3><a href="([^"]+)">(.*?)</a></h3>(.*?)</article>'
+    for m in re.finditer(pat, src, re.S):
+        href, title = m.group(1), re.sub(r"<[^>]+>", "", m.group(2)).strip()
+        if not title or not href.startswith("/"):
+            continue
+        img = re.search(r'<img[^>]+src="([^"]+)"', m.group(3))
+        out.append((href, title, "", img.group(1) if img else ""))
+        if len(out) >= limit:
+            break
+    return out
+
+
 def sidebar(site, is_en):
     if is_en:
-        news_files = ["en/news/index.html", "en/reports/index.html"]
+        news_files = ["en/blog/index.html"]
         blog_files = ["en/blog/index.html"]
         t_news, t_rank = "Football news", "Most viewed"
-        m_news, m_rank = "All news", "All reports"
+        m_news, m_rank = "All news", "All articles"
     else:
         news_files = ["news/index.html", "reports/index.html"]
         blog_files = ["blog/index.html"]
@@ -337,7 +356,9 @@ def sidebar(site, is_en):
     blog_re = r'<article class="card">\s*<h3><a href="([^"]+)">(.*?)</a></h3>(.*?)</article>'
     seen, news, rank = set(), [], []
     for rel in news_files:
-        for item in card_items(os.path.join(site, rel), 8, card_re):
+        p = os.path.join(site, rel)
+        items = card_items(p, 8, card_re) or blog_items(p, 8)
+        for item in items:
             if item[0] in seen:
                 continue
             seen.add(item[0])
@@ -345,19 +366,23 @@ def sidebar(site, is_en):
     rseen = set()
     for rel in [news_files[-1]] + blog_files:
         p = os.path.join(site, rel)
-        items = card_items(p, 8, card_re)
-        if not items:
-            items = card_items(p, 8, blog_re)
+        items = card_items(p, 8, card_re) or blog_items(p, 8)
         for item in items:
             if item[0] in rseen:
                 continue
             rseen.add(item[0])
             rank.append(item)
+    if is_en:
+        # The English edition carries blog articles only, so split the list
+        # between the two boxes instead of repeating the same links twice.
+        pool = news or rank
+        half = max(1, len(pool) // 2)
+        news, rank = pool[:half], pool[half:half * 2]
     news, rank = news[:6], rank[:6]
 
     def thumb(src, alt):
         if not src:
-            return '<span class="mc-th"></span>'
+            return ''
         return '<span class="mc-th"><img src="%s" alt="%s" loading="lazy" width="120" height="68"></span>' % (esc(src), esc(alt))
 
     nl = "".join('<li><a href="%s">%s<div><b>%s</b><small>%s</small></div></a></li>'
@@ -368,11 +393,11 @@ def sidebar(site, is_en):
     if nl:
         out.append('<section class="mc-box"><div class="mc-box-h"><h2>%s</h2><a href="%s">%s</a></div>'
                    '<ul class="mc-news">%s</ul></section>'
-                   % (t_news, "/en/news/" if is_en else "/news/", m_news, nl))
+                   % (t_news, "/en/blog/" if is_en else "/news/", m_news, nl))
     if rl:
         out.append('<section class="mc-box"><div class="mc-box-h"><h2>%s</h2><a href="%s">%s</a></div>'
                    '<ol class="mc-rank">%s</ol></section>'
-                   % (t_rank, "/en/reports/" if is_en else "/reports/", m_rank, rl))
+                   % (t_rank, "/en/blog/" if is_en else "/reports/", m_rank, rl))
     out.append("</aside>")
     return "".join(out)
 
@@ -384,7 +409,7 @@ STYLE = """
 #mc .mc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 10px}
 #mc .mc-top h2{margin:0;font-size:19px}
 #mc .mc-count{font-size:12px;color:var(--mut)}
-#mc .mc-grid{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:16px;align-items:start}
+.mc-grid{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:16px;align-items:start}
 #mc .mc-card{background:#fff;border:1px solid var(--ln);border-radius:14px;overflow:hidden}
 #mc .mc-days{display:flex;gap:6px;overflow-x:auto;padding:8px;border-bottom:1px solid var(--ln);background:#fbfcfb}
 #mc .mc-day{flex:1 0 auto;min-width:88px;border:1px solid var(--ln);background:#fff;border-radius:10px;
@@ -450,7 +475,7 @@ STYLE = """
 #mc .mc-rk{flex:0 0 20px;font-weight:700;color:var(--g);font-size:15px;line-height:1.4}
 #mc .mc-rank b{font-weight:500}
 @media (max-width:980px){
-  #mc .mc-grid{grid-template-columns:1fr}
+  .mc-grid{grid-template-columns:1fr}
   #mc .mc-side{order:2}
 }
 @media (max-width:620px){
@@ -636,7 +661,7 @@ def build_main(old_main, site, by_day, days, today, is_en, idx):
         opts.append('<option value="%s">%s</option>' % (esc(slug), esc(lbl)))
     sections = "".join(day_section(d, by_day.get(d, []), site, is_en, idx, d == today) for d in days)
     count_tpl = "N matches" if is_en else u"%n مباراة"
-    grid = ('<div class="mc-grid"><div class="mc-card" id="mc" data-day="%s" data-st="all" data-lg="all">'
+    grid = ('<div class="mc-grid" id="mc" data-day="%s" data-st="all" data-lg="all"><div class="mc-card">'
             '<div class="mc-days">%s</div>'
             '<div class="mc-filters"><select class="mc-sel" aria-label="%s">%s</select>'
             '<span class="mc-tz">%s %s</span>'
