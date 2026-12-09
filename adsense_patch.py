@@ -881,6 +881,9 @@ ADS_SCRIPT = ('<script async src="https://pagead2.googlesyndication.com/pagead/j
               ' crossorigin="anonymous"></script>' % ADS_PUB)
 
 
+MONETAG_META = '<meta name="monetag" content="6f0d993872c2caa53cbc09869500e2c9">'
+
+
 def inject_adsense():
     """Put the AdSense loader in <head> of every Goalzy page. Goalzy pages only:
     this script runs on the built site/ directory, which is goalzy.kw4s.com alone."""
@@ -891,9 +894,13 @@ def inject_adsense():
             t = open(p, encoding="utf-8").read()
         except Exception:
             continue
-        if "pagead2.googlesyndication.com" in t:
-            continue
         if "</head>" not in t:
+            continue
+        if 'name="monetag"' not in t:
+            t = t.replace("</head>", "  " + MONETAG_META + "\n</head>", 1)
+        if "pagead2.googlesyndication.com" in t:
+            with open(p, "w", encoding="utf-8") as f:
+                f.write(t)
             continue
         t = t.replace("</head>", "  " + ADS_SCRIPT + "\n</head>", 1)
         with open(p, "w", encoding="utf-8") as f:
