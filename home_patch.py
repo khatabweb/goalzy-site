@@ -119,6 +119,15 @@ HM_CSS = """
 .hm-lgchips{margin:0 0 12px}
 .hm-lgchips .hm-chip{font-size:12.5px;padding:6px 11px}
 @media (max-width:980px){.hm-split{grid-template-columns:1fr}}
+.hm-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hm-st table{width:100%;border-collapse:collapse;font-size:12.5px}
+.hm-st th{font-weight:700;color:#6b7a72;padding:6px 4px;font-size:11.5px;text-align:center}
+.hm-st td{padding:6px 4px;text-align:center;border-top:1px solid #f1f3f2}
+.hm-st td:nth-child(2){text-align:start}
+.hm-st-t{display:inline-flex;align-items:center;gap:7px}
+.hm-st-t img,.hm-st-t .mc-mono{width:24px;height:24px;border-radius:50%;background:#fff;border:1px solid #e3e8e5;object-fit:contain}
+.hm-st tr.top3 td:first-child{border-inline-start:3px solid var(--g,#14804a)}
+@media (max-width:820px){.hm-two{grid-template-columns:1fr}}
 /* --- tighter blocks, denser front page --- */
 .hm-box{margin:0 0 12px}
 .hm-hero{gap:10px;margin:0 0 12px}
@@ -738,6 +747,51 @@ def news_split(news_src, items, is_en, skip):
     return '<div class="hm-split">%s%s</div>' % (grid, rank)
 
 
+ST_LEAGUES = ["saudi-pro-league", "egypt-premier-league"]
+
+
+def _st_card(comp, site, is_en):
+    rows = (comp.get("table") or [])[:5]
+    if not rows:
+        return ""
+    name = comp.get("name") or comp.get("slug")
+    slug = comp.get("slug") or ""
+    href = ("/en/leagues/" if is_en else "/leagues/") + slug + "/"
+    head = ('<tr><th>#</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th>'
+            % (("Team" if is_en else u"الفريق"), ("P" if is_en else u"لعب"),
+               ("Pts" if is_en else u"نقاط"), ("W-D-L" if is_en else u"ف-ت-خ")))
+    body = []
+    for r in rows:
+        team = r.get("team") or ""
+        if not is_en:
+            team = club_ar(team) or team
+        crest = mc.crest(site, r.get("team_id"))
+        badge = ('<img src="%s" alt="" loading="lazy" width="24" height="24">' % crest) if crest else mc.monogram(team)
+        cls = ' class="top3"' if (r.get("rank") or 9) <= 3 else ""
+        body.append('<tr%s><td>%s</td><td><span class="hm-st-t">%s<span>%s</span></span></td>'
+                    '<td>%s</td><td>%s</td><td><b>%s</b></td></tr>'
+                    % (cls, esc(r.get("rank")), badge, esc(team),
+                       esc(r.get("played")), esc(r.get("points")),
+                       esc("%s-%s-%s" % (r.get("won"), r.get("drawn"), r.get("lost")))))
+    return ('<div class="hm-box hm-st"><div class="hm-box-h"><h2>%s</h2>'
+            '<a href="%s">%s</a></div><table><thead>%s</thead><tbody>%s</tbody></table></div>'
+            % (esc(name), esc(href), ("Full table" if is_en else u"الجدول كامل"), head, "".join(body)))
+
+
+def standings_pair(arab_doc, site, is_en):
+    comps = {c.get("slug"): c for c in (arab_doc or {}).get("competitions") or []}
+    cards = []
+    for slug in ST_LEAGUES:
+        comp = comps.get(slug)
+        if comp:
+            card = _st_card(comp, site, is_en)
+            if card:
+                cards.append(card)
+    if not cards:
+        return ""
+    return '<div class="hm-two">%s</div>' % "".join(cards)
+
+
 def hero_news(items, is_en):
     rows = [i for i in items if i[0] and i[1]]
     if len(rows) < 3:
@@ -787,7 +841,7 @@ def live_box(is_en):
                "Loading scores\u2026" if is_en else u"\u062c\u0627\u0631\u064d \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0646\u062a\u0627\u0626\u062c\u2026"))
 
 
-def build_main(old_main, site, by_day, days, today, is_en, idx):
+def build_main(old_main, site, by_day, days, today, is_en, idx, arab_doc=None):
     head = re.search(r'<div class="home-head">.*?</div>', old_main, re.S)
     if head:
         head_html = head.group(0)
@@ -827,6 +881,7 @@ def build_main(old_main, site, by_day, days, today, is_en, idx):
         videos(site, is_en),
         chips(site, is_en),
         news_split(news_src, items, is_en, skip),
+        standings_pair(arab_doc, site, is_en),
         news_box(items, is_en, skip + 9),
         slider(slides, is_en, n_slide),
     ]
@@ -845,7 +900,7 @@ def build_main(old_main, site, by_day, days, today, is_en, idx):
             mc.STYLE + "<style>" + HM_CSS + "</style>" + HM_JS)
 
 
-def patch_file(path, site, by_day, days, today, is_en, idx):
+def patch_file(path, site, by_day, days, today, is_en, idx, arab_doc=None):
     try:
         src = io.open(path, encoding="utf-8").read()
     except Exception:
@@ -881,7 +936,7 @@ def main():
     total = sum(len(v) for v in by_day.values())
     done = 0
     for rel, is_en in (("index.html", False), ("en/index.html", True)):
-        if patch_file(os.path.join(site, rel), site, by_day, days, today, is_en, idx):
+        if patch_file(os.path.join(site, rel), site, by_day, days, today, is_en, idx, arab_doc):
             done += 1
     print("home: %d matches over %d days, pages rebuilt %d" % (total, len(days), done))
 
