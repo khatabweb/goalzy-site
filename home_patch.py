@@ -115,6 +115,33 @@ HM_CSS = """
 .hm-card .hm-meta{display:block;padding:0 11px 10px;font-size:11.5px;color:var(--mut,#6b7a72)}
 @media (max-width:980px){.hm-hero{grid-template-columns:1fr}.hm-grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.hm-grid3{grid-template-columns:1fr}.hm-hero-main{min-height:220px}}
+/* --- hero news reads as news, not a slider --- */
+.hm-box-hero .hm-hero{margin:0;padding:10px;gap:12px}
+.hm-box-hero .hm-hero-main{display:block;background:#fff;color:#0b2018;min-height:0;border-radius:12px;
+  border:1px solid var(--ln,#e3e8e5);overflow:hidden}
+.hm-box-hero .hm-hero-main img{position:relative;inset:auto;width:100%;height:230px;object-fit:cover;opacity:1}
+.hm-box-hero .hm-hero-main .cap{position:static;background:#fff;padding:10px 12px 13px}
+.hm-box-hero .hm-hero-main h2{color:#0b2018;font-size:19px;line-height:1.4;margin:6px 0 0}
+.hm-box-hero .hm-hero-side{display:flex;flex-direction:column;gap:8px}
+.hm-box-hero .hm-hero-item{display:flex;gap:9px;align-items:center;background:#fff;color:#0b2018;
+  border:1px solid var(--ln,#e3e8e5);border-radius:10px;padding:7px;text-decoration:none}
+.hm-box-hero .hm-hero-item img{flex:0 0 92px;width:92px;height:56px;object-fit:cover;border-radius:8px;background:#eef3f0}
+.hm-box-hero .hm-hero-item b{font-size:13px;line-height:1.45;font-weight:700}
+#gz-live #live-root{max-height:400px;overflow:auto}
+@media (max-width:767.98px){
+  .home-head{padding:10px 12px 6px}
+  .home-head h1{font-size:18px;line-height:1.45;margin:0 0 3px}
+  .home-head p{font-size:12px;line-height:1.5;margin:0;display:-webkit-box;-webkit-line-clamp:2;
+    -webkit-box-orient:vertical;overflow:hidden}
+  .hm-box-hero .hm-hero{grid-template-columns:1fr;padding:8px}
+  .hm-box-hero .hm-hero-main img{height:170px}
+  .hm-box-hero .hm-hero-main h2{font-size:16px}
+  .hm-box-hero .hm-hero-item img{flex:0 0 74px;width:74px;height:46px}
+  .hm-box-hero .hm-hero-item b{font-size:12.5px}
+  .hm-box-hero .hm-hero-side{gap:7px}
+  #gz-live #live-root{max-height:330px}
+}
+
 """
 
 HM_JS = """
@@ -397,7 +424,11 @@ def hero_news(items, is_en):
         return ""
     big, side = rows[0], rows[1:6]
     tag = big[2].split(u"\u00b7")[0].strip() if big[2] else ""
-    out = ['<div class="hm-hero">']
+    hdr = ('<div class="hm-box-h"><h2>%s</h2><a href="%s">%s</a></div>'
+           % ("Top stories" if is_en else u"\u0623\u0647\u0645 \u0627\u0644\u0623\u062e\u0628\u0627\u0631",
+              "/en/news/" if is_en else "/news/",
+              "All news" if is_en else u"\u0643\u0644 \u0627\u0644\u0623\u062e\u0628\u0627\u0631"))
+    out = ['<div class="hm-box hm-box-hero">', hdr, '<div class="hm-hero">']
     out.append('<a class="hm-hero-main" href="%s"><img src="%s" alt="" loading="lazy" width="800" height="450">'
                '<span class="cap">%s<h2>%s</h2></span></a>'
                % (esc(big[0]), esc(big[3]),
@@ -409,7 +440,7 @@ def hero_news(items, is_en):
                    '<b>%s%s</b></a>'
                    % (esc(href), esc(img),
                       ('<span class="hm-tag">%s</span> ' % esc(t)) if t else "", esc(title)))
-    out.append("</div></div>")
+    out.append("</div></div></div>")
     return "".join(out)
 
 
