@@ -115,6 +115,14 @@ HM_CSS = """
 .hm-card .hm-meta{display:block;padding:0 11px 10px;font-size:11.5px;color:var(--mut,#6b7a72)}
 @media (max-width:980px){.hm-hero{grid-template-columns:1fr}.hm-grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.hm-grid3{grid-template-columns:1fr}.hm-hero-main{min-height:220px}}
+/* --- tighter blocks, denser front page --- */
+.hm-box{margin:0 0 12px}
+.hm-hero{gap:10px;margin:0 0 12px}
+.hm-grid3{gap:10px}
+.hm-news a{padding:8px 10px}
+.hm-grid3 .hm-card b{font-size:13.5px;line-height:1.4}
+.hm-box-hero .hm-hero-main img{aspect-ratio:16/9;height:auto}
+.hm-card img{aspect-ratio:16/9;object-fit:cover}
 /* --- hero news reads as news, not a slider --- */
 .hm-box-hero .hm-hero{margin:0;padding:10px;gap:12px}
 .hm-box-hero .hm-hero-main{display:block;background:#fff;color:#0b2018;min-height:0;border-radius:12px;
@@ -428,19 +436,36 @@ import json
 import urllib.parse
 import urllib.request
 
-GN = "https://news.google.com/rss"
+import hashlib
+import time as _time
+
+BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+              "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
 RSS_FEEDS = [
-    (GN + "/search?q=%D9%83%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D8%AF%D9%85&hl=ar&gl=EG&ceid=EG:ar", ""),
-    (GN + "/headlines/section/topic/SPORTS?hl=ar&gl=EG&ceid=EG:ar", ""),
-    ("https://www.youm7.com/rss/SectionRss?SectionID=298", u"\u0627\u0644\u064a\u0648\u0645 \u0627\u0644\u0633\u0627\u0628\u0639"),
+    ("https://www.youm7.com/rss/SectionRss?SectionID=298",
+     u"\u0627\u0644\u064a\u0648\u0645 \u0627\u0644\u0633\u0627\u0628\u0639"),
 ]
 RSS_CACHE = os.path.join(HERE, "data", "home_news.json")
+OG_CACHE = os.path.join(HERE, "data", "og_cache.json")
+NEWS_DIR = os.path.join(HERE, "site", "assets", "news")
 AR_OK = re.compile(u"[\u0600-\u06FF]")
+_last_req = [0.0]
 
 
-def _rss_fetch(url, timeout=20):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; Goalzy/1.0)"})
-    return urllib.request.urlopen(req, timeout=timeout).read().decode("utf-8", "replace")
+def _polite(url, timeout=10, raw=False):
+    gap = _time.time() - _last_req[0]
+    if gap < 1.0:
+        _time.sleep(1.0 - gap)
+    _last_req[0] = _time.time()
+    p = urllib.parse.urlsplit(url)
+    safe = urllib.parse.urlunsplit((p.scheme, p.netloc, urllib.parse.quote(p.path), p.query, ""))
+    req = urllib.request.Request(safe, headers={
+        "User-Agent": BROWSER_UA,
+        "Accept-Language": "ar,en;q=0.8",
+        "Accept": "text/html,application/xhtml+xml,image/*,*/*;q=0.8",
+    })
+    data = urllib.request.urlopen(req, timeout=timeout).read()
+    return data if raw else data.decode("utf-8", "replace")
 
 
 def _clean(s):
@@ -449,85 +474,21 @@ def _clean(s):
 
 
 def _rss_parse(xml, fallback_src):
-    """Regex parse: several Arabic feeds ship malformed XML that a DOM parser rejects."""
     out = []
     for b in re.findall(r"<item[ >].*?</item>", xml, re.S):
         def grab(tag):
             m = re.search(r"<%s[^>]*>(.*?)</%s>" % (tag, tag), b, re.S)
             return _clean(m.group(1)) if m else ""
-        title, link = grab("title"), grab("link")
-        src = grab("source") or fallback_src
         img = ""
-        m = re.search(r'<img[^>]+src="([^"]+)"', b)
+        m = re.search(r'<media:content[^>]+url="([^"]+)"', b) or re.search(r'<enclosure[^>]+url="([^"]+)"', b)
         if m:
             img = m.group(1)
-        if not img:
-            m = re.search(r'<enclosure[^>]+url="([^"]+)"', b)
-            if m:
-                img = m.group(1)
-        out.append({"title": title, "url": link, "src": src, "img": img,
-                    "ts": grab("pubDate"), "cat": grab("category")})
+        out.append({"title": grab("title"), "url": grab("link"), "src": grab("source") or fallback_src,
+                    "img": img, "ts": grab("pubDate"), "cat": grab("category")})
     return out
 
 
 def _og_image(url):
-    """The article's own share image, when the feed carries none."""
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; Goalzy/1.0)"})
-        html = urllib.request.urlopen(req, timeout=8).read(120000).decode("utf-8", "replace")
-    except Exception:
-        return ""
-    m = re.search(r'<meta[^>]+(?:property|name)=["\']og:image["\'][^>]+content=["\']([^"\']+)', html)
-    if not m:
-        m = re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']og:image', html)
-    return m.group(1) if m else ""
-
-
-
-COVER_PALETTE = [
-    ("#0f6b3d", "#06251a"), ("#1d4ed8", "#0b1220"), ("#b45309", "#231303"),
-    ("#7c2d12", "#1c0d06"), ("#0e7490", "#06222a"), ("#4c1d95", "#150a2b"),
-    ("#9d174d", "#25060f"), ("#166534", "#04170f"),
-]
-COVER_KEYS = [
-    (u"\u0627\u0644\u062f\u0648\u0631\u064a \u0627\u0644\u0645\u0635\u0631\u064a", 0),
-    (u"\u062f\u0648\u0631\u064a \u0631\u0648\u0634\u0646", 1),
-    (u"\u0623\u0628\u0637\u0627\u0644 \u0623\u0648\u0631\u0648\u0628\u0627", 2),
-    (u"\u0627\u0644\u062f\u0648\u0631\u064a \u0627\u0644\u0627\u0633\u0628\u0627\u0646\u064a", 3),
-    (u"\u0627\u0644\u062f\u0648\u0631\u064a \u0627\u0644\u0625\u0646\u062c\u0644\u064a\u0632\u064a", 4),
-    (u"\u0627\u0646\u062a\u0642\u0627\u0644\u0627\u062a", 5),
-    (u"\u0643\u0623\u0633 \u0627\u0644\u0639\u0627\u0644\u0645", 6),
-    (u"\u0627\u0644\u0645\u0646\u062a\u062e\u0628", 7),
-]
-
-
-def cover_svg(title, idx=0):
-    """Our own branded cover: league gradient + short label + Goalzy. No score boards."""
-    label = u"\u0623\u062e\u0628\u0627\u0631"
-    slot = idx
-    for key, k in COVER_KEYS:
-        if key in title:
-            label, slot = key, k
-            break
-    c1, c2 = COVER_PALETTE[slot % len(COVER_PALETTE)]
-    svg = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 270'>"
-           "<defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>"
-           "<stop offset='0' stop-color='%s'/><stop offset='1' stop-color='%s'/></linearGradient></defs>"
-           "<rect width='480' height='270' fill='url(#g)'/>"
-           "<circle cx='420' cy='40' r='120' fill='#ffffff' opacity='0.05'/>"
-           "<text x='26' y='168' font-family='Tahoma,Arial' font-size='30' font-weight='800' "
-           "fill='#ffffff' opacity='0.94'>%s</text>"
-           "<text x='26' y='238' font-family='Tahoma,Arial' font-size='20' font-weight='800' "
-           "fill='#8ef0b8'>Goalzy</text></svg>") % (c1, c2, label)
-    return "data:image/svg+xml;charset=utf-8," + urllib.parse.quote(svg)
-
-
-OG_CACHE = os.path.join(HERE, "data", "og_cache.json")
-_og_fail = [0]
-
-
-def _og_image(url):
-    """og:image from the publisher page: 3s timeout, one daily cache, stop after repeated 429."""
     cache = {}
     try:
         cache = json.loads(io.open(OG_CACHE, encoding="utf-8").read())
@@ -535,18 +496,13 @@ def _og_image(url):
         cache = {}
     if url in cache:
         return cache[url]
-    if _og_fail[0] >= 3:
-        return ""
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; Goalzy/1.0)"})
-        html = urllib.request.urlopen(req, timeout=3).read(90000).decode("utf-8", "replace")
+        html = _polite(url, timeout=8)
     except Exception as exc:
-        if "429" in str(exc):
-            _og_fail[0] += 1
+        print("og: fail %s (%s)" % (url[:40], str(exc)[:40]))
         return ""
-    m = re.search(r'<meta[^>]+(?:property|name)=["\']og:image["\'][^>]+content=["\']([^"\']+)', html)
-    if not m:
-        m = re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']og:image', html)
+    m = (re.search(r'<meta[^>]+(?:property|name)=["\']og:image["\'][^>]+content=["\']([^"\']+)', html)
+         or re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']og:image', html))
     img = m.group(1) if m else ""
     if img:
         cache[url] = img
@@ -558,8 +514,34 @@ def _og_image(url):
     return img
 
 
+def _store_image(url):
+    if not url or not url.startswith("http"):
+        return ""
+    ext = os.path.splitext(urllib.parse.urlsplit(url).path)[1].lower()
+    if ext not in (".jpg", ".jpeg", ".png", ".webp"):
+        ext = ".jpg"
+    name = hashlib.md5(url.encode("utf-8")).hexdigest()[:16] + ext
+    path = os.path.join(NEWS_DIR, name)
+    try:
+        if os.path.isfile(path) and os.path.getsize(path) > 3000:
+            return "/assets/news/" + name
+        os.makedirs(NEWS_DIR, exist_ok=True)
+        blob = _polite(url, timeout=10, raw=True)
+        if len(blob) < 3000:
+            return ""
+        io.open(path, "wb").write(blob)
+        return "/assets/news/" + name
+    except Exception as exc:
+        print("img: fail %s (%s)" % (url[:40], str(exc)[:40]))
+        return ""
+
+
+def _when(ts):
+    m = re.search(r"(\d{2}):(\d{2})", ts or "")
+    return m.group(0) if m else ""
+
+
 def rss_items(limit=12):
-    """Arabic sports headlines from public RSS: title, link, source name only."""
     cached = None
     try:
         cached = json.loads(io.open(RSS_CACHE, encoding="utf-8").read())
@@ -568,12 +550,9 @@ def rss_items(limit=12):
     pool = []
     for url, name in RSS_FEEDS:
         try:
-            got = _rss_parse(_rss_fetch(url), name)
+            pool.extend(_rss_parse(_polite(url), name))
         except Exception as exc:
-            print("rss: %s failed (%s)" % (url[:50], exc))
-            continue
-        pool.extend(got)
-        print("rss: %s %d" % (url[:50], len(got)))
+            print("rss: %s failed (%s)" % (url[:40], str(exc)[:50]))
     clean, seen = [], set()
     for it in pool:
         t = it["title"]
@@ -584,30 +563,36 @@ def rss_items(limit=12):
         lat = sum(1 for c in t if c.isascii() and c.isalpha())
         if lat > max(3, len(t) * 0.2):
             continue
-        suf = " - " + it["src"]
-        if t.endswith(suf):
-            it["title"] = t[: -len(suf)].strip()
         seen.add(it["url"])
         clean.append(it)
-    for n, it in enumerate(clean[:12]):
-        if not it.get("img"):
-            it["img"] = _og_image(it["url"])
-        if not it.get("img"):
-            it["img"] = cover_svg(it["title"], n)
     if not clean:
+        return cached or []
+    keep = []
+    for it in clean:
+        if len(keep) >= limit:
+            break
+        local = _store_image(it.get("img") or _og_image(it["url"]))
+        if not local:
+            continue
+        it["img"] = local
+        it["time"] = _when(it.get("ts"))
+        keep.append(it)
+    if not keep:
         return cached or []
     try:
         os.makedirs(os.path.dirname(RSS_CACHE), exist_ok=True)
-        io.open(RSS_CACHE, "w", encoding="utf-8").write(json.dumps(clean, ensure_ascii=False, indent=1))
+        io.open(RSS_CACHE, "w", encoding="utf-8").write(json.dumps(keep, ensure_ascii=False, indent=1))
     except Exception:
         pass
-    return clean[:limit]
+    return keep
 
 
 def rss_rows(clean):
     rows = []
     for it in clean:
         meta = u"\u0627\u0644\u0645\u0635\u062f\u0631: %s" % it["src"]
+        if it.get("time"):
+            meta += u" \u00b7 %s" % it["time"]
         rows.append((it["url"], it["title"], meta, it.get("img") or ""))
     return rows
 
