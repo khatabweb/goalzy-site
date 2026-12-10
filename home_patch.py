@@ -794,13 +794,54 @@ def _st_card(comp, site, is_en):
             % (esc(name), esc(href), ("Full table" if is_en else u"الجدول كامل"), head, "".join(body)))
 
 
+def _st_from_page(site, slug, is_en, name, href):
+    """Standings card read from the league page this build already generated."""
+    path = os.path.join(site, "leagues", slug, "index.html")
+    if not os.path.isfile(path):
+        return ""
+    try:
+        html = open(path, encoding="utf-8").read()
+    except Exception:
+        return ""
+    m = re.search(r"<table[^>]*>(.*?)</table>", html, re.S)
+    if not m:
+        return ""
+    trs = re.findall(r"<tr[^>]*>(.*?)</tr>", m.group(1), re.S)
+    body = []
+    for tr in trs[1:6]:
+        cells = re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, re.S)
+        if len(cells) < 6:
+            continue
+        txt = [re.sub(r"<[^>]+>", "", c).strip() for c in cells]
+        rank = txt[0]
+        team = txt[1]
+        img = re.search(r'<img[^>]*src="([^"]+)"', cells[1])
+        badge = ('<img src="%s" alt="" loading="lazy" width="24" height="24">' % esc(img.group(1))) if img else mc.monogram(team)
+        try:
+            rk = int(re.sub(r"[^0-9]", "", rank) or 9)
+        except Exception:
+            rk = 9
+        cls = ' class="top3"' if rk <= 3 else ""
+        body.append('<tr%s><td>%s</td><td><span class="hm-st-t">%s<span>%s</span></span></td>'
+                    '<td>%s</td><td>%s</td><td><b>%s</b></td></tr>'
+                    % (cls, esc(rank), badge, esc(team), esc(txt[2]),
+                       esc(txt[-1]), esc("%s-%s-%s" % (txt[3], txt[4], txt[5]))))
+    if not body:
+        return ""
+    head = ('<tr><th>#</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th>'
+            % (("Team" if is_en else u"الفريق"), ("P" if is_en else u"لعب"),
+               ("Pts" if is_en else u"نقاط"), ("W-D-L" if is_en else u"ف-ت-خ")))
+    return ('<div class="hm-box hm-st"><div class="hm-box-h"><h2>%s</h2>'
+            '<a href="%s">%s</a></div><table><thead>%s</thead><tbody>%s</tbody></table></div>'
+            % (esc(name), esc(href), ("Full table" if is_en else u"الجدول كامل"), head, "".join(body)))
+
+
+PAIR_PAGES = [("saudi-league", "دوري روشن السعودي", "Saudi Pro League"),
+              ("egyptian-league", "الدوري المصري", "Egyptian Premier League")]
+
+
 def standings_pair(arab_doc, site, is_en):
     comps = {c.get("slug"): c for c in (arab_doc or {}).get("competitions") or []}
-    print("STDBG doc=%s comps=%d slugs=%s" % (type(arab_doc).__name__, len(comps), sorted(comps.keys())[:12]))
-    for _grp in ST_LEAGUES:
-        for _s in _grp:
-            _c = comps.get(_s)
-            print("STDBG %s present=%s table=%d keys=%s" % (_s, bool(_c), len((_c or {}).get("table") or []), sorted((_c or {}).keys())[:8]))
     cards = []
     for group in ST_LEAGUES:
         comp = None
@@ -812,9 +853,18 @@ def standings_pair(arab_doc, site, is_en):
             card = _st_card(comp, site, is_en)
             if card:
                 cards.append(card)
-    if not cards:
+    from_doc = len(cards)
+    if len(cards) < 2:
+        cards = []
+        for slug, name_ar, name_en in PAIR_PAGES:
+            card = _st_from_page(site, slug, is_en, name_en if is_en else name_ar,
+                                 ("/en/leagues/" if is_en else "/leagues/") + slug + "/")
+            if card:
+                cards.append(card)
+    print("st: cards doc=%d page=%d" % (from_doc, len(cards)))
+    if len(cards) < 2:
         return ""
-    return '<div class="hm-two">%s</div>' % "".join(cards)
+    return '<div class="hm-two">%s</div>' % "".join(cards[:2])
 
 
 def hero_news(items, is_en):
