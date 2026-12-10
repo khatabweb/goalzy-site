@@ -747,7 +747,7 @@ def news_split(news_src, items, is_en, skip):
     return '<div class="hm-split">%s%s</div>' % (grid, rank)
 
 
-ST_LEAGUES = ["saudi-league", "egyptian-league"]
+ST_LEAGUES = [["saudi-pro-league", "saudi-league"], ["egypt-premier-league", "egyptian-league"]]
 
 
 def _g(row, *names):
@@ -796,9 +796,18 @@ def _st_card(comp, site, is_en):
 
 def standings_pair(arab_doc, site, is_en):
     comps = {c.get("slug"): c for c in (arab_doc or {}).get("competitions") or []}
+    print("STDBG doc=%s comps=%d slugs=%s" % (type(arab_doc).__name__, len(comps), sorted(comps.keys())[:12]))
+    for _grp in ST_LEAGUES:
+        for _s in _grp:
+            _c = comps.get(_s)
+            print("STDBG %s present=%s table=%d keys=%s" % (_s, bool(_c), len((_c or {}).get("table") or []), sorted((_c or {}).keys())[:8]))
     cards = []
-    for slug in ST_LEAGUES:
-        comp = comps.get(slug)
+    for group in ST_LEAGUES:
+        comp = None
+        for slug in group:
+            if comps.get(slug):
+                comp = comps.get(slug)
+                break
         if comp:
             card = _st_card(comp, site, is_en)
             if card:
