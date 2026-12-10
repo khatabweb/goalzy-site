@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "17 */3 * * *"
   workflow_dispatch:
+    inputs:
+      branch:
+        description: "Cloudflare Pages branch for the deploy (main = production, anything else = preview)"
+        required: false
+        default: "main"
 concurrency:
   group: goalzy
   cancel-in-progress: false
@@ -185,7 +190,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           for i in 1 2 3; do
-            npx --yes wrangler@3 pages deploy site --project-name=goalzy --branch=main --commit-dirty=true && exit 0
+            npx --yes wrangler@3 pages deploy site --project-name=goalzy --branch=${{ inputs.branch || 'main' }} --commit-dirty=true && exit 0
             echo "deploy attempt $i failed, retrying in 20s"; sleep 20
           done
           exit 1
