@@ -1,5 +1,5 @@
-[goalzy] أخبار جديدة: 5 من 75 عنصرًا (35 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Olympic El Qanah FC', 'Al Mokawloon Al Arab', 'Abo Qir Semad', 'Modern Sport FC', 'ZED FC', 'National Bank', 'Al Ahly SC', 'Pyramids FC', 'Smouha SC', 'Al Masry SC', 'Wadi Degla FC', 'Al Ittihad Alexandria', 'Suez Petrojet', 'El Gouna FC', 'Ghazl Al Mahalla', 'Zamalek SC', "Tala'ea El Gaish", 'Al Sharkeyah-ENPPI']
+[goalzy] أخبار جديدة: 5 من 75 عنصرًا (34 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Olympic El Qanah FC', 'Abo Qir Semad', 'Smouha SC', 'El Gouna FC', 'Zamalek SC', 'Wadi Degla FC', 'Pyramids FC', 'Al Mokawloon Al Arab', 'Al Ahly SC', 'Al Ittihad Alexandria', 'ZED FC', 'Al Sharkeyah-ENPPI', 'Al Masry SC', 'National Bank', 'Ghazl Al Mahalla', 'Modern Sport FC', 'Suez Petrojet', "Tala'ea El Gaish"]
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 360 — دوريات بجداول: 16
 photos: no P18 for Alisson Santana (Q120493390)
@@ -30,7 +30,7 @@ summary: beat dumped champions-league-401915370-g3.png (photo=False)
 summary: beat dumped champions-league-401915370-g4.png (photo=True)
 photos: no P18 for Borja Sainz (Q66741038)
 summary: beat dumped champions-league-401915369-g1.png (photo=True)
-summary: beat dumped champions-league-401915369-g2.png (photo=False)
+summary: beat dumped champions-league-401915369-g2.png (photo=True)
 summary: beat dumped champions-league-401915369-g3.png (photo=False)
 summary: beat dumped champions-league-401915366-g1.png (photo=True)
 summary: beat dumped champions-league-401915366-g2.png (photo=True)
@@ -45,7 +45,7 @@ photos: no P18 for Alexandre Mendy (Q717213)
 summary: beat dumped saudi-league-401900439-g1.png (photo=False)
 summary: beat dumped saudi-league-401900439-g2.png (photo=False)
 summary: beat dumped saudi-league-401900439-g3.png (photo=True)
-summary: beat dumped saudi-league-401900439-g4.png (photo=False)
+summary: beat dumped saudi-league-401900439-g4.png (photo=True)
 summary: beat dumped saudi-league-401900856-g1.png (photo=True)
 summary: beat dumped saudi-league-401900856-g2.png (photo=True)
 summary: beat dumped europa-league-401915511-g1.png (photo=True)
@@ -55,7 +55,7 @@ summary: beat dumped europa-league-401915511-g4.png (photo=True)
 summary: beat dumped europa-league-401915511-g5.png (photo=True)
 [goalzy] فيديو أصلي: جديد 0، منشور 49
 [goalzy] فيديو: ملخصات رسمية مضمّنة 26 (جديد 0)
-[goalzy] مدونة: مقالات جديدة ['serie-a-table-analysis-2026-12-11']
+[goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 18 مقال منشور
 [goalzy] EN pages skipped (incomplete translation): 2
 [goalzy]   /: arabic left ['مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy', 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعالمية. مجاني وبلا إعلانات، ويُحدَّث تلقائيًا كل 3 ساعات.', 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy']
@@ -71,9 +71,9 @@ summary: beat dumped europa-league-401915511-g5.png (photo=True)
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy] EN: 760 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 360 مباراة، 16 جدولًا
-=== upload step 2026-12-10T22:23:52Z ===
-total 19028
-drwxr-xr-x 2 runner runner   20480 Dec 10 20:22 .
+=== upload step 2026-12-10T23:43:50Z ===
+total 19268
+drwxr-xr-x 2 runner runner   16384 Dec 10 20:22 .
 drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
