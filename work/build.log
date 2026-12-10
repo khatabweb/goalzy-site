@@ -1,5 +1,5 @@
-[goalzy] أخبار جديدة: 5 من 75 عنصرًا (18 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Zamalek SC', 'Petrojet-Suez', 'Olympic El Qanah FC', 'ZED FC', 'Al Masry SC', 'National Bank', 'Pyramids FC', 'Al Sharkeyah-ENPPI', 'Smouha SC', 'Abo Qir Semad', 'Al Ittihad Alexandria', 'Al Mokawloon Al Arab', 'Al Ahly SC', "Tala'ea El Gaish", 'Ghazl Al Mahalla', 'Wadi Degla FC', 'El Gouna FC', 'Modern Sport FC']
+[goalzy] أخبار جديدة: 5 من 75 عنصرًا (19 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Al Ittihad Alexandria', 'Olympic El Qanah FC', 'Zamalek SC', 'National Bank', "Tala'ea El Gaish", 'Petrojet-Suez', 'ZED FC', 'Abo Qir Semad', 'El Gouna FC', 'Wadi Degla FC', 'Ghazl Al Mahalla', 'Al Sharkeyah-ENPPI', 'Smouha SC', 'Al Masry SC', 'Modern Sport FC', 'Al Ahly SC', 'Pyramids FC', 'Al Mokawloon Al Arab']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 401 — دوريات بجداول: 16
 photos: no P18 for Gianni Stensness (Q62017452)
@@ -80,8 +80,8 @@ summary: beat dumped champions-league-401915281-g4.png (photo=False)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 801 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 401 مباراة، 16 جدولًا
-=== upload step 2026-12-10T01:41:09Z ===
-total 20652
+=== upload step 2026-12-10T03:18:07Z ===
+total 20648
 drwxr-xr-x 2 runner runner   12288 Dec 10 00:23 .
 drwxr-xr-x 5 runner runner    4096 Dec  7 09:42 ..
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
