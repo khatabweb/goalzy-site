@@ -115,6 +115,10 @@ HM_CSS = """
 .hm-card .hm-meta{display:block;padding:0 11px 10px;font-size:11.5px;color:var(--mut,#6b7a72)}
 @media (max-width:980px){.hm-hero{grid-template-columns:1fr}.hm-grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.hm-grid3{grid-template-columns:1fr}.hm-hero-main{min-height:220px}}
+.hm-split{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:12px;align-items:start}
+.hm-lgchips{margin:0 0 12px}
+.hm-lgchips .hm-chip{font-size:12.5px;padding:6px 11px}
+@media (max-width:980px){.hm-split{grid-template-columns:1fr}}
 /* --- tighter blocks, denser front page --- */
 .hm-box{margin:0 0 12px}
 .hm-hero{gap:10px;margin:0 0 12px}
@@ -709,6 +713,31 @@ def rss_rows(clean):
     return rows
 
 
+def league_chips(is_en):
+    seen, out = [], []
+    for row in mc.LEAGUES:
+        slug = row[3]
+        if slug in seen:
+            continue
+        seen.append(slug)
+        name = row[2] if is_en else row[1]
+        href = ("/en/leagues/" if is_en else "/leagues/") + slug + "/"
+        out.append('<a class="hm-chip" href="%s">%s</a>' % (esc(href), esc(name)))
+        if len(out) >= 10:
+            break
+    if not out:
+        return ""
+    return '<div class="hm-chips hm-lgchips">%s</div>' % "".join(out)
+
+
+def news_split(news_src, items, is_en, skip):
+    grid = news_grid(news_src, is_en, skip)
+    rank = rank_box(items, is_en)
+    if not grid and not rank:
+        return ""
+    return '<div class="hm-split">%s%s</div>' % (grid, rank)
+
+
 def hero_news(items, is_en):
     rows = [i for i in items if i[0] and i[1]]
     if len(rows) < 3:
@@ -791,14 +820,14 @@ def build_main(old_main, site, by_day, days, today, is_en, idx):
             news_src = rows_rss
     skip = min(n_slide, max(1, len(news_src) - 4))
     blocks = [
+        league_chips(is_en),
         hero_news(news_src, is_en),
         live_box(is_en),
         matches_box(by_day, days, today, site, is_en, idx),
         videos(site, is_en),
         chips(site, is_en),
-        news_grid(news_src, is_en, skip),
+        news_split(news_src, items, is_en, skip),
         news_box(items, is_en, skip + 9),
-        rank_box(items, is_en),
         slider(slides, is_en, n_slide),
     ]
     blocks = [b for b in blocks if b]
