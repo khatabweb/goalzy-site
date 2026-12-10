@@ -1,5 +1,5 @@
-[goalzy] أخبار جديدة: 5 من 75 عنصرًا (22 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Modern Sport FC', "Tala'ea El Gaish", 'Zamalek SC', 'Olympic El Qanah FC', 'ZED FC', 'Al Ahly SC', 'Petrojet-Suez', 'Smouha SC', 'Ghazl Al Mahalla', 'Al Masry SC', 'Al Ittihad Alexandria', 'Al Sharkeyah-ENPPI', 'Pyramids FC', 'Wadi Degla FC', 'Abo Qir Semad', 'El Gouna FC', 'National Bank', 'Al Mokawloon Al Arab']
+[goalzy] أخبار جديدة: 5 من 75 عنصرًا (21 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Al Ahly SC', 'Al Mokawloon Al Arab', 'Pyramids FC', 'Wadi Degla FC', 'Zamalek SC', 'Ghazl Al Mahalla', 'Modern Sport FC', 'National Bank', 'Olympic El Qanah FC', 'Petrojet-Suez', 'El Gouna FC', 'Al Masry SC', 'Al Sharkeyah-ENPPI', "Tala'ea El Gaish", 'Abo Qir Semad', 'ZED FC', 'Smouha SC', 'Al Ittihad Alexandria']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 401 — دوريات بجداول: 16
 photos: no P18 for Zini (Q108451955)
@@ -76,7 +76,7 @@ summary: beat dumped champions-league-401915369-g3.png (photo=False)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 801 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 401 مباراة، 16 جدولًا
-=== upload step 2026-12-10T10:35:02Z ===
+=== upload step 2026-12-10T10:43:20Z ===
 total 19836
 drwxr-xr-x 2 runner runner   16384 Dec 10 09:56 .
 drwxr-xr-x 5 runner runner    4096 Dec 10 09:58 ..
