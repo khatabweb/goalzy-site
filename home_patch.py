@@ -161,10 +161,10 @@ HM_CSS = """
 .hm-card img{aspect-ratio:16/9;object-fit:cover}
 /* --- hero news reads as news, not a slider --- */
 .hm-box-hero .hm-hero{margin:0;padding:10px;gap:12px}
-.hm-box-hero .hm-hero-main{display:block;background:#fff;color:#0b2018;min-height:0;border-radius:12px;
+.hm-box-hero .hm-hero-main{display:flex;flex-direction:column;background:#fff;color:#0b2018;min-height:0;border-radius:12px;
   border:1px solid var(--ln,#e3e8e5);overflow:hidden}
-.hm-box-hero .hm-hero-main img{position:relative;inset:auto;width:100%;height:220px;object-fit:cover;opacity:1}
-.hm-box-hero .hm-hero-pic.hm-pic{position:relative;inset:auto;aspect-ratio:auto;height:220px;background:transparent}
+.hm-box-hero .hm-hero-main img{position:relative;inset:auto;width:100%;height:100%;object-fit:cover;opacity:1}
+.hm-box-hero .hm-hero-pic.hm-pic{position:relative;inset:auto;aspect-ratio:auto;height:auto;flex:1 1 auto;min-height:220px;background:transparent}
 .hm-box-hero .hm-hero-main .cap{position:static;background:#fff;padding:10px 12px 13px}
 .hm-box-hero .hm-hero-main h2{color:#0b2018;font-size:19px;line-height:1.4;margin:6px 0 0}
 .hm-box-hero .hm-hero-side{display:flex;flex-direction:column;gap:8px}
@@ -179,8 +179,8 @@ HM_CSS = """
   .home-head p{font-size:12px;line-height:1.5;margin:0;display:-webkit-box;-webkit-line-clamp:2;
     -webkit-box-orient:vertical;overflow:hidden}
   .hm-box-hero .hm-hero{grid-template-columns:1fr;padding:8px}
-  .hm-box-hero .hm-hero-main img{height:150px}
-  .hm-box-hero .hm-hero-pic.hm-pic{height:150px}
+  .hm-box-hero .hm-hero-main img{height:100%;min-height:150px}
+  .hm-box-hero .hm-hero-pic.hm-pic{height:auto;min-height:150px}
   .hm-box-hero .hm-hero-main h2{font-size:16px}
   .hm-box-hero .hm-hero-item img{flex:0 0 74px;width:74px;height:46px}
   .hm-box-hero .hm-hero-item b{font-size:12.5px}
