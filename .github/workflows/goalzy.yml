@@ -1,7 +1,7 @@
 name: goalzy-build-deploy
 on:
   schedule:
-    - cron: "17 */3 * * *"
+    - cron: "17 */2 * * *"
   workflow_dispatch:
 concurrency:
   group: goalzy
@@ -19,7 +19,7 @@ jobs:
       - name: Decide
         id: g
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "${{ github.event.schedule }}" = "17 */3 * * *" ]; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "${{ github.event.schedule }}" = "17 */2 * * *" ]; then
             echo "run=1" >> "$GITHUB_OUTPUT"
             exit 0
           fi
