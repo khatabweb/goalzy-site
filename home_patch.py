@@ -747,7 +747,15 @@ def news_split(news_src, items, is_en, skip):
     return '<div class="hm-split">%s%s</div>' % (grid, rank)
 
 
-ST_LEAGUES = ["saudi-pro-league", "egypt-premier-league"]
+ST_LEAGUES = ["saudi-league", "egyptian-league"]
+
+
+def _g(row, *names):
+    for n in names:
+        v = row.get(n)
+        if v is not None and v != "":
+            return v
+    return ""
 
 
 def _st_card(comp, site, is_en):
@@ -767,12 +775,20 @@ def _st_card(comp, site, is_en):
             team = club_ar(team) or team
         crest = mc.crest(site, r.get("team_id"))
         badge = ('<img src="%s" alt="" loading="lazy" width="24" height="24">' % crest) if crest else mc.monogram(team)
-        cls = ' class="top3"' if (r.get("rank") or 9) <= 3 else ""
+        try:
+            _rk = int(_g(r, "rank", "pos", "position", "r") or 9)
+        except Exception:
+            _rk = 9
+        cls = ' class="top3"' if _rk <= 3 else ""
+        played = _g(r, "played", "p", "games", "matches")
+        points = _g(r, "points", "pts", "pt", "Pts")
+        wdl = "%s-%s-%s" % (_g(r, "won", "w", "wins"), _g(r, "drawn", "d", "draws"),
+                            _g(r, "lost", "l", "losses"))
+        rank = _g(r, "rank", "pos", "position", "r")
         body.append('<tr%s><td>%s</td><td><span class="hm-st-t">%s<span>%s</span></span></td>'
                     '<td>%s</td><td>%s</td><td><b>%s</b></td></tr>'
-                    % (cls, esc(r.get("rank")), badge, esc(team),
-                       esc(r.get("played")), esc(r.get("points")),
-                       esc("%s-%s-%s" % (r.get("won"), r.get("drawn"), r.get("lost")))))
+                    % (cls, esc(rank), badge, esc(team),
+                       esc(played), esc(points), esc(wdl)))
     return ('<div class="hm-box hm-st"><div class="hm-box-h"><h2>%s</h2>'
             '<a href="%s">%s</a></div><table><thead>%s</thead><tbody>%s</tbody></table></div>'
             % (esc(name), esc(href), ("Full table" if is_en else u"الجدول كامل"), head, "".join(body)))
