@@ -766,7 +766,21 @@ def _when(ts):
     return m.group(0) if m else ""
 
 
+def _rss_fetch(url):
+    last = None
+    for attempt in range(3):
+        try:
+            return _polite(url)
+        except Exception as exc:
+            last = exc
+            print("rss: %s attempt %d/3 failed (%s)" % (url[:40], attempt + 1, str(exc)[:60]))
+            if attempt < 2:
+                _time.sleep(30)
+    raise last
+
+
 def rss_items(limit=12):
+    """Return (items, stale). stale is True when the saved feed had to be used."""
     cached = None
     try:
         cached = json.loads(io.open(RSS_CACHE, encoding="utf-8").read())
@@ -775,9 +789,9 @@ def rss_items(limit=12):
     pool = []
     for url, name in RSS_FEEDS:
         try:
-            pool.extend(_rss_parse(_polite(url), name))
+            pool.extend(_rss_parse(_rss_fetch(url), name))
         except Exception as exc:
-            print("rss: %s failed (%s)" % (url[:40], str(exc)[:50]))
+            print("rss: %s failed after retries (%s)" % (url[:40], str(exc)[:50]))
     clean, seen = [], set()
     for it in pool:
         t = it["title"]
@@ -791,7 +805,11 @@ def rss_items(limit=12):
         seen.add(it["url"])
         clean.append(it)
     if not clean:
-        return cached or []
+        if cached:
+            print("rss: feed empty, using saved feed (%d items, marked stale)" % len(cached))
+            return cached, True
+        print("rss: feed empty and no saved feed: news block keeps our own cards")
+        return [], False
     keep = []
     for it in clean:
         if len(keep) >= limit:
@@ -802,21 +820,26 @@ def rss_items(limit=12):
         it["time"] = _when(it.get("ts"))
         keep.append(it)
     if not keep:
-        return cached or []
+        if cached:
+            print("rss: no usable rows, using saved feed (%d items, marked stale)" % len(cached))
+            return cached, True
+        return [], False
     try:
         os.makedirs(os.path.dirname(RSS_CACHE), exist_ok=True)
         io.open(RSS_CACHE, "w", encoding="utf-8").write(json.dumps(keep, ensure_ascii=False, indent=1))
     except Exception:
         pass
-    return keep
+    return keep, False
 
 
-def rss_rows(clean):
+def rss_rows(clean, stale=False):
     rows = []
     for it in clean:
         meta = u"\u0627\u0644\u0645\u0635\u062f\u0631: %s" % it["src"]
         if it.get("time"):
             meta += u" \u00b7 %s" % it["time"]
+        if stale:
+            meta += u" \u00b7 \u0646\u0633\u062e\u0629 \u0645\u062d\u0641\u0648\u0638\u0629"
         rows.append((it["url"], it["title"], meta, it.get("img") or ""))
     return rows
 
@@ -1056,7 +1079,8 @@ def build_main(old_main, site, by_day, days, today, is_en, idx, arab_doc=None):
         slides = [i for i in items if i[1] and i[3]][:n_slide]
     news_src = items
     if not is_en:
-        rows_rss = rss_rows(rss_items(12))
+        rss_clean, rss_stale = rss_items(12)
+        rows_rss = rss_rows(rss_clean, rss_stale)
         if len(rows_rss) >= 4:
             news_src = rows_rss
     skip = min(n_slide, max(1, len(news_src) - 4))
