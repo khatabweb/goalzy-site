@@ -1,5 +1,5 @@
-[goalzy] أخبار جديدة: 5 من 75 عنصرًا (21 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Zamalek SC', 'Al Sharkeyah-ENPPI', 'Al Ittihad Alexandria', 'National Bank', 'Abo Qir Semad', 'El Gouna FC', 'Petrojet-Suez', 'Pyramids FC', 'Al Mokawloon Al Arab', 'Smouha SC', 'Al Masry SC', 'Ghazl Al Mahalla', 'Olympic El Qanah FC', "Tala'ea El Gaish", 'Al Ahly SC', 'Wadi Degla FC', 'Modern Sport FC', 'ZED FC']
+[goalzy] أخبار جديدة: 5 من 75 عنصرًا (18 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Zamalek SC', 'Petrojet-Suez', 'Olympic El Qanah FC', 'ZED FC', 'Al Masry SC', 'National Bank', 'Pyramids FC', 'Al Sharkeyah-ENPPI', 'Smouha SC', 'Abo Qir Semad', 'Al Ittihad Alexandria', 'Al Mokawloon Al Arab', 'Al Ahly SC', "Tala'ea El Gaish", 'Ghazl Al Mahalla', 'Wadi Degla FC', 'El Gouna FC', 'Modern Sport FC']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 401 — دوريات بجداول: 16
 photos: no P18 for Gianni Stensness (Q62017452)
@@ -80,9 +80,9 @@ summary: beat dumped champions-league-401915281-g4.png (photo=False)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 801 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 401 مباراة، 16 جدولًا
-=== upload step 2026-12-10T01:31:06Z ===
-total 20656
-drwxr-xr-x 2 runner runner   16384 Dec 10 00:23 .
+=== upload step 2026-12-10T01:41:09Z ===
+total 20652
+drwxr-xr-x 2 runner runner   12288 Dec 10 00:23 .
 drwxr-xr-x 5 runner runner    4096 Dec  7 09:42 ..
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
@@ -111,6 +111,4 @@ drwxr-xr-x 5 runner runner    4096 Dec  7 09:42 ..
 -rw-r--r-- 1 runner runner     337 Dec  7 21:23 caf-confederation-cup-401932102.caption.txt
 -rw-r--r-- 1 runner runner   85511 Dec  7 21:23 caf-confederation-cup-401932102.jpg
 -rw-r--r-- 1 runner runner    2352 Dec  7 21:23 caf-confederation-cup-401932102.json
-thumb ok V4udPhLFNtg try 1
-uploaded champions-league-401915283 V4udPhLFNtg private Goalzy | جولزي thumb=True
-yt_upload: uploaded 1 of 1
+yt_upload: nothing new to upload (sidecars=62, registry=41, force=-)
