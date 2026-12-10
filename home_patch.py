@@ -164,6 +164,7 @@ HM_CSS = """
 .hm-box-hero .hm-hero-main{display:block;background:#fff;color:#0b2018;min-height:0;border-radius:12px;
   border:1px solid var(--ln,#e3e8e5);overflow:hidden}
 .hm-box-hero .hm-hero-main img{position:relative;inset:auto;width:100%;height:220px;object-fit:cover;opacity:1}
+.hm-box-hero .hm-hero-pic.hm-pic{position:relative;inset:auto;aspect-ratio:auto;height:220px;background:transparent}
 .hm-box-hero .hm-hero-main .cap{position:static;background:#fff;padding:10px 12px 13px}
 .hm-box-hero .hm-hero-main h2{color:#0b2018;font-size:19px;line-height:1.4;margin:6px 0 0}
 .hm-box-hero .hm-hero-side{display:flex;flex-direction:column;gap:8px}
@@ -179,6 +180,7 @@ HM_CSS = """
     -webkit-box-orient:vertical;overflow:hidden}
   .hm-box-hero .hm-hero{grid-template-columns:1fr;padding:8px}
   .hm-box-hero .hm-hero-main img{height:150px}
+  .hm-box-hero .hm-hero-pic.hm-pic{height:150px}
   .hm-box-hero .hm-hero-main h2{font-size:16px}
   .hm-box-hero .hm-hero-item img{flex:0 0 74px;width:74px;height:46px}
   .hm-box-hero .hm-hero-item b{font-size:12.5px}
