@@ -1,5 +1,5 @@
 [goalzy] أخبار جديدة: 5 من 75 عنصرًا (27 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['National Bank', 'Al Masry SC', 'Ghazl Al Mahalla', 'Al Ahly SC', 'Abo Qir Semad', 'Al Sharkeyah-ENPPI', 'El Gouna FC', 'Al Mokawloon Al Arab', 'ZED FC', 'Wadi Degla FC', 'Pyramids FC', 'Olympic El Qanah FC', "Tala'ea El Gaish", 'Zamalek SC', 'Al Ittihad Alexandria', 'Smouha SC', 'Modern Sport FC', 'Petrojet-Suez']
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Al Ittihad Alexandria', 'Smouha SC', 'ZED FC', "Tala'ea El Gaish", 'El Gouna FC', 'Pyramids FC', 'Al Sharkeyah-ENPPI', 'Petrojet-Suez', 'Al Masry SC', 'Ghazl Al Mahalla', 'Abo Qir Semad', 'Zamalek SC', 'Al Mokawloon Al Arab', 'Al Ahly SC', 'Wadi Degla FC', 'Olympic El Qanah FC', 'National Bank', 'Modern Sport FC']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 401 — دوريات بجداول: 16
 photos: no P18 for Alisson Santana (Q120493390)
@@ -41,12 +41,18 @@ summary: beat dumped la-liga-401882849-g2.png (photo=True)
 summary: beat dumped la-liga-401882849-g3.png (photo=True)
 summary: beat dumped la-liga-401882849-g4.png (photo=True)
 summary: beat dumped la-liga-401882849-g5.png (photo=False)
-[goalzy] فيديو أصلي: جديد 1، منشور 66
+photos: no P18 for Alexandre Mendy (Q717213)
+summary: beat dumped saudi-league-401900439-g1.png (photo=False)
+summary: beat dumped saudi-league-401900439-g2.png (photo=False)
+summary: beat dumped saudi-league-401900439-g3.png (photo=True)
+summary: beat dumped saudi-league-401900439-g4.png (photo=True)
+[goalzy] فيديو أصلي: جديد 1، منشور 67
 [goalzy] فيديو: ملخصات رسمية مضمّنة 26 (جديد 0)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 17 مقال منشور
-[goalzy] EN pages skipped (incomplete translation): 1
+[goalzy] EN pages skipped (incomplete translation): 2
 [goalzy]   /: arabic left ['مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy', 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعالمية. مجاني وبلا إعلانات، ويُحدَّث تلقائيًا كل 3 ساعات.', 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy']
+[goalzy]   /news/Alalshikh-visits-Derby-in-effort-to-revive-takeover-feba1369/: arabic left ['لا توجد أخبار ذات صلة بعد.']
 [goalzy]   RESIDUAL 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'  e.g. 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'
 [goalzy]   RESIDUAL 'مباريات اليوم Cairo and Riyadh time: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، و'  e.g. 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، '
 [goalzy]   RESIDUAL 'مباريات اليوم Cairo and Riyadh time: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، و'  e.g. 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، '
@@ -55,11 +61,12 @@ summary: beat dumped la-liga-401882849-g5.png (photo=False)
 [goalzy]   RESIDUAL 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات'  e.g. 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعال'  e.g. 'مواعيد المباريات بتوقيت القاهرة، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية وا'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
-[goalzy] EN: 801 pages, 60 articles, sections ['europe', 'world']
+[goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
+[goalzy] EN: 800 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 401 مباراة، 16 جدولًا
-=== upload step 2026-12-10T15:24:01Z ===
-total 15972
-drwxr-xr-x 2 runner runner   16384 Dec 10 15:22 .
+=== upload step 2026-12-10T18:32:33Z ===
+total 17148
+drwxr-xr-x 2 runner runner   20480 Dec 10 18:30 .
 drwxr-xr-x 5 runner runner    4096 Dec 10 09:58 ..
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
@@ -88,6 +95,20 @@ drwxr-xr-x 5 runner runner    4096 Dec 10 09:58 ..
 -rw-r--r-- 1 runner runner     337 Dec  7 21:23 caf-confederation-cup-401932102.caption.txt
 -rw-r--r-- 1 runner runner   85511 Dec  7 21:23 caf-confederation-cup-401932102.jpg
 -rw-r--r-- 1 runner runner    2352 Dec  7 21:23 caf-confederation-cup-401932102.json
+upload failed saudi-league-401900439 HTTP Error 400: Bad Request {
+  "error": {
+    "code": 400,
+    "message": "The user has exceeded the number of videos they may upload.",
+    "errors": [
+      {
+        "message": "The user has exceeded the number of videos they may upload.",
+        "domain": "youtube.video",
+        "reason": "uploadLimitExceeded"
+      }
+    ]
+  }
+}
+
 upload failed saudi-league-401900862 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
@@ -102,4 +123,4 @@ upload failed saudi-league-401900862 HTTP Error 400: Bad Request {
   }
 }
 
-yt_upload: uploaded 0 of 1
+yt_upload: uploaded 0 of 2
