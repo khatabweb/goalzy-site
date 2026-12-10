@@ -323,8 +323,25 @@ def fixture_rows(days, today):
         for r in days.get(d, []):
             if r["state"] == "pre":
                 rows.append(dict(r, day=d))
-    return rows
+    return _dedupe(rows)
 
+
+def _dedupe(rows):
+    """Drop the same fixture twice when two providers carry it (different spellings)."""
+    seen = {}
+    order = []
+    for r in rows:
+        a, b = norm(r["home"]), norm(r["away"])
+        k1, k2 = (a, b, r["day"]), (b, a, r["day"])
+        k = k1 if k1 in seen or k2 not in seen else k2
+        if k in seen:
+            prev = seen[k]
+            if not prev["href"].startswith(("/matches/", "/reports/")) and r["href"].startswith(("/matches/", "/reports/")):
+                seen[k] = r
+            continue
+        seen[k] = r
+        order.append(k)
+    return [seen[k] for k in order]
 
 def fixtures_table(rows):
     if not rows:
@@ -423,7 +440,7 @@ def club_matches(days, league_keys, team_name):
                 continue
             if team_name in (norm(r["home"]), norm(r["away"])):
                 out.append(dict(r, day=day))
-    return out
+    return _dedupe(out)
 
 
 def club_league_rows(path, team_href):
