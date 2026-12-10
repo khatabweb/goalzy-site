@@ -420,6 +420,7 @@ def videos(site, is_en):
 
 
 import json
+import urllib.parse
 import urllib.request
 
 GN = "https://news.google.com/rss"
@@ -477,6 +478,81 @@ def _og_image(url):
     return m.group(1) if m else ""
 
 
+
+COVER_PALETTE = [
+    ("#0f6b3d", "#06251a"), ("#1d4ed8", "#0b1220"), ("#b45309", "#231303"),
+    ("#7c2d12", "#1c0d06"), ("#0e7490", "#06222a"), ("#4c1d95", "#150a2b"),
+    ("#9d174d", "#25060f"), ("#166534", "#04170f"),
+]
+COVER_KEYS = [
+    (u"\u0627\u0644\u062f\u0648\u0631\u064a \u0627\u0644\u0645\u0635\u0631\u064a", 0),
+    (u"\u062f\u0648\u0631\u064a \u0631\u0648\u0634\u0646", 1),
+    (u"\u0623\u0628\u0637\u0627\u0644 \u0623\u0648\u0631\u0648\u0628\u0627", 2),
+    (u"\u0627\u0644\u062f\u0648\u0631\u064a \u0627\u0644\u0627\u0633\u0628\u0627\u0646\u064a", 3),
+    (u"\u0627\u0644\u062f\u0648\u0631\u064a \u0627\u0644\u0625\u0646\u062c\u0644\u064a\u0632\u064a", 4),
+    (u"\u0627\u0646\u062a\u0642\u0627\u0644\u0627\u062a", 5),
+    (u"\u0643\u0623\u0633 \u0627\u0644\u0639\u0627\u0644\u0645", 6),
+    (u"\u0627\u0644\u0645\u0646\u062a\u062e\u0628", 7),
+]
+
+
+def cover_svg(title, idx=0):
+    """Our own branded cover: league gradient + short label + Goalzy. No score boards."""
+    label = u"\u0623\u062e\u0628\u0627\u0631"
+    slot = idx
+    for key, k in COVER_KEYS:
+        if key in title:
+            label, slot = key, k
+            break
+    c1, c2 = COVER_PALETTE[slot % len(COVER_PALETTE)]
+    svg = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 270'>"
+           "<defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>"
+           "<stop offset='0' stop-color='%s'/><stop offset='1' stop-color='%s'/></linearGradient></defs>"
+           "<rect width='480' height='270' fill='url(#g)'/>"
+           "<circle cx='420' cy='40' r='120' fill='#ffffff' opacity='0.05'/>"
+           "<text x='26' y='168' font-family='Tahoma,Arial' font-size='30' font-weight='800' "
+           "fill='#ffffff' opacity='0.94'>%s</text>"
+           "<text x='26' y='238' font-family='Tahoma,Arial' font-size='20' font-weight='800' "
+           "fill='#8ef0b8'>Goalzy</text></svg>") % (c1, c2, label)
+    return "data:image/svg+xml;charset=utf-8," + urllib.parse.quote(svg)
+
+
+OG_CACHE = os.path.join(HERE, "data", "og_cache.json")
+_og_fail = [0]
+
+
+def _og_image(url):
+    """og:image from the publisher page: 3s timeout, one daily cache, stop after repeated 429."""
+    cache = {}
+    try:
+        cache = json.loads(io.open(OG_CACHE, encoding="utf-8").read())
+    except Exception:
+        cache = {}
+    if url in cache:
+        return cache[url]
+    if _og_fail[0] >= 3:
+        return ""
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; Goalzy/1.0)"})
+        html = urllib.request.urlopen(req, timeout=3).read(90000).decode("utf-8", "replace")
+    except Exception as exc:
+        if "429" in str(exc):
+            _og_fail[0] += 1
+        return ""
+    m = re.search(r'<meta[^>]+(?:property|name)=["\']og:image["\'][^>]+content=["\']([^"\']+)', html)
+    if not m:
+        m = re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']og:image', html)
+    img = m.group(1) if m else ""
+    if img:
+        cache[url] = img
+        try:
+            os.makedirs(os.path.dirname(OG_CACHE), exist_ok=True)
+            io.open(OG_CACHE, "w", encoding="utf-8").write(json.dumps(cache, ensure_ascii=False))
+        except Exception:
+            pass
+    return img
+
+
 def rss_items(limit=12):
     """Arabic sports headlines from public RSS: title, link, source name only."""
     cached = None
@@ -508,6 +584,11 @@ def rss_items(limit=12):
             it["title"] = t[: -len(suf)].strip()
         seen.add(it["url"])
         clean.append(it)
+    for n, it in enumerate(clean[:12]):
+        if not it.get("img"):
+            it["img"] = _og_image(it["url"])
+        if not it.get("img"):
+            it["img"] = cover_svg(it["title"], n)
     if not clean:
         return cached or []
     try:
