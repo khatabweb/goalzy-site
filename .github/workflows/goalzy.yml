@@ -173,6 +173,9 @@ jobs:
       - name: Match pages polish (where-to-watch, real content, no empty templates)
         working-directory: work
         run: python3 ../matchpage_patch.py || true
+      - name: Dead match URLs (301 to league page)
+        working-directory: work
+        run: python3 ../deadlinks_patch.py || true
       - name: Deploy to Cloudflare Pages
         working-directory: work
         env:
