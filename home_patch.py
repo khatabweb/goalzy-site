@@ -48,14 +48,14 @@ HM_CSS = """
   border-bottom:1px solid var(--ln,#e3e8e5)}
 .hm-box-h h2{margin:0;font-size:15.5px;border-inline-start:3px solid var(--g,#14804a);padding-inline-start:8px}
 .hm-box-h a{font-size:12px;color:var(--g,#14804a)}
-.hm-pic{position:relative;display:block;overflow:hidden;border-radius:10px;background:#eef3f0}
+.hm-pic{position:relative;display:block;overflow:hidden;border-radius:10px;background:#eef3f0;aspect-ratio:16/9}
 .hm-pic img{display:block;width:100%;height:100%;object-fit:cover}
 .hm-pic .hm-cover{display:none;position:absolute;inset:0;border-radius:inherit}
 .hm-pic-fail .hm-cover{display:flex}
 .hm-card-pic.hm-pic{border-radius:0}
 .hm-hero-pic.hm-pic,.hm-slide-pic.hm-pic{position:absolute;inset:0;border-radius:0}
-.hm-side-pic.hm-pic{flex:0 0 118px;width:118px;height:74px;border-radius:8px}
-.hm-thumb.hm-pic{flex:0 0 104px;width:104px;height:60px;border-radius:8px}
+.hm-side-pic.hm-pic{flex:0 0 118px;width:118px;height:74px;aspect-ratio:auto;border-radius:8px}
+.hm-thumb.hm-pic{flex:0 0 104px;width:104px;height:60px;aspect-ratio:auto;border-radius:8px}
 .hm-cover{position:relative;overflow:hidden;border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--c1,#0f3d2e),var(--c2,#1f7a5a))}
 .hm-cover::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 78% 12%,rgba(255,255,255,.28),rgba(255,255,255,0) 55%)}
 .hm-cover-w{font-size:64px;font-weight:800;color:rgba(255,255,255,.17);line-height:1;user-select:none}
