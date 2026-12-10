@@ -95,6 +95,26 @@ HM_CSS = """
 @media (max-width:767.98px){
   .hm-slide .hm-cap{display:none}
 }
+.hm-hero{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;margin:0 0 16px}
+.hm-hero-main{position:relative;border-radius:16px;overflow:hidden;background:#0b2018;color:#fff;
+  display:flex;align-items:flex-end;min-height:320px;text-decoration:none}
+.hm-hero-main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.hm-hero-main .cap{position:relative;z-index:2;padding:16px 18px;width:100%;
+  background:linear-gradient(180deg,rgba(6,24,18,0) 0%,rgba(6,24,18,.94) 60%)}
+.hm-hero-main h2{margin:8px 0 0;font-size:24px;line-height:1.3;color:#fff;font-weight:800}
+.hm-hero-side{display:grid;grid-template-columns:1fr;gap:10px}
+.hm-hero-item{display:flex;gap:10px;background:#fff;border:1px solid var(--ln,#e3e8e5);
+  border-radius:12px;overflow:hidden;text-decoration:none;color:inherit}
+.hm-hero-item img{width:118px;height:74px;object-fit:cover;flex:0 0 118px;background:#eef3f0}
+.hm-hero-item b{display:block;padding:8px 10px;font-size:13.5px;line-height:1.45;font-weight:700}
+.hm-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.hm-card{display:block;background:#fff;border:1px solid var(--ln,#e3e8e5);border-radius:12px;
+  overflow:hidden;text-decoration:none;color:inherit}
+.hm-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#eef3f0}
+.hm-card b{display:block;padding:9px 11px 4px;font-size:13.5px;line-height:1.45;font-weight:700}
+.hm-card .hm-meta{display:block;padding:0 11px 10px;font-size:11.5px;color:var(--mut,#6b7a72)}
+@media (max-width:980px){.hm-hero{grid-template-columns:1fr}.hm-grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.hm-grid3{grid-template-columns:1fr}.hm-hero-main{min-height:220px}}
 """
 
 HM_JS = """
@@ -123,6 +143,8 @@ HM_JS = """
   }
 })();
 </script>
+<script src="/assets/live.js" defer></script>
+<script src="/assets/live-rows.js" defer></script>
 """
 
 
@@ -369,6 +391,49 @@ def videos(site, is_en):
                "".join(cards)))
 
 
+def hero_news(items, is_en):
+    rows = [i for i in items if i[0] and i[3]]
+    if len(rows) < 3:
+        return ""
+    big, side = rows[0], rows[1:6]
+    tag = big[2].split(u"\u00b7")[0].strip() if big[2] else ""
+    out = ['<div class="hm-hero">']
+    out.append('<a class="hm-hero-main" href="%s"><img src="%s" alt="" loading="lazy" width="800" height="450">'
+               '<span class="cap">%s<h2>%s</h2></span></a>'
+               % (esc(big[0]), esc(big[3]),
+                  ('<span class="hm-tag">%s</span>' % esc(tag)) if tag else "", esc(big[1])))
+    out.append('<div class="hm-hero-side">')
+    for href, title, meta, img in side:
+        t = meta.split(u"\u00b7")[0].strip() if meta else ""
+        out.append('<a class="hm-hero-item" href="%s"><img src="%s" alt="" loading="lazy">'
+                   '<b>%s%s</b></a>'
+                   % (esc(href), esc(img),
+                      ('<span class="hm-tag">%s</span> ' % esc(t)) if t else "", esc(title)))
+    out.append("</div></div>")
+    return "".join(out)
+
+
+def news_grid(items, is_en, skip):
+    rows = [i for i in items if i[0] and i[3]][skip:skip + 9]
+    if not rows:
+        return ""
+    cards = "".join(
+        '<a class="hm-card" href="%s"><img src="%s" alt="" loading="lazy" width="480" height="270">'
+        '<b>%s</b><small class="hm-meta">%s</small></a>'
+        % (esc(h), esc(img), esc(t), esc(m)) for h, t, m, img in rows)
+    return '<div class="hm-grid3">%s</div>' % cards
+
+
+def live_box(is_en):
+    return ('<div class="hm-box" id="gz-live"><div class="hm-box-h"><h2>%s</h2><a href="%s">%s</a></div>'
+            '<div id="live-root" data-mode="all" style="padding:8px 12px"><p class="meta">%s</p></div>'
+            '<p class="meta" id="live-stamp" style="padding:0 12px 10px"></p></div>'
+            % ("Live now" if is_en else u"\u0645\u0628\u0627\u0634\u0631 \u0627\u0644\u0622\u0646",
+               "/en/live/" if is_en else "/live/",
+               "All live scores" if is_en else u"\u0643\u0644 \u0627\u0644\u0646\u062a\u0627\u0626\u062c \u0627\u0644\u0645\u0628\u0627\u0634\u0631\u0629",
+               "Loading scores\u2026" if is_en else u"\u062c\u0627\u0631\u064d \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0646\u062a\u0627\u0626\u062c\u2026"))
+
+
 def build_main(old_main, site, by_day, days, today, is_en, idx):
     head = re.search(r'<div class="home-head">.*?</div>', old_main, re.S)
     if head:
@@ -396,14 +461,18 @@ def build_main(old_main, site, by_day, days, today, is_en, idx):
     if len(slides) < 3:
         slides = [i for i in items if i[1] and i[3]][:n_slide]
     skip = min(n_slide, max(1, len(items) - 4))
-    blocks = [slider(slides, is_en, n_slide)]
-    news = news_box(items, is_en, skip)
-    matches = matches_box(by_day, days, today, site, is_en, idx)
-    if news or matches:
-        blocks.append('<div class="hm-grid"><div>%s</div><aside class="hm-side">%s%s</aside></div>'
-                      % (news, matches, rank_box(items, is_en)))
-    blocks.append(chips(site, is_en))
-    blocks.append(videos(site, is_en))
+    blocks = [
+        hero_news(items, is_en),
+        live_box(is_en),
+        matches_box(by_day, days, today, site, is_en, idx),
+        videos(site, is_en),
+        chips(site, is_en),
+        news_grid(items, is_en, skip),
+        news_box(items, is_en, skip + 9),
+        rank_box(items, is_en),
+        slider(slides, is_en, n_slide),
+    ]
+    blocks = [b for b in blocks if b]
 
     tail = ""
     m = re.search(r'<section class="(?:mleague|panel)"', old_main)
@@ -464,3 +533,4 @@ if __name__ == "__main__":
         main()
     except Exception as exc:
         print("home: skipped (%s)" % exc)
+
