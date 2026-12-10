@@ -24,7 +24,7 @@ SITE = sys.argv[1] if len(sys.argv) > 1 else "site"
 MIN_WORDS = 150
 
 ROW_RE = re.compile(
-    r'<tr data-tid="\d+">\s*<td>(\d+)</td>\s*<td class="tm"><a href="(?:/en)?/teams/([^"/]+)/">([^<]+)</a></td>\s*'
+    r'<tr(?: data-tid="\d+")?>\s*<td>(\d+)</td>\s*<td class="tm"><a href="(?:/en)?/teams/([^"/]+)/">([^<]+)</a></td>\s*'
     r'<td>(\d+)</td><td>(\d+)</td>\s*<td>(\d+)</td><td>(\d+)</td>\s*<td>(\d+)</td><td>(\d+)</td>\s*'
     r'<td>([^<]*)</td><td><b>(\d+)</b></td>', re.S)
 SCORER_RE = re.compile(
