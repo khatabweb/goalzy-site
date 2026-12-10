@@ -185,6 +185,10 @@ jobs:
       - name: Remove ad network slots (Adsterra/Adcash) and stray badge
         working-directory: work
         run: python3 ../ads_cleanup_patch.py site
+      - name: Match pages thin content (H1 + noindex for pre-match pages without data)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../thin_patch.py site
       - name: Deploy to Cloudflare Pages
         working-directory: work
         env:
