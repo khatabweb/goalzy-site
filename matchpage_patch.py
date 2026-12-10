@@ -93,6 +93,11 @@ def info_panel(inner, is_en):
         rows.append((("Venue" if is_en else u"الملعب"), bits[2]))
     if not rows:
         return ""
+    lg = tag.group(1).strip() if tag else ""
+    if is_en:
+        rows.append(("League table", '<a href="/en/standings/">%s standings</a>' % (lg or "League")))
+    else:
+        rows.append((u"ترتيب البطولة", u'<a href="/standings/">جدول ترتيب %s</a>' % (lg or u"الدوري")))
     head = "Match info" if is_en else u"معلومات المباراة"
     if is_en:
         tail = ('Follow the live score and the result on the <a href="/en/matches/">match center</a>, updated automatically during the match.')
@@ -162,6 +167,40 @@ def patch_file(path, is_en):
     return 1
 
 
+def patch_sitemap(site):
+    sm_path = os.path.join(site, "sitemap.xml")
+    if not os.path.isfile(sm_path):
+        return 0
+    try:
+        sm = io.open(sm_path, encoding="utf-8").read()
+    except Exception:
+        return 0
+    if "</urlset>" not in sm:
+        return 0
+    have = set(re.findall(r"<loc>([^<]+)</loc>", sm))
+    added = []
+    for base, prefix in ((os.path.join(site, "teams"), "/teams/"),
+                         (os.path.join(site, "en", "teams"), "/en/teams/")):
+        if not os.path.isdir(base):
+            continue
+        for slug in sorted(os.listdir(base)):
+            idx = os.path.join(base, slug, "index.html")
+            if not os.path.isfile(idx):
+                continue
+            url = "https://goalzy.kw4s.com" + prefix + slug + "/"
+            if url not in have:
+                added.append(url)
+                have.add(url)
+    if not added:
+        return 0
+    from datetime import date
+    today = date.today().isoformat()
+    block = "".join("<url><loc>%s</loc><lastmod>%s</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>" % (u, today) for u in added)
+    sm = sm.replace("</urlset>", block + "</urlset>")
+    io.open(sm_path, "w", encoding="utf-8").write(sm)
+    return len(added)
+
+
 def main():
     site = "site"
     if not os.path.isdir(site):
@@ -184,7 +223,8 @@ def main():
             is_en = rel.replace(os.sep, "/").startswith("en/")
             scanned += 1
             changed += patch_file(p, is_en)
-    print("matchpage: %d pages scanned, %d patched" % (scanned, changed))
+    added = patch_sitemap(site)
+    print("matchpage: %d pages scanned, %d patched, %d team urls added to sitemap" % (scanned, changed, added))
 
 
 if __name__ == "__main__":
