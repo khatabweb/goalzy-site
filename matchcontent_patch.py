@@ -35,7 +35,7 @@ RESULT_RE = re.compile(
     r'<div class="score"><div class="n">([^<]+)</div>.*?'
     r'<a class="team away" href="(?:/en)?/teams/([^"/]+)/">.*?<span>([^<]+)</span></a>', re.S)
 TEAM_LINK_RE = re.compile(r'<a href="(?:/en)?/teams/([^"/]+)/">([^<]+)</a>')
-LEAGUE_LINK_RE = re.compile(r'<a href="/leagues/([^"/]+)/">([^<]+)</a>')
+LEAGUE_LINK_RE = re.compile(r'<a href="(?:/en)?/leagues/([^"/]+)/">([^<]+)</a>')
 
 T = {
     "ar": {
@@ -266,13 +266,18 @@ def patch_page(path, lang, league_cache):
     block = build_block(lang, league_name, home, away, data, home_name, away_name)
     if words(block) < MIN_WORDS:
         return 0
-    old = re.search(r'<div class="panel"><h3>(?:قراءة رقمية قبل المباراة|Reading the numbers before kick-off)</h3>.*?</div>', h, re.S)
+    old = re.search(r'<div class="panel"><h3>(?:قراءة رقمية قبل المباراة|Reading the numbers before kick-off|Standings before the match)</h3>.*?</div>', h, re.S)
     if old:
         h = h[:old.start()] + block + h[old.end():]
     else:
-        anchor = h.find('<div class="panel"><h3>معلومات المباراة</h3>')
-        if anchor < 0:
-            anchor = h.find('<div class="panel"><h3>Match information</h3>')
+        anchor = -1
+        for marker in ('<div class="panel"><h3>معلومات المباراة</h3>',
+                       '<div class="panel"><h3>Match info</h3>',
+                       '<section class="panel"',
+                       '<div class="grid">'):
+            anchor = h.find(marker)
+            if anchor >= 0:
+                break
         if anchor < 0:
             return 0
         h = h[:anchor] + block + h[anchor:]
