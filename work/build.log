@@ -1,22 +1,7 @@
-[goalzy] أخبار جديدة: 5 من 75 عنصرًا (25 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Zamalek SC', 'Wadi Degla FC', "Tala'ea El Gaish", 'Olympic El Qanah FC', 'Al Mokawloon Al Arab', 'Pyramids FC', 'El Gouna FC', 'Modern Sport FC', 'Al Ittihad Alexandria', 'Al Masry SC', 'National Bank', 'Petrojet-Suez', 'Al Sharkeyah-ENPPI', 'Ghazl Al Mahalla', 'ZED FC', 'Al Ahly SC', 'Smouha SC', 'Abo Qir Semad']
+[goalzy] أخبار جديدة: 4 من 75 عنصرًا (23 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ["Tala'ea El Gaish", 'Al Ittihad Alexandria', 'Al Sharkeyah-ENPPI', 'Wadi Degla FC', 'Al Ahly SC', 'El Gouna FC', 'Modern Sport FC', 'National Bank', 'Petrojet-Suez', 'Al Mokawloon Al Arab', 'Abo Qir Semad', 'Pyramids FC', 'Ghazl Al Mahalla', 'Olympic El Qanah FC', 'ZED FC', 'Smouha SC', 'Al Masry SC', 'Zamalek SC']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 401 — دوريات بجداول: 16
-photos: no P18 for Gianni Stensness (Q62017452)
-summary: beat dumped champions-league-401915290-g1.png (photo=True)
-summary: beat dumped champions-league-401915290-g2.png (photo=True)
-summary: beat dumped champions-league-401915290-g3.png (photo=True)
-summary: beat dumped champions-league-401915290-g4.png (photo=False)
-summary: beat dumped champions-league-401915290-g5.png (photo=True)
-photos: Ayoze Pérez -> outlet credit, trying commons search
-photos: no P18 for Veljko Simic (Q18358589)
-photos: no P18 for Steve Solvet (Q107575740)
-summary: beat dumped champions-league-401915372-g1.png (photo=True)
-summary: beat dumped champions-league-401915372-g2.png (photo=True)
-summary: beat dumped champions-league-401915372-g3.png (photo=False)
-summary: beat dumped champions-league-401915372-g4.png (photo=False)
-summary: beat dumped champions-league-401915372-g5.png (photo=True)
-summary: beat dumped champions-league-401915372-g6.png (photo=True)
 photos: no P18 for Zini (Q108451955)
 summary: beat dumped champions-league-401915289-g1.png (photo=True)
 summary: beat dumped champions-league-401915289-g2.png (photo=True)
@@ -65,7 +50,17 @@ summary: beat dumped champions-league-401915281-g1.png (photo=True)
 summary: beat dumped champions-league-401915281-g2.png (photo=False)
 summary: beat dumped champions-league-401915281-g3.png (photo=True)
 summary: beat dumped champions-league-401915281-g4.png (photo=False)
-[goalzy] فيديو أصلي: جديد 0، منشور 61
+photos: no P18 for Franjo Ivanovic (Q121535913)
+photos: no P18 for Andrija Bulatovic (Q131546085)
+summary: beat dumped champions-league-401915370-g1.png (photo=True)
+summary: beat dumped champions-league-401915370-g2.png (photo=False)
+summary: beat dumped champions-league-401915370-g3.png (photo=False)
+summary: beat dumped champions-league-401915370-g4.png (photo=True)
+photos: no P18 for Borja Sainz (Q66741038)
+summary: beat dumped champions-league-401915369-g1.png (photo=True)
+summary: beat dumped champions-league-401915369-g2.png (photo=True)
+summary: beat dumped champions-league-401915369-g3.png (photo=False)
+[goalzy] فيديو أصلي: جديد 2، منشور 63
 [goalzy] فيديو: ملخصات رسمية مضمّنة 26 (جديد 0)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 17 مقال منشور
@@ -81,9 +76,9 @@ summary: beat dumped champions-league-401915281-g4.png (photo=False)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 801 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 401 مباراة، 16 جدولًا
-=== upload step 2026-12-10T09:48:19Z ===
-total 20600
-drwxr-xr-x 2 runner runner   16384 Dec 10 00:23 .
+=== upload step 2026-12-10T09:58:47Z ===
+total 19844
+drwxr-xr-x 2 runner runner   16384 Dec 10 09:56 .
 drwxr-xr-x 5 runner runner    4096 Dec  7 09:42 ..
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
@@ -112,4 +107,8 @@ drwxr-xr-x 5 runner runner    4096 Dec  7 09:42 ..
 -rw-r--r-- 1 runner runner     337 Dec  7 21:23 caf-confederation-cup-401932102.caption.txt
 -rw-r--r-- 1 runner runner   85511 Dec  7 21:23 caf-confederation-cup-401932102.jpg
 -rw-r--r-- 1 runner runner    2352 Dec  7 21:23 caf-confederation-cup-401932102.json
-yt_upload: nothing new to upload (sidecars=62, registry=41, force=-)
+thumb ok 1bAEgZ-bdd0 try 1
+uploaded champions-league-401915370 1bAEgZ-bdd0 private Goalzy | جولزي thumb=True
+thumb ok 4cFzzK7csJM try 1
+uploaded champions-league-401915369 4cFzzK7csJM private Goalzy | جولزي thumb=True
+yt_upload: uploaded 2 of 2
