@@ -1,8 +1,5 @@
-[goalzy] مصدر غير متاح: اليوم السابع - رياضة (فشل الاتصال https://www.youm7.com/rss/SectionRss?SectionID=298: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.
-The last 30x error message was:
-Found)
-[goalzy] أخبار جديدة: 4 من 55 عنصرًا (14 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Al Ittihad Alexandria', 'Al Ahly SC', 'Abo Qir Semad', 'National Bank', 'ZED FC', 'Smouha SC', 'Ghazl Al Mahalla', 'Zamalek SC', 'Modern Sport FC', 'Petrojet-Suez', 'Al Mokawloon Al Arab', 'Al Masry SC', 'El Gouna FC', 'Pyramids FC', "Tala'ea El Gaish", 'Wadi Degla FC', 'Olympic El Qanah FC', 'Al Sharkeyah-ENPPI']
+[goalzy] أخبار جديدة: 5 من 75 عنصرًا (22 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Zamalek SC', 'Al Mokawloon Al Arab', 'Al Sharkeyah-ENPPI', 'Pyramids FC', 'ZED FC', 'Ghazl Al Mahalla', 'Wadi Degla FC', 'Modern Sport FC', "Tala'ea El Gaish", 'National Bank', 'Smouha SC', 'Al Masry SC', 'Olympic El Qanah FC', 'El Gouna FC', 'Al Ittihad Alexandria', 'Petrojet-Suez', 'Al Ahly SC', 'Abo Qir Semad']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 401 — دوريات بجداول: 16
 photos: no P18 for Alisson Santana (Q120493390)
@@ -44,7 +41,7 @@ summary: beat dumped la-liga-401882849-g2.png (photo=True)
 summary: beat dumped la-liga-401882849-g3.png (photo=True)
 summary: beat dumped la-liga-401882849-g4.png (photo=True)
 summary: beat dumped la-liga-401882849-g5.png (photo=False)
-[goalzy] فيديو أصلي: جديد 3، منشور 65
+[goalzy] فيديو أصلي: جديد 0، منشور 65
 [goalzy] فيديو: ملخصات رسمية مضمّنة 26 (جديد 0)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 17 مقال منشور
@@ -60,9 +57,9 @@ summary: beat dumped la-liga-401882849-g5.png (photo=False)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 801 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 401 مباراة، 16 جدولًا
-=== upload step 2026-12-10T12:24:02Z ===
-total 15428
-drwxr-xr-x 2 runner runner   20480 Dec 10 12:21 .
+=== upload step 2026-12-10T13:48:42Z ===
+total 15436
+drwxr-xr-x 2 runner runner   16384 Dec 10 12:21 .
 drwxr-xr-x 5 runner runner    4096 Dec 10 09:58 ..
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
@@ -91,10 +88,4 @@ drwxr-xr-x 5 runner runner    4096 Dec 10 09:58 ..
 -rw-r--r-- 1 runner runner     337 Dec  7 21:23 caf-confederation-cup-401932102.caption.txt
 -rw-r--r-- 1 runner runner   85511 Dec  7 21:23 caf-confederation-cup-401932102.jpg
 -rw-r--r-- 1 runner runner    2352 Dec  7 21:23 caf-confederation-cup-401932102.json
-thumb ok fwz9s3YLWVY try 1
-uploaded la-liga-401882849 fwz9s3YLWVY private Goalzy | جولزي thumb=True
-thumb ok svmLD2hVD7c try 1
-uploaded champions-league-401915366 svmLD2hVD7c private Goalzy | جولزي thumb=True
-thumb ok sGn2joT_40A try 1
-uploaded champions-league-401915365 sGn2joT_40A private Goalzy | جولزي thumb=True
-yt_upload: uploaded 3 of 3
+yt_upload: nothing new to upload (sidecars=66, registry=46, force=-)
