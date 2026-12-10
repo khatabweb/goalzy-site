@@ -1,5 +1,5 @@
-[goalzy] أخبار جديدة: 5 من 75 عنصرًا (22 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Zamalek SC', 'Al Mokawloon Al Arab', 'Al Sharkeyah-ENPPI', 'Pyramids FC', 'ZED FC', 'Ghazl Al Mahalla', 'Wadi Degla FC', 'Modern Sport FC', "Tala'ea El Gaish", 'National Bank', 'Smouha SC', 'Al Masry SC', 'Olympic El Qanah FC', 'El Gouna FC', 'Al Ittihad Alexandria', 'Petrojet-Suez', 'Al Ahly SC', 'Abo Qir Semad']
+[goalzy] أخبار جديدة: 5 من 75 عنصرًا (27 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['National Bank', 'Al Masry SC', 'Ghazl Al Mahalla', 'Al Ahly SC', 'Abo Qir Semad', 'Al Sharkeyah-ENPPI', 'El Gouna FC', 'Al Mokawloon Al Arab', 'ZED FC', 'Wadi Degla FC', 'Pyramids FC', 'Olympic El Qanah FC', "Tala'ea El Gaish", 'Zamalek SC', 'Al Ittihad Alexandria', 'Smouha SC', 'Modern Sport FC', 'Petrojet-Suez']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 401 — دوريات بجداول: 16
 photos: no P18 for Alisson Santana (Q120493390)
@@ -41,7 +41,7 @@ summary: beat dumped la-liga-401882849-g2.png (photo=True)
 summary: beat dumped la-liga-401882849-g3.png (photo=True)
 summary: beat dumped la-liga-401882849-g4.png (photo=True)
 summary: beat dumped la-liga-401882849-g5.png (photo=False)
-[goalzy] فيديو أصلي: جديد 0، منشور 65
+[goalzy] فيديو أصلي: جديد 1، منشور 66
 [goalzy] فيديو: ملخصات رسمية مضمّنة 26 (جديد 0)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 17 مقال منشور
@@ -57,9 +57,9 @@ summary: beat dumped la-liga-401882849-g5.png (photo=False)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 801 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 401 مباراة، 16 جدولًا
-=== upload step 2026-12-10T13:48:42Z ===
-total 15436
-drwxr-xr-x 2 runner runner   16384 Dec 10 12:21 .
+=== upload step 2026-12-10T15:24:01Z ===
+total 15972
+drwxr-xr-x 2 runner runner   16384 Dec 10 15:22 .
 drwxr-xr-x 5 runner runner    4096 Dec 10 09:58 ..
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
@@ -88,4 +88,18 @@ drwxr-xr-x 5 runner runner    4096 Dec 10 09:58 ..
 -rw-r--r-- 1 runner runner     337 Dec  7 21:23 caf-confederation-cup-401932102.caption.txt
 -rw-r--r-- 1 runner runner   85511 Dec  7 21:23 caf-confederation-cup-401932102.jpg
 -rw-r--r-- 1 runner runner    2352 Dec  7 21:23 caf-confederation-cup-401932102.json
-yt_upload: nothing new to upload (sidecars=66, registry=46, force=-)
+upload failed saudi-league-401900862 HTTP Error 400: Bad Request {
+  "error": {
+    "code": 400,
+    "message": "The user has exceeded the number of videos they may upload.",
+    "errors": [
+      {
+        "message": "The user has exceeded the number of videos they may upload.",
+        "domain": "youtube.video",
+        "reason": "uploadLimitExceeded"
+      }
+    ]
+  }
+}
+
+yt_upload: uploaded 0 of 1
