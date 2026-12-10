@@ -48,6 +48,19 @@ HM_CSS = """
   border-bottom:1px solid var(--ln,#e3e8e5)}
 .hm-box-h h2{margin:0;font-size:15.5px;border-inline-start:3px solid var(--g,#14804a);padding-inline-start:8px}
 .hm-box-h a{font-size:12px;color:var(--g,#14804a)}
+.hm-cover{position:relative;overflow:hidden;border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--c1,#0f3d2e),var(--c2,#1f7a5a))}
+.hm-cover::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 78% 12%,rgba(255,255,255,.28),rgba(255,255,255,0) 55%)}
+.hm-cover-w{font-size:64px;font-weight:800;color:rgba(255,255,255,.17);line-height:1;user-select:none}
+.hm-cover-n{position:absolute;inset-inline-start:10px;bottom:8px;color:#fff;font-size:11.5px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.hm-card-pic.hm-cover{width:100%;aspect-ratio:16/9;border-radius:0}
+.hm-hero-pic.hm-cover{position:absolute;inset:0;width:100%;height:100%;border-radius:0}
+.hm-slide-pic.hm-cover{position:absolute;inset:0;width:100%;height:100%;border-radius:0}
+.hm-side-pic.hm-cover{flex:0 0 118px;width:118px;height:74px;border-radius:8px}
+.hm-thumb.hm-cover{flex:0 0 104px;width:104px;height:60px;border-radius:8px}
+.hm-thumb.hm-cover .hm-cover-w{font-size:26px}
+.hm-thumb.hm-cover .hm-cover-n{font-size:9px;inset-inline-start:6px;bottom:4px}
+.hm-side-pic.hm-cover .hm-cover-w{font-size:30px}
+.hm-side-pic.hm-cover .hm-cover-n{font-size:9.5px;inset-inline-start:6px;bottom:4px}
 .hm-news{list-style:none;margin:0;padding:4px 0}
 .hm-news li + li{border-top:1px solid #f1f3f2}
 .hm-news a{display:flex;gap:11px;align-items:center;padding:9px 12px;color:inherit;text-decoration:none}
@@ -252,6 +265,65 @@ def home_items(old_main):
     return out
 
 
+# ---------------------------------------------------------------- news covers
+# No publisher image is stored or hotlinked: every news card carries a cover we
+# design ourselves - a league gradient, the league name and our own monogram.
+
+COVER_LEAGUES = [
+    ("saudi-league", u"دوري روشن السعودي", "Saudi Pro League",
+     "#0b6b3a", "#159457",
+     [u"السعودي", u"روشن", u"الهلال", u"النصر", u"الاتحاد", u"القادسية", u"الشباب", u"الأهلي السعودي"]),
+    ("egyptian-league", u"الدوري المصري", "Egyptian Premier League",
+     "#8a1c1c", "#c92a2a",
+     [u"المصري", u"الزمالك", u"بيراميدز", u"الإسماعيلي", u"سيراميكا", u"البنك الأهلي", u"طلائع الجيش", u"الدوري المصري"]),
+    ("premier-league", u"الدوري الإنجليزي", "Premier League",
+     "#2b1a4d", "#5b2d8e",
+     [u"الإنجليزي", u"ليفربول", u"أرسنال", u"مانشستر", u"تشيلسي", u"توتنهام", u"نيوكاسل", u"أستون فيلا"]),
+    ("la-liga", u"الدوري الإسباني", "LaLiga",
+     "#8c1d2b", "#d4a017",
+     [u"الإسباني", u"ريال مدريد", u"برشلونة", u"أتلتيكو", u"إشبيلية", u"بيتيس", u"فياريال"]),
+    ("serie-a", u"الدوري الإيطالي", "Serie A",
+     "#12325c", "#2a6fb0",
+     [u"الإيطالي", u"يوفنتوس", u"إنتر", u"ميلان", u"نابولي", u"لاتسيو", u"أتالانتا"]),
+    ("bundesliga", u"الدوري الألماني", "Bundesliga",
+     "#8a1010", "#1a1a1a",
+     [u"الألماني", u"بايرن", u"دورتموند", u"ليفركوزن", u"لايبزيج"]),
+    ("ligue-1", u"الدوري الفرنسي", "Ligue 1",
+     "#0b2b57", "#1f6fb2",
+     [u"الفرنسي", u"باريس سان جيرمان", u"مارسيليا", u"موناكو", u"ليون"]),
+    ("champions-league", u"دوري أبطال أوروبا", "Champions League",
+     "#101b3b", "#2b4b9b",
+     [u"أبطال أوروبا", u"دوري الأبطال", u"دوري أبطال"]),
+    ("europa-league", u"الدوري الأوروبي", "Europa League",
+     "#7a3b0a", "#e08a1e",
+     [u"الدوري الأوروبي", u"اليوروبا"]),
+]
+
+COVER_DEFAULT = (u"أخبار الكرة", "Football news", "#0f3d2e", "#1f7a5a")
+
+
+def cover_league(title):
+    t = title or ""
+    for slug, ar, en, c1, c2, keys in COVER_LEAGUES:
+        for k in keys:
+            if k and k in t:
+                return ar, en, c1, c2
+    return COVER_DEFAULT[0], COVER_DEFAULT[1], COVER_DEFAULT[2], COVER_DEFAULT[3]
+
+
+def cover_html(img, title, is_en=False, cls="", w=800, h=450):
+    """Our own cover for a news card. Only our own assets are ever rendered as <img>."""
+    if img and img.startswith("/assets/") and "/assets/news/" not in img:
+        return '<img class="%s" src="%s" alt="" loading="lazy" width="%s" height="%s">' % (cls, esc(img), w, h)
+    ar, en, c1, c2 = cover_league(title)
+    name = en if is_en else ar
+    initial = (name.strip()[:1] or u"\u26bd")
+    return ('<div class="hm-cover %s" style="--c1:%s;--c2:%s">'
+            '<span class="hm-cover-w" aria-hidden="true">%s</span>'
+            '<span class="hm-cover-n">%s</span></div>'
+            % (cls, c1, c2, esc(initial), esc(name)))
+
+
 def img_ok(site, src):
     """True only for a real raster image we actually ship (no generated SVG cover)."""
     if not src or not src.startswith("/"):
@@ -316,8 +388,7 @@ def slider(items, is_en, n=5):
     out = ['<div class="hm-slider"><div class="hm-track">']
     for href, title, meta, img in slides:
         tag = meta.split(u"·")[0].strip() if meta else ""
-        pic = ('<img src="%s" alt="" loading="lazy" width="800" height="450" referrerpolicy="no-referrer">'
-               % esc(img)) if img else ""
+        pic = cover_html(img, title, is_en, "hm-slide-pic", 800, 450)
         cap = '<div class="hm-cap">%s<h2>%s</h2></div>' % (
             ('<span class="hm-tag">%s</span>' % esc(tag)) if tag else "", esc(title))
         if href:
@@ -339,7 +410,7 @@ def news_box(items, is_en, skip=5):
         return ""
     li = []
     for href, title, meta, img in rows:
-        pic = '<img src="%s" alt="" loading="lazy" width="208" height="120">' % esc(img) if img else ""
+        pic = cover_html(img, title, is_en, "hm-thumb", 208, 120)
         tag = esc(meta) if meta else ""
         li.append('<li><a href="%s">%s<div><b>%s</b>%s</div></a></li>'
                   % (esc(href), pic, esc(title),
@@ -698,10 +769,9 @@ def rss_items(limit=12):
     for it in clean:
         if len(keep) >= limit:
             break
-        local = _store_image(it.get("img") or _og_image(it["url"]))
-        if not local:
-            continue
-        it["img"] = local
+        remote = it.get("img") or _og_image(it["url"])
+        # hotlink the publisher's own image: nothing is copied onto our server
+        it["img"] = remote if remote.startswith("http") else ""
         it["time"] = _when(it.get("ts"))
         keep.append(it)
     if not keep:
@@ -896,14 +966,14 @@ def hero_news(items, is_en):
     out.append('<a class="hm-hero-main" href="%s">%s'
                '<span class="cap">%s<h2>%s</h2></span></a>'
                % (esc(big[0]),
-                  ('<img src="%s" alt="" loading="lazy" width="800" height="450">' % esc(big[3])) if big[3] else "",
+                  cover_html(big[3], big[1], is_en, "hm-hero-pic", 800, 450),
                   ('<span class="hm-tag">%s</span>' % esc(tag)) if tag else "", esc(big[1])))
     out.append('<div class="hm-hero-side">')
     for href, title, meta, img in side:
         t = meta.split(u"\u00b7")[0].strip() if meta else ""
         out.append('<a class="hm-hero-item" href="%s">%s<b>%s%s</b></a>'
                    % (esc(href),
-                      ('<img src="%s" alt="" loading="lazy">' % esc(img)) if img else "",
+                      cover_html(img, title, is_en, "hm-side-pic", 118, 74),
                       ('<span class="hm-tag">%s</span> ' % esc(t)) if t else "", esc(title)))
     out.append("</div></div></div>")
     return "".join(out)
@@ -916,7 +986,7 @@ def news_grid(items, is_en, skip):
     cards = "".join(
         '<a class="hm-card" href="%s">%s<b>%s</b><small class="hm-meta">%s</small></a>'
         % (esc(h),
-           ('<img src="%s" alt="" loading="lazy" width="480" height="270">' % esc(img)) if img else "",
+           cover_html(img, t, is_en, "hm-card-pic", 480, 270),
            esc(t), esc(m)) for h, t, m, img in rows)
     return '<div class="hm-grid3">%s</div>' % cards
 
