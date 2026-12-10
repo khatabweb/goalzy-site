@@ -41,6 +41,10 @@ def esc(t):
     return html.escape(t or "", quote=True)
 
 
+def fmt_day(d):
+    return d[8:10] + "/" + d[5:7] if len(d) >= 10 else d
+
+
 def strip_tags(t):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t or "")).strip()
 
@@ -262,7 +266,7 @@ def page_results(shell, days, today):
 <p style="margin:0 0 10px;line-height:1.9">في هذه الصفحة نجمع نتائج مباريات اليوم التي انتهت فعليًا، مرتبة حسب البطولة، مع النتيجة النهائية وحالة المباراة ورابط كل مباراة لتفاصيلها. الصفحة تُبنى من جديد مع كل تحديث للموقع، فالنتيجة التي تراها هنا هي آخر نتيجة وصلتنا، وليست نتيجة محفوظة من يوم سابق. التوقيت المستخدم في كل الصفحات هو توقيت القاهرة، ونضيف توقيت الرياض في صفحة المواعيد لأن كثيرًا من متابعينا في الخليج يفضّل القراءة بتوقيته المحلي.</p>
 <p style="margin:0;line-height:1.9">النتائج هنا لا تقتصر على دوري واحد. تجد نتائج الدوري المصري ودوري روشن السعودي وباقي البطولات العربية، ومعها الدوريات الأوروبية الكبرى والبطولات القارية، لأن متابع الكرة العربية يتابع الاثنين في نفس الليلة. ولو كانت مباراتك لم تنته بعد، انتقل إلى صفحة <a href="/fixtures/">مواعيد مباريات اليوم</a> لتعرف وقت انطلاقها، أو إلى <a href="/live/">صفحة المباشر</a> لمتابعة النتيجة أثناء اللعب.</p>
 </div>
-<div class="panel" style="margin-bottom:16px"><h2 style="margin:0 0 10px;font-size:18px">نتائج مباريات {esc(when)}</h2>
+<div class="panel" style="margin-bottom:16px"><h2 style="margin:0 0 10px;font-size:18px">نتائج مباريات {esc(fmt_day(when))}</h2>
 {table_block(rows) if rows else '<p class="meta">لم تُسجَّل نتائج نهائية بعد على هذه الصفحة في هذا التحديث. تابع صفحة <a href="/fixtures/">المواعيد</a> لمعرفة المباريات القادمة، أو تصفّح <a href="/leagues/">صفحات الدوريات</a> لنتائج الجولات السابقة.</p>'}
 </div>
 {stats}
@@ -333,7 +337,7 @@ def fixtures_table(rows):
         out.append('<tr><td style="text-align:right"><a href="%s">%s - %s</a></td><td>%s</td><td>%s</td>'
                    "<td><b>%s</b></td><td>%s</td></tr>"
                    % (esc(r["href"]), esc(r["home"]), esc(r["away"]), esc(r["league"]),
-                      esc(r["day"][5:]), esc(r["time"]), esc(riyadh(r["time"]))))
+                      esc(fmt_day(r["day"])), esc(r["time"]), esc(riyadh(r["time"]))))
     out.append("</tbody></table>")
     return "".join(out)
 
@@ -440,7 +444,7 @@ def club_table(rows):
         val = r["score"] if r["state"] in ("post", "in") else (r["time"] + " — القاهرة")
         out.append('<tr><td>%s</td><td style="text-align:right"><a href="%s">%s - %s</a></td>'
                    "<td>%s</td><td><b>%s</b></td></tr>"
-                   % (esc(r["day"][5:]), esc(r["href"]), esc(r["home"]), esc(r["away"]),
+                   % (esc(fmt_day(r["day"])), esc(r["href"]), esc(r["home"]), esc(r["away"]),
                       esc(pill), esc(val)))
     out.append("</tbody></table>")
     return "".join(out)
