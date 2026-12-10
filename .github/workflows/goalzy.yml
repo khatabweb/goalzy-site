@@ -105,9 +105,6 @@ jobs:
       - name: Daily freshness (today's matches strip, last-updated stamps)
         working-directory: work
         run: python3 ../daily_patch.py || true
-      - name: Match pages polish (where-to-watch, real content, no empty templates)
-        working-directory: work
-        run: python3 ../matchpage_patch.py || true
       - name: Set flagged videos private
         working-directory: work
         env:
@@ -173,6 +170,9 @@ jobs:
         continue-on-error: true
         working-directory: work
         run: python3 ../adsterra_patch.py
+      - name: Match pages polish (where-to-watch, real content, no empty templates)
+        working-directory: work
+        run: python3 ../matchpage_patch.py || true
       - name: Deploy to Cloudflare Pages
         working-directory: work
         env:
