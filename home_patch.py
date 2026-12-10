@@ -52,6 +52,7 @@ HM_CSS = """
 .hm-news li + li{border-top:1px solid #f1f3f2}
 .hm-news a{display:flex;gap:11px;align-items:center;padding:9px 12px;color:inherit;text-decoration:none}
 .hm-news img{flex:0 0 104px;width:104px;height:60px;object-fit:cover;border-radius:8px;background:var(--gs,#eef3f0)}
+.hm-news a > div{flex:1 1 auto;min-width:0}
 .hm-news b{display:block;font-size:14px;font-weight:700;line-height:1.45}
 .hm-news .hm-meta{display:block;margin-top:4px;font-size:11.5px;color:var(--mut,#6b7a72)}
 .hm-news a:hover b{color:var(--gd,#0f6b3d)}
@@ -807,9 +808,9 @@ def _st_from_page(site, slug, is_en, name, href):
     m = re.search(r"<table[^>]*>(.*?)</table>", html, re.S)
     if not m:
         return ""
-    trs = re.findall(r"<tr[^>]*>(.*?)</tr>", m.group(1), re.S)
+    trs = re.findall(r"<tr([^>]*)>(.*?)</tr>", m.group(1), re.S)
     body = []
-    for tr in trs[1:6]:
+    for attrs, tr in trs[1:6]:
         cells = re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, re.S)
         if len(cells) < 6:
             continue
@@ -817,7 +818,20 @@ def _st_from_page(site, slug, is_en, name, href):
         rank = txt[0]
         team = txt[1]
         img = re.search(r'<img[^>]*src="([^"]+)"', cells[1])
-        badge = ('<img src="%s" alt="" loading="lazy" width="24" height="24">' % esc(img.group(1))) if img else mc.monogram(team)
+        tid = re.search(r'data-tid="([0-9]+)"', attrs or "")
+        crest = ""
+        if tid:
+            try:
+                crest = mc.crest(site, tid.group(1))
+            except Exception:
+                crest = ""
+        if not crest and img:
+            crest = img.group(1)
+        if crest:
+            badge = '<img src="%s" alt="" loading="lazy" width="24" height="24">' % esc(crest)
+        else:
+            init = re.sub(r"^ال", "", team).strip()
+            badge = mc.monogram(init or team)
         try:
             rk = int(re.sub(r"[^0-9]", "", rank) or 9)
         except Exception:
@@ -958,7 +972,7 @@ def build_main(old_main, site, by_day, days, today, is_en, idx, arab_doc=None):
         chips(site, is_en),
         news_split(news_src, items, is_en, skip),
         standings_pair(arab_doc, site, is_en),
-        news_box(items, is_en, skip + 9),
+        news_box(news_src, is_en, skip + 9),
         slider(slides, is_en, n_slide),
     ]
     blocks = [b for b in blocks if b]
