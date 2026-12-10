@@ -48,6 +48,14 @@ HM_CSS = """
   border-bottom:1px solid var(--ln,#e3e8e5)}
 .hm-box-h h2{margin:0;font-size:15.5px;border-inline-start:3px solid var(--g,#14804a);padding-inline-start:8px}
 .hm-box-h a{font-size:12px;color:var(--g,#14804a)}
+.hm-pic{position:relative;display:block;overflow:hidden;border-radius:10px;background:#eef3f0}
+.hm-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.hm-pic .hm-cover{display:none;position:absolute;inset:0;border-radius:inherit}
+.hm-pic-fail .hm-cover{display:flex}
+.hm-card-pic.hm-pic{border-radius:0}
+.hm-hero-pic.hm-pic,.hm-slide-pic.hm-pic{position:absolute;inset:0;border-radius:0}
+.hm-side-pic.hm-pic{flex:0 0 118px;width:118px;height:74px;border-radius:8px}
+.hm-thumb.hm-pic{flex:0 0 104px;width:104px;height:60px;border-radius:8px}
 .hm-cover{position:relative;overflow:hidden;border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--c1,#0f3d2e),var(--c2,#1f7a5a))}
 .hm-cover::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 78% 12%,rgba(255,255,255,.28),rgba(255,255,255,0) 55%)}
 .hm-cover-w{font-size:64px;font-weight:800;color:rgba(255,255,255,.17);line-height:1;user-select:none}
@@ -265,67 +273,86 @@ def home_items(old_main):
     return out
 
 
-# ---------------------------------------------------------------- news covers
-# No publisher image is stored or hotlinked: every news card carries a cover we
-# design ourselves - a league gradient, the league name and our own monogram.
+# ---------------------------------------------------------------- news images
+# A news card shows the publisher's own image by hotlink (never stored on our
+# server). If that image fails, the card falls back to a cover we design, so a
+# card is never an empty box.
 
 COVER_LEAGUES = [
-    ("saudi-league", u"دوري روشن السعودي", "Saudi Pro League",
-     "#0b6b3a", "#159457",
-     [u"السعودي", u"روشن", u"الهلال", u"النصر", u"الاتحاد", u"القادسية", u"الشباب", u"الأهلي السعودي"]),
-    ("egyptian-league", u"الدوري المصري", "Egyptian Premier League",
-     "#8a1c1c", "#c92a2a",
-     [u"المصري", u"الزمالك", u"بيراميدز", u"الإسماعيلي", u"سيراميكا", u"البنك الأهلي", u"طلائع الجيش", u"الدوري المصري"]),
-    ("premier-league", u"الدوري الإنجليزي", "Premier League",
-     "#2b1a4d", "#5b2d8e",
-     [u"الإنجليزي", u"ليفربول", u"أرسنال", u"مانشستر", u"تشيلسي", u"توتنهام", u"نيوكاسل", u"أستون فيلا"]),
-    ("la-liga", u"الدوري الإسباني", "LaLiga",
-     "#8c1d2b", "#d4a017",
-     [u"الإسباني", u"ريال مدريد", u"برشلونة", u"أتلتيكو", u"إشبيلية", u"بيتيس", u"فياريال"]),
-    ("serie-a", u"الدوري الإيطالي", "Serie A",
-     "#12325c", "#2a6fb0",
-     [u"الإيطالي", u"يوفنتوس", u"إنتر", u"ميلان", u"نابولي", u"لاتسيو", u"أتالانتا"]),
-    ("bundesliga", u"الدوري الألماني", "Bundesliga",
-     "#8a1010", "#1a1a1a",
-     [u"الألماني", u"بايرن", u"دورتموند", u"ليفركوزن", u"لايبزيج"]),
-    ("ligue-1", u"الدوري الفرنسي", "Ligue 1",
-     "#0b2b57", "#1f6fb2",
-     [u"الفرنسي", u"باريس سان جيرمان", u"مارسيليا", u"موناكو", u"ليون"]),
-    ("champions-league", u"دوري أبطال أوروبا", "Champions League",
-     "#101b3b", "#2b4b9b",
-     [u"أبطال أوروبا", u"دوري الأبطال", u"دوري أبطال"]),
-    ("europa-league", u"الدوري الأوروبي", "Europa League",
-     "#7a3b0a", "#e08a1e",
-     [u"الدوري الأوروبي", u"اليوروبا"]),
+    ("saudi-league", u"\u062f\u0648\u0631\u064a \u0631\u0648\u0634\u0646 \u0627\u0644\u0633\u0639\u0648\u062f\u064a", "Saudi Pro League", "#0b6b3a", "#159457",
+     [u"\u0627\u0644\u0633\u0639\u0648\u062f\u064a", u"\u0631\u0648\u0634\u0646", u"\u0627\u0644\u0645\u0645\u0644\u0643\u0629"],
+     [u"\u0627\u0644\u0647\u0644\u0627\u0644", u"\u0627\u0644\u0646\u0635\u0631", u"\u0627\u0644\u0627\u062a\u062d\u0627\u062f", u"\u0627\u0644\u0642\u0627\u062f\u0633\u064a\u0629", u"\u0627\u0644\u0634\u0628\u0627\u0628", u"\u0627\u0644\u062a\u0639\u0627\u0648\u0646", u"\u0627\u0644\u0641\u064a\u062d\u0627\u0621", u"\u0627\u0644\u062e\u0644\u064a\u062c", u"\u0627\u0644\u0631\u064a\u0627\u0636", u"\u0636\u0645\u0643", u"\u0627\u0644\u0648\u062d\u062f\u0629", u"\u0627\u0644\u0639\u0631\u0648\u0628\u0629", u"\u0627\u0644\u0646\u062c\u0645\u0629"]),
+    ("egyptian-league", u"\u0627\u0644\u062f\u0648\u0631\u064a \u0627\u0644\u0645\u0635\u0631\u064a", "Egyptian Premier League", "#8a1c1c", "#c92a2a",
+     [u"\u0627\u0644\u062f\u0648\u0631\u064a \u0627\u0644\u0645\u0635\u0631\u064a", u"\u0627\u0644\u0645\u0635\u0631\u064a"],
+     [u"\u0627\u0644\u0632\u0645\u0627\u0644\u0643", u"\u0628\u064a\u0631\u0627\u0645\u064a\u062f\u0632", u"\u0627\u0644\u0625\u0633\u0645\u0627\u0639\u064a\u0644\u064a", u"\u0633\u064a\u0631\u0627\u0645\u064a\u0643\u0627", u"\u0637\u0644\u0627\u0626\u0639 \u0627\u0644\u062c\u064a\u0634", u"\u0627\u0644\u0628\u0646\u0643 \u0627\u0644\u0623\u0647\u0644\u064a", u"\u0632\u062f", u"\u0633\u0645\u0648\u062d\u0629", u"\u0627\u0644\u062c\u0648\u0646\u0629", u"\u0627\u0644\u062f\u0627\u062e\u0644\u064a\u0629", u"\u0625\u0646\u0628\u064a", u"\u0641\u0627\u0631\u0643\u0648", u"\u063a\u0632\u0644 \u0627\u0644\u0645\u062d\u0644\u0629", u"\u062d\u0631\u0633 \u0627\u0644\u062d\u062f\u0648\u062f", u"\u0628\u062a\u0631\u0648\u062c\u062a", u"\u0627\u0644\u0627\u062a\u062d\u0627\u062f \u0627\u0644\u0633\u0643\u0646\u062f\u0631\u064a", u"\u0645\u0648\u062f\u0631\u0646 \u0633\u0628\u0648\u0631\u062a", u"\u0627\u0644\u0648\u0637\u0646\u064a\u0629", u"\u0623\u0633\u0648\u0627\u0646", u"\u0627\u0644\u0645\u0635\u0631\u064a \u0627\u0644\u0628\u0648\u0631\u0633\u0639\u064a\u062f\u064a"]),
+    ("premier-league", u"\u0627\u0644\u062f\u0648\u0631\u064a \u0627\u0644\u0625\u0646\u062c\u0644\u064a\u0632\u064a", "Premier League", "#2b1a4d", "#5b2d8e",
+     [u"\u0627\u0644\u0625\u0646\u062c\u0644\u064a\u0632\u064a", u"\u0627\u0644\u0628\u0631\u064a\u0645\u064a\u0631\u0644\u064a\u062c"],
+     [u"\u0644\u064a\u0641\u0631\u0628\u0648\u0644", u"\u0623\u0631\u0633\u0646\u0627\u0644", u"\u0645\u0627\u0646\u0634\u0633\u062a\u0631", u"\u062a\u0634\u064a\u0644\u0633\u064a", u"\u062a\u0648\u062a\u0646\u0647\u0627\u0645", u"\u0646\u064a\u0648\u0643\u0627\u0633\u0644", u"\u0623\u0633\u062a\u0648\u0646 \u0641\u064a\u0644\u0627", u"\u0625\u064a\u0641\u0631\u062a\u0648\u0646", u"\u0628\u0631\u0627\u064a\u062a\u0648\u0646", u"\u0648\u0633\u062a \u0647\u0627\u0645", u"\u0643\u0631\u064a\u0633\u062a\u0627\u0644 \u0628\u0627\u0644\u0627\u0633", u"\u0641\u0648\u0644\u0647\u0627\u0645", u"\u0628\u0648\u0631\u0646\u0645\u0648\u062b", u"\u0628\u0631\u0646\u0644\u064a", u"\u0648\u0648\u0644\u0641\u0631\u0647\u0627\u0645\u0628\u062a\u0648\u0646", u"\u0644\u064a\u062f\u0632"]),
+    ("la-liga", u"\u0627\u0644\u062f\u0648\u0631\u064a \u0627\u0644\u0625\u0633\u0628\u0627\u0646\u064a", "LaLiga", "#8c1d2b", "#d4a017",
+     [u"\u0627\u0644\u0625\u0633\u0628\u0627\u0646\u064a", u"\u0627\u0644\u0644\u064a\u062c\u0627"],
+     [u"\u0631\u064a\u0627\u0644 \u0645\u062f\u0631\u064a\u062f", u"\u0628\u0631\u0634\u0644\u0648\u0646\u0629", u"\u0623\u062a\u0644\u062a\u064a\u0643\u0648", u"\u0625\u0634\u0628\u064a\u0644\u064a\u0629", u"\u0628\u064a\u062a\u064a\u0633", u"\u0641\u064a\u0627\u0631\u064a\u0627\u0644", u"\u0641\u0627\u0644\u0646\u0633\u064a\u0627", u"\u0623\u062a\u0644\u062a\u064a\u0643 \u0645\u062f\u0631\u064a\u062f", u"\u062e\u064a\u062a\u0627\u0641\u064a", u"\u0633\u0644\u062a\u0627 \u0641\u064a\u062c\u0648", u"\u0623\u0648\u0633\u0627\u0633\u0648\u0646\u0627", u"\u062c\u064a\u0631\u0648\u0646\u0627"]),
+    ("serie-a", u"\u0627\u0644\u062f\u0648\u0631\u064a \u0627\u0644\u0625\u064a\u0637\u0627\u0644\u064a", "Serie A", "#12325c", "#2a6fb0",
+     [u"\u0627\u0644\u0625\u064a\u0637\u0627\u0644\u064a", u"\u0627\u0644\u0643\u0627\u0644\u062a\u0634\u064a\u0648"],
+     [u"\u064a\u0648\u0641\u0646\u062a\u0648\u0633", u"\u0625\u0646\u062a\u0631", u"\u0645\u064a\u0644\u0627\u0646", u"\u0646\u0627\u0628\u0648\u0644\u064a", u"\u0644\u0627\u062a\u0633\u064a\u0648", u"\u0623\u062a\u0627\u0644\u0627\u0646\u062a\u0627", u"\u0631\u0648\u0645\u0627", u"\u0641\u064a\u0648\u0631\u0646\u062a\u064a\u0646\u0627", u"\u0628\u0648\u0644\u0648\u0646\u064a\u0627", u"\u062a\u0648\u0631\u064a\u0646\u0648"]),
+    ("bundesliga", u"\u0627\u0644\u062f\u0648\u0631\u064a \u0627\u0644\u0623\u0644\u0645\u0627\u0646\u064a", "Bundesliga", "#8a1010", "#1a1a1a",
+     [u"\u0627\u0644\u0623\u0644\u0645\u0627\u0646\u064a", u"\u0627\u0644\u0628\u0648\u0646\u062f\u0633\u0644\u064a\u062c\u0627"],
+     [u"\u0628\u0627\u064a\u0631\u0646", u"\u062f\u0648\u0631\u062a\u0645\u0648\u0646\u062f", u"\u0644\u064a\u0641\u0631\u0643\u0648\u0632\u0646", u"\u0644\u0627\u064a\u0628\u0632\u064a\u062c", u"\u0634\u062a\u0648\u062a\u062c\u0627\u0631\u062a", u"\u0641\u0631\u0627\u0646\u0643\u0641\u0648\u0631\u062a"]),
+    ("ligue-1", u"\u0627\u0644\u062f\u0648\u0631\u064a \u0627\u0644\u0641\u0631\u0646\u0633\u064a", "Ligue 1", "#0b2b57", "#1f6fb2",
+     [u"\u0627\u0644\u0641\u0631\u0646\u0633\u064a", u"\u0644\u064a\u062c 1"],
+     [u"\u0628\u0627\u0631\u064a\u0633 \u0633\u0627\u0646 \u062c\u064a\u0631\u0645\u0627\u0646", u"\u0645\u0627\u0631\u0633\u064a\u0644\u064a\u0627", u"\u0645\u0648\u0646\u0627\u0643\u0648", u"\u0644\u064a\u0648\u0646", u"\u0644\u064a\u0644", u"\u0646\u0627\u0646\u062a", u"\u0631\u064a\u0646", u"\u0644\u0627\u0646\u0633"]),
+    ("champions-league", u"\u062f\u0648\u0631\u064a \u0623\u0628\u0637\u0627\u0644 \u0623\u0648\u0631\u0648\u0628\u0627", "Champions League", "#101b3b", "#2b4b9b",
+     [u"\u0623\u0628\u0637\u0627\u0644 \u0623\u0648\u0631\u0648\u0628\u0627", u"\u062f\u0648\u0631\u064a \u0627\u0644\u0623\u0628\u0637\u0627\u0644", u"\u0627\u0644\u062a\u0634\u0627\u0645\u0628\u064a\u0648\u0646\u0632"],
+     []),
+    ("europa-league", u"\u0627\u0644\u062f\u0648\u0631\u064a \u0627\u0644\u0623\u0648\u0631\u0648\u0628\u064a", "Europa League", "#7a3b0a", "#e08a1e",
+     [u"\u0627\u0644\u062f\u0648\u0631\u064a \u0627\u0644\u0623\u0648\u0631\u0648\u0628\u064a", u"\u0627\u0644\u064a\u0648\u0631\u0648\u0628\u0627 \u0644\u064a\u062c", u"\u0643\u0648\u0646\u0641\u0631\u0646\u0633"],
+     []),
+    ("caf", u"\u0627\u0644\u0628\u0637\u0648\u0644\u0627\u062a \u0627\u0644\u0623\u0641\u0631\u064a\u0642\u064a\u0629", "African competitions", "#123c2a", "#1f7a4d",
+     [u"\u0623\u0628\u0637\u0627\u0644 \u0623\u0641\u0631\u064a\u0642\u064a\u0627", u"\u0627\u0644\u0643\u0648\u0646\u0641\u064a\u062f\u0631\u0627\u0644\u064a\u0629", u"\u0627\u0644\u0623\u0641\u0631\u064a\u0642\u064a\u0629"],
+     []),
 ]
 
-COVER_DEFAULT = (u"أخبار الكرة", "Football news", "#0f3d2e", "#1f7a5a")
+COVER_DEFAULT = (u"\u0623\u062e\u0628\u0627\u0631 \u0627\u0644\u0643\u0631\u0629", "Football news", "#0f3d2e", "#1f7a5a")
 
 
 def cover_league(title):
+    """Name the competition a headline belongs to: competition words first, then clubs."""
     t = title or ""
-    for slug, ar, en, c1, c2, keys in COVER_LEAGUES:
-        for k in keys:
+    for slug, ar, en, c1, c2, comp_keys, club_keys in COVER_LEAGUES:
+        for k in comp_keys:
+            if k and k in t:
+                return ar, en, c1, c2
+    for slug, ar, en, c1, c2, comp_keys, club_keys in COVER_LEAGUES:
+        for k in club_keys:
             if k and k in t:
                 return ar, en, c1, c2
     return COVER_DEFAULT[0], COVER_DEFAULT[1], COVER_DEFAULT[2], COVER_DEFAULT[3]
 
 
-def cover_html(img, title, is_en=False, cls="", w=800, h=450):
-    """Our own cover for a news card. Only our own assets are ever rendered as <img>."""
-    if img and img.startswith("/assets/") and "/assets/news/" not in img:
-        return '<img class="%s" src="%s" alt="" loading="lazy" width="%s" height="%s">' % (cls, esc(img), w, h)
+def cover_html(title, is_en=False, cls=""):
+    """Fallback cover: the competition gradient and its name. Never an empty box."""
     ar, en, c1, c2 = cover_league(title)
     name = en if is_en else ar
-    initial = (name.strip()[:1] or u"\u26bd")
     return ('<div class="hm-cover %s" style="--c1:%s;--c2:%s">'
-            '<span class="hm-cover-w" aria-hidden="true">%s</span>'
-            '<span class="hm-cover-n">%s</span></div>'
-            % (cls, c1, c2, esc(initial), esc(name)))
+            '<span class="hm-cover-n">%s</span></div>' % (cls, c1, c2, esc(name)))
+
+
+def news_pic(img, title, is_en=False, cls="", w=800, h=450):
+    """Publisher image by hotlink; our own cover if it is missing or fails to load."""
+    if img and img.startswith("http"):
+        return ('<span class="hm-pic %s"><img src="%s" alt="" loading="lazy" decoding="async"'
+                ' width="%s" height="%s" referrerpolicy="no-referrer"'
+                ' onerror="var p=this.parentNode;p.classList.add(\'hm-pic-fail\');this.remove()">%s</span>'
+                % (cls, esc(img), w, h, cover_html(title, is_en)))
+    if img and img.startswith("/assets/") and "/assets/news/" not in img:
+        return ('<img class="%s" src="%s" alt="" loading="lazy" decoding="async" width="%s" height="%s">'
+                % (cls, esc(img), w, h))
+    return cover_html(title, is_en, cls)
 
 
 def img_ok(site, src):
     """True only for a real raster image we actually ship (no generated SVG cover)."""
+    if src and src.startswith("http"):
+        return True
     if not src or not src.startswith("/"):
         return False
     if not re.search(r"\.(png|jpe?g|webp)$", src, re.I):
@@ -388,7 +415,7 @@ def slider(items, is_en, n=5):
     out = ['<div class="hm-slider"><div class="hm-track">']
     for href, title, meta, img in slides:
         tag = meta.split(u"·")[0].strip() if meta else ""
-        pic = cover_html(img, title, is_en, "hm-slide-pic", 800, 450)
+        pic = news_pic(img, title, is_en, "hm-slide-pic", 800, 450)
         cap = '<div class="hm-cap">%s<h2>%s</h2></div>' % (
             ('<span class="hm-tag">%s</span>' % esc(tag)) if tag else "", esc(title))
         if href:
@@ -410,7 +437,7 @@ def news_box(items, is_en, skip=5):
         return ""
     li = []
     for href, title, meta, img in rows:
-        pic = cover_html(img, title, is_en, "hm-thumb", 208, 120)
+        pic = news_pic(img, title, is_en, "hm-thumb", 208, 120)
         tag = esc(meta) if meta else ""
         li.append('<li><a href="%s">%s<div><b>%s</b>%s</div></a></li>'
                   % (esc(href), pic, esc(title),
@@ -966,14 +993,14 @@ def hero_news(items, is_en):
     out.append('<a class="hm-hero-main" href="%s">%s'
                '<span class="cap">%s<h2>%s</h2></span></a>'
                % (esc(big[0]),
-                  cover_html(big[3], big[1], is_en, "hm-hero-pic", 800, 450),
+                  news_pic(big[3], big[1], is_en, "hm-hero-pic", 800, 450),
                   ('<span class="hm-tag">%s</span>' % esc(tag)) if tag else "", esc(big[1])))
     out.append('<div class="hm-hero-side">')
     for href, title, meta, img in side:
         t = meta.split(u"\u00b7")[0].strip() if meta else ""
         out.append('<a class="hm-hero-item" href="%s">%s<b>%s%s</b></a>'
                    % (esc(href),
-                      cover_html(img, title, is_en, "hm-side-pic", 118, 74),
+                      news_pic(img, title, is_en, "hm-side-pic", 118, 74),
                       ('<span class="hm-tag">%s</span> ' % esc(t)) if t else "", esc(title)))
     out.append("</div></div></div>")
     return "".join(out)
@@ -986,7 +1013,7 @@ def news_grid(items, is_en, skip):
     cards = "".join(
         '<a class="hm-card" href="%s">%s<b>%s</b><small class="hm-meta">%s</small></a>'
         % (esc(h),
-           cover_html(img, t, is_en, "hm-card-pic", 480, 270),
+           news_pic(img, t, is_en, "hm-card-pic", 480, 270),
            esc(t), esc(m)) for h, t, m, img in rows)
     return '<div class="hm-grid3">%s</div>' % cards
 
