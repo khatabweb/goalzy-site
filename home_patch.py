@@ -12,6 +12,7 @@ Every step is guarded: if a page or a data source is missing the page is left
 untouched and the build carries on.
 """
 
+import glob
 import io
 import os
 import re
@@ -997,6 +998,45 @@ def patch_file(path, site, by_day, days, today, is_en, idx, arab_doc=None):
     return True
 
 
+def perf_pass(site):
+    """Cheap page-level speed fixes: one copy of each script, async image decoding."""
+    files = glob.glob(os.path.join(site, "**", "*.html"), recursive=True)
+    dedup = 0
+    decoded = 0
+    for p in files:
+        try:
+            t = open(p, encoding="utf-8").read()
+        except Exception:
+            continue
+        before = t
+        seen = set()
+
+        def _keep(m):
+            key = m.group(2).split("?")[0]
+            if key in seen:
+                return ""
+            seen.add(key)
+            return m.group(0)
+
+        t = re.sub(r'<script([^>]*?)src=["\']([^"\']+)["\']([^>]*)>\s*</script>\s*', _keep, t)
+
+        def _img(m):
+            tag = m.group(0)
+            if "decoding=" in tag or not tag.endswith(">"):
+                return tag
+            return tag[:-1] + ' decoding="async">'
+
+        t = re.sub(r"<img[^>]*>", _img, t)
+        if t != before:
+            if len(t) < len(before):
+                dedup += 1
+            if 'decoding="async"' in t:
+                decoded += 1
+            io.open(p, "w", encoding="utf-8").write(t)
+    print("home: perf pass files %d, scripts deduped on %d, images async-decoded on %d"
+          % (len(files), dedup, decoded))
+
+
 def main():
     site = "site"
     if not os.path.isdir(site):
@@ -1014,6 +1054,10 @@ def main():
         if patch_file(os.path.join(site, rel), site, by_day, days, today, is_en, idx, arab_doc):
             done += 1
     print("home: %d matches over %d days, pages rebuilt %d" % (total, len(days), done))
+    try:
+        perf_pass(site)
+    except Exception as exc:
+        print("home: perf pass skipped (%s)" % exc)
 
 
 if __name__ == "__main__":
