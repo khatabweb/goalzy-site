@@ -166,10 +166,6 @@ jobs:
         continue-on-error: true
         working-directory: work
         run: python3 ../home_patch.py || true
-      - name: Adsterra banner slots
-        continue-on-error: true
-        working-directory: work
-        run: python3 ../adsterra_patch.py
       - name: Match pages polish (where-to-watch, real content, no empty templates)
         working-directory: work
         run: python3 ../matchpage_patch.py || true
@@ -179,6 +175,9 @@ jobs:
       - name: Dead match URLs (301 to league page)
         working-directory: work
         run: python3 ../deadlinks_patch.py || true
+      - name: Remove ad network slots (Adsterra/Adcash) and stray badge
+        working-directory: work
+        run: python3 ../ads_cleanup_patch.py site
       - name: Deploy to Cloudflare Pages
         working-directory: work
         env:
@@ -216,5 +215,6 @@ jobs:
             sleep 5
           done
           echo "state push failed after 3 tries (non-fatal: next run rebuilds from the previous state)"
+
 
 
