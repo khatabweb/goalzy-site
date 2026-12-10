@@ -876,6 +876,10 @@ def patch_sitemap():
 
 # ---------------------------------------------------------------- main
 
+# Master switch: the AdSense account is still in review, so the loader stays off
+# until GOALZY_ADSENSE=1 is set in the build environment.
+ADSENSE_ON = os.environ.get("GOALZY_ADSENSE", "0") == "1"
+
 ADS_PUB = "ca-pub-8676438861052314"
 ADS_SCRIPT = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=%s"'
               ' crossorigin="anonymous"></script>' % ADS_PUB)
@@ -888,6 +892,22 @@ def inject_adsense():
     """Put the AdSense loader in <head> of every Goalzy page. Goalzy pages only:
     this script runs on the built site/ directory, which is goalzy.kw4s.com alone."""
     files = glob.glob(os.path.join(SITE, "**", "*.html"), recursive=True)
+    if not ADSENSE_ON:
+        removed = 0
+        for p in files:
+            try:
+                t = open(p, encoding="utf-8").read()
+            except Exception:
+                continue
+            if "pagead2.googlesyndication.com" not in t:
+                continue
+            t2 = re.sub(r'<script[^>]*pagead2\.googlesyndication\.com[^>]*>\s*</script>\s*', "", t)
+            if t2 != t:
+                with open(p, "w", encoding="utf-8") as f:
+                    f.write(t2)
+                removed += 1
+        print("adsense_patch: AdSense loader OFF (account in review), removed from %d pages" % removed)
+        return 0
     added = 0
     for p in files:
         try:
