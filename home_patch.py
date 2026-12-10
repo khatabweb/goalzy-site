@@ -336,7 +336,119 @@ def news_box(items, is_en, skip=5):
                "All news" if is_en else u"كل الأخبار", "".join(li)))
 
 
-def matches_box(by_day, days, today, site, is_en, idx):
+AR_CLUBS = {
+    "AEK Athens": "أيك أثينا",
+    "Ajax": "أياكس",
+    "Anderlecht": "أندرلخت",
+    "Ararat-Armenia": "أرارات أرمينيا",
+    "Arsenal": "أرسنال",
+    "Astana": "أستانا",
+    "Aston Villa": "أستون فيلا",
+    "Atalanta": "أتالانتا",
+    "Athletic Bilbao": "أتلتيك بلباو",
+    "Basel": "بازل",
+    "Benfica": "بنفيكا",
+    "Besiktas": "بشكتاش",
+    "Bodo/Glimt": "بودو غليمت",
+    "Borussia Dortmund": "بوروسيا دورتموند",
+    "Braga": "براغا",
+    "Brentford": "برينتفورد",
+    "Brighton": "برايتون",
+    "Celtic": "سيلتيك",
+    "Chelsea": "تشيلسي",
+    "Como": "كومو",
+    "Copenhagen": "كوبنهاغن",
+    "Crystal Palace": "كريستال بالاس",
+    "Dinamo Zagreb": "دينامو زغرب",
+    "Dynamo Kyiv": "دينامو كييف",
+    "Everton": "إيفرتون",
+    "Fenerbahce": "فناربخشة",
+    "Ferencvaros": "فرينتسفاروش",
+    "Feyenoord": "فينورد",
+    "Freiburg": "فرايبورغ",
+    "Fulham": "فولهام",
+    "Galatasaray": "غلطة سراي",
+    "Girona": "جيرونا",
+    "Hajduk Split": "هايدوك سبليت",
+    "Hapoel Be'er": "هابويل بئر السبع",
+    "Hoffenheim": "هوفنهايم",
+    "Inter": "إنتر",
+    "Jagiellonia Bialystok": "ياغيلونيا بياليستوك",
+    "Juventus": "يوفنتوس",
+    "Kairat": "كايرات",
+    "LASK Linz": "لاسك لينتس",
+    "Lazio": "لاتسيو",
+    "Lech": "ليخ",
+    "Lech Poznan": "ليخ بوزنان",
+    "Leeds": "ليدز",
+    "Legia Warsaw": "ليجيا وارسو",
+    "Lens": "لانس",
+    "Levski Sofia": "ليفسكي صوفيا",
+    "Lillestrom": "ليلستروم",
+    "Liverpool": "ليفربول",
+    "Lyon": "ليون",
+    "Maccabi Tel Aviv": "مكابي تل أبيب",
+    "Marseille": "مارسيليا",
+    "Midtjylland": "ميتييلاند",
+    "Milan": "ميلان",
+    "Molde": "مولده",
+    "Monaco": "موناكو",
+    "NK Celje": "تسيليه",
+    "Napoli": "نابولي",
+    "Newcastle": "نيوكاسل",
+    "Nice": "نيس",
+    "OFI Crete": "أو إف آي كريت",
+    "Olympiacos": "أولمبياكوس",
+    "Omonia Nicosia": "أومونيا نيقوسيا",
+    "PAOK": "باوك",
+    "PSV": "بي إس في",
+    "Panathinaikos": "باناثينايكوس",
+    "Porto": "بورتو",
+    "RB Salzburg": "ريد بُل سالزبورغ",
+    "Rangers": "رينجرز",
+    "Rapid Wien": "رابيد فيينا",
+    "Rayo Vallecano": "رايو فايكانو",
+    "Real Betis": "ريال بيتيس",
+    "Real Madrid": "ريال مدريد",
+    "Roma": "روما",
+    "Rosenborg": "روزنبورغ",
+    "SK Sturm Graz": "شتورم غراتس",
+    "Salzburg": "سالزبورغ",
+    "Sevilla": "إشبيلية",
+    "Shakhtar Donetsk": "شاختار دونيتسك",
+    "Sheriff": "شريف",
+    "Slavia Prague": "سلافيا براغ",
+    "Slovan": "سلوفان",
+    "Slovan Bratislava": "سلوفان براتيسلافا",
+    "Sparta Prague": "سبارتا براغ",
+    "Sporting CP": "سبورتينغ لشبونة",
+    "Stuttgart": "شتوتغارت",
+    "Torreense": "توريينسي",
+    "Tottenham": "توتنهام",
+    "Trabzonspor": "طرابزون سبور",
+    "Union St.-Gilloise": "يونيون سان جيلواز",
+    "Valencia": "فالنسيا",
+    "Viktoria Plzen": "فيكتوريا بلزن",
+    "Villarreal": "فياريال",
+    "West Ham": "وست هام",
+    "Wolves": "وولفرهامبتون",
+    "Young Boys": "يونغ بويز",
+    "Zrinjski": "زرينيسكي",
+}
+
+
+def club_ar(name):
+    n = (name or "").strip()
+    if not n:
+        return n
+    got = AR_CLUBS.get(n) or mc.ar(n)
+    if got and got == n and re.search(r"[A-Za-z]", n):
+        return ""
+    return got
+
+
+def matches_box(
+by_day, days, today, site, is_en, idx):
     tabs, secs = [], []
     labels = ([(u"أمس", u"أمس"), (u"اليوم", u"اليوم"), (u"غدًا", u"غدًا")] if not is_en
               else [("Yesterday", "Yesterday"), ("Today", "Today"), ("Tomorrow", "Tomorrow")])
@@ -349,8 +461,8 @@ def matches_box(by_day, days, today, site, is_en, idx):
             if not is_en:
                 # the Arabic data file carries the provider's Latin club names
                 m = dict(m)
-                m["home"] = mc.ar(m.get("home"))
-                m["away"] = mc.ar(m.get("away"))
+                m["home"] = club_ar(m.get("home")) or m.get("home")
+                m["away"] = club_ar(m.get("away")) or m.get("away")
             if m["league"] != last:
                 last = m["league"]
                 lbl = league_label(m["league"], is_en)
@@ -445,9 +557,9 @@ RSS_FEEDS = [
     ("https://www.youm7.com/rss/SectionRss?SectionID=298",
      u"\u0627\u0644\u064a\u0648\u0645 \u0627\u0644\u0633\u0627\u0628\u0639"),
 ]
-RSS_CACHE = os.path.join(HERE, "data", "home_news.json")
-OG_CACHE = os.path.join(HERE, "data", "og_cache.json")
-NEWS_DIR = os.path.join(HERE, "site", "assets", "news")
+RSS_CACHE = os.path.join(os.getcwd(), "data", "home_news.json")
+OG_CACHE = os.path.join(os.getcwd(), "data", "og_cache.json")
+NEWS_DIR = os.path.join(os.getcwd(), "site", "assets", "news")
 AR_OK = re.compile(u"[\u0600-\u06FF]")
 _last_req = [0.0]
 
