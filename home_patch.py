@@ -338,6 +338,11 @@ def matches_box(by_day, days, today, site, is_en, idx):
             continue
         body, last = [], None
         for m in rows[:40]:
+            if not is_en:
+                # the Arabic data file carries the provider's Latin club names
+                m = dict(m)
+                m["home"] = mc.ar(m.get("home"))
+                m["away"] = mc.ar(m.get("away"))
             if m["league"] != last:
                 last = m["league"]
                 lbl = league_label(m["league"], is_en)
