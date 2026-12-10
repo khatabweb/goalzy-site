@@ -24,17 +24,17 @@ SITE = sys.argv[1] if len(sys.argv) > 1 else "site"
 MIN_WORDS = 150
 
 ROW_RE = re.compile(
-    r'<tr data-tid="\d+">\s*<td>(\d+)</td>\s*<td class="tm"><a href="/teams/([^"/]+)/">([^<]+)</a></td>\s*'
+    r'<tr data-tid="\d+">\s*<td>(\d+)</td>\s*<td class="tm"><a href="(?:/en)?/teams/([^"/]+)/">([^<]+)</a></td>\s*'
     r'<td>(\d+)</td><td>(\d+)</td>\s*<td>(\d+)</td><td>(\d+)</td>\s*<td>(\d+)</td><td>(\d+)</td>\s*'
     r'<td>([^<]*)</td><td><b>(\d+)</b></td>', re.S)
 SCORER_RE = re.compile(
-    r'<td>\d+</td><td class="tm"[^>]*>([^<]+)</td><td[^>]*><a href="/teams/([^"/]+)/">[^<]+</a></td>'
+    r'<td>\d+</td><td class="tm"[^>]*>([^<]+)</td><td[^>]*><a href="(?:/en)?/teams/([^"/]+)/">[^<]+</a></td>'
     r'<td>(\d+)</td><td><b>(\d+)</b></td>', re.S)
 RESULT_RE = re.compile(
-    r'<div class="match">\s*<a class="team home" href="/teams/([^"/]+)/">.*?<span>([^<]+)</span></a>\s*'
+    r'<div class="match">\s*<a class="team home" href="(?:/en)?/teams/([^"/]+)/">.*?<span>([^<]+)</span></a>\s*'
     r'<div class="score"><div class="n">([^<]+)</div>.*?'
-    r'<a class="team away" href="/teams/([^"/]+)/">.*?<span>([^<]+)</span></a>', re.S)
-TEAM_LINK_RE = re.compile(r'<a href="/teams/([^"/]+)/">([^<]+)</a>')
+    r'<a class="team away" href="(?:/en)?/teams/([^"/]+)/">.*?<span>([^<]+)</span></a>', re.S)
+TEAM_LINK_RE = re.compile(r'<a href="(?:/en)?/teams/([^"/]+)/">([^<]+)</a>')
 LEAGUE_LINK_RE = re.compile(r'<a href="/leagues/([^"/]+)/">([^<]+)</a>')
 
 T = {
