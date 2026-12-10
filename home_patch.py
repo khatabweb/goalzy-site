@@ -119,7 +119,7 @@ HM_CSS = """
 .hm-box-hero .hm-hero{margin:0;padding:10px;gap:12px}
 .hm-box-hero .hm-hero-main{display:block;background:#fff;color:#0b2018;min-height:0;border-radius:12px;
   border:1px solid var(--ln,#e3e8e5);overflow:hidden}
-.hm-box-hero .hm-hero-main img{position:relative;inset:auto;width:100%;height:230px;object-fit:cover;opacity:1}
+.hm-box-hero .hm-hero-main img{position:relative;inset:auto;width:100%;height:220px;object-fit:cover;opacity:1}
 .hm-box-hero .hm-hero-main .cap{position:static;background:#fff;padding:10px 12px 13px}
 .hm-box-hero .hm-hero-main h2{color:#0b2018;font-size:19px;line-height:1.4;margin:6px 0 0}
 .hm-box-hero .hm-hero-side{display:flex;flex-direction:column;gap:8px}
@@ -130,11 +130,11 @@ HM_CSS = """
 #gz-live #live-root{max-height:400px;overflow:auto}
 @media (max-width:767.98px){
   .home-head{padding:10px 12px 6px}
-  .home-head h1{font-size:18px;line-height:1.45;margin:0 0 3px}
+  .home-head h1{font-size:16px;line-height:1.4;margin:0 0 2px}
   .home-head p{font-size:12px;line-height:1.5;margin:0;display:-webkit-box;-webkit-line-clamp:2;
     -webkit-box-orient:vertical;overflow:hidden}
   .hm-box-hero .hm-hero{grid-template-columns:1fr;padding:8px}
-  .hm-box-hero .hm-hero-main img{height:170px}
+  .hm-box-hero .hm-hero-main img{height:150px}
   .hm-box-hero .hm-hero-main h2{font-size:16px}
   .hm-box-hero .hm-hero-item img{flex:0 0 74px;width:74px;height:46px}
   .hm-box-hero .hm-hero-item b{font-size:12.5px}
@@ -418,8 +418,116 @@ def videos(site, is_en):
                "".join(cards)))
 
 
+
+import json
+import urllib.request
+
+GN = "https://news.google.com/rss"
+RSS_FEEDS = [
+    (GN + "/search?q=%D9%83%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D8%AF%D9%85&hl=ar&gl=EG&ceid=EG:ar", ""),
+    (GN + "/headlines/section/topic/SPORTS?hl=ar&gl=EG&ceid=EG:ar", ""),
+    ("https://www.youm7.com/rss/SectionRss?SectionID=298", u"\u0627\u0644\u064a\u0648\u0645 \u0627\u0644\u0633\u0627\u0628\u0639"),
+]
+RSS_CACHE = os.path.join(HERE, "data", "home_news.json")
+AR_OK = re.compile(u"[\u0600-\u06FF]")
+
+
+def _rss_fetch(url, timeout=20):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; Goalzy/1.0)"})
+    return urllib.request.urlopen(req, timeout=timeout).read().decode("utf-8", "replace")
+
+
+def _clean(s):
+    s = re.sub(r"<!\[CDATA\[|\]\]>", "", s or "")
+    return re.sub(r"<[^>]+>", "", s).strip()
+
+
+def _rss_parse(xml, fallback_src):
+    """Regex parse: several Arabic feeds ship malformed XML that a DOM parser rejects."""
+    out = []
+    for b in re.findall(r"<item[ >].*?</item>", xml, re.S):
+        def grab(tag):
+            m = re.search(r"<%s[^>]*>(.*?)</%s>" % (tag, tag), b, re.S)
+            return _clean(m.group(1)) if m else ""
+        title, link = grab("title"), grab("link")
+        src = grab("source") or fallback_src
+        img = ""
+        m = re.search(r'<img[^>]+src="([^"]+)"', b)
+        if m:
+            img = m.group(1)
+        if not img:
+            m = re.search(r'<enclosure[^>]+url="([^"]+)"', b)
+            if m:
+                img = m.group(1)
+        out.append({"title": title, "url": link, "src": src, "img": img,
+                    "ts": grab("pubDate"), "cat": grab("category")})
+    return out
+
+
+def _og_image(url):
+    """The article's own share image, when the feed carries none."""
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; Goalzy/1.0)"})
+        html = urllib.request.urlopen(req, timeout=8).read(120000).decode("utf-8", "replace")
+    except Exception:
+        return ""
+    m = re.search(r'<meta[^>]+(?:property|name)=["\']og:image["\'][^>]+content=["\']([^"\']+)', html)
+    if not m:
+        m = re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']og:image', html)
+    return m.group(1) if m else ""
+
+
+def rss_items(limit=12):
+    """Arabic sports headlines from public RSS: title, link, source name only."""
+    cached = None
+    try:
+        cached = json.loads(io.open(RSS_CACHE, encoding="utf-8").read())
+    except Exception:
+        cached = None
+    pool = []
+    for url, name in RSS_FEEDS:
+        try:
+            got = _rss_parse(_rss_fetch(url), name)
+        except Exception as exc:
+            print("rss: %s failed (%s)" % (url[:50], exc))
+            continue
+        pool.extend(got)
+        print("rss: %s %d" % (url[:50], len(got)))
+    clean, seen = [], set()
+    for it in pool:
+        t = it["title"]
+        if not t or not it["url"] or it["url"] in seen:
+            continue
+        if not AR_OK.search(t):
+            continue
+        lat = sum(1 for c in t if c.isascii() and c.isalpha())
+        if lat > max(3, len(t) * 0.2):
+            continue
+        suf = " - " + it["src"]
+        if t.endswith(suf):
+            it["title"] = t[: -len(suf)].strip()
+        seen.add(it["url"])
+        clean.append(it)
+    if not clean:
+        return cached or []
+    try:
+        os.makedirs(os.path.dirname(RSS_CACHE), exist_ok=True)
+        io.open(RSS_CACHE, "w", encoding="utf-8").write(json.dumps(clean, ensure_ascii=False, indent=1))
+    except Exception:
+        pass
+    return clean[:limit]
+
+
+def rss_rows(clean):
+    rows = []
+    for it in clean:
+        meta = u"\u0627\u0644\u0645\u0635\u062f\u0631: %s" % it["src"]
+        rows.append((it["url"], it["title"], meta, it.get("img") or ""))
+    return rows
+
+
 def hero_news(items, is_en):
-    rows = [i for i in items if i[0] and i[3]]
+    rows = [i for i in items if i[0] and i[1]]
     if len(rows) < 3:
         return ""
     big, side = rows[0], rows[1:6]
@@ -429,29 +537,31 @@ def hero_news(items, is_en):
               "/en/news/" if is_en else "/news/",
               "All news" if is_en else u"\u0643\u0644 \u0627\u0644\u0623\u062e\u0628\u0627\u0631"))
     out = ['<div class="hm-box hm-box-hero">', hdr, '<div class="hm-hero">']
-    out.append('<a class="hm-hero-main" href="%s"><img src="%s" alt="" loading="lazy" width="800" height="450">'
+    out.append('<a class="hm-hero-main" href="%s">%s'
                '<span class="cap">%s<h2>%s</h2></span></a>'
-               % (esc(big[0]), esc(big[3]),
+               % (esc(big[0]),
+                  ('<img src="%s" alt="" loading="lazy" width="800" height="450">' % esc(big[3])) if big[3] else "",
                   ('<span class="hm-tag">%s</span>' % esc(tag)) if tag else "", esc(big[1])))
     out.append('<div class="hm-hero-side">')
     for href, title, meta, img in side:
         t = meta.split(u"\u00b7")[0].strip() if meta else ""
-        out.append('<a class="hm-hero-item" href="%s"><img src="%s" alt="" loading="lazy">'
-                   '<b>%s%s</b></a>'
-                   % (esc(href), esc(img),
+        out.append('<a class="hm-hero-item" href="%s">%s<b>%s%s</b></a>'
+                   % (esc(href),
+                      ('<img src="%s" alt="" loading="lazy">' % esc(img)) if img else "",
                       ('<span class="hm-tag">%s</span> ' % esc(t)) if t else "", esc(title)))
     out.append("</div></div></div>")
     return "".join(out)
 
 
 def news_grid(items, is_en, skip):
-    rows = [i for i in items if i[0] and i[3]][skip:skip + 9]
+    rows = [i for i in items if i[0] and i[1]][skip:skip + 9]
     if not rows:
         return ""
     cards = "".join(
-        '<a class="hm-card" href="%s"><img src="%s" alt="" loading="lazy" width="480" height="270">'
-        '<b>%s</b><small class="hm-meta">%s</small></a>'
-        % (esc(h), esc(img), esc(t), esc(m)) for h, t, m, img in rows)
+        '<a class="hm-card" href="%s">%s<b>%s</b><small class="hm-meta">%s</small></a>'
+        % (esc(h),
+           ('<img src="%s" alt="" loading="lazy" width="480" height="270">' % esc(img)) if img else "",
+           esc(t), esc(m)) for h, t, m, img in rows)
     return '<div class="hm-grid3">%s</div>' % cards
 
 
@@ -491,14 +601,19 @@ def build_main(old_main, site, by_day, days, today, is_en, idx):
         slides = slide_pool(site, items, is_en, n_slide)
     if len(slides) < 3:
         slides = [i for i in items if i[1] and i[3]][:n_slide]
-    skip = min(n_slide, max(1, len(items) - 4))
+    news_src = items
+    if not is_en:
+        rows_rss = rss_rows(rss_items(12))
+        if len(rows_rss) >= 4:
+            news_src = rows_rss
+    skip = min(n_slide, max(1, len(news_src) - 4))
     blocks = [
-        hero_news(items, is_en),
+        hero_news(news_src, is_en),
         live_box(is_en),
         matches_box(by_day, days, today, site, is_en, idx),
         videos(site, is_en),
         chips(site, is_en),
-        news_grid(items, is_en, skip),
+        news_grid(news_src, is_en, skip),
         news_box(items, is_en, skip + 9),
         rank_box(items, is_en),
         slider(slides, is_en, n_slide),
