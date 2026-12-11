@@ -39,6 +39,27 @@ LATIN_FONTS = ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
                "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf"]
 
 
+CAIRO_VAR = {"800": "ExtraBold", "700": "Bold", "400": "Regular"}
+CAIRO_PATHS = [os.path.join(os.path.dirname(os.path.abspath(__file__)), "Cairo.ttf"),
+               os.path.join(os.getcwd(), "Cairo.ttf"), "/tmp/Cairo.ttf"]
+
+
+def cairo_font(weight, size):
+    """The site's own covers declare Cairo; rendering with it keeps the text identical."""
+    for p in CAIRO_PATHS:
+        if os.path.isfile(p):
+            try:
+                f = ImageFont.truetype(p, size)
+                try:
+                    f.set_variation_by_name(CAIRO_VAR[str(weight)])
+                except Exception:
+                    pass
+                return f
+            except Exception:
+                continue
+    return None
+
+
 def font_path(weight):
     for d in FONT_DIRS:
         for name in ARABIC_FONTS[weight]:
@@ -46,6 +67,16 @@ def font_path(weight):
             if os.path.isfile(p):
                 return p
     return None
+
+
+def arabic_font(weight, size):
+    f = cairo_font(weight, size)
+    if f is not None:
+        return f
+    p = font_path(weight)
+    if not p:
+        raise SystemExit("cover1200: no Arabic font available")
+    return ImageFont.truetype(p, size)
 
 
 def latin_bold():
@@ -142,17 +173,17 @@ def render(svg_path, out_path):
     lb = latin_bold()
     if lb:
         d.text((72, 90), data["brand"], font=ImageFont.truetype(lb, 47), fill=(255, 255, 255, 255), anchor="ls")
-    f_sub = ImageFont.truetype(font_path(400), 26)
+    f_sub = arabic_font(400, 26)
     d.text((72, 132), data["sub"], font=f_sub, fill=(255, 255, 255, 140), anchor="ls")
     if data["badge"]:
         d.rounded_rectangle([954, 48, 1128, 96], radius=24, fill=(255, 255, 255, 36))
-        d.text((1041, 81), data["badge"], font=ImageFont.truetype(font_path(700), 24),
+        d.text((1041, 81), data["badge"], font=arabic_font(700, 24),
                fill=(255, 255, 255, 255), anchor="ms")
-    f_head = ImageFont.truetype(font_path(800), 69)
+    f_head = arabic_font(800, 69)
     for line, y in zip(data["heads"], (426, 516)):
         d.text((1116, y), line, font=f_head, fill=(255, 255, 255, 255), anchor="rs")
     if data["date"]:
-        d.text((1116, 618), data["date"], font=ImageFont.truetype(font_path(400), 26),
+        d.text((1116, 618), data["date"], font=arabic_font(400, 26),
                fill=(232, 238, 241, 204), anchor="rs")
     img.save(out_path, "JPEG", quality=88, optimize=True, progressive=True)
 
@@ -244,12 +275,15 @@ def render_b(svg_path, out_path):
                 fill=tuple(d["accent"]) + (255,), width=w)
     lay = lay.resize((2 * pad, 2 * pad), Image.LANCZOS)
     img.paste(lay, (int(ecx - pad), int(ecy - pad)), lay)
+    cf_path = next((q for q in CAIRO_PATHS if os.path.isfile(q)), "")
+    if cf_path and not font_covers(cf_path, "".join([d["league"], d["cat"], d["tag"]])):
+        raise ValueError("font cannot draw: %s" % d["league"])
     dd = ImageDraw.Draw(img, "RGBA")
     if d["league"]:
-        dd.text((600, int(262 * S)), d["league"], font=ImageFont.truetype(font_path(700), int(37 * S)),
+        dd.text((600, int(262 * S)), d["league"], font=arabic_font(700, int(37 * S)),
                 fill=(255, 255, 255, 255), anchor="ms")
     if d["cat"]:
-        dd.text((600, int(320 * S)), d["cat"], font=ImageFont.truetype(font_path(700), int(25 * S)),
+        dd.text((600, int(320 * S)), d["cat"], font=arabic_font(700, int(25 * S)),
                 fill=tuple(d["accent"]) + (255,), anchor="ms")
     lb = latin_bold()
     if d["brand"] and lb:
@@ -259,7 +293,7 @@ def render_b(svg_path, out_path):
             dd.text((x, 40 * S), ch, font=f, fill=(255, 255, 255, 217), anchor="ls")
             x += dd.textlength(ch, font=f) + 5 * S
     if d["tag"]:
-        dd.text((776 * S, 40 * S), d["tag"], font=ImageFont.truetype(font_path(400), int(18 * S)),
+        dd.text((776 * S, 40 * S), d["tag"], font=arabic_font(400, int(18 * S)),
                 fill=(255, 255, 255, 204), anchor="rs")
     img.save(out_path, "JPEG", quality=88, optimize=True, progressive=True)
 
@@ -315,10 +349,80 @@ def patch_page(path, svg_url, jpg_url):
     return changes
 
 
+
+
+def font_covers(font_file, text):
+    """True when every character has a glyph in the font (no .notdef boxes)."""
+    import struct
+    try:
+        with open(font_file, "rb") as fh:
+            data = fh.read()
+        off = struct.unpack(">I", data[12:16])[0] if data[:4] == b"ttcf" else 0
+        num = struct.unpack(">H", data[off + 4:off + 6])[0]
+        cmap_off = None
+        for i in range(num):
+            rec = off + 12 + 16 * i
+            if data[rec:rec + 4] == b"cmap":
+                cmap_off = struct.unpack(">I", data[rec + 8:rec + 12])[0]
+                break
+        if cmap_off is None:
+            return True
+        n = struct.unpack(">H", data[cmap_off + 2:cmap_off + 4])[0]
+        tables = []
+        for i in range(n):
+            r = cmap_off + 4 + 8 * i
+            pid, eid, so = struct.unpack(">HHI", data[r:r + 8])
+            tables.append((pid, eid, cmap_off + so))
+        cps = {ord(c) for c in text}
+        for pid, eid, so in tables:
+            fmt = struct.unpack(">H", data[so:so + 2])[0]
+            if fmt == 4:
+                segx2 = struct.unpack(">H", data[so + 6:so + 8])[0]
+                seg = segx2 // 2
+                ends = struct.unpack(">%dH" % seg, data[so + 14:so + 14 + segx2])
+                starts = struct.unpack(">%dH" % seg, data[so + 16 + segx2:so + 16 + 2 * segx2])
+                missing = {cp for cp in cps if cp > 0xFFFF or not any(starts[i] <= cp <= ends[i] for i in range(seg))}
+                if not missing:
+                    return True
+            elif fmt == 12:
+                ngroups = struct.unpack(">I", data[so + 12:so + 16])[0]
+                groups = [struct.unpack(">III", data[so + 16 + 12 * g:so + 28 + 12 * g]) for g in range(ngroups)]
+                if not {cp for cp in cps if not any(a <= cp <= b for a, b, _ in groups)}:
+                    return True
+        return False
+    except Exception:
+        return True
+
+
+CAIRO_URL = "https://github.com/google/fonts/raw/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf"
+
+
+def ensure_cairo():
+    """Cairo is the face the site's own covers declare; download it once per build."""
+    for p in CAIRO_PATHS:
+        if os.path.isfile(p) and os.path.getsize(p) > 100000:
+            return p
+    dest = CAIRO_PATHS[0]
+    try:
+        import urllib.request
+        req = urllib.request.Request(CAIRO_URL, headers={"User-Agent": "goalzy-build"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            data = r.read()
+        if len(data) < 100000:
+            raise IOError("short font download")
+        with open(dest, "wb") as fh:
+            fh.write(data)
+        print("cover1200: downloaded Cairo (%.0f KB)" % (len(data) / 1024.0))
+        return dest
+    except Exception as exc:
+        print("cover1200: Cairo download failed (%s)" % exc)
+        return None
+
+
 def main():
-    fp = font_path(800)
+    fp = ensure_cairo()
     if not fp:
-        print("cover1200: no Arabic font on this runner, skipped (no boxes shipped)")
+        print("cover1200: Cairo font unavailable, no covers rendered (kept the SVG)")
         return
     print("cover1200: font %s" % fp)
     pages = glob.glob(os.path.join(ROOT, "**", "index.html"), recursive=True)
