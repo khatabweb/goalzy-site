@@ -1,5 +1,5 @@
-[goalzy] أخبار جديدة: 5 من 75 عنصرًا (28 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Al Masry SC', 'Abo Qir Semad', 'Al Mokawloon Al Arab', 'Modern Sport FC', 'Al Ahly SC', 'Wadi Degla FC', 'Ghazl Al Mahalla', 'ZED FC', "Tala'ea El Gaish", 'Al Ittihad Alexandria', 'Smouha SC', 'Pyramids FC', 'El Gouna FC', 'National Bank', 'Suez Petrojet', 'Zamalek SC', 'Olympic El Qanah FC', 'Al Sharkeyah-ENPPI']
+[goalzy] أخبار جديدة: 5 من 75 عنصرًا (27 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Pyramids FC', 'Olympic El Qanah FC', 'Modern Sport FC', 'ZED FC', 'Al Ittihad Alexandria', 'Smouha SC', 'Abo Qir Semad', 'El Gouna FC', 'Al Sharkeyah-ENPPI', 'Al Ahly SC', 'Al Masry SC', 'Al Mokawloon Al Arab', 'National Bank', 'Zamalek SC', 'Suez Petrojet', 'Wadi Degla FC', "Tala'ea El Gaish", 'Ghazl Al Mahalla']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 360 — دوريات بجداول: 16
 photos: no P18 for Alexandre Mendy (Q717213)
@@ -58,7 +58,7 @@ photos: no P18 for Francesco Camarda (Q117263625)
 summary: beat dumped europa-league-401915493-g1.png (photo=True)
 summary: beat dumped europa-league-401915493-g2.png (photo=True)
 summary: beat dumped europa-league-401915493-g3.png (photo=False)
-[goalzy] فيديو أصلي: جديد 1، منشور 60
+[goalzy] فيديو أصلي: جديد 0، منشور 60
 [goalzy] فيديو: ملخصات رسمية مضمّنة 26 (جديد 0)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 18 مقال منشور
@@ -77,9 +77,9 @@ summary: beat dumped europa-league-401915493-g3.png (photo=False)
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy] EN: 760 pages, 60 articles, sections ['europe', 'world', 'injuries']
 [goalzy] تم البناء: 80 خبرًا، 360 مباراة، 16 جدولًا
-=== upload step 2026-12-11T14:20:28Z ===
+=== upload step 2026-12-11T14:28:44Z ===
 total 20344
-drwxr-xr-x 2 runner runner   20480 Dec 11 14:18 .
+drwxr-xr-x 2 runner runner   20480 Dec 11 14:08 .
 drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
