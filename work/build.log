@@ -1,5 +1,5 @@
-[goalzy] أخبار جديدة: 5 من 75 عنصرًا (22 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Zamalek SC', 'National Bank', 'Smouha SC', 'Al Masry SC', 'Pyramids FC', 'Al Sharkeyah-ENPPI', 'Ghazl Al Mahalla', 'Wadi Degla FC', 'Modern Sport FC', 'El Gouna FC', 'Al Ittihad Alexandria', 'Al Mokawloon Al Arab', 'ZED FC', 'Abo Qir Semad', 'Olympic El Qanah FC', 'Suez Petrojet', 'Al Ahly SC', "Tala'ea El Gaish"]
+[goalzy] أخبار جديدة: 5 من 75 عنصرًا (31 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ["Tala'ea El Gaish", 'National Bank', 'El Gouna FC', 'Zamalek SC', 'Pyramids FC', 'Smouha SC', 'Ghazl Al Mahalla', 'Suez Petrojet', 'Al Mokawloon Al Arab', 'Al Ahly SC', 'Abo Qir Semad', 'Olympic El Qanah FC', 'Al Ittihad Alexandria', 'Modern Sport FC', 'Wadi Degla FC', 'Al Masry SC', 'ZED FC', 'Al Sharkeyah-ENPPI']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 360 — دوريات بجداول: 16
 photos: no P18 for Alexandre Mendy (Q717213)
@@ -38,14 +38,13 @@ summary: beat dumped europa-league-401915496-g1.png (photo=True)
 summary: beat dumped europa-league-401915496-g2.png (photo=True)
 summary: beat dumped europa-league-401915496-g3.png (photo=True)
 summary: beat dumped europa-league-401915496-g4.png (photo=True)
-summary: tts failed (The service closed the connection before it finished sending the audio, so the audio is truncated (close code 1006, rece)
-summary: no voice for scene 4, aborting
 photos: no P18 for Hugo Álvarez (Q16148509)
 summary: beat dumped europa-league-401915495-g1.png (photo=False)
 summary: beat dumped europa-league-401915495-g2.png (photo=True)
 summary: beat dumped europa-league-401915487-g1.png (photo=True)
 summary: beat dumped europa-league-401915487-g2.png (photo=True)
 photos: no P18 for Camilo Durán (Q136308930)
+photos: no P18 for Kasper Høgh (Q61864381)
 summary: beat dumped europa-league-401915498-g1.png (photo=True)
 summary: beat dumped europa-league-401915498-g2.png (photo=False)
 summary: beat dumped europa-league-401915498-g3.png (photo=True)
@@ -59,7 +58,7 @@ photos: no P18 for Francesco Camarda (Q117263625)
 summary: beat dumped europa-league-401915493-g1.png (photo=True)
 summary: beat dumped europa-league-401915493-g2.png (photo=True)
 summary: beat dumped europa-league-401915493-g3.png (photo=False)
-[goalzy] فيديو أصلي: جديد 0، منشور 60
+[goalzy] فيديو أصلي: جديد 1، منشور 60
 [goalzy] فيديو: ملخصات رسمية مضمّنة 26 (جديد 0)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 18 مقال منشور
@@ -78,9 +77,9 @@ summary: beat dumped europa-league-401915493-g3.png (photo=False)
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy] EN: 760 pages, 60 articles, sections ['europe', 'world', 'injuries']
 [goalzy] تم البناء: 80 خبرًا، 360 مباراة، 16 جدولًا
-=== upload step 2026-12-11T15:03:34Z ===
-total 19164
-drwxr-xr-x 2 runner runner   20480 Dec 11 15:01 .
+=== upload step 2026-12-11T16:24:57Z ===
+total 20360
+drwxr-xr-x 2 runner runner   20480 Dec 11 16:21 .
 drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
@@ -137,7 +136,7 @@ upload failed europa-league-401915498 HTTP Error 400: Bad Request {
   }
 }
 
-upload failed europa-league-401915493 HTTP Error 400: Bad Request {
+upload failed europa-league-401915496 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
     "message": "The user has exceeded the number of videos they may upload.",
