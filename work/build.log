@@ -1,8 +1,5 @@
-[goalzy] مصدر غير متاح: اليوم السابع - رياضة (فشل الاتصال https://www.youm7.com/rss/SectionRss?SectionID=298: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.
-The last 30x error message was:
-Found)
-[goalzy] أخبار جديدة: 4 من 55 عنصرًا (9 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Ghazl Al Mahalla', 'Pyramids FC', 'ZED FC', 'Suez Petrojet', 'Smouha SC', 'Modern Sport FC', 'Zamalek SC', 'El Gouna FC', 'Abo Qir Semad', 'Al Sharkeyah-ENPPI', 'Al Mokawloon Al Arab', 'Al Masry SC', "Tala'ea El Gaish", 'Olympic El Qanah FC', 'Al Ittihad Alexandria', 'Wadi Degla FC', 'Al Ahly SC', 'National Bank']
+[goalzy] أخبار جديدة: 5 من 75 عنصرًا (9 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Smouha SC', 'National Bank', 'Al Masry SC', 'Modern Sport FC', 'Al Ittihad Alexandria', 'Zamalek SC', 'Al Ahly SC', "Tala'ea El Gaish", 'Wadi Degla FC', 'El Gouna FC', 'Al Sharkeyah-ENPPI', 'Suez Petrojet', 'ZED FC', 'Ghazl Al Mahalla', 'Abo Qir Semad', 'Olympic El Qanah FC', 'Al Mokawloon Al Arab', 'Pyramids FC']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 360 — دوريات بجداول: 16
 photos: no P18 for Alisson Santana (Q120493390)
@@ -74,8 +71,8 @@ summary: beat dumped europa-league-401915511-g5.png (photo=True)
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy] EN: 760 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 360 مباراة، 16 جدولًا
-=== upload step 2026-12-11T04:24:46Z ===
-total 19260
+=== upload step 2026-12-11T04:31:37Z ===
+total 19264
 drwxr-xr-x 2 runner runner   16384 Dec 10 20:22 .
 drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
