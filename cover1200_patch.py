@@ -188,13 +188,11 @@ def patch_page(path, svg_url, jpg_url):
     if svg_url not in h:
         return 0
     changes = 0
-    m = OG_IMG.search(h)
-    if m and m.group(1) == svg_url:
-        h = h.replace('<meta property="og:image" content="%s">' % svg_url,
-                      '<meta property="og:image" content="%s">\n'
-                      '<meta property="og:image:width" content="1200">\n'
-                      '<meta property="og:image:height" content="675">\n'
-                      '<meta property="og:image:type" content="image/jpeg">' % jpg_url, 1)
+    if OG_IMG.search(h) and 'property="og:image:width"' not in h:
+        h = OG_IMG.sub('<meta property="og:image" content="%s">\n'
+                       '<meta property="og:image:width" content="1200">\n'
+                       '<meta property="og:image:height" content="675">\n'
+                       '<meta property="og:image:type" content="image/jpeg">' % jpg_url, h, count=1)
         changes += 1
     if '<meta name="twitter:image"' not in h:
         h = h.replace("</head>", '<meta name="twitter:image" content="%s">\n</head>' % jpg_url, 1)
