@@ -1,5 +1,5 @@
-[goalzy] أخبار جديدة: 5 من 75 عنصرًا (14 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['El Gouna FC', 'Al Ittihad Alexandria', "Tala'ea El Gaish", 'Modern Sport FC', 'Wadi Degla FC', 'Abo Qir Semad', 'Al Sharkeyah-ENPPI', 'National Bank', 'Al Mokawloon Al Arab', 'Olympic El Qanah FC', 'Al Ahly SC', 'Zamalek SC', 'Ghazl Al Mahalla', 'Al Masry SC', 'Suez Petrojet', 'Smouha SC', 'Pyramids FC', 'ZED FC']
+[goalzy] أخبار جديدة: 5 من 75 عنصرًا (17 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Al Ahly SC', 'ZED FC', 'Al Masry SC', 'Zamalek SC', 'Modern Sport FC', 'Al Mokawloon Al Arab', "Tala'ea El Gaish", 'El Gouna FC', 'Al Sharkeyah-ENPPI', 'National Bank', 'Smouha SC', 'Suez Petrojet', 'Al Ittihad Alexandria', 'Wadi Degla FC', 'Pyramids FC', 'Abo Qir Semad', 'Olympic El Qanah FC', 'Ghazl Al Mahalla']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 360 — دوريات بجداول: 16
 photos: no P18 for Alisson Santana (Q120493390)
@@ -28,8 +28,10 @@ summary: beat dumped champions-league-401915370-g1.png (photo=True)
 summary: beat dumped champions-league-401915370-g2.png (photo=False)
 summary: beat dumped champions-league-401915370-g3.png (photo=False)
 summary: beat dumped champions-league-401915370-g4.png (photo=True)
-summary: raw summary fetch failed 401915369 (<urlopen error _ssl.c:1001: The handshake operation timed out>)
-summary: skip 401915369 (goals exist but no scoring events in the feed)
+photos: no P18 for Borja Sainz (Q66741038)
+summary: beat dumped champions-league-401915369-g1.png (photo=True)
+summary: beat dumped champions-league-401915369-g2.png (photo=True)
+summary: beat dumped champions-league-401915369-g3.png (photo=False)
 summary: beat dumped champions-league-401915366-g1.png (photo=True)
 summary: beat dumped champions-league-401915366-g2.png (photo=True)
 summary: beat dumped champions-league-401915365-g1.png (photo=True)
@@ -51,7 +53,7 @@ summary: beat dumped europa-league-401915511-g2.png (photo=True)
 summary: beat dumped europa-league-401915511-g3.png (photo=True)
 summary: beat dumped europa-league-401915511-g4.png (photo=True)
 summary: beat dumped europa-league-401915511-g5.png (photo=True)
-[goalzy] فيديو أصلي: جديد 0، منشور 49
+[goalzy] فيديو أصلي: جديد 1، منشور 49
 [goalzy] فيديو: ملخصات رسمية مضمّنة 26 (جديد 0)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 18 مقال منشور
@@ -69,9 +71,9 @@ summary: beat dumped europa-league-401915511-g5.png (photo=True)
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy] EN: 760 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 360 مباراة، 16 جدولًا
-=== upload step 2026-12-11T06:24:07Z ===
-total 18296
-drwxr-xr-x 2 runner runner   16384 Dec 11 06:22 .
+=== upload step 2026-12-11T08:11:57Z ===
+total 19256
+drwxr-xr-x 2 runner runner   20480 Dec 11 08:08 .
 drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
