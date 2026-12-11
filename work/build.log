@@ -2,7 +2,7 @@
 The last 30x error message was:
 Found)
 [goalzy] أخبار جديدة: 4 من 55 عنصرًا (23 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['National Bank', 'Pyramids FC', 'Al Ahly SC', 'Ghazl Al Mahalla', 'Al Ittihad Alexandria', 'Abo Qir Semad', 'Smouha SC', "Tala'ea El Gaish", 'Suez Petrojet', 'Modern Sport FC', 'Olympic El Qanah FC', 'El Gouna FC', 'Al Sharkeyah-ENPPI', 'Al Mokawloon Al Arab', 'Al Masry SC', 'ZED FC', 'Zamalek SC', 'Wadi Degla FC']
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Modern Sport FC', 'Wadi Degla FC', "Tala'ea El Gaish", 'National Bank', 'Al Masry SC', 'Suez Petrojet', 'Pyramids FC', 'Abo Qir Semad', 'Zamalek SC', 'Al Sharkeyah-ENPPI', 'Al Ittihad Alexandria', 'El Gouna FC', 'Smouha SC', 'ZED FC', 'Ghazl Al Mahalla', 'Al Mokawloon Al Arab', 'Al Ahly SC', 'Olympic El Qanah FC']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 360 — دوريات بجداول: 16
 photos: no P18 for Alisson Santana (Q120493390)
@@ -16,8 +16,8 @@ summary: beat dumped champions-league-401915367-g3.png (photo=True)
 summary: beat dumped champions-league-401915367-g4.png (photo=True)
 summary: beat dumped champions-league-401915367-g5.png (photo=True)
 summary: beat dumped champions-league-401915367-g6.png (photo=True)
-summary: beat dumped champions-league-401915368-g1.png (photo=True)
-summary: beat dumped champions-league-401915368-g2.png (photo=True)
+summary: beat dumped champions-league-401915368-g1.png (photo=False)
+summary: beat dumped champions-league-401915368-g2.png (photo=False)
 summary: beat dumped champions-league-401915368-g3.png (photo=True)
 photos: no P18 for Samuel Adeniran (Q106873449)
 photos: no P18 for Christoph Lang (Q107625966)
@@ -74,8 +74,8 @@ summary: beat dumped europa-league-401915511-g5.png (photo=True)
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy] EN: 760 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 360 مباراة، 16 جدولًا
-=== upload step 2026-12-11T01:03:07Z ===
-total 19260
+=== upload step 2026-12-11T01:11:25Z ===
+total 19216
 drwxr-xr-x 2 runner runner   20480 Dec 10 20:22 .
 drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
@@ -105,6 +105,6 @@ drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner     337 Dec  7 21:23 caf-confederation-cup-401932102.caption.txt
 -rw-r--r-- 1 runner runner   85511 Dec  7 21:23 caf-confederation-cup-401932102.jpg
 -rw-r--r-- 1 runner runner    2352 Dec  7 21:23 caf-confederation-cup-401932102.json
-thumb ok YI2YLlHwtMY try 1
-uploaded saudi-league-401900862 YI2YLlHwtMY private Goalzy | جولزي thumb=True
+thumb ok a-Fspaiww2E try 1
+uploaded saudi-league-401900862 a-Fspaiww2E private Goalzy | جولزي thumb=True
 yt_upload: uploaded 1 of 1
