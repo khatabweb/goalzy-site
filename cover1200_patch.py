@@ -116,12 +116,12 @@ def radial(size, cx, cy, r, alpha):
     return small.resize(size, Image.BICUBIC)
 
 
-def stripes(size, step, width, alpha):
+def stripes(size, step, width, alpha, rot=-21):
     big = Image.new("L", (size[0] * 2, size[1] * 2), 0)
     d = ImageDraw.Draw(big)
     for y in range(0, big.size[1], step):
         d.rectangle([0, y, big.size[0], y + width - 1], fill=alpha)
-    big = big.rotate(-21, resample=Image.BICUBIC, expand=False)
+    big = big.rotate(rot, resample=Image.BICUBIC, expand=False)
     left, top = (big.size[0] - size[0]) // 2, (big.size[1] - size[1]) // 2
     return big.crop([left, top, left + size[0], top + size[1]])
 
@@ -156,6 +156,112 @@ def render(svg_path, out_path):
                fill=(232, 238, 241, 204), anchor="rs")
     img.save(out_path, "JPEG", quality=88, optimize=True, progressive=True)
 
+
+# ---- family B: league emblem covers (b-*.svg) --------------------------------
+
+def _hsl_color(txt):
+    m = re.match(r"hsl\((\d+),\s*(\d+)%,\s*(\d+)%\)", txt or "")
+    if not m:
+        return None
+    return hsl(int(m.group(1)), int(m.group(2)) / 100.0, int(m.group(3)) / 100.0)
+
+
+def parse_b(text):
+    d = {}
+    stops = re.findall(r'<stop offset="([\d.]+)" stop-color="([^"]+)"', text)
+    grad = []
+    for off, col in stops[:2]:
+        c = _hsl_color(col)
+        if c:
+            grad.append((float(off), c))
+    if len(grad) < 2:
+        return None
+    d["grad"] = grad
+    acc = re.search(r'stroke="(hsl\([^"]*\))"[^>]*stroke-width="5"', text) or re.search(r'stroke="(hsl\([^"]*\))"', text)
+    d["accent"] = _hsl_color(acc.group(1)) if acc else (240, 100, 100)
+    pat = re.search(r'<pattern[^>]*width="(\d+)" height="(\d+)"[^>]*patternTransform="rotate\((-?\d+)\)"[^>]*>.*?stroke-opacity="([\d.]+)" stroke-width="(\d+)"', text, re.S)
+    d["stripe"] = (int(pat.group(1)), int(pat.group(3)), float(pat.group(4)), int(pat.group(5))) if pat else (70, -19, 0.07, 16)
+    cir = re.search(r'<circle cx="(\d+)" cy="(\d+)" r="(\d+)" fill="none" stroke="[^"]*" stroke-opacity="([\d.]+)" stroke-width="(\d+)"', text)
+    d["deco"] = tuple(float(cir.group(i)) for i in range(1, 6)) if cir else (640.0, 120.0, 150.0, 0.25, 3.0)
+    em = re.search(r'<g transform="translate\((\d+) (\d+)\)">\s*<circle r="(\d+)" fill="#000" fill-opacity="([\d.]+)" stroke="[^"]*" stroke-width="(\d+)"', text)
+    d["emblem"] = tuple(float(em.group(i)) for i in range(1, 6)) if em else (400.0, 138.0, 74.0, 0.28, 5.0)
+    rows = []
+    for m in re.finditer(r"<text([^>]*)>(.*?)</text>", text, re.S):
+        a = {}
+        for k in ("x", "y", "font-size", "font-weight", "text-anchor", "fill", "fill-opacity", "letter-spacing"):
+            mm = re.search(k + r'="([^"]*)"', m.group(1))
+            if mm:
+                a[k] = mm.group(1)
+        rows.append((a, html.unescape(m.group(2))))
+    mid = [t for a, t in rows if a.get("text-anchor") == "middle"]
+    d["league"] = mid[0] if mid else ""
+    d["cat"] = mid[1] if len(mid) > 1 else ""
+    d["brand"] = next((t for a, t in rows if a.get("x") == "24"), "")
+    d["tag"] = next((t for a, t in rows if a.get("text-anchor") == "end" and a.get("x") == "776"), "")
+    if not d["league"]:
+        return None
+    return d
+
+
+def _stroke_layer(cx, cy, r, width, color, alpha, ss=4, pad=4):
+    size = int(2 * (r + width + pad))
+    lay = Image.new("RGBA", (size * ss, size * ss), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    off = (size // 2 - r) * ss
+    d.ellipse([off, off, off + 2 * r * ss, off + 2 * r * ss], outline=tuple(color) + (alpha,), width=max(1, int(width * ss)))
+    lay = lay.resize((size, size), Image.LANCZOS)
+    return lay, (int(cx - size / 2), int(cy - size / 2))
+
+
+def render_b(svg_path, out_path):
+    with open(svg_path, encoding="utf-8") as fh:
+        d = parse_b(fh.read())
+    S = SCALE
+    img = vgrad((W, H), d["grad"]).convert("RGB")
+    step, rot, sop, sw = d["stripe"]
+    img.paste(Image.new("RGB", (W, H), (255, 255, 255)), (0, 0),
+              stripes((W, H), int(step * S), int(sw * S), int(sop * 255), rot))
+    dcx, dcy, dr, dop, dsw = d["deco"]
+    lay, pos = _stroke_layer(dcx * S, dcy * S, dr * S, dsw * S, d["accent"], int(dop * 255))
+    img.paste(lay, pos, lay)
+    dot = Image.new("RGBA", (int(24 * S), int(24 * S)), (0, 0, 0, 0))
+    ImageDraw.Draw(dot).ellipse([0, 0, int(24 * S) - 1, int(24 * S) - 1], fill=tuple(d["accent"]) + (128,))
+    img.paste(dot, (int(dcx * S - 12 * S), int(dcy * S - 12 * S)), dot)
+    ecx, ecy, er, eop, esw = d["emblem"]
+    ecx, ecy, er, esw = ecx * S, ecy * S, er * S, esw * S
+    pad = int(er + esw + 8)
+    ss = 4
+    lay = Image.new("RGBA", (2 * pad * ss, 2 * pad * ss), (0, 0, 0, 0))
+    dl = ImageDraw.Draw(lay)
+    c = pad * ss
+    dl.ellipse([c - er * ss, c - er * ss, c + er * ss, c + er * ss], fill=(0, 0, 0, int(eop * 255)),
+               outline=tuple(d["accent"]) + (255,), width=int(esw * ss))
+    w = int(7 * S * ss)
+    dl.rectangle([c - 40 * S * ss, c - 34 * S * ss, c + 40 * S * ss, c + 34 * S * ss],
+                 outline=tuple(d["accent"]) + (255,), width=w)
+    for y, x2 in ((-16, 24), (0, 24), (16, 15)):
+        dl.line([c - 24 * S * ss, c + y * S * ss, c + x2 * S * ss, c + y * S * ss],
+                fill=tuple(d["accent"]) + (255,), width=w)
+    lay = lay.resize((2 * pad, 2 * pad), Image.LANCZOS)
+    img.paste(lay, (int(ecx - pad), int(ecy - pad)), lay)
+    dd = ImageDraw.Draw(img, "RGBA")
+    if d["league"]:
+        dd.text((600, int(262 * S)), d["league"], font=ImageFont.truetype(font_path(700), int(37 * S)),
+                fill=(255, 255, 255, 255), anchor="ms")
+    if d["cat"]:
+        dd.text((600, int(320 * S)), d["cat"], font=ImageFont.truetype(font_path(700), int(25 * S)),
+                fill=tuple(d["accent"]) + (255,), anchor="ms")
+    lb = latin_bold()
+    if d["brand"] and lb:
+        f = ImageFont.truetype(lb, int(20 * S))
+        x = 24 * S
+        for ch in d["brand"]:
+            dd.text((x, 40 * S), ch, font=f, fill=(255, 255, 255, 217), anchor="ls")
+            x += dd.textlength(ch, font=f) + 5 * S
+    if d["tag"]:
+        dd.text((776 * S, 40 * S), d["tag"], font=ImageFont.truetype(font_path(400), int(18 * S)),
+                fill=(255, 255, 255, 204), anchor="rs")
+    img.save(out_path, "JPEG", quality=88, optimize=True, progressive=True)
 
 OG_IMG = re.compile(r'<meta property="og:image" content="([^"]+)"')
 
@@ -233,11 +339,16 @@ def main():
         if not os.path.isfile(svg):
             continue
         jpg = svg[:-4] + ".jpg"
-        if not parse_svg(open(svg, encoding="utf-8").read())["heads"]:
-            # emblem-style cover with no headline line: no safe raster yet, keep the SVG
-            continue
         try:
-            render(svg, jpg)
+            with open(svg, encoding="utf-8") as fh:
+                src = fh.read()
+            if "translate(400 138)" in src or parse_b(src):
+                render_b(svg, jpg)
+            elif parse_svg(src)["heads"]:
+                render(svg, jpg)
+            else:
+                print("cover1200: unknown cover layout, skipped %s" % rel)
+                continue
         except Exception as exc:
             print("cover1200: render failed %s (%s)" % (rel, exc))
             continue
