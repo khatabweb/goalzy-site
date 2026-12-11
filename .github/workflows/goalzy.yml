@@ -216,19 +216,19 @@ jobs:
       - name: Standings tables from the fresher feed
         continue-on-error: true
         working-directory: work
-        run: python3 ../standings_sync_patch.py site arab-leagues.json
+        run: python3 ../standings_sync_patch.py site arab-leagues.json || (sleep 20; python3 ../standings_sync_patch.py site arab-leagues.json)
       - name: RSS links from this build's news pages
         continue-on-error: true
         working-directory: work
-        run: python3 ../rss_fix_patch.py site
+        run: python3 ../rss_fix_patch.py site || (sleep 20; python3 ../rss_fix_patch.py site)
       - name: Article dates (own date on the page and in the sitemap)
         continue-on-error: true
         working-directory: work
-        run: python3 ../article_dates_patch.py site
+        run: python3 ../article_dates_patch.py site || (sleep 20; python3 ../article_dates_patch.py site)
       - name: News archive (keep every news page alive)
         continue-on-error: true
         working-directory: work
-        run: python3 ../news_archive_patch.py site
+        run: python3 ../news_archive_patch.py site || (sleep 20; python3 ../news_archive_patch.py site)
       - name: Deploy to Cloudflare Pages
         working-directory: work
         env:
