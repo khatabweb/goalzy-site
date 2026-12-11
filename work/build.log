@@ -1,5 +1,8 @@
-[goalzy] أخبار جديدة: 5 من 75 عنصرًا (31 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Zamalek SC', 'Ghazl Al Mahalla', 'Al Ittihad Alexandria', 'ZED FC', 'Al Sharkeyah-ENPPI', 'Pyramids FC', 'Al Mokawloon Al Arab', "Tala'ea El Gaish", 'Smouha SC', 'Olympic El Qanah FC', 'Suez Petrojet', 'El Gouna FC', 'Modern Sport FC', 'Al Ahly SC', 'Abo Qir Semad', 'National Bank', 'Al Masry SC', 'Wadi Degla FC']
+[goalzy] مصدر غير متاح: اليوم السابع - رياضة (فشل الاتصال https://www.youm7.com/rss/SectionRss?SectionID=298: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.
+The last 30x error message was:
+Found)
+[goalzy] أخبار جديدة: 4 من 55 عنصرًا (17 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Al Mokawloon Al Arab', 'Pyramids FC', 'Smouha SC', 'Al Masry SC', 'Al Ahly SC', 'Abo Qir Semad', 'Olympic El Qanah FC', 'Suez Petrojet', 'Zamalek SC', "Tala'ea El Gaish", 'ZED FC', 'El Gouna FC', 'Ghazl Al Mahalla', 'Al Sharkeyah-ENPPI', 'Al Ittihad Alexandria', 'National Bank', 'Modern Sport FC', 'Wadi Degla FC']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 360 — دوريات بجداول: 16
 photos: no P18 for Alexandre Mendy (Q717213)
@@ -9,6 +12,10 @@ summary: beat dumped saudi-league-401900439-g3.png (photo=True)
 summary: beat dumped saudi-league-401900439-g4.png (photo=True)
 summary: beat dumped saudi-league-401900856-g1.png (photo=True)
 summary: beat dumped saudi-league-401900856-g2.png (photo=True)
+photos: no P18 for Mohammed Al-Qahtani (Q109940888)
+summary: beat dumped saudi-league-401900857-g1.png (photo=True)
+summary: beat dumped saudi-league-401900857-g2.png (photo=True)
+summary: beat dumped saudi-league-401900857-g3.png (photo=False)
 summary: beat dumped europa-league-401915511-g1.png (photo=True)
 summary: beat dumped europa-league-401915511-g2.png (photo=True)
 summary: beat dumped europa-league-401915511-g3.png (photo=True)
@@ -25,14 +32,13 @@ summary: beat dumped europa-league-401915494-g1.png (photo=False)
 photos: no P18 for Jeff Ekhator (Q128895710)
 photos: no P18 for João Victor (Q101761515)
 summary: beat dumped europa-league-401915499-g1.png (photo=False)
-summary: beat dumped europa-league-401915499-g2.png (photo=False)
+summary: beat dumped europa-league-401915499-g2.png (photo=True)
 summary: beat dumped europa-league-401915499-g3.png (photo=True)
 summary: beat dumped europa-league-401915499-g4.png (photo=False)
 summary: beat dumped europa-league-401915499-g5.png (photo=True)
 summary: beat dumped europa-league-401915499-g6.png (photo=False)
-photos: no P18 for Ousmane Sow (Q135152676)
 summary: beat dumped europa-league-401915496-g1.png (photo=True)
-summary: beat dumped europa-league-401915496-g2.png (photo=False)
+summary: beat dumped europa-league-401915496-g2.png (photo=True)
 summary: beat dumped europa-league-401915496-g3.png (photo=True)
 summary: beat dumped europa-league-401915496-g4.png (photo=True)
 photos: no P18 for Hugo Álvarez (Q16148509)
@@ -55,21 +61,13 @@ photos: no P18 for Francesco Camarda (Q117263625)
 summary: beat dumped europa-league-401915493-g1.png (photo=True)
 summary: beat dumped europa-league-401915493-g2.png (photo=True)
 summary: beat dumped europa-league-401915493-g3.png (photo=False)
-photos: no P18 for Christophe Kabongo (Q104906208)
-photos: no P18 for Filip Prebsl (Q124062049)
-photos: no P18 for Tobiás Paliscák (Q138006860)
-summary: beat dumped europa-league-401915488-g1.png (photo=False)
-summary: beat dumped europa-league-401915488-g2.png (photo=False)
-summary: beat dumped europa-league-401915488-g3.png (photo=True)
-summary: beat dumped europa-league-401915488-g4.png (photo=False)
-summary: beat dumped europa-league-401915488-g5.png (photo=False)
-[goalzy] فيديو أصلي: جديد 2، منشور 59
+[goalzy] فيديو أصلي: جديد 1، منشور 60
 [goalzy] فيديو: ملخصات رسمية مضمّنة 26 (جديد 0)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 18 مقال منشور
 [goalzy] EN pages skipped (incomplete translation): 3
 [goalzy]   /: arabic left ['مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy', 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعالمية. مجاني وبلا إعلانات، ويُحدَّث تلقائيًا كل 3 ساعات.', 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy']
-[goalzy]   /news/Fulham-lose-King-and-Sessegnon-for-several-weeks-1e29d0be/: arabic left ['لا توجد أخبار ذات صلة بعد.']
+[goalzy]   /news/Libya-bids-to-host-Afcon-in-2031-or-2033-9434dee1/: arabic left ['لا توجد أخبار ذات صلة بعد.']
 [goalzy]   /news/Alalshikh-visits-Derby-in-effort-to-revive-takeover-feba1369/: arabic left ['لا توجد أخبار ذات صلة بعد.']
 [goalzy]   RESIDUAL 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'  e.g. 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'
 [goalzy]   RESIDUAL 'مباريات اليوم Cairo and Riyadh time: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، و'  e.g. 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، '
@@ -80,11 +78,11 @@ summary: beat dumped europa-league-401915488-g5.png (photo=False)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعال'  e.g. 'مواعيد المباريات بتوقيت القاهرة، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية وا'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
-[goalzy] EN: 759 pages, 60 articles, sections ['europe', 'world']
+[goalzy] EN: 760 pages, 60 articles, sections ['europe', 'world', 'injuries']
 [goalzy] تم البناء: 80 خبرًا، 360 مباراة، 16 جدولًا
-=== upload step 2026-12-11T13:40:12Z ===
-total 20444
-drwxr-xr-x 2 runner runner   20480 Dec 11 13:38 .
+=== upload step 2026-12-11T14:10:36Z ===
+total 20348
+drwxr-xr-x 2 runner runner   20480 Dec 11 14:08 .
 drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
@@ -127,7 +125,7 @@ upload failed europa-league-401915499 HTTP Error 400: Bad Request {
   }
 }
 
-upload failed europa-league-401915488 HTTP Error 400: Bad Request {
+upload failed europa-league-401915498 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
     "message": "The user has exceeded the number of videos they may upload.",
@@ -141,7 +139,7 @@ upload failed europa-league-401915488 HTTP Error 400: Bad Request {
   }
 }
 
-upload failed europa-league-401915498 HTTP Error 400: Bad Request {
+upload failed europa-league-401915496 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
     "message": "The user has exceeded the number of videos they may upload.",
