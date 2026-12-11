@@ -1,5 +1,8 @@
-[goalzy] أخبار جديدة: 5 من 75 عنصرًا (33 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Al Sharkeyah-ENPPI', "Tala'ea El Gaish", 'Wadi Degla FC', 'Al Ahly SC', 'Suez Petrojet', 'Smouha SC', 'Pyramids FC', 'Al Masry SC', 'Modern Sport FC', 'Ghazl Al Mahalla', 'Olympic El Qanah FC', 'Zamalek SC', 'Abo Qir Semad', 'El Gouna FC', 'ZED FC', 'Al Ittihad Alexandria', 'Al Mokawloon Al Arab', 'National Bank']
+[goalzy] مصدر غير متاح: اليوم السابع - رياضة (فشل الاتصال https://www.youm7.com/rss/SectionRss?SectionID=298: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.
+The last 30x error message was:
+Found)
+[goalzy] أخبار جديدة: 4 من 55 عنصرًا (27 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Smouha SC', 'Suez Petrojet', 'El Gouna FC', 'National Bank', 'Ghazl Al Mahalla', 'Modern Sport FC', 'Al Sharkeyah-ENPPI', 'Zamalek SC', 'Al Ahly SC', 'Al Mokawloon Al Arab', 'Pyramids FC', 'ZED FC', 'Al Masry SC', 'Al Ittihad Alexandria', 'Olympic El Qanah FC', "Tala'ea El Gaish", 'Wadi Degla FC', 'Abo Qir Semad']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 360 — دوريات بجداول: 16
 photos: no P18 for Alexandre Mendy (Q717213)
@@ -18,6 +21,8 @@ summary: beat dumped saudi-league-401900859-g1.png (photo=False)
 summary: beat dumped saudi-league-401900859-g2.png (photo=True)
 summary: beat dumped saudi-league-401900859-g3.png (photo=True)
 summary: beat dumped saudi-league-401900859-g4.png (photo=False)
+summary: beat dumped saudi-league-401900860-g1.png (photo=True)
+summary: beat dumped saudi-league-401900860-g2.png (photo=True)
 summary: beat dumped europa-league-401915511-g1.png (photo=True)
 summary: beat dumped europa-league-401915511-g2.png (photo=True)
 summary: beat dumped europa-league-401915511-g3.png (photo=True)
@@ -55,11 +60,7 @@ summary: beat dumped europa-league-401915498-g2.png (photo=False)
 summary: beat dumped europa-league-401915498-g3.png (photo=True)
 summary: beat dumped europa-league-401915498-g4.png (photo=True)
 summary: beat dumped europa-league-401915498-g5.png (photo=False)
-photos: no P18 for Esteban Lepaul (Q124357777)
-summary: beat dumped europa-league-401915497-g1.png (photo=False)
-summary: beat dumped europa-league-401915497-g2.png (photo=True)
-summary: beat dumped europa-league-401915497-g3.png (photo=False)
-[goalzy] فيديو أصلي: جديد 1، منشور 61
+[goalzy] فيديو أصلي: جديد 1، منشور 62
 [goalzy] فيديو: ملخصات رسمية مضمّنة 26 (جديد 0)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 18 مقال منشور
@@ -77,9 +78,9 @@ summary: beat dumped europa-league-401915497-g3.png (photo=False)
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy] EN: 761 pages, 60 articles, sections ['europe', 'world', 'injuries']
 [goalzy] تم البناء: 80 خبرًا، 360 مباراة، 16 جدولًا
-=== upload step 2026-12-11T18:23:11Z ===
-total 20612
-drwxr-xr-x 2 runner runner   20480 Dec 11 18:21 .
+=== upload step 2026-12-11T20:33:01Z ===
+total 20488
+drwxr-xr-x 2 runner runner   24576 Dec 11 20:30 .
 drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
