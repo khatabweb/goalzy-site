@@ -233,6 +233,9 @@ def main():
         if not os.path.isfile(svg):
             continue
         jpg = svg[:-4] + ".jpg"
+        if not parse_svg(open(svg, encoding="utf-8").read())["heads"]:
+            # emblem-style cover with no headline line: no safe raster yet, keep the SVG
+            continue
         try:
             render(svg, jpg)
         except Exception as exc:
