@@ -37,6 +37,7 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 EXT = {"JPEG": ".jpg", "PNG": ".png", "WEBP": ".webp", "GIF": ".gif"}
 MIN_WIDTH = 1200
 LIVE_MIN_HEIGHT = 400
+COVER_VERSION = "r2"   # bump when the cover renderer changes, so the file name changes too
 CAIRO = timezone(timedelta(hours=2))
 AR_MONTHS = {1: "يناير", 2: "فبراير", 3: "مارس", 4: "أبريل", 5: "مايو", 6: "يونيو",
              7: "يوليو", 8: "أغسطس", 9: "سبتمبر", 10: "أكتوبر", 11: "نوفمبر", 12: "ديسمبر"}
@@ -348,6 +349,54 @@ def reserve_live_height(html_text):
     return html_text.replace("</head>", css + "\n</head>", 1), 1
 
 
+def hero_text(block):
+    """Headline, badge and the two cover colours of the lead story."""
+    headline = ""
+    hm = (re.search(r'class="cap".*?<h2[^>]*>(.*?)</h2>', block, re.S)
+          or re.search(r'<h2[^>]*>(.*?)</h2>', block, re.S))
+    if hm:
+        headline = html.unescape(re.sub(r"<[^>]+>", "", hm.group(1))).strip()
+    badge = ""
+    bm = re.search(r'class="hm-cover-n"[^>]*>(.*?)<', block, re.S)
+    if bm:
+        badge = html.unescape(bm.group(1)).strip()
+    c1 = hex_rgb((re.search(r"--c1:([^;\"]+)", block) or [None, ""])[1], (26, 60, 110))
+    c2 = hex_rgb((re.search(r"--c2:([^;\"]+)", block) or [None, ""])[1], (18, 34, 66))
+    return headline, badge, c1, c2
+
+
+def refresh_hero(page, html_text):
+    """Re-draw a hero cover we already generated, so a renderer change reaches the site."""
+    block = hero_block(html_text)
+    if not block:
+        return html_text, 0
+    m = re.search(r'<img\b[^>]*src="/assets/news/hero-[^"]*"[^>]*>', block, re.S)
+    if not m:
+        return html_text, 0
+    headline, badge, c1, c2 = hero_text(block)
+    if not headline:
+        return html_text, 0
+    digest = hashlib.sha1((headline + COVER_VERSION).encode("utf-8")).hexdigest()[:16]
+    name = "hero-%s.jpg" % digest
+    out_dir = os.path.join(ROOT, "assets", "news")
+    os.makedirs(out_dir, exist_ok=True)
+    dest = os.path.join(out_dir, name)
+    if not os.path.isfile(dest):
+        try:
+            render_hero(headline, badge, c1, c2, dest, article_when(block))
+        except Exception as exc:
+            print("hero: cover refresh failed (%s): %s" % (page, exc))
+            return html_text, 0
+    old = m.group(0)
+    new = re.sub(r'src="[^"]*"', 'src="/assets/news/%s"' % name, old, count=1)
+    out = html_text.replace(old, new, 1)
+    out = re.sub(r'(<link rel="preload" as="image" href=")[^"]*(")',
+                 r'\g<1>/assets/news/%s\g<2>' % name, out, count=1)
+    if new != old:
+        print("hero: refreshed cover %s" % name)
+    return out, 1
+
+
 def main():
     done = 0
     for page in ("index.html",):
@@ -357,10 +406,12 @@ def main():
         with open(path, encoding="utf-8") as fh:
             html_text = fh.read()
         if "/assets/news/hero-" in html_text:
+            html_text, n = refresh_hero(page, html_text)
             html_text, css = reserve_live_height(html_text)
-            if css:
+            if n or css:
                 with open(path, "w", encoding="utf-8") as fh:
                     fh.write(html_text)
+            done += n
             continue
         out, n = localise(page, html_text)
         out, _ = reserve_live_height(out)
