@@ -1,5 +1,5 @@
-[goalzy] أخبار جديدة: 5 من 75 عنصرًا (31 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ["Tala'ea El Gaish", 'National Bank', 'El Gouna FC', 'Zamalek SC', 'Pyramids FC', 'Smouha SC', 'Ghazl Al Mahalla', 'Suez Petrojet', 'Al Mokawloon Al Arab', 'Al Ahly SC', 'Abo Qir Semad', 'Olympic El Qanah FC', 'Al Ittihad Alexandria', 'Modern Sport FC', 'Wadi Degla FC', 'Al Masry SC', 'ZED FC', 'Al Sharkeyah-ENPPI']
+[goalzy] أخبار جديدة: 5 من 75 عنصرًا (33 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Al Sharkeyah-ENPPI', "Tala'ea El Gaish", 'Wadi Degla FC', 'Al Ahly SC', 'Suez Petrojet', 'Smouha SC', 'Pyramids FC', 'Al Masry SC', 'Modern Sport FC', 'Ghazl Al Mahalla', 'Olympic El Qanah FC', 'Zamalek SC', 'Abo Qir Semad', 'El Gouna FC', 'ZED FC', 'Al Ittihad Alexandria', 'Al Mokawloon Al Arab', 'National Bank']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 360 — دوريات بجداول: 16
 photos: no P18 for Alexandre Mendy (Q717213)
@@ -13,6 +13,11 @@ photos: no P18 for Mohammed Al-Qahtani (Q109940888)
 summary: beat dumped saudi-league-401900857-g1.png (photo=True)
 summary: beat dumped saudi-league-401900857-g2.png (photo=True)
 summary: beat dumped saudi-league-401900857-g3.png (photo=False)
+photos: no P18 for Iker Kortajarena (Q108412355)
+summary: beat dumped saudi-league-401900859-g1.png (photo=False)
+summary: beat dumped saudi-league-401900859-g2.png (photo=True)
+summary: beat dumped saudi-league-401900859-g3.png (photo=True)
+summary: beat dumped saudi-league-401900859-g4.png (photo=False)
 summary: beat dumped europa-league-401915511-g1.png (photo=True)
 summary: beat dumped europa-league-401915511-g2.png (photo=True)
 summary: beat dumped europa-league-401915511-g3.png (photo=True)
@@ -54,17 +59,12 @@ photos: no P18 for Esteban Lepaul (Q124357777)
 summary: beat dumped europa-league-401915497-g1.png (photo=False)
 summary: beat dumped europa-league-401915497-g2.png (photo=True)
 summary: beat dumped europa-league-401915497-g3.png (photo=False)
-photos: no P18 for Francesco Camarda (Q117263625)
-summary: beat dumped europa-league-401915493-g1.png (photo=True)
-summary: beat dumped europa-league-401915493-g2.png (photo=True)
-summary: beat dumped europa-league-401915493-g3.png (photo=False)
-[goalzy] فيديو أصلي: جديد 1، منشور 60
+[goalzy] فيديو أصلي: جديد 1، منشور 61
 [goalzy] فيديو: ملخصات رسمية مضمّنة 26 (جديد 0)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 18 مقال منشور
-[goalzy] EN pages skipped (incomplete translation): 3
+[goalzy] EN pages skipped (incomplete translation): 2
 [goalzy]   /: arabic left ['مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy', 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعالمية. مجاني وبلا إعلانات، ويُحدَّث تلقائيًا كل 3 ساعات.', 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy']
-[goalzy]   /news/Libya-bids-to-host-Afcon-in-2031-or-2033-9434dee1/: arabic left ['لا توجد أخبار ذات صلة بعد.']
 [goalzy]   /news/Alalshikh-visits-Derby-in-effort-to-revive-takeover-feba1369/: arabic left ['لا توجد أخبار ذات صلة بعد.']
 [goalzy]   RESIDUAL 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'  e.g. 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'
 [goalzy]   RESIDUAL 'مباريات اليوم Cairo and Riyadh time: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، و'  e.g. 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، '
@@ -75,11 +75,11 @@ summary: beat dumped europa-league-401915493-g3.png (photo=False)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعال'  e.g. 'مواعيد المباريات بتوقيت القاهرة، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية وا'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
-[goalzy] EN: 760 pages, 60 articles, sections ['europe', 'world', 'injuries']
+[goalzy] EN: 761 pages, 60 articles, sections ['europe', 'world', 'injuries']
 [goalzy] تم البناء: 80 خبرًا، 360 مباراة، 16 جدولًا
-=== upload step 2026-12-11T16:24:57Z ===
-total 20360
-drwxr-xr-x 2 runner runner   20480 Dec 11 16:21 .
+=== upload step 2026-12-11T18:23:11Z ===
+total 20612
+drwxr-xr-x 2 runner runner   20480 Dec 11 18:21 .
 drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
