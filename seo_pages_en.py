@@ -110,7 +110,8 @@ def parse_league_matches(path, league):
         st = re.search(r'<span class="st">([^<]*)</span>', block)
         out.append({"league": league, "home": teams[0][2].strip(), "away": teams[1][2].strip(),
                     "href": teams[0][1], "right": val.group(1).strip() if val else "",
-                    "sub": st.group(1).strip() if st else ""})
+                    "sub": st.group(1).strip() if st else "",
+                    "tbc": not (val or st)})
     return out
 
 
@@ -289,9 +290,15 @@ def main():
         lg_path = os.path.join(ROOT, "en", "leagues", league_slug, "index.html")
         lg_title = league_slug.replace("-", " ").title()
         seen = set((r["home"].lower(), r["away"].lower()) for r in mine)
-        extra = [r for r in parse_league_matches(lg_path, lg_title)
-                 if match_name.lower() in (r["home"] + " " + r["away"]).lower()
-                 and (r["home"].lower(), r["away"].lower()) not in seen]
+        extra = []
+        for r in parse_league_matches(lg_path, lg_title):
+            if match_name.lower() not in (r["home"] + " " + r["away"]).lower():
+                continue
+            if (r["home"].lower(), r["away"].lower()) in seen:
+                continue
+            # A league-page block with no kick-off time and no status is a fixture the
+            # feed has not dated yet: label it instead of drawing an empty cell.
+            extra.append(dict(r, right="v", sub="Date to be confirmed") if r.get("tbc") else r)
         if not mine and not extra:
             print("seo_pages_en: skipped /en/clubs/%s/ (no matches in the data)" % slug)
             continue
@@ -310,8 +317,9 @@ def main():
                 "in the table, updated with every round." % (name, name))
         main_html = (
             "<h1>%s fixtures and results</h1>" % esc(name)
-            + "<p>Every %s match in the competitions we cover, newest first. "
-              "Each row opens the match page with the score, the scorers and the table effect.</p>" % esc(name)
+            + "<p>Every %s match in the competitions we cover, newest first, with fixtures the "
+              "feed has not dated yet at the end. A row with a kick-off time opens the match page "
+              "with the score and the scorers.</p>" % esc(name)
             + line
             + match_list(items)
             + faq_html([
