@@ -1,8 +1,5 @@
-[goalzy] مصدر غير متاح: اليوم السابع - رياضة (فشل الاتصال https://www.youm7.com/rss/SectionRss?SectionID=298: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.
-The last 30x error message was:
-Found)
-[goalzy] أخبار جديدة: 4 من 55 عنصرًا (17 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Al Mokawloon Al Arab', 'Pyramids FC', 'Smouha SC', 'Al Masry SC', 'Al Ahly SC', 'Abo Qir Semad', 'Olympic El Qanah FC', 'Suez Petrojet', 'Zamalek SC', "Tala'ea El Gaish", 'ZED FC', 'El Gouna FC', 'Ghazl Al Mahalla', 'Al Sharkeyah-ENPPI', 'Al Ittihad Alexandria', 'National Bank', 'Modern Sport FC', 'Wadi Degla FC']
+[goalzy] أخبار جديدة: 5 من 75 عنصرًا (28 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Al Masry SC', 'Abo Qir Semad', 'Al Mokawloon Al Arab', 'Modern Sport FC', 'Al Ahly SC', 'Wadi Degla FC', 'Ghazl Al Mahalla', 'ZED FC', "Tala'ea El Gaish", 'Al Ittihad Alexandria', 'Smouha SC', 'Pyramids FC', 'El Gouna FC', 'National Bank', 'Suez Petrojet', 'Zamalek SC', 'Olympic El Qanah FC', 'Al Sharkeyah-ENPPI']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 360 — دوريات بجداول: 16
 photos: no P18 for Alexandre Mendy (Q717213)
@@ -80,9 +77,9 @@ summary: beat dumped europa-league-401915493-g3.png (photo=False)
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy] EN: 760 pages, 60 articles, sections ['europe', 'world', 'injuries']
 [goalzy] تم البناء: 80 خبرًا، 360 مباراة، 16 جدولًا
-=== upload step 2026-12-11T14:10:36Z ===
-total 20348
-drwxr-xr-x 2 runner runner   20480 Dec 11 14:08 .
+=== upload step 2026-12-11T14:20:28Z ===
+total 20344
+drwxr-xr-x 2 runner runner   20480 Dec 11 14:18 .
 drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
