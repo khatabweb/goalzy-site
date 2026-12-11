@@ -95,6 +95,34 @@ def parse_table(path):
     return rows
 
 
+def parse_league_matches(path, league):
+    """The upcoming and recent matches a league page lists."""
+    if not os.path.isfile(path):
+        return []
+    with open(path, encoding="utf-8") as fh:
+        h = fh.read()
+    out = []
+    for block in re.findall(r'<div class="match">(.*?)</div>\s*(?=<div class="match">|</div>)', h, re.S):
+        teams = re.findall(r'<a class="team (home|away)" href="([^"]*)">.*?<span>([^<]*)</span></a>', block, re.S)
+        if len(teams) < 2:
+            continue
+        val = re.search(r'<div class="t">([^<]*)</div>', block)
+        st = re.search(r'<span class="st">([^<]*)</span>', block)
+        out.append({"league": league, "home": teams[0][2].strip(), "away": teams[1][2].strip(),
+                    "href": teams[0][1], "right": val.group(1).strip() if val else "",
+                    "sub": st.group(1).strip() if st else ""})
+    return out
+
+
+def ordinal(n):
+    try:
+        i = int(str(n).strip())
+    except ValueError:
+        return str(n)
+    suf = "th" if 10 <= i % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(i % 10, "th")
+    return "%d%s" % (i, suf)
+
+
 def human_day(day):
     try:
         dt = datetime.strptime(day, "%Y-%m-%d")
@@ -152,21 +180,26 @@ def faq_ld(pairs):
                             "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in pairs]}
 
 
-def match_list(rows, show_score):
-    if not rows:
+def match_list(items):
+    if not items:
         return ('<p class="muted">No matches are scheduled in the window we cover right now. '
                 'The <a href="/en/matches/">match centre</a> updates as soon as the next round is set.</p>')
     out = ['<div class="kw-list">']
-    for r in rows:
-        right = r["score"] if (show_score and r["score"]) else (r["time"] or "TBD")
+    for r in items:
         out.append(
             '<a class="kw-row" href="%s"><span class="kw-lg">%s</span>'
             '<span class="kw-teams">%s <b>%s</b> %s</span>'
             '<span class="kw-val">%s</span></a>'
-            % (esc(r["href"]), esc(r["league"]), esc(r["home"]), esc(right), esc(r["away"]),
-               esc(human_day(r["day"]))))
+            % (esc(r.get("href", "")), esc(r.get("league", "")), esc(r["home"]),
+               esc(r.get("right", "") or "v"), esc(r["away"]), esc(r.get("sub", ""))))
     out.append("</div>")
     return "".join(out)
+
+
+def hub_items(rows, show_score):
+    return [{"league": r["league"], "home": r["home"], "away": r["away"], "href": r["href"],
+             "right": (r["score"] if show_score and r["score"] else (r["time"] or "TBD")),
+             "sub": human_day(r["day"])} for r in rows]
 
 
 def faq_html(pairs):
@@ -206,7 +239,7 @@ def main():
         "<p>Every match that has finished in the leagues we cover, newest first. "
         "Scores come from the same feed that powers the <a href=\"/en/matches/\">match centre</a>, "
         "so a result appears here as soon as the final whistle is recorded.</p>"
-        + match_list(played[:40], True)
+        + match_list(hub_items(played[:40], True))
         + "<h2>What you get on this page</h2>"
           "<p>Final scores, the league each game belongs to and the day it was played. "
           "Open any row for the match page with the lineup, the goals and the table impact.</p>"
@@ -232,7 +265,7 @@ def main():
         "<h1>Football fixtures today</h1>"
         "<p>What is still to be played, earliest kick-off first. Times are shown as the feed "
         "publishes them; open a match for the venue, the lineups and the live score once it starts.</p>"
-        + match_list(upcoming[:40], False)
+        + match_list(hub_items(upcoming[:40], False))
         + "<h2>Planning around kick-off</h2>"
           "<p>Use the <a href=\"/en/live/\">live scores</a> page while a game is running and the "
           "<a href=\"/en/standings/\">tables</a> to see what a result would change.</p>"
@@ -253,13 +286,24 @@ def main():
     for slug, name, league_slug, match_name in CLUBS:
         mine = [r for r in rows if match_name.lower() in (r["home"] + " " + r["away"]).lower()]
         mine.sort(key=lambda r: r["day"], reverse=True)
+        lg_path = os.path.join(ROOT, "en", "leagues", league_slug, "index.html")
+        lg_title = league_slug.replace("-", " ").title()
+        seen = set((r["home"].lower(), r["away"].lower()) for r in mine)
+        extra = [r for r in parse_league_matches(lg_path, lg_title)
+                 if match_name.lower() in (r["home"] + " " + r["away"]).lower()
+                 and (r["home"].lower(), r["away"].lower()) not in seen]
+        if not mine and not extra:
+            print("seo_pages_en: skipped /en/clubs/%s/ (no matches in the data)" % slug)
+            continue
+        items = hub_items(mine[:30], True) + extra[:20]
         table = parse_table(os.path.join(ROOT, "en", "leagues", league_slug, "index.html"))
         pos = next((t for t in table if match_name.lower() in t["team"].lower()), None)
         line = ""
         if pos:
-            line = ("<p><b>%s</b> are %s in the <a href=\"/en/leagues/%s/\">%s</a> table with %s points "
+            line = ("<p><b>%s</b> sit %s in the <a href=\"/en/leagues/%s/\">%s</a> table with %s points "
                     "from %s matches (goal difference %s).</p>"
-                    % (esc(name), esc(pos["pos"]), league_slug, esc(league_slug.replace("-", " ").title()),
+                    % (esc(name), esc(ordinal(pos["pos"])), league_slug,
+                       esc(league_slug.replace("-", " ").title()),
                        esc(pos["points"]), esc(pos["played"]), esc(pos["gd"])))
         title = "%s Fixtures, Results and League Position" % name
         desc = ("%s matches in one place: the latest results, the next fixtures and where %s sit "
@@ -269,7 +313,7 @@ def main():
             + "<p>Every %s match in the competitions we cover, newest first. "
               "Each row opens the match page with the score, the scorers and the table effect.</p>" % esc(name)
             + line
-            + match_list(mine[:30], True)
+            + match_list(items)
             + faq_html([
                 ("Where can I see %s's next match?" % name,
                  "The next fixture is the top row of the list above as soon as the feed confirms the date."),
