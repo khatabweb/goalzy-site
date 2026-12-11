@@ -129,6 +129,64 @@ def article(comp, slug, label, league_path):
             % (esc(r.get("team")), esc(r.get("rank")), esc(r.get("points")), esc(r.get("played")),
                esc(r.get("won")), esc(r.get("drawn")), esc(r.get("lost")), esc(r.get("goals_for")),
                esc(r.get("goals_against")), (u"+" if diff > 0 else u""), esc(diff)))
+    # Numbers a reader can act on: how efficiently each side turns games into
+    # points, where the table actually breaks, and who is losing ground.
+    played_all = [r for r in rows if r.get("played")]
+    if len(played_all) >= 6:
+        def ppg(r):
+            return (r.get("points") or 0) / float(r.get("played") or 1)
+        def gpg(r):
+            return (r.get("goals_for") or 0) / float(r.get("played") or 1)
+        def cpg(r):
+            return (r.get("goals_against") or 0) / float(r.get("played") or 1)
+        best_ppg = sorted(played_all, key=ppg, reverse=True)[:3]
+        worst_ppg = sorted(played_all, key=ppg)[:3]
+        body.append(u"<h2>معدل النقاط: من يحوّل مبارياته إلى نقاط؟</h2>")
+        body.append(u"<p>النقاط الخام لا تقول كل شيء، لأن فريقًا لعب مباريات أكثر من غيره. "
+                    u"بمعدل النقاط لكل مباراة يتضح من يستحق موقعه:</p><ul>")
+        for r in best_ppg:
+            body.append(u"<li><b>%s</b>: %.2f نقطة لكل مباراة (%s من %s).</li>"
+                        % (esc(r.get("team")), ppg(r), esc(r.get("points")), esc(r.get("played"))))
+        body.append(u"</ul><p>وفي الطرف الآخر:</p><ul>")
+        for r in worst_ppg:
+            body.append(u"<li><b>%s</b>: %.2f نقطة لكل مباراة (%s من %s).</li>"
+                        % (esc(r.get("team")), ppg(r), esc(r.get("points")), esc(r.get("played"))))
+        body.append(u"</ul>")
+        body.append(u"<h2>الأهداف لكل مباراة: الهجوم مقابل الدفاع</h2>")
+        body.append(u"<p>مقارنة الأهداف المسجلة والمستقبلة لكل مباراة تحدد شكل الفريق الحقيقي، "
+                    u"بعيدًا عن مركزه في الجدول:</p><ul>")
+        for r in sorted(played_all, key=gpg, reverse=True)[:3]:
+            body.append(u"<li><b>%s</b>: يسجّل %.2f هدف لكل مباراة ويستقبل %.2f.</li>"
+                        % (esc(r.get("team")), gpg(r), cpg(r)))
+        body.append(u"</ul><p>وأفضل الدفاعات بمعدل الأهداف المستقبلة:</p><ul>")
+        for r in sorted(played_all, key=cpg)[:3]:
+            body.append(u"<li><b>%s</b>: يستقبل %.2f هدف لكل مباراة، ويسجّل %.2f.</li>"
+                        % (esc(r.get("team")), cpg(r), gpg(r)))
+        body.append(u"</ul>")
+        body.append(u"<h2>أين تُفقد النقاط؟</h2>")
+        dropped = [(r, (r.get("played") or 0) * 3 - (r.get("points") or 0)) for r in played_all]
+        dropped.sort(key=lambda x: x[1], reverse=True)
+        body.append(u"<p>أكبر قدر من النقاط المهدرة (الفرق بين أقصى نقاط ممكنة والنقاط المحصّلة):</p><ul>")
+        for r, d in dropped[:3]:
+            body.append(u"<li><b>%s</b>: %s نقطة مهدرة من %s مباراة، بتعادل %s وخسارة %s.</li>"
+                        % (esc(r.get("team")), esc(d), esc(r.get("played")), esc(r.get("drawn")), esc(r.get("lost"))))
+        body.append(u"</ul>")
+        body.append(u"<p>أقل الفرق إهدارًا للنقاط:</p><ul>")
+        for r, d in dropped[-3:][::-1]:
+            body.append(u"<li><b>%s</b>: %s نقطة مهدرة فقط من %s مباراة.</li>"
+                        % (esc(r.get("team")), esc(d), esc(r.get("played"))))
+        body.append(u"</ul>")
+        if len(rows) >= 10:
+            top, fourth, tenth, last = rows[0], rows[3], rows[9], rows[-1]
+            body.append(u"<h2>شكل الجدول: أين تنكسر المسافات؟</h2>")
+            body.append(u"<p>بين الأول (%s) والرابع (%s) فارق %s نقطة، وبين الرابع والعاشر (%s) فارق %s نقطة، "
+                        u"وبين العاشر والأخير (%s) فارق %s نقطة.</p>"
+                        % (esc(top.get("team")), esc(fourth.get("team")),
+                           esc((top.get("points") or 0) - (fourth.get("points") or 0)),
+                           esc(tenth.get("team")),
+                           esc((fourth.get("points") or 0) - (tenth.get("points") or 0)),
+                           esc(last.get("team")),
+                           esc((tenth.get("points") or 0) - (last.get("points") or 0))))
     scorers = [s for s in (comp.get("top_scorers") or []) if s.get("player")][:5]
     if scorers:
         body.append(u"<h2>هدافو %s</h2><ul>" % esc(label))
