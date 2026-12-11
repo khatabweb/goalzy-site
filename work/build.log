@@ -1,5 +1,5 @@
-[goalzy] أخبار جديدة: 5 من 75 عنصرًا (17 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Al Ahly SC', 'ZED FC', 'Al Masry SC', 'Zamalek SC', 'Modern Sport FC', 'Al Mokawloon Al Arab', "Tala'ea El Gaish", 'El Gouna FC', 'Al Sharkeyah-ENPPI', 'National Bank', 'Smouha SC', 'Suez Petrojet', 'Al Ittihad Alexandria', 'Wadi Degla FC', 'Pyramids FC', 'Abo Qir Semad', 'Olympic El Qanah FC', 'Ghazl Al Mahalla']
+[goalzy] أخبار جديدة: 5 من 75 عنصرًا (15 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Suez Petrojet', 'Ghazl Al Mahalla', 'El Gouna FC', "Tala'ea El Gaish", 'Abo Qir Semad', 'Zamalek SC', 'National Bank', 'Al Ittihad Alexandria', 'Modern Sport FC', 'Al Mokawloon Al Arab', 'Al Sharkeyah-ENPPI', 'Al Masry SC', 'Smouha SC', 'ZED FC', 'Olympic El Qanah FC', 'Wadi Degla FC', 'Al Ahly SC', 'Pyramids FC']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 360 — دوريات بجداول: 16
 photos: no P18 for Alisson Santana (Q120493390)
@@ -53,7 +53,7 @@ summary: beat dumped europa-league-401915511-g2.png (photo=True)
 summary: beat dumped europa-league-401915511-g3.png (photo=True)
 summary: beat dumped europa-league-401915511-g4.png (photo=True)
 summary: beat dumped europa-league-401915511-g5.png (photo=True)
-[goalzy] فيديو أصلي: جديد 1، منشور 49
+[goalzy] فيديو أصلي: جديد 0، منشور 49
 [goalzy] فيديو: ملخصات رسمية مضمّنة 26 (جديد 0)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 18 مقال منشور
@@ -71,8 +71,8 @@ summary: beat dumped europa-league-401915511-g5.png (photo=True)
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy] EN: 760 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 360 مباراة، 16 جدولًا
-=== upload step 2026-12-11T08:11:57Z ===
-total 19256
+=== upload step 2026-12-11T08:23:30Z ===
+total 19264
 drwxr-xr-x 2 runner runner   20480 Dec 11 08:08 .
 drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
