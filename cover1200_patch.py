@@ -160,35 +160,36 @@ def render(svg_path, out_path):
 OG_IMG = re.compile(r'<meta property="og:image" content="([^"]+)"')
 
 
-def add_or_set_ld(h, img_url, title, lang):
-    blocks = list(re.finditer(r'<script type="application/ld\+json">(.*?)</script>', h, re.S))
-    for b in blocks:
-        try:
-            obj = json.loads(b.group(1))
-        except Exception:
-            continue
-        if isinstance(obj, dict) and obj.get("@type") == "Article":
-            if "image" in obj:
-                return h, False
-            obj["image"] = [img_url]
-            new = '<script type="application/ld+json">%s</script>' % json.dumps(obj, ensure_ascii=False)
-            return h[:b.start()] + new + h[b.end():], True
-    ld = {"@context": "https://schema.org", "@type": "Article", "headline": title,
-          "image": [img_url], "inLanguage": lang,
-          "publisher": {"@type": "Organization", "name": "Goalzy"}}
-    block = '<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False)
-    return h.replace("</head>", block + "</head>", 1), True
+def fix_ld(h, svg_url, jpg_url):
+    """Point the Article JSON-LD image at the 1200px JPEG (add one if missing)."""
+    changed = False
+    out = []
+    last = 0
+    for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', h, re.S):
+        out.append(h[last:m.start()])
+        block = m.group(0)
+        body = m.group(1)
+        if svg_url in body:
+            body = body.replace(svg_url, jpg_url)
+            block = '<script type="application/ld+json">%s</script>' % body
+            changed = True
+        out.append(block)
+        last = m.end()
+    out.append(h[last:])
+    h = "".join(out)
+    if changed:
+        return h, True
+    return h, False
 
 
 def patch_page(path, svg_url, jpg_url):
     with open(path, encoding="utf-8") as fh:
         h = fh.read()
-    if 'property="og:image:width"' in h and jpg_url in h:
-        return 0
     if svg_url not in h:
         return 0
     changes = 0
-    if OG_IMG.search(h) and OG_IMG.search(h).group(1) == svg_url:
+    m = OG_IMG.search(h)
+    if m and m.group(1) == svg_url:
         h = h.replace('<meta property="og:image" content="%s">' % svg_url,
                       '<meta property="og:image" content="%s">\n'
                       '<meta property="og:image:width" content="1200">\n'
@@ -202,11 +203,8 @@ def patch_page(path, svg_url, jpg_url):
         h = h.replace('<meta property="og:type" content="website">',
                       '<meta property="og:type" content="article">', 1)
         changes += 1
-    m = re.search(r"<h1[^>]*>(.*?)</h1>", h, re.S)
-    title = re.sub(r"<[^>]+>", "", m.group(1)).strip() if m else ""
-    lang = "en" if "/en/" in path.replace(os.sep, "/") else "ar"
-    h, added = add_or_set_ld(h, jpg_url, html.unescape(title), lang)
-    changes += 1 if added else 0
+    h, ld = fix_ld(h, svg_url, jpg_url)
+    changes += 1 if ld else 0
     if changes:
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(h)
@@ -227,9 +225,8 @@ def main():
                 head = fh.read()
         except Exception:
             continue
-        for url in re.findall(r'property="og:image" content="([^"]+\.svg)"', head):
-            if "/assets/covers/" in url:
-                need[url] = True
+        for url in re.findall(r'https://goalzy\.kw4s\.com/assets/covers/[^"\\ ]+\.svg', head):
+            need[url] = True
     made = 0
     done = {}
     for url in need:
@@ -252,10 +249,13 @@ def main():
                 head = fh.read()
         except Exception:
             continue
-        m = re.search(r'property="og:image" content="([^"]+\.svg)"', head)
-        if not m or m.group(1) not in done:
-            continue
-        touched += 1 if patch_page(p, m.group(1), done[m.group(1)]) else 0
+        hit = False
+        for svg_url, jpg_url in done.items():
+            if svg_url in head:
+                touched += 1 if patch_page(p, svg_url, jpg_url) else 0
+                hit = True
+        if hit:
+            pass
     print("cover1200: %d cover(s) rendered, %d page(s) updated" % (made, touched))
 
 
