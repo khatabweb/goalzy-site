@@ -1,5 +1,5 @@
-[goalzy] أخبار جديدة: 5 من 75 عنصرًا (21 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ["Tala'ea El Gaish", 'Olympic El Qanah FC', 'Al Ittihad Alexandria', 'Al Sharkeyah-ENPPI', 'Al Mokawloon Al Arab', 'Modern Sport FC', 'El Gouna FC', 'Smouha SC', 'Zamalek SC', 'National Bank', 'Ghazl Al Mahalla', 'Wadi Degla FC', 'Abo Qir Semad', 'Pyramids FC', 'ZED FC', 'Al Ahly SC', 'Suez Petrojet', 'Al Masry SC']
+[goalzy] أخبار جديدة: 5 من 75 عنصرًا (31 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Zamalek SC', 'Ghazl Al Mahalla', 'Al Ittihad Alexandria', 'ZED FC', 'Al Sharkeyah-ENPPI', 'Pyramids FC', 'Al Mokawloon Al Arab', "Tala'ea El Gaish", 'Smouha SC', 'Olympic El Qanah FC', 'Suez Petrojet', 'El Gouna FC', 'Modern Sport FC', 'Al Ahly SC', 'Abo Qir Semad', 'National Bank', 'Al Masry SC', 'Wadi Degla FC']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 360 — دوريات بجداول: 16
 photos: no P18 for Alexandre Mendy (Q717213)
@@ -25,7 +25,7 @@ summary: beat dumped europa-league-401915494-g1.png (photo=False)
 photos: no P18 for Jeff Ekhator (Q128895710)
 photos: no P18 for João Victor (Q101761515)
 summary: beat dumped europa-league-401915499-g1.png (photo=False)
-summary: beat dumped europa-league-401915499-g2.png (photo=True)
+summary: beat dumped europa-league-401915499-g2.png (photo=False)
 summary: beat dumped europa-league-401915499-g3.png (photo=True)
 summary: beat dumped europa-league-401915499-g4.png (photo=False)
 summary: beat dumped europa-league-401915499-g5.png (photo=True)
@@ -51,7 +51,19 @@ photos: no P18 for Esteban Lepaul (Q124357777)
 summary: beat dumped europa-league-401915497-g1.png (photo=False)
 summary: beat dumped europa-league-401915497-g2.png (photo=True)
 summary: beat dumped europa-league-401915497-g3.png (photo=False)
-[goalzy] فيديو أصلي: جديد 6، منشور 57
+photos: no P18 for Francesco Camarda (Q117263625)
+summary: beat dumped europa-league-401915493-g1.png (photo=True)
+summary: beat dumped europa-league-401915493-g2.png (photo=True)
+summary: beat dumped europa-league-401915493-g3.png (photo=False)
+photos: no P18 for Christophe Kabongo (Q104906208)
+photos: no P18 for Filip Prebsl (Q124062049)
+photos: no P18 for Tobiás Paliscák (Q138006860)
+summary: beat dumped europa-league-401915488-g1.png (photo=False)
+summary: beat dumped europa-league-401915488-g2.png (photo=False)
+summary: beat dumped europa-league-401915488-g3.png (photo=True)
+summary: beat dumped europa-league-401915488-g4.png (photo=False)
+summary: beat dumped europa-league-401915488-g5.png (photo=False)
+[goalzy] فيديو أصلي: جديد 2، منشور 59
 [goalzy] فيديو: ملخصات رسمية مضمّنة 26 (جديد 0)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 18 مقال منشور
@@ -70,9 +82,9 @@ summary: beat dumped europa-league-401915497-g3.png (photo=False)
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy] EN: 759 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 360 مباراة، 16 جدولًا
-=== upload step 2026-12-11T12:25:05Z ===
-total 18396
-drwxr-xr-x 2 runner runner   20480 Dec 11 12:23 .
+=== upload step 2026-12-11T13:40:12Z ===
+total 20444
+drwxr-xr-x 2 runner runner   20480 Dec 11 13:38 .
 drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
@@ -115,7 +127,7 @@ upload failed europa-league-401915499 HTTP Error 400: Bad Request {
   }
 }
 
-upload failed europa-league-401915498 HTTP Error 400: Bad Request {
+upload failed europa-league-401915488 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
     "message": "The user has exceeded the number of videos they may upload.",
@@ -129,7 +141,7 @@ upload failed europa-league-401915498 HTTP Error 400: Bad Request {
   }
 }
 
-upload failed europa-league-401915496 HTTP Error 400: Bad Request {
+upload failed europa-league-401915498 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
     "message": "The user has exceeded the number of videos they may upload.",
