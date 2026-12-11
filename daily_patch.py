@@ -841,7 +841,7 @@ def strip_html(matches, is_en=False):
 
 def stamp(is_en=False):
     now = cairo_time(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "%Y-%m-%d %H:%M")
-    label = "Last updated" if is_en else u"آخر تحديث"
+    label = "Site data updated" if is_en else u"بيانات الموقع محدّثة"
     return '<div id="gz-updated">%s: %s (Cairo)</div>' % (label, now)
 
 
@@ -1151,7 +1151,9 @@ def main():
                 made += ensure_covers(site, fixed if fixed != src else src)
             except Exception:
                 pass
-            if inject(p, stamp(is_en), "end"):
+            is_article = (rel.startswith("blog/") and rel.count("/") >= 2) or (
+                rel.startswith("en/blog/") and rel.count("/") >= 3)
+            if not is_article and inject(p, stamp(is_en), "end"):
                 stamped += 1
     crest_idx, card_idx = {}, {}
     for m in matches:
