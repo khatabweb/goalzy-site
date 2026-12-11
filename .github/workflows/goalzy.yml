@@ -216,6 +216,9 @@ jobs:
       - name: Standings tables from the fresher feed
         continue-on-error: true
         run: python3 ../standings_sync_patch.py site arab-leagues.json
+      - name: RSS links from this build's news pages
+        continue-on-error: true
+        run: python3 ../rss_fix_patch.py site
       - name: Deploy to Cloudflare Pages
         working-directory: work
         env:
