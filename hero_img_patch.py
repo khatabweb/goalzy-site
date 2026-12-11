@@ -72,11 +72,126 @@ def wrap(text, font, draw, max_w, max_lines):
     return lines
 
 
-def render_hero(headline, badge, c1, c2, out_path):
+# ---- typography: meaning-aware line breaking (shared by every cover) --------
+_STOP = frozenset("""إلى الى من في على عن مع بعد قبل حتى أن ان إن او أو ثم كما بين خلال ضد لدى نحو منذ دون غير بل قد لم لن لا ما هو هي لكن إذا اذا التي الذي التى كي لكي عبر حول ضمن أثناء اثناء عندما حيث بينما وقد وفي ومن وعلى وإلى""".split())
+_MIN_END = 3   # a line may not end with a shorter word
+
+
+def _line_cost(words, i, j, widths, space, max_w, n):
+    w = sum(widths[i:j]) + space * (j - i - 1)
+    if w > max_w:
+        return None
+    c = ((max_w - w) / float(max_w)) ** 2 * 100.0
+    if j < n:
+        last = words[j - 1]
+        if last in _STOP:
+            c += 400.0
+        if len(last) < _MIN_END:
+            c += 300.0
+        if words[j] in _STOP:   # breaking just before a connector reads as a clause break
+            c -= 25.0
+        if words[j].startswith("ال") and not last.startswith("ال"):
+            c += 200.0          # indefinite + definite is usually one construct: keep it whole
+    else:
+        if j - i == 1 and n > 1:
+            c += 900.0
+        if w < 0.32 * max_w and n > 3:
+            c += 120.0
+    return c
+
+
+def layout_lines(text, font, draw, max_w, max_lines=3):
+    """Split `text` into at most `max_lines` lines that fit `max_w`.
+
+    Picks the cheapest split over every break point, so the lines stay balanced
+    and no line ends on a preposition or a one/two-letter word when another
+    split avoids it. Returns [] when nothing fits.
+    """
+    words = (text or "").split()
+    n = len(words)
+    if not n:
+        return []
+    widths = [draw.textlength(w, font=font) for w in words]
+    space = draw.textlength(" ", font=font)
+    INF = float("inf")
+    best = [[INF] * (n + 1) for _ in range(max_lines + 1)]
+    prev = [[-1] * (n + 1) for _ in range(max_lines + 1)]
+    best[0][0] = 0.0
+    for k in range(1, max_lines + 1):
+        for j in range(1, n + 1):
+            for i in range(j - 1, -1, -1):
+                c = _line_cost(words, i, j, widths, space, max_w, n)
+                if c is None:
+                    if i < j - 1:
+                        break
+                    continue
+                if best[k - 1][i] + c < best[k][j]:
+                    best[k][j] = best[k - 1][i] + c
+                    prev[k][j] = i
+    bv, bk = INF, 0
+    for k in range(1, max_lines + 1):
+        if best[k][n] < bv:
+            bv, bk = best[k][n], k
+    if not bk:
+        return []
+    lines, k, j = [], bk, n
+    while k:
+        i = prev[k][j]
+        lines.append(" ".join(words[i:j]))
+        k, j = k - 1, i
+    return list(reversed(lines))
+
+
+def line_defects(lines):
+    """How many typography rules a split breaks (0 is clean)."""
+    bad = 0
+    for line in lines[:-1]:
+        parts = line.split()
+        last = parts[-1] if parts else ""
+        if last in _STOP or len(last) < _MIN_END:
+            bad += 1
+    for a, b in zip(lines, lines[1:]):
+        pa, pb = a.split(), b.split()
+        if pa and pb and pb[0].startswith("ال") and not pa[-1].startswith("ال"):
+            bad += 1   # broke an indefinite+definite construct (idafa) across two lines
+    if len(lines) > 1 and len(lines[-1].split()) == 1:
+        bad += 1
+    return bad
+
+
+def fit_headline(text, font_factory, draw, max_w, max_lines=3, start=66, floor=40, step=4):
+    """Largest size whose best split breaks no rule; fewest defects wins otherwise."""
+    size = start
+    pick = None
+    while size >= floor:
+        f = font_factory(size)
+        lines = layout_lines(text, f, draw, max_w, max_lines)
+        if lines:
+            bad = line_defects(lines)
+            if bad == 0:
+                return size, f, lines
+            if pick is None or bad < pick[0]:
+                pick = (bad, size, f, lines)
+        size -= step
+    if pick:
+        return pick[1], pick[2], pick[3]
+    f = font_factory(floor)
+    return floor, f, [(text or "").strip()]
+
+
+def baseline_for_bottom(draw, text, font, y_max, margin=52):
+    """Baseline y that keeps at least `margin` px under the lowest glyph."""
+    bbox = draw.textbbox((0, 0), text, font=font, anchor="rs")
+    return int(round(y_max - margin - bbox[3]))
+
+
+def render_hero(headline, badge, c1, c2, out_path, when=""):
     if cv is None:
         raise RuntimeError("cover renderer unavailable")
     if not cv.ensure_cairo():
         raise RuntimeError("cairo unavailable")
+    if not cv.ensure_readex():
+        raise RuntimeError("readex unavailable")
     W, H = cv.W, cv.H
     stops = [(0.0, shade(c1, 0.95)), (0.55, shade(c2, 0.55)), (1.0, (10, 15, 24))]
     img = cv.vgrad((W, H), stops).convert("RGB")
@@ -99,25 +214,38 @@ def render_hero(headline, badge, c1, c2, out_path):
         d.rounded_rectangle([1128 - bw, 48, 1128, 96], radius=24, fill=(255, 255, 255, 40))
         d.text((1128 - bw / 2.0, 81), badge, font=bf, fill=(255, 255, 255, 255), anchor="ms")
 
-    size = 66
-    lines = []
-    while size >= 42:
-        f = cv.arabic_font(800, size)
-        lines = wrap(headline, f, d, 1040, 3)
-        if len(lines) <= 3:
-            break
-        size -= 4
-    f = cv.arabic_font(800, size)
-    y = 540 - (len(lines) - 1) * int(size * 1.32)
+    headline = cv.latin_digits(headline)
+    cv.font_probe(lambda s: cv.readex_font("SemiBold", s))
+    size, f, lines = fit_headline(headline, lambda s: cv.readex_font("SemiBold", s), d, 1040,
+                                  max_lines=3, start=66, floor=42, step=4)
+    if not lines:
+        lines = [headline]
+    lh = int(size * 1.32)
+    y = 540 - (len(lines) - 1) * lh
     for line in lines:
+        cv.check_line(d, line, f, y, 1128, box=(60, 24, 1128, 640))
         d.text((1128, y), line, font=f, fill=(255, 255, 255, 255), anchor="rs")
-        y += int(size * 1.32)
+        y += lh
 
-    now = datetime.now(CAIRO)
-    when = "%s %d %s %d" % (AR_DAYS[now.weekday()], now.day, AR_MONTHS[now.month], now.year)
-    d.text((1128, 630), when, font=cv.arabic_font(400, 25), fill=(232, 238, 241, 205), anchor="rs")
+    if when:
+        when = cv.latin_digits(when)
+        df = cv.arabic_font(400, 25)
+        d.text((1128, baseline_for_bottom(d, when, df, H, 52)), when, font=df,
+               fill=(232, 238, 241, 205), anchor="rs")
     img.save(out_path, "JPEG", quality=88, optimize=True, progressive=True)
     return out_path
+
+
+def article_when(block):
+    """The article's own publish date, taken from its story link, never today's date."""
+    m = re.search(r'href="([^"]*/(20\d{2})/(\d{1,2})/(\d{1,2})/[^"]*)"', block or "")
+    if not m:
+        return ""
+    try:
+        dt = datetime(int(m.group(2)), int(m.group(3)), int(m.group(4)))
+    except ValueError:
+        return ""
+    return "%s %d %s %d" % (AR_DAYS[dt.weekday()], dt.day, AR_MONTHS[dt.month], dt.year)
 
 
 def hero_block(html_text):
@@ -183,7 +311,7 @@ def localise(page, html_text):
     if headline and src_w < MIN_WIDTH:
         name = "hero-%s.jpg" % digest
         try:
-            render_hero(headline, badge, c1, c2, os.path.join(out_dir, name))
+            render_hero(headline, badge, c1, c2, os.path.join(out_dir, name), article_when(block))
             size = (1200, 675)
             print("hero: source %dpx wide, drew our own 1200x675 cover" % src_w)
         except Exception as exc:
