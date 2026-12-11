@@ -339,7 +339,49 @@ def localise(page, html_text):
     if 'rel="preload"' not in out:
         pre = '<link rel="preload" as="image" href="/assets/news/%s" fetchpriority="high">' % name
         out = out.replace("</head>", pre + "\n</head>", 1)
+    if 'as="font"' not in out:
+        fonts = font_preloads(out)
+        if fonts:
+            out = out.replace("</head>", fonts + "\n</head>", 1)
+            print("hero: preloaded the Arabic webfont subsets")
     return out, 1
+
+
+FONT_CSS = re.compile(r'<link href="(https://fonts\.googleapis\.com/css2\?[^"]+)" rel="stylesheet">')
+
+
+def font_preloads(html_text):
+    """Preload the Arabic webfont subsets so the swap cannot reflow the page after paint."""
+    m = FONT_CSS.search(html_text or "")
+    if not m:
+        return ""
+    url = html.unescape(m.group(1))
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            css = r.read().decode("utf-8", "replace")
+    except Exception as exc:
+        print("hero: font css fetch failed (%s)" % exc)
+        return ""
+    links = []
+    for subset, body in re.findall(r"/\*\s*([a-z0-9-]+)\s*\*/\s*@font-face\s*{(.*?)}", css, re.S):
+        if subset != "arabic":
+            continue
+        u = re.search(r"url\((https://[^)]+\.woff2)\)", body)
+        if u:
+            links.append('<link rel="preload" as="font" type="font/woff2" crossorigin href="%s">' % u.group(1))
+    seen, uniq = set(), []
+    for l in links:
+        u = re.search(r'href="([^"]+)"', l).group(1)
+        if u in seen:
+            continue
+        seen.add(u)
+        uniq.append(l)
+    if not uniq:
+        return ""
+    pre = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
+           '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>')
+    return pre + "".join(uniq[:3])
 
 
 def reserve_live_height(html_text):
@@ -392,6 +434,11 @@ def refresh_hero(page, html_text):
     out = html_text.replace(old, new, 1)
     out = re.sub(r'(<link rel="preload" as="image" href=")[^"]*(")',
                  r'\g<1>/assets/news/%s\g<2>' % name, out, count=1)
+    if 'as="font"' not in out:
+        fonts = font_preloads(out)
+        if fonts:
+            out = out.replace("</head>", fonts + "\n</head>", 1)
+            print("hero: preloaded the Arabic webfont subsets")
     if new != old:
         print("hero: refreshed cover %s" % name)
     return out, 1
