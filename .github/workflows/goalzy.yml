@@ -225,6 +225,10 @@ jobs:
         continue-on-error: true
         working-directory: work
         run: python3 ../article_dates_patch.py site
+      - name: News archive (keep every news page alive)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../news_archive_patch.py site
       - name: Deploy to Cloudflare Pages
         working-directory: work
         env:
@@ -246,7 +250,7 @@ jobs:
         working-directory: work
         run: |
           find data/vids -name '*.mp4' -mtime +2 -delete 2>/dev/null || true
-          tar czf ../state.tgz data blog/posts
+          tar czf ../state.tgz data blog/posts news_archive
           cd ..
           git config user.name "goalzy-bot"
           git config user.email "goalzy-bot@users.noreply.github.com"
