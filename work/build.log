@@ -1,12 +1,7 @@
 [goalzy] أخبار جديدة: 5 من 75 عنصرًا (15 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Suez Petrojet', 'Ghazl Al Mahalla', 'El Gouna FC', "Tala'ea El Gaish", 'Abo Qir Semad', 'Zamalek SC', 'National Bank', 'Al Ittihad Alexandria', 'Modern Sport FC', 'Al Mokawloon Al Arab', 'Al Sharkeyah-ENPPI', 'Al Masry SC', 'Smouha SC', 'ZED FC', 'Olympic El Qanah FC', 'Wadi Degla FC', 'Al Ahly SC', 'Pyramids FC']
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ["Tala'ea El Gaish", 'Wadi Degla FC', 'Al Masry SC', 'Smouha SC', 'Al Mokawloon Al Arab', 'Al Ittihad Alexandria', 'Al Ahly SC', 'Modern Sport FC', 'National Bank', 'Abo Qir Semad', 'Zamalek SC', 'El Gouna FC', 'Suez Petrojet', 'Ghazl Al Mahalla', 'Al Sharkeyah-ENPPI', 'Pyramids FC', 'ZED FC', 'Olympic El Qanah FC']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 360 — دوريات بجداول: 16
-photos: no P18 for Alisson Santana (Q120493390)
-photos: no P18 for Marlon Gomes (Q115729920)
-summary: beat dumped champions-league-401915282-g1.png (photo=False)
-summary: beat dumped champions-league-401915282-g2.png (photo=False)
-summary: beat dumped champions-league-401915282-g3.png (photo=True)
 summary: beat dumped champions-league-401915367-g1.png (photo=True)
 summary: beat dumped champions-league-401915367-g2.png (photo=True)
 summary: beat dumped champions-league-401915367-g3.png (photo=True)
@@ -53,7 +48,15 @@ summary: beat dumped europa-league-401915511-g2.png (photo=True)
 summary: beat dumped europa-league-401915511-g3.png (photo=True)
 summary: beat dumped europa-league-401915511-g4.png (photo=True)
 summary: beat dumped europa-league-401915511-g5.png (photo=True)
-[goalzy] فيديو أصلي: جديد 0، منشور 49
+photos: no P18 for Carlos França (Q40774087)
+summary: beat dumped europa-league-401915500-g1.png (photo=False)
+summary: beat dumped europa-league-401915500-g2.png (photo=True)
+summary: beat dumped europa-league-401915500-g3.png (photo=False)
+summary: beat dumped europa-league-401915500-g4.png (photo=True)
+summary: beat dumped europa-league-401915500-g5.png (photo=True)
+photos: no P18 for Bendegúz Kovács (Q138496273)
+summary: beat dumped europa-league-401915494-g1.png (photo=False)
+[goalzy] فيديو أصلي: جديد 2، منشور 51
 [goalzy] فيديو: ملخصات رسمية مضمّنة 26 (جديد 0)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 18 مقال منشور
@@ -71,9 +74,9 @@ summary: beat dumped europa-league-401915511-g5.png (photo=True)
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy] EN: 760 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 360 مباراة، 16 جدولًا
-=== upload step 2026-12-11T08:23:30Z ===
-total 19264
-drwxr-xr-x 2 runner runner   20480 Dec 11 08:08 .
+=== upload step 2026-12-11T10:24:25Z ===
+total 19764
+drwxr-xr-x 2 runner runner   20480 Dec 11 10:22 .
 drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
@@ -102,4 +105,8 @@ drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner     337 Dec  7 21:23 caf-confederation-cup-401932102.caption.txt
 -rw-r--r-- 1 runner runner   85511 Dec  7 21:23 caf-confederation-cup-401932102.jpg
 -rw-r--r-- 1 runner runner    2352 Dec  7 21:23 caf-confederation-cup-401932102.json
-yt_upload: nothing new to upload (sidecars=70, registry=50, force=-)
+thumb ok GteMsD4oMvQ try 1
+uploaded europa-league-401915500 GteMsD4oMvQ private Goalzy | جولزي thumb=True
+thumb ok f7pqjzY1rAs try 1
+uploaded europa-league-401915494 f7pqjzY1rAs private Goalzy | جولزي thumb=True
+yt_upload: uploaded 2 of 2
