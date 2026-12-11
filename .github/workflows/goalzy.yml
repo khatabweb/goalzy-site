@@ -209,6 +209,9 @@ jobs:
         continue-on-error: true
         working-directory: work
         run: python3 ../hero_img_patch.py site .
+      - name: English keyword pages
+        continue-on-error: true
+        run: python3 ../seo_pages_en.py site .
       - name: Deploy to Cloudflare Pages
         working-directory: work
         env:
