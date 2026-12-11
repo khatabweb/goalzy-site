@@ -61,6 +61,36 @@ def is_article(rel):
             (rel.startswith("en/blog/") and rel.count("/") >= 3))
 
 
+def sibling_date(rel, day):
+    """An English page with no date of its own takes its Arabic original's date."""
+    if day or not rel.startswith("en/blog/"):
+        return day
+    rest = rel[len("en/blog/"):]
+    if rest.count("/") != 1:
+        return day
+    slug = rest.split("/")[0]
+    ar = os.path.join(SITE, "blog", slug, "index.html")
+    if not os.path.isfile(ar):
+        return day
+    with io.open(ar, encoding="utf-8") as fh:
+        return article_date(fh.read())
+
+
+H1_END_RE = re.compile(r"</h1>", re.I)
+
+
+def add_date_line(src, day, is_en):
+    """Put the article's date on the page when it has none at all."""
+    if article_date(src):
+        return src, False
+    m = H1_END_RE.search(src)
+    if not m:
+        return src, False
+    label = "Updated" if is_en else u"آخر تحديث"
+    line = '<p class="meta">%s: %s</p>' % (label, day)
+    return src[:m.end()] + "\n" + line + src[m.end():], True
+
+
 def set_lastmod(sm, path, day):
     """Point one sitemap entry's <lastmod> at the article's own date."""
     entry_re = re.compile(r"<url>\s*<loc>%s%s</loc>[\s\S]*?</url>" % (re.escape(BASE), re.escape(path)))
@@ -78,39 +108,47 @@ def set_lastmod(sm, path, day):
 
 
 def main():
-    blog = os.path.join(SITE, "blog")
-    if not os.path.isdir(blog):
+    blogs = [os.path.join(SITE, "blog"), os.path.join(SITE, "en", "blog")]
+    if not any(os.path.isdir(b) for b in blogs):
         print("article_dates: no blog directory, nothing to do")
         return
     sm_path = os.path.join(SITE, "sitemap.xml")
     sm = io.open(sm_path, encoding="utf-8").read() if os.path.isfile(sm_path) else ""
     cleaned = 0
     dated = 0
+    dated_lines = 0
     lastmod = 0
-    for root, _d, files in os.walk(blog):
-        for fn in files:
-            if fn != "index.html":
-                continue
-            p = os.path.join(root, fn)
-            rel = os.path.relpath(p, SITE).replace(os.sep, "/")
-            if not is_article(rel):
-                continue
-            src = io.open(p, encoding="utf-8").read()
-            day = article_date(src)
-            if STAMP_RE.search(src):
-                io.open(p, "w", encoding="utf-8").write(STAMP_RE.sub("", src))
-                cleaned += 1
-            if day:
-                dated += 1
-                if sm:
-                    path = "/" + rel[:-len("index.html")]
-                    sm, changed = set_lastmod(sm, path, day)
-                    if changed:
-                        lastmod += 1
+    for base in blogs:
+      for root, _d, files in os.walk(base):
+          for fn in files:
+              if fn != "index.html":
+                  continue
+              p = os.path.join(root, fn)
+              rel = os.path.relpath(p, SITE).replace(os.sep, "/")
+              if not is_article(rel):
+                  continue
+              src = io.open(p, encoding="utf-8").read()
+              day = sibling_date(rel, article_date(src))
+              if day:
+                  src, added = add_date_line(src, day, rel.startswith("en/"))
+                  if added:
+                      io.open(p, "w", encoding="utf-8").write(src)
+                      dated_lines += 1
+              if STAMP_RE.search(src):
+                  io.open(p, "w", encoding="utf-8").write(STAMP_RE.sub("", src))
+                  cleaned += 1
+              if day:
+                  dated += 1
+                  if sm:
+                      path = "/" + rel[:-len("index.html")]
+                      sm, changed = set_lastmod(sm, path, day)
+                      if changed:
+                          lastmod += 1
     if sm and lastmod:
         io.open(sm_path, "w", encoding="utf-8").write(sm)
-    print("article_dates: %d article pages, %d site stamps removed, %d with their own date, %d sitemap lastmod set"
-          % (dated + cleaned, cleaned, dated, lastmod))
+    print("article_dates: %d article pages, %d site stamps removed, %d with their own date, "
+          "%d dates added, %d sitemap lastmod set"
+          % (dated + cleaned, cleaned, dated, dated_lines, lastmod))
 
 
 if __name__ == "__main__":
