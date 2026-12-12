@@ -61,6 +61,11 @@ jobs:
           tar xzf ../state.tgz
       - name: Use animated video builder
         run: cp mksummary.py work/mkvideo.py && cp mksummary.py work/mksummary.py && cp gphotos.py arlatin.py players_ar.py cafvideo.py work/
+
+      - name: News sources (add the ones a build server can reach)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../news_sources_patch.py goalzy.py
       - name: SEO patch
         working-directory: work
         run: python3 ../seo_patch.py
