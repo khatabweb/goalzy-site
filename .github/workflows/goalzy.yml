@@ -244,6 +244,11 @@ jobs:
         continue-on-error: true
         working-directory: work
         run: python3 ../results_news_patch.py site
+
+      - name: Article (points gap across the five Arab leagues)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../article_gap_patch.py site
       - name: Deploy to Cloudflare Pages
         working-directory: work
         env:
