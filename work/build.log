@@ -1,5 +1,8 @@
-[goalzy] أخبار جديدة: 5 من 75 عنصرًا (34 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Abo Qir Semad', 'National Bank', 'Al Ahly SC', 'Zamalek SC', 'Al Mokawloon Al Arab', 'Al Ittihad Alexandria', 'Al Sharkeyah-ENPPI', 'Al Masry SC', 'Suez Petrojet', "Tala'ea El Gaish", 'Smouha SC', 'Modern Sport FC', 'Pyramids FC', 'ZED FC', 'Wadi Degla FC', 'El Gouna FC', 'Ghazl Al Mahalla', 'Olympic El Qanah FC']
+[goalzy] مصدر غير متاح: اليوم السابع - رياضة (فشل الاتصال https://www.youm7.com/rss/SectionRss?SectionID=298: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.
+The last 30x error message was:
+Found)
+[goalzy] أخبار جديدة: 4 من 55 عنصرًا (23 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['ZED FC', 'Al Ahly SC', 'Abo Qir Semad', 'Pyramids FC', 'Smouha SC', 'National Bank', 'Wadi Degla FC', 'Al Ittihad Alexandria', 'Ghazl Al Mahalla', 'Al Sharkeyah-ENPPI', 'El Gouna FC', "Tala'ea El Gaish", 'Al Mokawloon Al Arab', 'Al Masry SC', 'Olympic El Qanah FC', 'Modern Sport FC', 'Zamalek SC', 'Suez Petrojet']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 325 — دوريات بجداول: 16
 photos: no P18 for Farès Ghedjemis (Q124151324)
@@ -17,11 +20,6 @@ photos: no P18 for Ismail Diallo (Q140855625)
 photos: no P18 for Christ Tapé (Q140855622)
 summary: beat dumped ligue-1-401876375-g1.png (photo=False)
 summary: beat dumped ligue-1-401876375-g2.png (photo=False)
-photos: no P18 for Alexandre Mendy (Q717213)
-summary: beat dumped saudi-league-401900439-g1.png (photo=False)
-summary: beat dumped saudi-league-401900439-g2.png (photo=False)
-summary: beat dumped saudi-league-401900439-g3.png (photo=True)
-summary: beat dumped saudi-league-401900439-g4.png (photo=True)
 summary: beat dumped saudi-league-401900856-g1.png (photo=True)
 summary: beat dumped saudi-league-401900856-g2.png (photo=True)
 photos: no P18 for Mohammed Al-Qahtani (Q109940888)
@@ -60,8 +58,13 @@ summary: beat dumped europa-league-401915496-g1.png (photo=True)
 summary: beat dumped europa-league-401915496-g2.png (photo=True)
 summary: beat dumped europa-league-401915496-g3.png (photo=True)
 summary: beat dumped europa-league-401915496-g4.png (photo=True)
+photos: no P18 for Hugo Álvarez (Q16148509)
+summary: beat dumped europa-league-401915495-g1.png (photo=False)
+summary: beat dumped europa-league-401915495-g2.png (photo=True)
 [goalzy] فيديو أصلي: جديد 1، منشور 44
 [goalzy] فيديو: تعذّر جلب خلاصة Premier League: HTTP Error 503: Service Unavailable
+[goalzy] فيديو: تعذّر جلب خلاصة LALIGA EA SPORTS: HTTP Error 503: Service Unavailable
+[goalzy] فيديو: تعذّر جلب خلاصة Bundesliga: HTTP Error 503: Service Unavailable
 [goalzy] فيديو: تعذّر جلب خلاصة Serie A: HTTP Error 503: Service Unavailable
 [goalzy] فيديو: ملخصات رسمية مضمّنة 28 (جديد 0)
 [goalzy] مدونة: مقالات جديدة []
@@ -80,14 +83,14 @@ summary: beat dumped europa-league-401915496-g4.png (photo=True)
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy] EN: 728 pages, 60 articles, sections ['arab', 'europe', 'world', 'injuries']
 [goalzy] تم البناء: 80 خبرًا، 325 مباراة، 16 جدولًا
-=== upload step 2026-12-12T06:25:16Z ===
-total 21168
-drwxr-xr-x 2 runner runner   24576 Dec 12 06:23 .
+=== upload step 2026-12-12T07:10:45Z ===
+total 20776
+drwxr-xr-x 2 runner runner   24576 Dec 12 07:08 .
 drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
--rw-r--r-- 1 runner runner     251 Dec 12 06:20 bundesliga-401884704.caption.txt
--rw-r--r-- 1 runner runner   75286 Dec 12 06:20 bundesliga-401884704.jpg
--rw-r--r-- 1 runner runner    1954 Dec 12 06:20 bundesliga-401884704.json
--rw-r--r-- 1 runner runner 1121882 Dec 12 06:20 bundesliga-401884704.mp4
+-rw-r--r-- 1 runner runner     251 Dec 12 07:06 bundesliga-401884704.caption.txt
+-rw-r--r-- 1 runner runner   75286 Dec 12 07:06 bundesliga-401884704.jpg
+-rw-r--r-- 1 runner runner    1954 Dec 12 07:06 bundesliga-401884704.json
+-rw-r--r-- 1 runner runner 1121931 Dec 12 07:06 bundesliga-401884704.mp4
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
 -rw-r--r-- 1 runner runner    2146 Dec  8 06:22 bundesliga-401884710.json
@@ -111,10 +114,6 @@ drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner    1529 Dec  6 23:58 caf-champions-league-401932178.json
 -rw-r--r-- 1 runner runner     296 Dec  7 21:24 caf-confederation-cup-401932101.caption.txt
 -rw-r--r-- 1 runner runner   84732 Dec  7 21:24 caf-confederation-cup-401932101.jpg
-thumb ok vVA70PAizXo try 1
-uploaded europa-league-401915496 vVA70PAizXo private Goalzy | جولزي thumb=True
-thumb ok F0bj4SoJ5NM try 1
-uploaded ligue-1-401876375 F0bj4SoJ5NM private Goalzy | جولزي thumb=True
-thumb ok gnQlNRwEu5Q try 1
-uploaded la-liga-401882773 gnQlNRwEu5Q private Goalzy | جولزي thumb=True
-yt_upload: uploaded 3 of 3
+thumb ok D99b1pUWClo try 1
+uploaded europa-league-401915495 D99b1pUWClo private Goalzy | جولزي thumb=True
+yt_upload: uploaded 1 of 1
