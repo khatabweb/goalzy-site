@@ -111,12 +111,84 @@ def add_reports_link(path):
     return 1
 
 
+
+BEGIN = "# --- report pages (auto) ---"
+END = "# --- end report pages ---"
+
+
+def canonical_reports(site):
+    """One URL per report: /news/match-<slug>/ is canonical, /reports/<slug>/ 301s to it.
+
+    /reports/ stays as the index and its cards point straight at the canonical
+    URLs, so a visitor or a crawler never lands on the duplicate page.
+    """
+    reports = os.path.join(site, "reports")
+    if not os.path.isdir(reports):
+        return 0, 0
+    slugs = []
+    for name in sorted(os.listdir(reports)):
+        if os.path.isdir(os.path.join(reports, name)) and os.path.isfile(
+                os.path.join(reports, name, "index.html")):
+            slugs.append(name)
+    if not slugs:
+        return [], 0
+    rf = os.path.join(site, "_redirects")
+    existing = ""
+    if os.path.isfile(rf):
+        with io.open(rf, encoding="utf-8") as fh:
+            existing = fh.read()
+    kept, skip = [], False
+    for line in existing.splitlines():
+        t = line.strip()
+        if t == BEGIN:
+            skip = True
+            continue
+        if t == END:
+            skip = False
+            continue
+        if skip:
+            continue
+        kept.append(line)
+    body = "\n".join(kept).rstrip("\n")
+    rules = "".join("/reports/%s/ /news/match-%s/ 301\n" % (s, s) for s in slugs)
+    body += ("\n" if body else "") + BEGIN + "\n" + rules + END + "\n"
+    if body != existing:
+        with io.open(rf, "w", encoding="utf-8") as fh:
+            fh.write(body)
+    index = os.path.join(reports, "index.html")
+    relinked = 0
+    if os.path.isfile(index):
+        with io.open(index, encoding="utf-8") as fh:
+            src = fh.read()
+        out = re.sub(r'href="/reports/([^"/]+)/"', r'href="/news/match-\1/"', src)
+        if out != src:
+            with io.open(index, "w", encoding="utf-8") as fh:
+                fh.write(out)
+            relinked = 1
+    return slugs, relinked
+
+
+def drop_duplicate_pages(site, slugs):
+    """Remove the duplicate detail pages so the 301 is the only answer."""
+    import shutil
+    removed = 0
+    for s in slugs:
+        d = os.path.join(site, "reports", s)
+        if os.path.isdir(d):
+            shutil.rmtree(d, ignore_errors=True)
+            removed += 1
+    return removed
+
+
 def main():
     results = os.path.join(SITE, "results", "index.html")
     news = os.path.join(SITE, "news", "index.html")
     dropped = dedupe_results(results) if os.path.isfile(results) else -1
     added = add_reports_link(news) if os.path.isfile(news) else -1
-    print("results_news: rows dropped=%s, reports link=%s" % (dropped, added))
+    slugs, relinked = canonical_reports(SITE)
+    removed = drop_duplicate_pages(SITE, slugs)
+    print("results_news: rows dropped=%s, reports link=%s, redirects=%d, index relinked=%d, duplicate pages removed=%d"
+          % (dropped, added, len(slugs), relinked, removed))
 
 
 if __name__ == "__main__":
