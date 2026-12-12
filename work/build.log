@@ -1,5 +1,5 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (21 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Al Sharkeyah-ENPPI', 'Abo Qir Semad', 'Al Mokawloon Al Arab', 'Wadi Degla FC', "Tala'ea El Gaish", 'National Bank', 'Zamalek SC', 'Al Ahly SC', 'Modern Sport FC', 'Suez Petrojet', 'Olympic El Qanah FC', 'Al Ittihad Alexandria', 'Ghazl Al Mahalla', 'El Gouna FC', 'Pyramids FC', 'Al Masry SC', 'Smouha SC', 'ZED FC']
+[goalzy] أخبار جديدة: 5 من 85 عنصرًا (22 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Al Sharkeyah-ENPPI', 'Al Mokawloon Al Arab', 'Al Ittihad Alexandria', 'Ghazl Al Mahalla', 'Al Masry SC', 'Modern Sport FC', 'Pyramids FC', 'ZED FC', 'El Gouna FC', 'Al Ahly SC', 'Zamalek SC', "Tala'ea El Gaish", 'Wadi Degla FC', 'Abo Qir Semad', 'National Bank', 'Suez Petrojet', 'Olympic El Qanah FC', 'Smouha SC']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 325 — دوريات بجداول: 16
 photos: no P18 for Farès Ghedjemis (Q124151324)
@@ -65,7 +65,14 @@ summary: beat dumped europa-league-401915510-g3.png (photo=True)
 summary: beat dumped europa-league-401915510-g4.png (photo=True)
 summary: beat dumped europa-league-401915510-g5.png (photo=False)
 summary: beat dumped europa-league-401915510-g6.png (photo=True)
-[goalzy] فيديو أصلي: جديد 6، منشور 48
+photos: no P18 for Guilherme Smith (Q109310737)
+photos: no P18 for Kail Boudache (Q137972427)
+photos: no P18 for Massiré Sylla (Q129176438)
+summary: beat dumped europa-league-401915485-g1.png (photo=False)
+summary: beat dumped europa-league-401915485-g2.png (photo=False)
+summary: beat dumped europa-league-401915485-g3.png (photo=True)
+summary: beat dumped europa-league-401915485-g4.png (photo=False)
+[goalzy] فيديو أصلي: جديد 1، منشور 49
 [goalzy] فيديو: ملخصات رسمية مضمّنة 28 (جديد 0)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 19 مقال منشور
@@ -81,14 +88,14 @@ summary: beat dumped europa-league-401915510-g6.png (photo=True)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 729 pages, 60 articles, sections ['arab', 'europe', 'world', 'injuries']
 [goalzy] تم البناء: 80 خبرًا، 325 مباراة، 16 جدولًا
-=== upload step 2026-12-12T09:56:46Z ===
-total 21168
-drwxr-xr-x 2 runner runner   24576 Dec 12 09:54 .
+=== upload step 2026-12-12T10:25:22Z ===
+total 22304
+drwxr-xr-x 2 runner runner   24576 Dec 12 10:23 .
 drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
--rw-r--r-- 1 runner runner     251 Dec 12 09:50 bundesliga-401884704.caption.txt
--rw-r--r-- 1 runner runner   75286 Dec 12 09:50 bundesliga-401884704.jpg
--rw-r--r-- 1 runner runner    1954 Dec 12 09:50 bundesliga-401884704.json
--rw-r--r-- 1 runner runner 1118937 Dec 12 09:50 bundesliga-401884704.mp4
+-rw-r--r-- 1 runner runner     251 Dec 12 10:19 bundesliga-401884704.caption.txt
+-rw-r--r-- 1 runner runner   75286 Dec 12 10:19 bundesliga-401884704.jpg
+-rw-r--r-- 1 runner runner    1954 Dec 12 10:19 bundesliga-401884704.json
+-rw-r--r-- 1 runner runner 1122704 Dec 12 10:19 bundesliga-401884704.mp4
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
 -rw-r--r-- 1 runner runner    2146 Dec  8 06:22 bundesliga-401884710.json
