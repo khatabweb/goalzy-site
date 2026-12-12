@@ -1,5 +1,5 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (25 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Olympic El Qanah FC', 'ZED FC', 'Al Sharkeyah-ENPPI', 'Zamalek SC', 'Abo Qir Semad', 'Al Masry SC', 'El Gouna FC', 'Wadi Degla FC', 'Modern Sport FC', 'Al Ahly SC', 'Ghazl Al Mahalla', 'Smouha SC', 'Pyramids FC', "Tala'ea El Gaish", 'Al Ittihad Alexandria', 'Suez Petrojet', 'Al Mokawloon Al Arab', 'National Bank']
+[goalzy] أخبار جديدة: 5 من 85 عنصرًا (23 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Smouha SC', 'Al Mokawloon Al Arab', 'Ghazl Al Mahalla', 'El Gouna FC', 'Al Sharkeyah-ENPPI', 'Wadi Degla FC', 'Al Ahly SC', 'Al Ittihad Alexandria', 'Abo Qir Semad', 'Modern Sport FC', 'National Bank', 'Olympic El Qanah FC', "Tala'ea El Gaish", 'Al Masry SC', 'Suez Petrojet', 'ZED FC', 'Zamalek SC', 'Pyramids FC']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 325 — دوريات بجداول: 16
 photos: no P18 for Farès Ghedjemis (Q124151324)
@@ -17,8 +17,6 @@ photos: no P18 for Ismail Diallo (Q140855625)
 photos: no P18 for Christ Tapé (Q140855622)
 summary: beat dumped ligue-1-401876375-g1.png (photo=False)
 summary: beat dumped ligue-1-401876375-g2.png (photo=False)
-summary: beat dumped saudi-league-401900856-g1.png (photo=True)
-summary: beat dumped saudi-league-401900856-g2.png (photo=True)
 photos: no P18 for Mohammed Al-Qahtani (Q109940888)
 summary: beat dumped saudi-league-401900857-g1.png (photo=True)
 summary: beat dumped saudi-league-401900857-g2.png (photo=True)
@@ -58,7 +56,9 @@ summary: beat dumped europa-league-401915496-g4.png (photo=True)
 photos: no P18 for Hugo Álvarez (Q16148509)
 summary: beat dumped europa-league-401915495-g1.png (photo=False)
 summary: beat dumped europa-league-401915495-g2.png (photo=True)
-[goalzy] فيديو أصلي: جديد 0، منشور 44
+summary: beat dumped europa-league-401915487-g1.png (photo=True)
+summary: beat dumped europa-league-401915487-g2.png (photo=True)
+[goalzy] فيديو أصلي: جديد 1، منشور 44
 [goalzy] فيديو: ملخصات رسمية مضمّنة 28 (جديد 0)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 19 مقال منشور
@@ -74,14 +74,14 @@ summary: beat dumped europa-league-401915495-g2.png (photo=True)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 729 pages, 60 articles, sections ['arab', 'europe', 'world', 'injuries']
 [goalzy] تم البناء: 80 خبرًا، 325 مباراة، 16 جدولًا
-=== upload step 2026-12-12T08:52:26Z ===
-total 20776
-drwxr-xr-x 2 runner runner   24576 Dec 12 07:08 .
+=== upload step 2026-12-12T09:36:25Z ===
+total 20800
+drwxr-xr-x 2 runner runner   24576 Dec 12 09:34 .
 drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
--rw-r--r-- 1 runner runner     251 Dec 12 08:48 bundesliga-401884704.caption.txt
--rw-r--r-- 1 runner runner   75286 Dec 12 08:48 bundesliga-401884704.jpg
--rw-r--r-- 1 runner runner    1954 Dec 12 08:48 bundesliga-401884704.json
--rw-r--r-- 1 runner runner 1121969 Dec 12 08:48 bundesliga-401884704.mp4
+-rw-r--r-- 1 runner runner     251 Dec 12 09:32 bundesliga-401884704.caption.txt
+-rw-r--r-- 1 runner runner   75286 Dec 12 09:32 bundesliga-401884704.jpg
+-rw-r--r-- 1 runner runner    1954 Dec 12 09:32 bundesliga-401884704.json
+-rw-r--r-- 1 runner runner 1120426 Dec 12 09:32 bundesliga-401884704.mp4
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
 -rw-r--r-- 1 runner runner    2146 Dec  8 06:22 bundesliga-401884710.json
@@ -105,4 +105,18 @@ drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner    1529 Dec  6 23:58 caf-champions-league-401932178.json
 -rw-r--r-- 1 runner runner     296 Dec  7 21:24 caf-confederation-cup-401932101.caption.txt
 -rw-r--r-- 1 runner runner   84732 Dec  7 21:24 caf-confederation-cup-401932101.jpg
-yt_upload: nothing new to upload (sidecars=87, registry=62, force=-)
+upload failed europa-league-401915487 HTTP Error 400: Bad Request {
+  "error": {
+    "code": 400,
+    "message": "The user has exceeded the number of videos they may upload.",
+    "errors": [
+      {
+        "message": "The user has exceeded the number of videos they may upload.",
+        "domain": "youtube.video",
+        "reason": "uploadLimitExceeded"
+      }
+    ]
+  }
+}
+
+yt_upload: uploaded 0 of 1
