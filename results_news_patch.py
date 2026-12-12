@@ -149,9 +149,10 @@ def canonical_reports(site):
         if skip:
             continue
         kept.append(line)
-    body = "\n".join(kept).rstrip("\n")
     rules = "".join("/reports/%s/ /news/match-%s/ 301\n" % (s, s) for s in slugs)
-    body += ("\n" if body else "") + BEGIN + "\n" + rules + END + "\n"
+    # Our rules go first: the file is read top to bottom and a catch-all rule
+    # further down would swallow anything written after it.
+    body = BEGIN + "\n" + rules + END + "\n" + "\n".join(kept).rstrip("\n") + "\n"
     if body != existing:
         with io.open(rf, "w", encoding="utf-8") as fh:
             fh.write(body)
