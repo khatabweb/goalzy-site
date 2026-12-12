@@ -1,5 +1,5 @@
-[goalzy] أخبار جديدة: 5 من 75 عنصرًا (31 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Abo Qir Semad', 'Zamalek SC', 'Al Masry SC', 'El Gouna FC', 'ZED FC', 'Ghazl Al Mahalla', 'Al Ittihad Alexandria', 'Suez Petrojet', 'Al Mokawloon Al Arab', 'Al Sharkeyah-ENPPI', 'Olympic El Qanah FC', "Tala'ea El Gaish", 'Wadi Degla FC', 'Al Ahly SC', 'Pyramids FC', 'Modern Sport FC', 'Smouha SC', 'National Bank']
+[goalzy] أخبار جديدة: 5 من 75 عنصرًا (28 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Zamalek SC', 'Al Sharkeyah-ENPPI', 'Suez Petrojet', 'Olympic El Qanah FC', 'Ghazl Al Mahalla', 'Smouha SC', 'ZED FC', 'National Bank', 'Wadi Degla FC', 'Al Mokawloon Al Arab', 'El Gouna FC', 'Abo Qir Semad', 'Al Ahly SC', 'Pyramids FC', 'Al Masry SC', "Tala'ea El Gaish", 'Al Ittihad Alexandria', 'Modern Sport FC']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 325 — دوريات بجداول: 16
 photos: no P18 for Farès Ghedjemis (Q124151324)
@@ -80,14 +80,14 @@ summary: beat dumped europa-league-401915495-g2.png (photo=True)
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy] EN: 728 pages, 60 articles, sections ['arab', 'europe', 'world', 'injuries']
 [goalzy] تم البناء: 80 خبرًا، 325 مباراة، 16 جدولًا
-=== upload step 2026-12-12T07:38:05Z ===
-total 20776
+=== upload step 2026-12-12T07:52:46Z ===
+total 20768
 drwxr-xr-x 2 runner runner   24576 Dec 12 07:08 .
 drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
--rw-r--r-- 1 runner runner     251 Dec 12 07:33 bundesliga-401884704.caption.txt
--rw-r--r-- 1 runner runner   75286 Dec 12 07:33 bundesliga-401884704.jpg
--rw-r--r-- 1 runner runner    1954 Dec 12 07:33 bundesliga-401884704.json
--rw-r--r-- 1 runner runner 1118030 Dec 12 07:33 bundesliga-401884704.mp4
+-rw-r--r-- 1 runner runner     251 Dec 12 07:48 bundesliga-401884704.caption.txt
+-rw-r--r-- 1 runner runner   75286 Dec 12 07:48 bundesliga-401884704.jpg
+-rw-r--r-- 1 runner runner    1954 Dec 12 07:48 bundesliga-401884704.json
+-rw-r--r-- 1 runner runner 1120582 Dec 12 07:48 bundesliga-401884704.mp4
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
 -rw-r--r-- 1 runner runner    2146 Dec  8 06:22 bundesliga-401884710.json
