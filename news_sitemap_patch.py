@@ -1,169 +1,213 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Goalzy post-build: Google News sitemap + real publication dates on articles.
+"""Google News sitemap and a published date on every article page.
 
-What it does, in the work/ directory of the build:
-  1. reads blog/posts/*.json (the generator's own post records: slug, date, title)
-  2. resolves each slug to the page that actually exists (the generator renames
-     some posts, e.g. "serie-a-table-analysis-2026-12-11" -> "serie-a-table-analysis"),
-     so the sitemap never lists a URL that redirects
-  3. writes site/news-sitemap.xml with every post from the last 48 hours, one entry
-     per URL, in the Google News sitemap format
-  4. for each of those posts, puts a visible date line under the <h1> of the page
-     (only if the page has no .pubdate yet)
-Nothing is invented: the date is the one the generator stored for the post.
+The news sitemap used to be written from a list that outlived the pages, so it
+listed two articles while the site published dozens. This step walks the blog
+pages the build actually wrote and derives everything from the page itself:
+
+  * /news-sitemap.xml  one <url> per article, newest first, capped at 1000,
+    in the Google News shape (news:news + publication + publication_date +
+    title), each entry pointing at a page that exists in this build;
+  * every article page gets a visible "نُشر في <date>" line, an
+    article:published_time meta tag and a datePublished in the schema, all
+    taken from the date already on the page. No date is invented: when a page
+    carries none, the build writes nothing rather than a guess.
+
+Usage (from work/):  python3 ../news_sitemap_patch.py site [.]
 """
 import html
-import json
+import io
 import os
 import re
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 
-ROOT = sys.argv[1] if len(sys.argv) > 1 else "site"
-WORK = sys.argv[2] if len(sys.argv) > 2 else "."
+SITE = sys.argv[1] if len(sys.argv) > 1 else "site"
 BASE = "https://goalzy.kw4s.com"
-CAIRO = timezone(timedelta(hours=2))
-AR_MONTHS = {1: "يناير", 2: "فبراير", 3: "مارس", 4: "أبريل", 5: "مايو", 6: "يونيو",
-             7: "يوليو", 8: "أغسطس", 9: "سبتمبر", 10: "أكتوبر", 11: "نوفمبر", 12: "ديسمبر"}
-AR_DAYS = {0: "الاثنين", 1: "الثلاثاء", 2: "الأربعاء", 3: "الخميس", 4: "الجمعة", 5: "السبت", 6: "الأحد"}
+OUT = os.path.join(SITE, "news-sitemap.xml")
+MAX_URLS = 1000
+
+H1_RE = re.compile(r"<h1[^>]*>([\s\S]*?)</h1>", re.I)
+TITLE_RE = re.compile(r"<title[^>]*>([\s\S]*?)</title>", re.I)
+ISO_RE = re.compile(r"(20\d\d-\d\d-\d\d)(?:[ T](\d\d:\d\d))?")
+AR_MONTHS = {u"يناير": 1, u"فبراير": 2, u"مارس": 3, u"أبريل": 4, u"ابريل": 4, u"مايو": 5,
+             u"يونيو": 6, u"يوليو": 7, u"أغسطس": 8, u"اغسطس": 8, u"سبتمبر": 9,
+             u"أكتوبر": 10, u"اكتوبر": 10, u"نوفمبر": 11, u"ديسمبر": 12}
+AR_DATE_RE = re.compile(u"(\\d{1,2})\\s+(" + "|".join(AR_MONTHS) + u")\\s+(20\\d\\d)")
+MARK = u"gz-published"
 
 
-def ar_when(dt):
-    h = dt.hour % 12 or 12
-    ap = "م" if dt.hour >= 12 else "ص"
-    return "%s %d %s %d — %d:%02d %s" % (AR_DAYS[dt.weekday()], dt.day, AR_MONTHS[dt.month], dt.year, h, dt.minute, ap)
+def clean(text):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", text or ""))).strip()
 
 
-def page_dir(slug, lang):
-    return os.path.join(ROOT, "en", "blog", slug) if lang == "en" else os.path.join(ROOT, "blog", slug)
+def esc(text):
+    return html.escape(text or "", quote=True)
 
 
-def resolve(slug, lang):
-    """Return the slug of the blog page that exists on disk, or None."""
-    cands = [slug]
-    m = re.match(r"^(.*)-\d{4}-\d{2}-\d{2}$", slug)
+def page_title(src):
+    m = H1_RE.search(src)
+    if m and clean(m.group(1)):
+        return clean(m.group(1))
+    m = TITLE_RE.search(src)
+    if not m:
+        return ""
+    return re.split(r"\s+[|\u2014\u2013-]\s+", clean(m.group(1)))[0].strip()
+
+
+META_P_RE = re.compile(r'<p([^>]*)>([\s\S]{0,300}?)</p>', re.I)
+
+
+def _meta_blocks(src):
+    """(attributes, text) for the small meta paragraphs, stamp excluded."""
+    out = []
+    for attrs, body in META_P_RE.findall(src):
+        if 'meta' not in attrs:
+            continue
+        if MARK in attrs:
+            continue
+        out.append((attrs, body))
+    return out[:4]
+
+
+def page_date(src):
+    """The date the page itself carries, or None. Never today's build date."""
+    blocks = _meta_blocks(src)
+    for _attrs, body in blocks:
+        if (u"\u062a\u062d\u062f\u064a\u062b" in body or u"\u0646\u064f\u0634\u0631" in body
+                or u"\u0646\u0634\u0631" in body):
+            when = _date_from(body)
+            if when is not None:
+                return when
+    for _attrs, body in blocks:
+        if u"\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0645\u0648\u0642\u0639" in body:
+            continue
+        when = _date_from(body)
+        if when is not None:
+            return when
+    return _date_from(src)
+
+
+def _date_from(src):
+    m = AR_DATE_RE.search(src)
     if m:
-        cands.append(m.group(1))
-    for c in cands:
-        if os.path.isfile(os.path.join(page_dir(c, lang), "index.html")):
-            return c
-    parent = os.path.join(ROOT, "en", "blog") if lang == "en" else os.path.join(ROOT, "blog")
-    if os.path.isdir(parent):
-        for name in sorted(os.listdir(parent), key=len, reverse=True):
-            if name != slug and slug.startswith(name) and os.path.isfile(os.path.join(parent, name, "index.html")):
-                return name
+        try:
+            return datetime(int(m.group(3)), AR_MONTHS[m.group(2)], int(m.group(1)))
+        except ValueError:
+            pass
+    for m in ISO_RE.finditer(src):
+        try:
+            return datetime.strptime(m.group(1) + " " + (m.group(2) or "00:00"), "%Y-%m-%d %H:%M")
+        except ValueError:
+            continue
     return None
 
 
-def load_posts():
+def ar_date(dt):
+    months = [u"يناير", u"فبراير", u"مارس", u"أبريل", u"مايو", u"يونيو", u"يوليو",
+              u"أغسطس", u"سبتمبر", u"أكتوبر", u"نوفمبر", u"ديسمبر"]
+    return u"%d %s %d" % (dt.day, months[dt.month - 1], dt.year)
+
+
+def iso(dt):
+    return dt.strftime("%Y-%m-%dT%H:%M:%S+02:00")
+
+
+def article_pages():
     out = []
-    for base, lang in (("blog/posts", "ar"), (os.path.join("blog", "posts_en"), "en")):
-        d = os.path.join(WORK, base)
-        if not os.path.isdir(d):
-            continue
-        for name in sorted(os.listdir(d)):
-            if not name.endswith(".json"):
-                continue
-            try:
-                with open(os.path.join(d, name), encoding="utf-8") as fh:
-                    p = json.load(fh)
-            except Exception:
-                continue
-            slug = p.get("slug") or name[:-5]
-            date = p.get("date") or p.get("published")
-            title = p.get("title") or p.get("headline")
-            if not (slug and date and title):
-                continue
-            try:
-                dt = datetime.fromisoformat(str(date).replace("Z", "+00:00"))
-            except ValueError:
-                continue
-            if dt.tzinfo is None:
-                dt = dt.replace(tzinfo=CAIRO)
-            real = resolve(slug, lang)
-            if not real:
-                continue
-            out.append({"slug": real, "title": title, "dt": dt, "lang": lang})
+    blog = os.path.join(SITE, "blog")
+    if not os.path.isdir(blog):
+        return out
+    for name in sorted(os.listdir(blog)):
+        page = os.path.join(blog, name, "index.html")
+        if os.path.isfile(page):
+            out.append((name, page))
     return out
 
 
-def news_sitemap(posts, now):
-    recent = [p for p in posts if now - p["dt"] <= timedelta(hours=48)]
-    recent.sort(key=lambda p: p["dt"], reverse=True)
-    items, seen = [], set()
-    for p in recent:
-        loc = "%s%s" % (BASE, ("/en/blog/" if p["lang"] == "en" else "/blog/") + p["slug"] + "/")
-        if loc in seen:
-            continue
-        seen.add(loc)
-        items.append(
-            "<url><loc>%s</loc><news:news><news:publication>"
-            "<news:name>Goalzy</news:name><news:language>%s</news:language>"
-            "</news:publication><news:publication_date>%s</news:publication_date>"
-            "<news:title>%s</news:title></news:news></url>"
-            % (html.escape(loc), p["lang"], p["dt"].astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-               html.escape(p["title"])))
-    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
-           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
-           'xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n'
-           + "\n".join(items) + "\n</urlset>\n")
-    with open(os.path.join(ROOT, "news-sitemap.xml"), "w", encoding="utf-8") as fh:
-        fh.write(xml)
-    return len(items)
+def stamp_page(page, title, when):
+    """Visible line, published_time meta and schema date, once per page."""
+    with io.open(page, encoding="utf-8") as fh:
+        src = fh.read()
+    orig = src
+    if MARK not in src:
+        line = (u'<p class="meta %s">نُشر في %s</p>' % (MARK, ar_date(when)))
+        m = re.search(r"(?is)<h1[^>]*>[\s\S]*?</h1>", src)
+        if m:
+            src = src[:m.end()] + line + src[m.end():]
+    if 'property="article:published_time"' not in src and "</head>" in src:
+        src = src.replace(
+            "</head>",
+            '<meta property="article:published_time" content="%s">\n</head>' % iso(when), 1)
+    if '"datePublished"' not in src and "</head>" in src:
+        schema = ('<script type="application/ld+json">{"@context":"https://schema.org",'
+                  '"@type":"Article","headline":%s,"datePublished":"%s","dateModified":"%s",'
+                  '"inLanguage":"ar","mainEntityOfPage":{"@type":"WebPage","@id":"%s"},'
+                  '"publisher":{"@type":"Organization","name":"Goalzy","url":"%s/"}}'
+                  "</script>\n" % (
+                      _json_str(title), iso(when), iso(when),
+                      BASE + page_url_slug(page), BASE))
+        src = src.replace("</head>", schema + "</head>", 1)
+    if src != orig:
+        with io.open(page, "w", encoding="utf-8") as fh:
+            fh.write(src)
+        return 1
+    return 0
 
 
-def stamp_page(path, post):
-    if not os.path.isfile(path):
-        return False
-    with open(path, encoding="utf-8") as fh:
-        h = fh.read()
-    if 'class="pubdate"' in h:
-        return False
-    when = ar_when(post["dt"].astimezone(CAIRO))
-    line = '<p class="meta pubdate" style="margin:6px 0 14px">نُشر في %s</p>' % html.escape(when)
-    m = re.search(r"</h1>", h)
-    if not m:
-        return False
-    h = h[:m.end()] + line + h[m.end():]
-    with open(path, "w", encoding="utf-8") as fh:
-        fh.write(h)
-    return True
+def _json_str(s):
+    return '"%s"' % (s or "").replace("\\", "\\\\").replace('"', '\\"')
 
 
-def touch_robots():
-    p = os.path.join(ROOT, "robots.txt")
-    if not os.path.isfile(p):
-        return False
-    with open(p, encoding="utf-8") as fh:
-        txt = fh.read()
-    if "news-sitemap.xml" in txt:
-        return False
-    line = "Sitemap: %s/news-sitemap.xml" % BASE
-    if not txt.endswith("\n"):
-        txt += "\n"
-    with open(p, "w", encoding="utf-8") as fh:
-        fh.write(txt + line + "\n")
-    return True
+def page_url_slug(page):
+    name = os.path.basename(os.path.dirname(page))
+    return "/blog/%s/" % name
 
 
 def main():
-    posts = load_posts()
-    now = datetime.now(timezone.utc)
-    n = news_sitemap(posts, now)
-    robots = touch_robots()
-    stamped, done = 0, set()
-    for p in posts:
-        if now - p["dt"] > timedelta(hours=48):
+    pages = article_pages()
+    if not pages:
+        print("news_sitemap: no blog pages, nothing to do")
+        return
+    entries = []
+    stamped = 0
+    undated = []
+    for name, page in pages:
+        with io.open(page, encoding="utf-8") as fh:
+            src = fh.read()
+        title = page_title(src)
+        when = page_date(src)
+        if when is None:
+            undated.append(name)
             continue
-        rel = os.path.join("en" if p["lang"] == "en" else "", "blog", p["slug"], "index.html")
-        path = os.path.join(ROOT, rel)
-        if path in done:
-            continue
-        done.add(path)
-        if stamp_page(path, p):
-            stamped += 1
-    print("news_sitemap: %d post(s) in the last 48h, %d page(s) stamped, robots %s" % (n, stamped, robots))
+        url = "%s/blog/%s/" % (BASE, name)
+        entries.append({"url": url, "title": title or name, "when": when, "page": page})
+    entries.sort(key=lambda e: e["when"], reverse=True)
+    entries = entries[:MAX_URLS]
+    for e in entries:
+        stamped += stamp_page(e["page"], e["title"], e["when"])
+    body = []
+    for e in entries:
+        body.append(
+            "<url><loc>%s</loc><news:news><news:publication>"
+            "<news:name>Goalzy</news:name><news:language>ar</news:language>"
+            "</news:publication><news:publication_date>%s</news:publication_date>"
+            "<news:title>%s</news:title></news:news></url>"
+            % (esc(e["url"]), iso(e["when"]), esc(e["title"])))
+    xml = (u'<?xml version="1.0" encoding="UTF-8"?>\n'
+           u'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+           u'xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n'
+           + "\n".join(body) + u"\n</urlset>\n")
+    old = ""
+    if os.path.isfile(OUT):
+        with io.open(OUT, encoding="utf-8", errors="replace") as fh:
+            old = fh.read()
+    if old != xml:
+        with io.open(OUT, "w", encoding="utf-8") as fh:
+            fh.write(xml)
+    print("news_sitemap: %d article page(s), %d in the sitemap, %d stamped, undated=%s"
+          % (len(pages), len(entries), stamped, ",".join(undated[:5]) if undated else "none"))
 
 
 if __name__ == "__main__":
