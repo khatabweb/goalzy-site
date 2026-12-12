@@ -1,5 +1,5 @@
-[goalzy] أخبار جديدة: 5 من 75 عنصرًا (35 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Zamalek SC', 'Modern Sport FC', 'ZED FC', 'National Bank', 'El Gouna FC', 'Olympic El Qanah FC', 'Wadi Degla FC', 'Al Masry SC', 'Pyramids FC', 'Al Ahly SC', 'Al Sharkeyah-ENPPI', 'Ghazl Al Mahalla', 'Smouha SC', 'Al Mokawloon Al Arab', 'Suez Petrojet', 'Al Ittihad Alexandria', "Tala'ea El Gaish", 'Abo Qir Semad']
+[goalzy] أخبار جديدة: 5 من 75 عنصرًا (32 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Modern Sport FC', 'National Bank', 'Abo Qir Semad', 'Al Ahly SC', 'Al Sharkeyah-ENPPI', 'Ghazl Al Mahalla', 'Olympic El Qanah FC', 'Suez Petrojet', 'Al Ittihad Alexandria', "Tala'ea El Gaish", 'Pyramids FC', 'Wadi Degla FC', 'Smouha SC', 'Zamalek SC', 'Al Masry SC', 'ZED FC', 'Al Mokawloon Al Arab', 'El Gouna FC']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 325 — دوريات بجداول: 16
 photos: no P18 for Farès Ghedjemis (Q124151324)
@@ -57,7 +57,7 @@ summary: beat dumped europa-league-401915499-g4.png (photo=False)
 summary: beat dumped europa-league-401915499-g5.png (photo=True)
 summary: beat dumped europa-league-401915499-g6.png (photo=False)
 [goalzy] فيديو أصلي: جديد 0، منشور 44
-[goalzy] فيديو: ملخصات رسمية مضمّنة 28 (جديد 2)
+[goalzy] فيديو: ملخصات رسمية مضمّنة 28 (جديد 0)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 19 مقال منشور
 [goalzy] EN pages skipped (incomplete translation): 2
@@ -74,14 +74,14 @@ summary: beat dumped europa-league-401915499-g6.png (photo=False)
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy] EN: 728 pages, 60 articles, sections ['arab', 'europe', 'world', 'injuries']
 [goalzy] تم البناء: 80 خبرًا، 325 مباراة، 16 جدولًا
-=== upload step 2026-12-12T00:23:24Z ===
-total 20408
+=== upload step 2026-12-12T02:24:58Z ===
+total 20404
 drwxr-xr-x 2 runner runner   24576 Dec 11 22:23 .
 drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
--rw-r--r-- 1 runner runner     251 Dec 12 00:19 bundesliga-401884704.caption.txt
--rw-r--r-- 1 runner runner   75286 Dec 12 00:19 bundesliga-401884704.jpg
--rw-r--r-- 1 runner runner    1954 Dec 12 00:19 bundesliga-401884704.json
--rw-r--r-- 1 runner runner 1121167 Dec 12 00:19 bundesliga-401884704.mp4
+-rw-r--r-- 1 runner runner     251 Dec 12 02:19 bundesliga-401884704.caption.txt
+-rw-r--r-- 1 runner runner   75286 Dec 12 02:19 bundesliga-401884704.jpg
+-rw-r--r-- 1 runner runner    1954 Dec 12 02:19 bundesliga-401884704.json
+-rw-r--r-- 1 runner runner 1121351 Dec 12 02:19 bundesliga-401884704.mp4
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
 -rw-r--r-- 1 runner runner    2146 Dec  8 06:22 bundesliga-401884710.json
@@ -105,46 +105,10 @@ drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner    1529 Dec  6 23:58 caf-champions-league-401932178.json
 -rw-r--r-- 1 runner runner     296 Dec  7 21:24 caf-confederation-cup-401932101.caption.txt
 -rw-r--r-- 1 runner runner   84732 Dec  7 21:24 caf-confederation-cup-401932101.jpg
-upload failed europa-league-401915499 HTTP Error 400: Bad Request {
-  "error": {
-    "code": 400,
-    "message": "The user has exceeded the number of videos they may upload.",
-    "errors": [
-      {
-        "message": "The user has exceeded the number of videos they may upload.",
-        "domain": "youtube.video",
-        "reason": "uploadLimitExceeded"
-      }
-    ]
-  }
-}
-
-upload failed serie-a-401874775 HTTP Error 400: Bad Request {
-  "error": {
-    "code": 400,
-    "message": "The user has exceeded the number of videos they may upload.",
-    "errors": [
-      {
-        "message": "The user has exceeded the number of videos they may upload.",
-        "domain": "youtube.video",
-        "reason": "uploadLimitExceeded"
-      }
-    ]
-  }
-}
-
-upload failed saudi-league-401900859 HTTP Error 400: Bad Request {
-  "error": {
-    "code": 400,
-    "message": "The user has exceeded the number of videos they may upload.",
-    "errors": [
-      {
-        "message": "The user has exceeded the number of videos they may upload.",
-        "domain": "youtube.video",
-        "reason": "uploadLimitExceeded"
-      }
-    ]
-  }
-}
-
-yt_upload: uploaded 0 of 3
+thumb ok us5cqYM5dI8 try 1
+uploaded europa-league-401915499 us5cqYM5dI8 private Goalzy | جولزي thumb=True
+thumb ok 2SAYfIs7g2g try 1
+uploaded serie-a-401874775 2SAYfIs7g2g private Goalzy | جولزي thumb=True
+thumb ok qgnJtphgmfQ try 1
+uploaded saudi-league-401900859 qgnJtphgmfQ private Goalzy | جولزي thumb=True
+yt_upload: uploaded 3 of 3
