@@ -46,38 +46,63 @@ def norm(team):
     return t.strip()
 
 
+REPORT_ID_RE = re.compile(r"/reports/([A-Za-z0-9._-]+)/")
+
+
 def dedupe_results(path):
+    """One row per match, keyed by the match id the row links to.
+
+    The same fixture can arrive from two feeds under two competition names, so
+    the id in /reports/<id>/ is the key when the row has one. When it has none,
+    the key is both team names plus the score, never the host team alone: the
+    same host with the same score against a different opponent is a different
+    match and stays on the page.
+    """
     with io.open(path, encoding="utf-8") as fh:
         src = fh.read()
     rows = list(ROW_RE.finditer(src))
     if not rows:
         return 0
-    seen, drop = {}, []
+    by_id, by_name, drop = {}, {}, []
     for m in rows:
-        cells = [text(c) for c in CELL_RE.findall(m.group(0))]
+        row = m.group(0)
+        cells = [text(c) for c in CELL_RE.findall(row)]
         if len(cells) < 3:
             continue
         score = ""
         for c in cells:
-            if SCORE_RE.search(c) and len(c) <= 12:
-                score = SCORE_RE.search(c).group(0)
+            sm = SCORE_RE.search(c)
+            if sm and len(c) <= 12:
+                score = re.sub(r"\s+", "", sm.group(0))
                 break
-        if not score:
+        parts = [norm(p) for p in re.split(u"\\s*[-\u2013]\\s*", cells[0]) if p.strip()]
+        if not parts:
             continue
-        teams = cells[0]
-        home = norm(re.split(u"\\s*[-\\u2013]\\s*", teams)[0]) if teams else ""
-        key = (home, re.sub(r"\s+", "", score))
-        if not home:
-            continue
+        mm = REPORT_ID_RE.search(row)
+        mid = mm.group(1) if mm else ""
         league = cells[1] if len(cells) > 1 else ""
-        if key not in seen:
-            seen[key] = {"span": m.span(), "league": league}
+        keys = []
+        if mid:
+            keys.append(("id", mid))
+        if score and len(parts) > 1:
+            keys.append(("name", parts[0], parts[-1], score))
+        if not keys:
             continue
-        prev = seen[key]
-        keep_new = league in OFFICIAL and prev["league"] not in OFFICIAL
+        hit = None
+        for k in keys:
+            table = by_id if k[0] == "id" else by_name
+            if k in table:
+                hit = table[k]
+                break
+        if hit is None:
+            for k in keys:
+                (by_id if k[0] == "id" else by_name)[k] = {"span": m.span(), "league": league}
+            continue
+        keep_new = league in OFFICIAL and hit["league"] not in OFFICIAL
         if keep_new:
-            drop.append(prev["span"])
-            seen[key] = {"span": m.span(), "league": league}
+            drop.append(hit["span"])
+            for k in keys:
+                (by_id if k[0] == "id" else by_name)[k] = {"span": m.span(), "league": league}
         else:
             drop.append(m.span())
     if not drop:
