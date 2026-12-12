@@ -40,6 +40,27 @@ def clean(text):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", text or ""))).strip()
 
 
+META_P_RE = re.compile(r'<p[^>]*class="[^"]*meta[^"]*"[^>]*>([\s\S]{0,300}?)</p>', re.I)
+
+
+def _date_from(text):
+    """A date inside one short piece of page text, or None."""
+    m = AR_DATE_RE.search(text)
+    if m:
+        try:
+            return datetime(int(m.group(3)), AR_MONTHS[m.group(2)], int(m.group(1)))
+        except Exception:
+            return None
+    m = ISO_RE.search(text)
+    if m:
+        hhmm = m.group(2) or "00:00"
+        try:
+            return datetime.strptime(m.group(1) + " " + hhmm, "%Y-%m-%d %H:%M")
+        except Exception:
+            return None
+    return None
+
+
 def page_facts(path):
     with io.open(path, encoding="utf-8", errors="replace") as fh:
         src = fh.read()
@@ -55,21 +76,20 @@ def page_facts(path):
     m = DESC_RE.search(src) or DESC_RE2.search(src)
     if m:
         desc = clean(m.group(1))
+    metas = [clean(x) for x in META_P_RE.findall(src)]
     when = None
-    m = ISO_RE.search(src)
-    if m:
-        hhmm = m.group(2) or "00:00"
-        try:
-            when = datetime.strptime(m.group(1) + " " + hhmm, "%Y-%m-%d %H:%M")
-        except Exception:
-            when = None
+    for txt in metas:
+        if u"\u062a\u062d\u062f\u064a\u062b" in txt or u"\u0646\u064f\u0634\u0631" in txt or u"\u0646\u0634\u0631" in txt:
+            when = _date_from(txt)
+            if when is not None:
+                break
     if when is None:
-        m = AR_DATE_RE.search(src)
-        if m:
-            try:
-                when = datetime(int(m.group(3)), AR_MONTHS[m.group(2)], int(m.group(1)))
-            except Exception:
-                when = None
+        for txt in metas:
+            when = _date_from(txt)
+            if when is not None:
+                break
+    if when is None:
+        when = _date_from(src)
     if when is None:
         when = datetime.fromtimestamp(os.path.getmtime(path))
     return title, desc, when
