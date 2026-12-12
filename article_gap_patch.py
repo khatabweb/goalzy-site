@@ -102,14 +102,17 @@ def add_to_index(site, url):
         src = fh.read()
     if url in src:
         return 0
-    m = re.search(r'<a class="card"[\s\S]*?</a>', src)
+    m = re.search(r'<article class="card">[\s\S]*?</article>', src)
+    if not m:
+        m = re.search(r'<a class="card"[\s\S]*?</a>', src)
     if not m:
         return 0
     card = m.group(0)
     card = re.sub(r'href="[^"]*"', 'href="%s"' % url, card, count=1)
     card = re.sub(r"<img[^>]*>", "", card, count=1)
-    card = re.sub(r"<h3>[\s\S]*?</h3>", u"<h3>%s</h3>" % TITLE, card, count=1)
-    card = re.sub(r"<p[^>]*>[\s\S]*?</p>", u'<p class="meta">%s</p>' % DESC, card, count=1)
+    card = re.sub(r"<h3>[\s\S]*?</h3>",
+                  u'<h3><a href="%s">%s</a></h3>' % (url, TITLE), card, count=1)
+    card = re.sub(r"<p[^>]*>[\s\S]*?</p>", u"<p>%s</p>" % DESC, card, count=1)
     out = src[:m.start()] + card + src[m.start():]
     with io.open(path, "w", encoding="utf-8") as fh:
         fh.write(out)
