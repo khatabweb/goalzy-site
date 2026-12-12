@@ -1,5 +1,5 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (24 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Zamalek SC', 'El Gouna FC', 'Al Ittihad Alexandria', 'Wadi Degla FC', 'Suez Petrojet', 'Al Sharkeyah-ENPPI', "Tala'ea El Gaish", 'Smouha SC', 'Abo Qir Semad', 'Al Ahly SC', 'National Bank', 'Al Mokawloon Al Arab', 'ZED FC', 'Modern Sport FC', 'Pyramids FC', 'Ghazl Al Mahalla', 'Al Masry SC', 'Olympic El Qanah FC']
+[goalzy] أخبار جديدة: 5 من 85 عنصرًا (21 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Al Sharkeyah-ENPPI', 'Abo Qir Semad', 'Al Mokawloon Al Arab', 'Wadi Degla FC', "Tala'ea El Gaish", 'National Bank', 'Zamalek SC', 'Al Ahly SC', 'Modern Sport FC', 'Suez Petrojet', 'Olympic El Qanah FC', 'Al Ittihad Alexandria', 'Ghazl Al Mahalla', 'El Gouna FC', 'Pyramids FC', 'Al Masry SC', 'Smouha SC', 'ZED FC']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 325 — دوريات بجداول: 16
 photos: no P18 for Farès Ghedjemis (Q124151324)
@@ -28,37 +28,44 @@ summary: beat dumped saudi-league-401900859-g3.png (photo=True)
 summary: beat dumped saudi-league-401900859-g4.png (photo=False)
 summary: beat dumped saudi-league-401900860-g1.png (photo=True)
 summary: beat dumped saudi-league-401900860-g2.png (photo=True)
-summary: beat dumped europa-league-401915511-g1.png (photo=True)
-summary: beat dumped europa-league-401915511-g2.png (photo=True)
-summary: beat dumped europa-league-401915511-g3.png (photo=True)
-summary: beat dumped europa-league-401915511-g4.png (photo=True)
-summary: beat dumped europa-league-401915511-g5.png (photo=True)
-photos: no P18 for Carlos França (Q40774087)
-summary: beat dumped europa-league-401915500-g1.png (photo=False)
-summary: beat dumped europa-league-401915500-g2.png (photo=True)
-summary: beat dumped europa-league-401915500-g3.png (photo=False)
-summary: beat dumped europa-league-401915500-g4.png (photo=True)
-summary: beat dumped europa-league-401915500-g5.png (photo=True)
-photos: no P18 for Bendegúz Kovács (Q138496273)
-summary: beat dumped europa-league-401915494-g1.png (photo=False)
-photos: no P18 for Jeff Ekhator (Q128895710)
-photos: no P18 for João Victor (Q101761515)
-summary: beat dumped europa-league-401915499-g1.png (photo=False)
-summary: beat dumped europa-league-401915499-g2.png (photo=True)
-summary: beat dumped europa-league-401915499-g3.png (photo=True)
-summary: beat dumped europa-league-401915499-g4.png (photo=False)
-summary: beat dumped europa-league-401915499-g5.png (photo=True)
-summary: beat dumped europa-league-401915499-g6.png (photo=False)
-summary: beat dumped europa-league-401915496-g1.png (photo=True)
-summary: beat dumped europa-league-401915496-g2.png (photo=True)
-summary: beat dumped europa-league-401915496-g3.png (photo=True)
-summary: beat dumped europa-league-401915496-g4.png (photo=True)
-photos: no P18 for Hugo Álvarez (Q16148509)
-summary: beat dumped europa-league-401915495-g1.png (photo=False)
-summary: beat dumped europa-league-401915495-g2.png (photo=True)
-summary: beat dumped europa-league-401915487-g1.png (photo=True)
-summary: beat dumped europa-league-401915487-g2.png (photo=True)
-[goalzy] فيديو أصلي: جديد 1، منشور 44
+photos: no P18 for Francesco Camarda (Q117263625)
+summary: beat dumped europa-league-401915493-g1.png (photo=True)
+summary: beat dumped europa-league-401915493-g2.png (photo=True)
+summary: beat dumped europa-league-401915493-g3.png (photo=False)
+photos: no P18 for Christophe Kabongo (Q104906208)
+photos: no P18 for Filip Prebsl (Q124062049)
+photos: no P18 for Tobiás Paliscák (Q138006860)
+summary: beat dumped europa-league-401915488-g1.png (photo=False)
+summary: beat dumped europa-league-401915488-g2.png (photo=False)
+summary: beat dumped europa-league-401915488-g3.png (photo=True)
+summary: beat dumped europa-league-401915488-g4.png (photo=False)
+summary: beat dumped europa-league-401915488-g5.png (photo=False)
+photos: no P18 for Afonso Moreira (Q121423143)
+summary: beat dumped europa-league-401915492-g1.png (photo=False)
+summary: beat dumped europa-league-401915492-g2.png (photo=True)
+summary: beat dumped europa-league-401915492-g3.png (photo=True)
+summary: beat dumped europa-league-401915492-g4.png (photo=True)
+summary: beat dumped europa-league-401915491-g1.png (photo=True)
+summary: beat dumped europa-league-401915491-g2.png (photo=True)
+summary: beat dumped europa-league-401915491-g3.png (photo=True)
+summary: beat dumped europa-league-401915491-g4.png (photo=True)
+summary: beat dumped europa-league-401915491-g5.png (photo=True)
+summary: beat dumped europa-league-401915491-g6.png (photo=True)
+summary: beat dumped europa-league-401915491-g7.png (photo=True)
+photos: no P18 for Nathan Zohoré (Q136813721)
+photos: no P18 for Lenny Joseph (Q108000394)
+photos: no P18 for Toon Raemaekers (Q84857379)
+summary: beat dumped europa-league-401915486-g1.png (photo=False)
+summary: beat dumped europa-league-401915486-g2.png (photo=False)
+summary: beat dumped europa-league-401915486-g3.png (photo=False)
+photos: no P18 for Gustav Nyheim (Q124215402)
+summary: beat dumped europa-league-401915510-g1.png (photo=True)
+summary: beat dumped europa-league-401915510-g2.png (photo=True)
+summary: beat dumped europa-league-401915510-g3.png (photo=True)
+summary: beat dumped europa-league-401915510-g4.png (photo=True)
+summary: beat dumped europa-league-401915510-g5.png (photo=False)
+summary: beat dumped europa-league-401915510-g6.png (photo=True)
+[goalzy] فيديو أصلي: جديد 6، منشور 48
 [goalzy] فيديو: ملخصات رسمية مضمّنة 28 (جديد 0)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 19 مقال منشور
@@ -74,14 +81,14 @@ summary: beat dumped europa-league-401915487-g2.png (photo=True)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 729 pages, 60 articles, sections ['arab', 'europe', 'world', 'injuries']
 [goalzy] تم البناء: 80 خبرًا، 325 مباراة، 16 جدولًا
-=== upload step 2026-12-12T09:42:03Z ===
-total 20808
-drwxr-xr-x 2 runner runner   24576 Dec 12 09:40 .
+=== upload step 2026-12-12T09:56:46Z ===
+total 21168
+drwxr-xr-x 2 runner runner   24576 Dec 12 09:54 .
 drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
--rw-r--r-- 1 runner runner     251 Dec 12 09:38 bundesliga-401884704.caption.txt
--rw-r--r-- 1 runner runner   75286 Dec 12 09:38 bundesliga-401884704.jpg
--rw-r--r-- 1 runner runner    1954 Dec 12 09:38 bundesliga-401884704.json
--rw-r--r-- 1 runner runner 1122852 Dec 12 09:38 bundesliga-401884704.mp4
+-rw-r--r-- 1 runner runner     251 Dec 12 09:50 bundesliga-401884704.caption.txt
+-rw-r--r-- 1 runner runner   75286 Dec 12 09:50 bundesliga-401884704.jpg
+-rw-r--r-- 1 runner runner    1954 Dec 12 09:50 bundesliga-401884704.json
+-rw-r--r-- 1 runner runner 1118937 Dec 12 09:50 bundesliga-401884704.mp4
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
 -rw-r--r-- 1 runner runner    2146 Dec  8 06:22 bundesliga-401884710.json
@@ -105,7 +112,7 @@ drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner    1529 Dec  6 23:58 caf-champions-league-401932178.json
 -rw-r--r-- 1 runner runner     296 Dec  7 21:24 caf-confederation-cup-401932101.caption.txt
 -rw-r--r-- 1 runner runner   84732 Dec  7 21:24 caf-confederation-cup-401932101.jpg
-upload failed europa-league-401915487 HTTP Error 400: Bad Request {
+upload failed europa-league-401915491 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
     "message": "The user has exceeded the number of videos they may upload.",
@@ -119,4 +126,32 @@ upload failed europa-league-401915487 HTTP Error 400: Bad Request {
   }
 }
 
-yt_upload: uploaded 0 of 1
+upload failed europa-league-401915510 HTTP Error 400: Bad Request {
+  "error": {
+    "code": 400,
+    "message": "The user has exceeded the number of videos they may upload.",
+    "errors": [
+      {
+        "message": "The user has exceeded the number of videos they may upload.",
+        "domain": "youtube.video",
+        "reason": "uploadLimitExceeded"
+      }
+    ]
+  }
+}
+
+upload failed europa-league-401915488 HTTP Error 400: Bad Request {
+  "error": {
+    "code": 400,
+    "message": "The user has exceeded the number of videos they may upload.",
+    "errors": [
+      {
+        "message": "The user has exceeded the number of videos they may upload.",
+        "domain": "youtube.video",
+        "reason": "uploadLimitExceeded"
+      }
+    ]
+  }
+}
+
+yt_upload: uploaded 0 of 3

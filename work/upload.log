@@ -1,10 +1,10 @@
-total 20808
-drwxr-xr-x 2 runner runner   24576 Dec 12 09:40 .
+total 21168
+drwxr-xr-x 2 runner runner   24576 Dec 12 09:54 .
 drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
--rw-r--r-- 1 runner runner     251 Dec 12 09:38 bundesliga-401884704.caption.txt
--rw-r--r-- 1 runner runner   75286 Dec 12 09:38 bundesliga-401884704.jpg
--rw-r--r-- 1 runner runner    1954 Dec 12 09:38 bundesliga-401884704.json
--rw-r--r-- 1 runner runner 1122852 Dec 12 09:38 bundesliga-401884704.mp4
+-rw-r--r-- 1 runner runner     251 Dec 12 09:50 bundesliga-401884704.caption.txt
+-rw-r--r-- 1 runner runner   75286 Dec 12 09:50 bundesliga-401884704.jpg
+-rw-r--r-- 1 runner runner    1954 Dec 12 09:50 bundesliga-401884704.json
+-rw-r--r-- 1 runner runner 1118937 Dec 12 09:50 bundesliga-401884704.mp4
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
 -rw-r--r-- 1 runner runner    2146 Dec  8 06:22 bundesliga-401884710.json
@@ -28,7 +28,7 @@ drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner    1529 Dec  6 23:58 caf-champions-league-401932178.json
 -rw-r--r-- 1 runner runner     296 Dec  7 21:24 caf-confederation-cup-401932101.caption.txt
 -rw-r--r-- 1 runner runner   84732 Dec  7 21:24 caf-confederation-cup-401932101.jpg
-upload failed europa-league-401915487 HTTP Error 400: Bad Request {
+upload failed europa-league-401915491 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
     "message": "The user has exceeded the number of videos they may upload.",
@@ -42,4 +42,32 @@ upload failed europa-league-401915487 HTTP Error 400: Bad Request {
   }
 }
 
-yt_upload: uploaded 0 of 1
+upload failed europa-league-401915510 HTTP Error 400: Bad Request {
+  "error": {
+    "code": 400,
+    "message": "The user has exceeded the number of videos they may upload.",
+    "errors": [
+      {
+        "message": "The user has exceeded the number of videos they may upload.",
+        "domain": "youtube.video",
+        "reason": "uploadLimitExceeded"
+      }
+    ]
+  }
+}
+
+upload failed europa-league-401915488 HTTP Error 400: Bad Request {
+  "error": {
+    "code": 400,
+    "message": "The user has exceeded the number of videos they may upload.",
+    "errors": [
+      {
+        "message": "The user has exceeded the number of videos they may upload.",
+        "domain": "youtube.video",
+        "reason": "uploadLimitExceeded"
+      }
+    ]
+  }
+}
+
+yt_upload: uploaded 0 of 3
