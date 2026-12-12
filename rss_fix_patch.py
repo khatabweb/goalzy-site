@@ -1,146 +1,144 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Rebuild every rss.xml item link from the news pages this build actually wrote.
+"""Build rss.xml from the pages this site writes itself.
 
-The feed is assembled from a news list that outlives the pages themselves: a
-build writes a page for the items it has at that moment, and yesterday's slugs
-are gone from the deploy, so the feed slowly fills with 404s. A feed of dead
-links is worse than a short feed.
+The feed used to be assembled from the news list, and every one of those pages
+is deleted later in the build on purpose (no republished outlet content), so
+the feed was 25 dead links. This step rewrites the feed from the pages that
+actually ship: the match reports under /news/match-*/ and the blog articles
+under /blog/. Nothing is invented: an item is written only for a page that
+exists in this build.
 
-This step reads the pages on disk, maps each item to the page whose headline
-matches it, rewrites <link> and <guid>, and drops any item that has no live
-page. Nothing is invented: a link is only written when the page exists in this
-build, and an unmatched item leaves the feed instead of pointing at a 404.
-
-Usage (from work/):  python3 ../rss_fix_patch.py [site]
+Usage (from work/):  python3 ../rss_own_patch.py [site]
 """
 import html
 import io
 import os
 import re
 import sys
-import urllib.parse
+import time
+from datetime import datetime, timezone
 
 SITE = sys.argv[1] if len(sys.argv) > 1 else "site"
-RSS = os.path.join(SITE, "rss.xml")
-NEWS = os.path.join(SITE, "news")
 BASE = "https://goalzy.kw4s.com"
-MIN_ITEMS = 5   # below this the feed is not worth rewriting: leave it and say so
+OUT = os.path.join(SITE, "rss.xml")
+MAX_ITEMS = 25
+MIN_ITEMS = 5
 
-ITEM_RE = re.compile(r"<item>[\s\S]*?</item>")
-LINK_RE = re.compile(r"<link>([^<]*)</link>")
-GUID_RE = re.compile(r"<guid([^>]*)>([^<]*)</guid>")
-TITLE_RE = re.compile(r"<title>([\s\S]*?)</title>")
-H1_RE = re.compile(r"<h1[^>]*>([\s\S]*?)</h1>")
-
-AR_MAP = {ord("أ"): "ا", ord("إ"): "ا", ord("آ"): "ا", ord("ٱ"): "ا",
-          ord("ى"): "ي", ord("ة"): "ه", ord("ؤ"): "و", ord("ئ"): "ي"}
-
-
-def norm(text):
-    s = html.unescape(text or "").translate(AR_MAP)
-    s = re.sub(r"[\u064b-\u065f\u0670\u200e\u200f]", "", s)
-    s = re.sub(r"<[^>]+>", " ", s)
-    s = re.sub(r"[^\w\u0600-\u06ff]+", " ", s)
-    return re.sub(r"\s+", " ", s).strip().lower()
+H1_RE = re.compile(r"<h1[^>]*>([\s\S]*?)</h1>", re.I)
+TITLE_RE = re.compile(r"<title[^>]*>([\s\S]*?)</title>", re.I)
+DESC_RE = re.compile(r'<meta[^>]+name="description"[^>]+content="([^"]*)"', re.I)
+DESC_RE2 = re.compile(r'<meta[^>]+content="([^"]*)"[^>]+name="description"', re.I)
+ISO_RE = re.compile(r"(20\d\d-\d\d-\d\d)(?:[ T](\d\d:\d\d))?")
+AR_MONTHS = {"يناير": 1, "فبراير": 2, "مارس": 3, "أبريل": 4, "ابريل": 4, "مايو": 5, "يونيو": 6,
+             "يوليو": 7, "أغسطس": 8, "اغسطس": 8, "سبتمبر": 9, "أكتوبر": 10, "اكتوبر": 10,
+             "نوفمبر": 11, "ديسمبر": 12}
+AR_DATE_RE = re.compile(u"(\\d{1,2})\\s+(" + "|".join(AR_MONTHS) + u")\\s+(20\\d\\d)")
 
 
 def clean(text):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", text or ""))).strip()
 
 
-def page_title(path):
+def page_facts(path):
     with io.open(path, encoding="utf-8", errors="replace") as fh:
         src = fh.read()
+    title = ""
     m = H1_RE.search(src)
-    if m and clean(m.group(1)):
-        return clean(m.group(1))
-    m = TITLE_RE.search(src)
-    if not m:
-        return ""
-    return re.split(r"\s+[|—–-]\s+", clean(m.group(1)))[0].strip()
+    if m:
+        title = clean(m.group(1))
+    if not title:
+        m = TITLE_RE.search(src)
+        if m:
+            title = re.split(r"\s+[|\u2014\u2013-]\s+", clean(m.group(1)))[0].strip()
+    desc = ""
+    m = DESC_RE.search(src) or DESC_RE2.search(src)
+    if m:
+        desc = clean(m.group(1))
+    when = None
+    m = ISO_RE.search(src)
+    if m:
+        hhmm = m.group(2) or "00:00"
+        try:
+            when = datetime.strptime(m.group(1) + " " + hhmm, "%Y-%m-%d %H:%M")
+        except Exception:
+            when = None
+    if when is None:
+        m = AR_DATE_RE.search(src)
+        if m:
+            try:
+                when = datetime(int(m.group(3)), AR_MONTHS[m.group(2)], int(m.group(1)))
+            except Exception:
+                when = None
+    if when is None:
+        when = datetime.fromtimestamp(os.path.getmtime(path))
+    return title, desc, when
 
 
-def news_pages():
-    """slug -> headline, for every news page this build wrote."""
-    out = {}
-    if not os.path.isdir(NEWS):
-        return out
-    for name in sorted(os.listdir(NEWS)):
-        f = os.path.join(NEWS, name, "index.html")
-        if os.path.isfile(f):
-            out[name] = page_title(f)
-    return out
+def collect():
+    items = []
+    news = os.path.join(SITE, "news")
+    if os.path.isdir(news):
+        for name in sorted(os.listdir(news)):
+            if not name.startswith("match-"):
+                continue
+            page = os.path.join(news, name, "index.html")
+            if not os.path.isfile(page):
+                continue
+            title, desc, when = page_facts(page)
+            if not title:
+                continue
+            items.append({"url": "%s/news/%s/" % (BASE, name), "title": title, "desc": desc,
+                          "when": when, "cat": u"تقرير مباراة"})
+    blog = os.path.join(SITE, "blog")
+    if os.path.isdir(blog):
+        for name in sorted(os.listdir(blog)):
+            page = os.path.join(blog, name, "index.html")
+            if not os.path.isfile(page):
+                continue
+            title, desc, when = page_facts(page)
+            if not title:
+                continue
+            items.append({"url": "%s/blog/%s/" % (BASE, name), "title": title, "desc": desc,
+                          "when": when, "cat": u"تحليل"})
+    items.sort(key=lambda x: x["when"], reverse=True)
+    return items[:MAX_ITEMS]
 
 
-def url_for(slug):
-    return BASE + "/news/" + urllib.parse.quote(slug) + "/"
-
-
-def live(link):
-    """Is the item's current link a page that exists in this build?"""
-    path = urllib.parse.urlsplit(link).path.strip("/")
-    if not path.startswith("news/"):
-        return False
-    return os.path.isfile(os.path.join(SITE, path, "index.html"))
+def esc(text):
+    return html.escape(text or "", quote=True)
 
 
 def main():
-    if not os.path.isfile(RSS):
-        print("rss_fix: no rss.xml, nothing to do")
+    items = collect()
+    if len(items) < MIN_ITEMS:
+        print("rss_own: only %d page(s) found, leaving rss.xml untouched" % len(items))
         return
-    pages = news_pages()
-    by_norm = {}
-    for slug, title in pages.items():
-        n = norm(title)
-        if n:
-            by_norm.setdefault(n, slug)
-    with io.open(RSS, encoding="utf-8") as fh:
-        src = fh.read()
-    spans = list(ITEM_RE.finditer(src))
-    if not spans:
-        print("rss_fix: no items in rss.xml")
-        return
-    edits, fixed, dropped = [], 0, 0
-    for m in spans:
-        item = m.group(0)
-        link_m = LINK_RE.search(item)
-        title_m = TITLE_RE.search(item)
-        if not link_m:
-            edits.append((m.start(), m.end(), ""))
-            dropped += 1
-            continue
-        link = link_m.group(1).strip()
-        if live(link):
-            continue
-        n = norm(clean(title_m.group(1))) if title_m else ""
-        slug = by_norm.get(n)
-        if slug is None and len(n) >= 12:
-            for k, s2 in by_norm.items():
-                if k and (k in n or n in k):
-                    slug = s2
-                    break
-        if slug is None:
-            edits.append((m.start(), m.end(), ""))
-            dropped += 1
-            continue
-        new_url = url_for(slug)
-        new_item = LINK_RE.sub("<link>%s</link>" % new_url, item, count=1)
-        new_item = GUID_RE.sub(lambda g: "<guid%s>%s</guid>" % (g.group(1), new_url), new_item, count=1)
-        edits.append((m.start(), m.end(), new_item))
-        fixed += 1
-    if len(spans) - dropped < MIN_ITEMS:
-        print("rss_fix: only %d item(s) would survive, leaving the feed untouched"
-              % (len(spans) - dropped))
-        return
-    out = src
-    for a, b, rep in reversed(edits):
-        out = out[:a] + rep + out[b:]
-    if out != src:
-        with io.open(RSS, "w", encoding="utf-8") as fh:
-            fh.write(out)
-    print("rss_fix: %d items, %d relinked, %d dropped, %d kept"
-          % (len(spans), fixed, dropped, len(spans) - dropped))
+    body = []
+    for it in items:
+        body.append(
+            "<item><title>%s</title>\n<link>%s</link>\n<guid isPermaLink=\"true\">%s</guid>\n"
+            "<pubDate>%s</pubDate>\n<category>%s</category>\n<description>%s</description></item>"
+            % (esc(it["title"]), esc(it["url"]), esc(it["url"]),
+               it["when"].strftime("%a, %d %b %Y %H:%M:%S +0200"),
+               esc(it["cat"]), esc(it["desc"][:280])))
+    xml_text = (u'<?xml version="1.0" encoding="UTF-8"?>\n'
+                u'<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>\n'
+                u"<title>Goalzy — جولزي</title><link>%s/</link>\n"
+                u"<description>تقارير المباريات وتحليلات الجداول من جولزي</description><language>ar</language>\n"
+                u"<lastBuildDate>%s</lastBuildDate>\n"
+                u'<atom:link href="%s/rss.xml" rel="self" type="application/rss+xml"/>\n'
+                u"%s</channel></rss>\n") % (
+        BASE, datetime.now(timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000"), BASE,
+        "\n".join(body))
+    old = ""
+    if os.path.isfile(OUT):
+        with io.open(OUT, encoding="utf-8", errors="replace") as fh:
+            old = fh.read()
+    if old != xml_text:
+        with io.open(OUT, "w", encoding="utf-8") as fh:
+            fh.write(xml_text)
+    print("rss_own: %d items written from this build's own pages" % len(items))
 
 
 if __name__ == "__main__":
