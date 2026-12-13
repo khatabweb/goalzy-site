@@ -1,5 +1,5 @@
-total 22772
-drwxr-xr-x 2 runner runner   20480 Dec 13 06:20 .
+total 22768
+drwxr-xr-x 2 runner runner   28672 Dec 13 07:03 .
 drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner     273 Dec 12 18:22 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 12 18:22 bundesliga-401884701.jpg
@@ -7,10 +7,10 @@ drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner     219 Dec 12 20:21 bundesliga-401884703.caption.txt
 -rw-r--r-- 1 runner runner   74648 Dec 12 20:21 bundesliga-401884703.jpg
 -rw-r--r-- 1 runner runner    1948 Dec 12 20:21 bundesliga-401884703.json
--rw-r--r-- 1 runner runner     251 Dec 13 06:20 bundesliga-401884704.caption.txt
--rw-r--r-- 1 runner runner   75286 Dec 13 06:20 bundesliga-401884704.jpg
--rw-r--r-- 1 runner runner    1954 Dec 13 06:20 bundesliga-401884704.json
--rw-r--r-- 1 runner runner 1122109 Dec 13 06:20 bundesliga-401884704.mp4
+-rw-r--r-- 1 runner runner     251 Dec 13 07:03 bundesliga-401884704.caption.txt
+-rw-r--r-- 1 runner runner   75286 Dec 13 07:03 bundesliga-401884704.jpg
+-rw-r--r-- 1 runner runner    1954 Dec 13 07:03 bundesliga-401884704.json
+-rw-r--r-- 1 runner runner 1120368 Dec 13 07:03 bundesliga-401884704.mp4
 -rw-r--r-- 1 runner runner     284 Dec 12 18:22 bundesliga-401884708.caption.txt
 -rw-r--r-- 1 runner runner   79249 Dec 12 18:22 bundesliga-401884708.jpg
 -rw-r--r-- 1 runner runner    1967 Dec 12 18:22 bundesliga-401884708.json
@@ -28,10 +28,34 @@ drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner    1511 Dec  7 21:23 caf-champions-league-401932156.json
 -rw-r--r-- 1 runner runner     311 Dec  7 21:23 caf-champions-league-401932158.caption.txt
 -rw-r--r-- 1 runner runner   83461 Dec  7 21:23 caf-champions-league-401932158.jpg
-thumb ok H701HmOtEMo try 1
-uploaded la-liga-401882775 H701HmOtEMo private Goalzy | جولزي thumb=True
-thumb ok LDMX6qNQfQM try 1
-uploaded la-liga-401882767 LDMX6qNQfQM private Goalzy | جولزي thumb=True
-thumb ok h4a5T0OzsJ0 try 1
-uploaded premier-league-401879206 h4a5T0OzsJ0 private Goalzy | جولزي thumb=True
-yt_upload: uploaded 3 of 3
+thumb ok gdJ43--yhUc try 1
+uploaded serie-a-401874982 gdJ43--yhUc private Goalzy | جولزي thumb=True
+upload failed serie-a-401874820 HTTP Error 400: Bad Request {
+  "error": {
+    "code": 400,
+    "message": "The user has exceeded the number of videos they may upload.",
+    "errors": [
+      {
+        "message": "The user has exceeded the number of videos they may upload.",
+        "domain": "youtube.video",
+        "reason": "uploadLimitExceeded"
+      }
+    ]
+  }
+}
+
+upload failed premier-league-401878743 HTTP Error 400: Bad Request {
+  "error": {
+    "code": 400,
+    "message": "The user has exceeded the number of videos they may upload.",
+    "errors": [
+      {
+        "message": "The user has exceeded the number of videos they may upload.",
+        "domain": "youtube.video",
+        "reason": "uploadLimitExceeded"
+      }
+    ]
+  }
+}
+
+yt_upload: uploaded 1 of 3
