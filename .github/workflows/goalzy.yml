@@ -160,10 +160,6 @@ jobs:
         continue-on-error: true
         working-directory: work
         run: python3 ../blog_patch.py || true
-      - name: Daily article (one new dated article per day)
-        continue-on-error: true
-        working-directory: work
-        run: python3 ../daily_article_patch.py site arab-leagues.json
       - name: English blog index
         continue-on-error: true
         working-directory: work
@@ -283,6 +279,10 @@ jobs:
         continue-on-error: true
         working-directory: work
         run: python3 ../team_names_check.py site
+      - name: Daily article (one new dated article per day)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../daily_article_patch.py site arab-leagues.json
       - name: Deploy to Cloudflare Pages
         working-directory: work
         env:
