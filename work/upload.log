@@ -1,5 +1,5 @@
-total 22768
-drwxr-xr-x 2 runner runner   20480 Dec 13 08:05 .
+total 22764
+drwxr-xr-x 2 runner runner   28672 Dec 13 08:22 .
 drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner     273 Dec 12 18:22 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 12 18:22 bundesliga-401884701.jpg
@@ -7,10 +7,10 @@ drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner     219 Dec 12 20:21 bundesliga-401884703.caption.txt
 -rw-r--r-- 1 runner runner   74648 Dec 12 20:21 bundesliga-401884703.jpg
 -rw-r--r-- 1 runner runner    1948 Dec 12 20:21 bundesliga-401884703.json
--rw-r--r-- 1 runner runner     251 Dec 13 08:05 bundesliga-401884704.caption.txt
--rw-r--r-- 1 runner runner   75286 Dec 13 08:05 bundesliga-401884704.jpg
--rw-r--r-- 1 runner runner    1954 Dec 13 08:05 bundesliga-401884704.json
--rw-r--r-- 1 runner runner 1120947 Dec 13 08:05 bundesliga-401884704.mp4
+-rw-r--r-- 1 runner runner     251 Dec 13 08:21 bundesliga-401884704.caption.txt
+-rw-r--r-- 1 runner runner   75286 Dec 13 08:21 bundesliga-401884704.jpg
+-rw-r--r-- 1 runner runner    1954 Dec 13 08:21 bundesliga-401884704.json
+-rw-r--r-- 1 runner runner 1120333 Dec 13 08:21 bundesliga-401884704.mp4
 -rw-r--r-- 1 runner runner     284 Dec 12 18:22 bundesliga-401884708.caption.txt
 -rw-r--r-- 1 runner runner   79249 Dec 12 18:22 bundesliga-401884708.jpg
 -rw-r--r-- 1 runner runner    1967 Dec 12 18:22 bundesliga-401884708.json
