@@ -20,6 +20,33 @@ import os
 import re
 import sys
 
+# Alternative spellings people actually type in Arabic search. Applied to the
+# title and the description only: the page body keeps the site's own spelling.
+ALIASES = [
+    (u"\u064a\u0627\u063a\u064a\u0644\u0648\u0646\u064a\u0627 \u0628\u064a\u0627\u0644\u064a\u0633\u062a\u0648\u0643", u"\u064a\u0627\u063a\u064a\u0644\u0648\u0646\u064a\u0627 \u0628\u064a\u0627\u0648\u0633\u062a\u0648\u0643"),
+    (u"\u0628\u064a\u0627\u0644\u064a\u0633\u062a\u0648\u0643", u"\u0628\u064a\u0627\u0648\u0633\u062a\u0648\u0643"),
+    (u"\u0645\u0648\u0646\u0634\u0646\u063a\u0644\u0627\u062f\u0628\u0627\u062e", u"\u0645\u0648\u0646\u0634\u0646\u062c\u0644\u0627\u062f\u0628\u0627\u062e"),
+    (u"\u0641\u0627\u064a\u0646\u0648\u0631\u062f", u"\u0641\u064a\u0646\u0648\u0631\u062f"),
+    (u"\u0646\u064a\u0645\u064a\u063a\u0646", u"\u0646\u0627\u064a\u0645\u064a\u062e\u0646"),
+    (u"\u0647\u064a\u0631\u0646\u0641\u064a\u0646", u"\u0647\u064a\u0631\u064a\u0646\u0641\u064a\u0646"),
+    (u"\u0645\u0627\u0644\u0642\u0629", u"\u0645\u0644\u0642\u0627"),
+    (u"\u0643\u0644\u064a\u0627\u0631\u064a", u"\u0643\u0627\u0644\u064a\u0627\u0631\u064a"),
+    (u"\u062c\u0646\u0648\u0629", u"\u062c\u0646\u0648\u0649"),
+    (u"\u0628\u0648\u062f\u0648/\u063a\u0644\u064a\u0645\u062a", u"\u0628\u0648\u062f\u0648 \u063a\u0644\u064a\u0645\u062a"),
+    (u"\u0641\u0646\u0627\u0631 \u0628\u0627\u063a\u062c\u0647", u"\u0641\u0646\u0631\u0628\u062e\u0634\u0629"),
+    (u"\u0628\u0627\u064a\u0631 04 \u0644\u064a\u0641\u0631\u0643\u0648\u0632\u0646", u"\u0628\u0627\u064a\u0631 \u0644\u064a\u0641\u0631\u0643\u0648\u0632\u0646"),
+    (u"\u0641\u064a\u062a\u0648\u0631\u064a\u0627 \u063a\u064a\u0645\u0627\u0631\u0627\u064a\u0634", u"\u0641\u064a\u062a\u0648\u0631\u064a\u0627 \u063a\u064a\u0645\u0627\u0631\u064a\u0634"),
+]
+
+
+def alias(text):
+    """Search-friendly spelling for the title/description only."""
+    for bad, good in ALIASES:
+        if bad in text:
+            text = text.replace(bad, good)
+    return text
+
+
 TAG = re.compile(r"<[^>]+>")
 SCORE = re.compile(r'id="lv-score"[^>]*>(.*?)</div>', re.S)
 STATUS = re.compile(r'id="lv-status"[^>]*>(.*?)</span>', re.S)
@@ -148,8 +175,8 @@ def patch_page(path, en):
     status = clean(stm.group(1)) if stm else ""
     date, time = date_line(src)
     title, desc = compose(home, away, league, hs, as_, status, date, en, time)
-    title = esc(title)
-    desc = esc(desc)
+    title = esc(alias(title))
+    desc = esc(alias(desc))
     out = TITLE.sub("<title>%s</title>" % title, src, count=1)
     out = DESC.sub(lambda m: m.group(1) + desc + m.group(2), out, count=1)
     out = OGT.sub(lambda m: m.group(1) + title + m.group(2), out, count=1)
