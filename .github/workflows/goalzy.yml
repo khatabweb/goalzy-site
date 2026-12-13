@@ -66,6 +66,10 @@ jobs:
         continue-on-error: true
         working-directory: work
         run: python3 ../news_sources_patch.py goalzy.py
+      - name: Team names (Arabic name for every feed spelling)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../team_names_patch.py goalzy.py
       - name: SEO patch
         working-directory: work
         run: python3 ../seo_patch.py
@@ -263,6 +267,10 @@ jobs:
         continue-on-error: true
         working-directory: work
         run: python3 ../sitemap_alive_patch.py site
+      - name: Team names check (report any untranslated team)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../team_names_check.py site
       - name: Deploy to Cloudflare Pages
         working-directory: work
         env:
