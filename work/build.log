@@ -1,7 +1,7 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (36 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Al Ittihad Alexandria', 'Al Mokawloon Al Arab', 'Abo Qir Semad', 'Modern Sport FC', 'ZED FC', 'Suez Petrojet', 'Olympic El Qanah FC', 'Al Sharkeyah-ENPPI', 'Wadi Degla FC', 'Smouha SC', 'Pyramids FC', 'Al Ahly SC', 'Ghazl Al Mahalla', 'Zamalek SC', 'El Gouna FC', 'Al Masry SC', "Tala'ea El Gaish", 'National Bank']
+[goalzy] أخبار جديدة: 5 من 85 عنصرًا (33 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Modern Sport FC', 'Suez Petrojet', 'Ghazl Al Mahalla', "Tala'ea El Gaish", 'Olympic El Qanah FC', 'ZED FC', 'Pyramids FC', 'Wadi Degla FC', 'Al Sharkeyah-ENPPI', 'National Bank', 'Al Mokawloon Al Arab', 'Abo Qir Semad', 'Smouha SC', 'El Gouna FC', 'Al Ahly SC', 'Zamalek SC', 'Al Masry SC', 'Al Ittihad Alexandria']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
-[goalzy] مباريات: 330 — دوريات بجداول: 16
+[goalzy] مباريات: 354 — دوريات بجداول: 16
 summary: beat dumped premier-league-401879206-g1.png (photo=True)
 summary: beat dumped premier-league-401879206-g2.png (photo=True)
 summary: beat dumped premier-league-401878744-g1.png (photo=True)
@@ -35,6 +35,9 @@ summary: beat dumped premier-league-401879208-g3.png (photo=True)
 summary: beat dumped premier-league-401879208-g4.png (photo=False)
 summary: beat dumped premier-league-401879208-g5.png (photo=False)
 summary: beat dumped premier-league-401879208-g6.png (photo=True)
+summary: beat dumped premier-league-401879207-g1.png (photo=True)
+summary: beat dumped premier-league-401879207-g2.png (photo=True)
+summary: beat dumped premier-league-401879207-g3.png (photo=True)
 summary: beat dumped la-liga-401882771-g1.png (photo=True)
 summary: beat dumped la-liga-401882771-g2.png (photo=True)
 summary: beat dumped la-liga-401882771-g3.png (photo=True)
@@ -55,13 +58,10 @@ summary: beat dumped la-liga-401882776-g1.png (photo=False)
 summary: beat dumped la-liga-401882776-g2.png (photo=True)
 summary: beat dumped la-liga-401882776-g3.png (photo=True)
 summary: beat dumped la-liga-401882776-g4.png (photo=True)
-photos: no P18 for Bil Nsongo (Q137432242)
-summary: beat dumped la-liga-401882774-g1.png (photo=False)
-summary: beat dumped la-liga-401882774-g2.png (photo=True)
-[goalzy] فيديو أصلي: جديد 1، منشور 68
-[goalzy] فيديو: ملخصات رسمية مضمّنة 44 (جديد 3)
-[goalzy] مدونة: مقالات جديدة []
-[goalzy] مدونة: 20 مقال منشور
+[goalzy] فيديو أصلي: جديد 1، منشور 60
+[goalzy] فيديو: ملخصات رسمية مضمّنة 46 (جديد 2)
+[goalzy] مدونة: مقالات جديدة ['saudi-league-table-analysis-2026-12-14']
+[goalzy] مدونة: 21 مقال منشور
 [goalzy] EN pages skipped (incomplete translation): 2
 [goalzy]   /: arabic left ['مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy', 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعالمية. مجاني وبلا إعلانات، ويُحدَّث تلقائيًا كل 3 ساعات.', 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy']
 [goalzy]   /news/England-to-face-Colombia-and-Denmark---full-World-Cup-draw-L-a7862b7b/: arabic left ['لا توجد أخبار ذات صلة بعد.']
@@ -74,11 +74,11 @@ summary: beat dumped la-liga-401882774-g2.png (photo=True)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعال'  e.g. 'مواعيد المباريات بتوقيت القاهرة، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية وا'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
-[goalzy] EN: 732 pages, 60 articles, sections ['europe', 'world']
-[goalzy] تم البناء: 80 خبرًا، 330 مباراة، 16 جدولًا
-=== upload step 2026-12-13T20:24:36Z ===
-total 25212
-drwxr-xr-x 2 runner runner   28672 Dec 13 20:22 .
+[goalzy] EN: 757 pages, 60 articles, sections ['europe', 'world']
+[goalzy] تم البناء: 80 خبرًا، 354 مباراة، 16 جدولًا
+=== upload step 2026-12-13T22:24:19Z ===
+total 25712
+drwxr-xr-x 2 runner runner   28672 Dec 13 22:22 .
 drwxr-xr-x 5 runner runner    4096 Dec 13 18:00 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
