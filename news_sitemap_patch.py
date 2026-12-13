@@ -18,6 +18,7 @@ Usage (from work/):  python3 ../news_sitemap_patch.py site [.]
 """
 import html
 import io
+import json
 import os
 import re
 import sys
@@ -115,6 +116,77 @@ def iso(dt):
     return dt.strftime("%Y-%m-%dT%H:%M:%S+02:00")
 
 
+
+REG_NAME = os.path.join("data", "news_dates.json")
+
+
+def load_registry(base):
+    """slug -> first publication date ever seen for that page."""
+    path = os.path.join(base, REG_NAME)
+    try:
+        with io.open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+        if isinstance(data, dict):
+            return data, path
+    except Exception:  # noqa: BLE001
+        pass
+    return {}, path
+
+
+def save_registry(path, reg):
+    folder = os.path.dirname(path)
+    if folder and not os.path.isdir(folder):
+        os.makedirs(folder)
+    with io.open(path, "w", encoding="utf-8") as fh:
+        json.dump(reg, fh, ensure_ascii=False, indent=0, sort_keys=True)
+        fh.write(u"\n")
+
+
+def seeded_dates(base):
+    """Original date of each league page, taken from its first daily article."""
+    out = {}
+    posts = os.path.join(base, "blog", "posts")
+    if not os.path.isdir(posts):
+        return out
+    for name in os.listdir(posts):
+        if not name.endswith(".json"):
+            continue
+        try:
+            with io.open(os.path.join(posts, name), encoding="utf-8") as fh:
+                post = json.load(fh)
+        except Exception:  # noqa: BLE001
+            continue
+        slug = post.get("slug") or name[:-5]
+        when = (post.get("date") or "")[:10]
+        key = None
+        if "-table-analysis-" in slug:
+            key = slug.rsplit("-table-analysis-", 1)[0] + "-table-analysis"
+        if not key or len(when) != 10:
+            continue
+        try:
+            day = datetime.strptime(when, "%Y-%m-%d")
+        except ValueError:
+            continue
+        if key not in out or day < out[key]:
+            out[key] = day
+    return out
+
+
+def retarget_dates(page, old, new):
+    """Put a page back on its original publication date."""
+    with io.open(page, encoding="utf-8") as fh:
+        src = fh.read()
+    before = src
+    old_ar, new_ar = ar_date(old), ar_date(new)
+    src = re.sub(u"(\u0646\u064f\u0634\u0631 \u0641\u064a\\s*)" + re.escape(old_ar),
+                 lambda m: m.group(1) + new_ar, src)
+    src = src.replace(iso(old), iso(new))
+    if src != before:
+        with io.open(page, "w", encoding="utf-8") as fh:
+            fh.write(src)
+        return 1
+    return 0
+
 def article_pages():
     out = []
     blog = os.path.join(SITE, "blog")
@@ -174,6 +246,11 @@ def main():
     entries = []
     stamped = 0
     undated = []
+    base = sys.argv[2] if len(sys.argv) > 2 else "."
+    reg, reg_path = load_registry(base)
+    seed = seeded_dates(base)
+    registered = 0
+    restored = 0
     for name, page in pages:
         with io.open(page, encoding="utf-8") as fh:
             src = fh.read()
@@ -182,6 +259,23 @@ def main():
         if when is None:
             undated.append(name)
             continue
+        # A page keeps the first publication date it was ever seen with, so a
+        # page rebuilt every day never reads as newly published.
+        original = reg.get(name)
+        if not original and name in seed:
+            original = seed[name].date().isoformat()
+        if not original:
+            original = when.date().isoformat()
+            registered += 1
+        if reg.get(name) != original:
+            reg[name] = original
+        try:
+            owhen = datetime.strptime(original[:10], "%Y-%m-%d")
+        except ValueError:
+            owhen = when
+        if owhen.date() != when.date():
+            restored += retarget_dates(page, when, owhen)
+            when = owhen
         url = "%s/blog/%s/" % (BASE, name)
         entries.append({"url": url, "title": title or name, "when": when, "page": page})
     entries.sort(key=lambda e: e["when"], reverse=True)
@@ -211,9 +305,12 @@ def main():
     if old != xml:
         with io.open(OUT, "w", encoding="utf-8") as fh:
             fh.write(xml)
+    save_registry(reg_path, reg)
     print("news_sitemap: %d article page(s), %d in the %d-day window, %d older kept out, "
-          "%d stamped, undated=%s"
+          "%d stamped, %d newly registered, %d put back on their original date, "
+          "registry=%d entries, undated=%s"
           % (len(pages), len(recent), WINDOW_DAYS, len(entries) - len(recent), stamped,
+             registered, restored, len(reg),
              ",".join(undated[:5]) if undated else "none"))
 
 
