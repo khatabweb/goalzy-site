@@ -81,11 +81,25 @@ def metric_row(r, metric):
     return num(r.get("points"))
 
 
+CAIRO = datetime.timezone(datetime.timedelta(hours=2))
+
+
+def cairo_today():
+    """The site runs on Cairo time, so a new day starts at Cairo midnight."""
+    override = os.environ.get("GOALZY_DAILY_TODAY", "").strip()
+    if override:
+        try:
+            return datetime.datetime.strptime(override, "%Y-%m-%d").date()
+        except ValueError:
+            pass
+    return datetime.datetime.now(CAIRO).date()
+
+
 def build(data):
     ls = leagues(data)
     if not ls:
         return None
-    today = datetime.date.today()
+    today = cairo_today()
     title, metric, intro = ANGLES[today.weekday()]
     better_low = metric in ("defence", "unbeaten")
     picked = []
@@ -233,7 +247,7 @@ def add_to_sitemap(slug):
 
 
 def main():
-    today = datetime.date.today()
+    today = cairo_today()
     slug = u"daily-%s" % today.isoformat()
     page = os.path.join(SITE, "blog", slug, "index.html")
     if os.path.isfile(page):
