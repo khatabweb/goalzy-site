@@ -187,6 +187,11 @@ def page_html(tpl, title, desc, slug, body):
     return out[:i] + u"<main>" + body + u"</main>" + out[j + 7:]
 
 
+def unesc(text):
+    import html
+    return html.unescape(text)
+
+
 def add_to_index(slug, title, desc):
     path = os.path.join(SITE, "blog", "index.html")
     if not os.path.isfile(path):
@@ -198,7 +203,7 @@ def add_to_index(slug, title, desc):
         return 0
     m = re.search(r'<article class="card">[\s\S]*?</article>', src)
     if not m:
-        return 0
+        return -2
     card = m.group(0)
     card = re.sub(r'href="[^"]*"', 'href="%s"' % url, card, count=1)
     card = re.sub(r"<img[^>]*>", "", card, count=1)
@@ -219,6 +224,8 @@ def add_to_sitemap(slug):
     url = u"%s/blog/%s/" % (BASE, slug)
     if url in src:
         return 0
+    if "</urlset>" not in src:
+        return -2
     block = u"<url><loc>%s</loc><changefreq>daily</changefreq></url>\n" % url
     with io.open(path, "w", encoding="utf-8") as fh:
         fh.write(src.replace("</urlset>", block + "</urlset>", 1))
@@ -230,7 +237,17 @@ def main():
     slug = u"daily-%s" % today.isoformat()
     page = os.path.join(SITE, "blog", slug, "index.html")
     if os.path.isfile(page):
-        print("daily article: %s already published" % slug)
+        # The page is already written: keep the index card and the sitemap
+        # entry in step with it, then stop.
+        with io.open(page, encoding="utf-8") as fh:
+            src = fh.read()
+        tm = re.search(r"<title>([\s\S]*?)</title>", src)
+        dm = re.search(r'<meta name="description" content="([^"]*)"', src)
+        title = re.sub(r"\s*\|\s*Goalzy\s*$", "", tm.group(1)).strip() if tm else slug
+        desc = dm.group(1) if dm else title
+        idx = add_to_index(slug, unesc(title), unesc(desc))
+        sm = add_to_sitemap(slug)
+        print("daily article: %s already published, index card=%d, sitemap=%d" % (slug, idx, sm))
         return
     if not os.path.isfile(DATA):
         print("daily article: %s missing, skipped" % DATA)
