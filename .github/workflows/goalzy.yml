@@ -117,6 +117,10 @@ jobs:
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: python3 ../videopatch.py || true
+      - name: Daily patch names (Arabic team names in news pages)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../daily_names_patch.py ../daily_patch.py
       - name: Daily freshness (today's matches strip, last-updated stamps)
         working-directory: work
         run: python3 ../daily_patch.py || true
