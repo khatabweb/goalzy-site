@@ -1,24 +1,38 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (28 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Al Ittihad Alexandria', 'National Bank', 'Al Masry SC', 'Zamalek SC', 'ZED FC', 'Modern Sport FC', 'Pyramids FC', 'Olympic El Qanah FC', 'Smouha SC', 'Al Sharkeyah-ENPPI', 'Ghazl Al Mahalla', "Tala'ea El Gaish", 'Abo Qir Semad', 'Al Mokawloon Al Arab', 'Suez Petrojet', 'Wadi Degla FC', 'Al Ahly SC', 'El Gouna FC']
+[goalzy] أخبار جديدة: 5 من 85 عنصرًا (34 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Zamalek SC', 'Olympic El Qanah FC', 'National Bank', 'Al Mokawloon Al Arab', 'El Gouna FC', 'Suez Petrojet', 'Al Masry SC', 'Modern Sport FC', 'Abo Qir Semad', 'ZED FC', "Tala'ea El Gaish", 'Smouha SC', 'Al Sharkeyah-ENPPI', 'Ghazl Al Mahalla', 'Pyramids FC', 'Al Ahly SC', 'Al Ittihad Alexandria', 'Wadi Degla FC']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 330 — دوريات بجداول: 16
 summary: beat dumped premier-league-401879206-g1.png (photo=True)
-summary: beat dumped premier-league-401879206-g2.png (photo=True)
+summary: beat dumped premier-league-401879206-g2.png (photo=False)
 summary: beat dumped premier-league-401878744-g1.png (photo=True)
 summary: beat dumped premier-league-401878744-g2.png (photo=True)
 summary: beat dumped premier-league-401878744-g3.png (photo=True)
-summary: beat dumped premier-league-401878742-g1.png (photo=True)
+summary: beat dumped premier-league-401878742-g1.png (photo=False)
 summary: beat dumped premier-league-401878742-g2.png (photo=True)
 summary: beat dumped premier-league-401878742-g3.png (photo=True)
 summary: beat dumped premier-league-401878742-g4.png (photo=True)
-summary: beat dumped premier-league-401878742-g5.png (photo=True)
-summary: beat dumped premier-league-401878742-g6.png (photo=True)
-summary: beat dumped la-liga-401882771-g1.png (photo=True)
-summary: beat dumped la-liga-401882771-g2.png (photo=True)
-summary: beat dumped la-liga-401882771-g3.png (photo=True)
-summary: beat dumped la-liga-401882771-g4.png (photo=True)
-summary: beat dumped la-liga-401882771-g5.png (photo=True)
-summary: beat dumped la-liga-401882771-g6.png (photo=True)
+summary: beat dumped premier-league-401878742-g5.png (photo=False)
+summary: beat dumped premier-league-401878742-g6.png (photo=False)
+photos: no P18 for James Hill (Q6136057)
+summary: beat dumped premier-league-401878746-g1.png (photo=True)
+summary: beat dumped premier-league-401878746-g2.png (photo=False)
+summary: beat dumped premier-league-401878746-g3.png (photo=False)
+summary: beat dumped premier-league-401878746-g4.png (photo=True)
+summary: beat dumped premier-league-401878746-g5.png (photo=False)
+photos: no P18 for Tyler Dibling (Q115973966)
+summary: beat dumped premier-league-401878745-g1.png (photo=True)
+summary: beat dumped premier-league-401878745-g2.png (photo=True)
+summary: beat dumped premier-league-401878745-g3.png (photo=False)
+summary: beat dumped premier-league-401878741-g1.png (photo=False)
+summary: beat dumped premier-league-401878741-g2.png (photo=True)
+summary: beat dumped premier-league-401878741-g3.png (photo=True)
+summary: beat dumped premier-league-401878741-g4.png (photo=True)
+summary: beat dumped la-liga-401882771-g1.png (photo=False)
+summary: beat dumped la-liga-401882771-g2.png (photo=False)
+summary: beat dumped la-liga-401882771-g3.png (photo=False)
+summary: beat dumped la-liga-401882771-g4.png (photo=False)
+summary: beat dumped la-liga-401882771-g5.png (photo=False)
+summary: beat dumped la-liga-401882771-g6.png (photo=False)
 summary: beat dumped la-liga-401882767-g1.png (photo=True)
 summary: beat dumped la-liga-401882767-g2.png (photo=True)
 summary: beat dumped la-liga-401882770-g1.png (photo=True)
@@ -26,34 +40,16 @@ summary: beat dumped la-liga-401882770-g2.png (photo=True)
 summary: beat dumped la-liga-401882770-g3.png (photo=True)
 summary: beat dumped la-liga-401882770-g4.png (photo=True)
 summary: beat dumped la-liga-401882770-g5.png (photo=True)
-summary: beat dumped la-liga-401882770-g6.png (photo=True)
+summary: beat dumped la-liga-401882770-g6.png (photo=False)
 summary: beat dumped la-liga-401882775-g1.png (photo=True)
 summary: beat dumped la-liga-401882775-g2.png (photo=True)
+summary: beat dumped la-liga-401882776-g1.png (photo=False)
+summary: beat dumped la-liga-401882776-g2.png (photo=False)
+summary: beat dumped la-liga-401882776-g3.png (photo=False)
+summary: beat dumped la-liga-401882776-g4.png (photo=False)
 summary: beat dumped serie-a-401874982-g1.png (photo=True)
-photos: no P18 for Jacobo Ramón (Q121817143)
-photos: skip Alex Valle ACCI FCBARCELONA Turisme Catalunya gira pretemporada.jpg (licence 'Attribution')
-summary: beat dumped serie-a-401874821-g1.png (photo=True)
-summary: beat dumped serie-a-401874821-g2.png (photo=False)
-summary: beat dumped serie-a-401874821-g3.png (photo=False)
-summary: beat dumped serie-a-401875007-g1.png (photo=True)
-summary: beat dumped serie-a-401875007-g2.png (photo=True)
-summary: beat dumped serie-a-401875007-g3.png (photo=True)
-photos: no P18 for Anton Kade (Q110978698)
-photos: no P18 for Fabian Rieder (Q101033685)
-summary: beat dumped bundesliga-401884709-g1.png (photo=True)
-summary: beat dumped bundesliga-401884709-g2.png (photo=True)
-summary: beat dumped bundesliga-401884709-g3.png (photo=True)
-summary: beat dumped bundesliga-401884709-g4.png (photo=True)
-summary: beat dumped bundesliga-401884709-g5.png (photo=False)
-summary: beat dumped bundesliga-401884709-g6.png (photo=False)
-photos: no P18 for Said El Mala (Q125549770)
-summary: beat dumped bundesliga-401884703-g1.png (photo=True)
-summary: beat dumped bundesliga-401884703-g2.png (photo=True)
-summary: beat dumped bundesliga-401884703-g3.png (photo=False)
-summary: beat dumped bundesliga-401884703-g4.png (photo=True)
-summary: beat dumped bundesliga-401884703-g5.png (photo=True)
-[goalzy] فيديو أصلي: جديد 0، منشور 62
-[goalzy] فيديو: ملخصات رسمية مضمّنة 37 (جديد 0)
+[goalzy] فيديو أصلي: جديد 4، منشور 66
+[goalzy] فيديو: ملخصات رسمية مضمّنة 39 (جديد 2)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 20 مقال منشور
 [goalzy] EN pages skipped (incomplete translation): 1
@@ -68,9 +64,9 @@ summary: beat dumped bundesliga-401884703-g5.png (photo=True)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 733 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 330 مباراة، 16 جدولًا
-=== upload step 2026-12-13T14:23:44Z ===
-total 23324
-drwxr-xr-x 2 runner runner   28672 Dec 13 14:21 .
+=== upload step 2026-12-13T16:23:35Z ===
+total 23352
+drwxr-xr-x 2 runner runner   28672 Dec 13 16:21 .
 drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
@@ -78,7 +74,6 @@ drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner     219 Dec 13 14:21 bundesliga-401884703.caption.txt
 -rw-r--r-- 1 runner runner   74648 Dec 13 14:21 bundesliga-401884703.jpg
 -rw-r--r-- 1 runner runner    1948 Dec 13 14:21 bundesliga-401884703.json
--rw-r--r-- 1 runner runner 1269695 Dec 13 14:21 bundesliga-401884703.mp4
 -rw-r--r-- 1 runner runner     251 Dec 13 10:21 bundesliga-401884704.caption.txt
 -rw-r--r-- 1 runner runner   75286 Dec 13 10:21 bundesliga-401884704.jpg
 -rw-r--r-- 1 runner runner    1954 Dec 13 10:21 bundesliga-401884704.json
@@ -88,7 +83,6 @@ drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner     294 Dec 13 14:21 bundesliga-401884709.caption.txt
 -rw-r--r-- 1 runner runner   84112 Dec 13 14:21 bundesliga-401884709.jpg
 -rw-r--r-- 1 runner runner    2182 Dec 13 14:21 bundesliga-401884709.json
--rw-r--r-- 1 runner runner 1268594 Dec 13 14:21 bundesliga-401884709.mp4
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
 -rw-r--r-- 1 runner runner    2146 Dec  8 06:22 bundesliga-401884710.json
@@ -99,7 +93,9 @@ drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner   82728 Dec  7 21:23 caf-champions-league-401932156.jpg
 -rw-r--r-- 1 runner runner    1511 Dec  7 21:23 caf-champions-league-401932156.json
 -rw-r--r-- 1 runner runner     311 Dec  7 21:23 caf-champions-league-401932158.caption.txt
-upload failed bundesliga-401884709 HTTP Error 400: Bad Request {
+-rw-r--r-- 1 runner runner   83461 Dec  7 21:23 caf-champions-league-401932158.jpg
+-rw-r--r-- 1 runner runner    1672 Dec  7 21:23 caf-champions-league-401932158.json
+upload failed premier-league-401878746 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
     "message": "The user has exceeded the number of videos they may upload.",
@@ -113,7 +109,7 @@ upload failed bundesliga-401884709 HTTP Error 400: Bad Request {
   }
 }
 
-upload failed bundesliga-401884703 HTTP Error 400: Bad Request {
+upload failed la-liga-401882776 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
     "message": "The user has exceeded the number of videos they may upload.",
@@ -127,7 +123,7 @@ upload failed bundesliga-401884703 HTTP Error 400: Bad Request {
   }
 }
 
-upload failed serie-a-401875007 HTTP Error 400: Bad Request {
+upload failed premier-league-401878741 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
     "message": "The user has exceeded the number of videos they may upload.",
