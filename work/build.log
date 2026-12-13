@@ -1,5 +1,5 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (31 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Zamalek SC', 'Al Masry SC', 'Suez Petrojet', 'Al Ahly SC', 'Olympic El Qanah FC', 'Pyramids FC', 'Al Mokawloon Al Arab', 'National Bank', "Tala'ea El Gaish", 'ZED FC', 'Al Sharkeyah-ENPPI', 'Al Ittihad Alexandria', 'Smouha SC', 'Wadi Degla FC', 'Abo Qir Semad', 'Ghazl Al Mahalla', 'Modern Sport FC', 'El Gouna FC']
+[goalzy] أخبار جديدة: 5 من 85 عنصرًا (33 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Al Masry SC', 'Abo Qir Semad', 'Olympic El Qanah FC', 'Modern Sport FC', 'Pyramids FC', 'National Bank', 'Al Mokawloon Al Arab', 'Zamalek SC', 'Suez Petrojet', 'Ghazl Al Mahalla', 'Al Ahly SC', 'Smouha SC', 'Wadi Degla FC', 'El Gouna FC', 'ZED FC', "Tala'ea El Gaish", 'Al Sharkeyah-ENPPI', 'Al Ittihad Alexandria']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 330 — دوريات بجداول: 16
 summary: beat dumped premier-league-401879206-g1.png (photo=True)
@@ -49,7 +49,7 @@ summary: beat dumped bundesliga-401884704-g4.png (photo=True)
 [goalzy] فيديو أصلي: جديد 0، منشور 61
 [goalzy] فيديو: تعذّر جلب خلاصة Premier League: HTTP Error 503: Service Unavailable
 [goalzy] فيديو: تعذّر جلب خلاصة LALIGA EA SPORTS: HTTP Error 503: Service Unavailable
-[goalzy] فيديو: تعذّر جلب خلاصة Bundesliga: HTTP Error 503: Service Unavailable
+[goalzy] فيديو: تعذّر جلب خلاصة Serie A: HTTP Error 503: Service Unavailable
 [goalzy] فيديو: ملخصات رسمية مضمّنة 37 (جديد 0)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 20 مقال منشور
@@ -65,9 +65,9 @@ summary: beat dumped bundesliga-401884704-g4.png (photo=True)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 733 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 330 مباراة، 16 جدولًا
-=== upload step 2026-12-13T07:22:17Z ===
-total 22780
-drwxr-xr-x 2 runner runner   20480 Dec 13 07:20 .
+=== upload step 2026-12-13T07:39:50Z ===
+total 22772
+drwxr-xr-x 2 runner runner   28672 Dec 13 07:37 .
 drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner     273 Dec 12 18:22 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 12 18:22 bundesliga-401884701.jpg
@@ -75,10 +75,10 @@ drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner     219 Dec 12 20:21 bundesliga-401884703.caption.txt
 -rw-r--r-- 1 runner runner   74648 Dec 12 20:21 bundesliga-401884703.jpg
 -rw-r--r-- 1 runner runner    1948 Dec 12 20:21 bundesliga-401884703.json
--rw-r--r-- 1 runner runner     251 Dec 13 07:20 bundesliga-401884704.caption.txt
--rw-r--r-- 1 runner runner   75286 Dec 13 07:20 bundesliga-401884704.jpg
--rw-r--r-- 1 runner runner    1954 Dec 13 07:20 bundesliga-401884704.json
--rw-r--r-- 1 runner runner 1121554 Dec 13 07:20 bundesliga-401884704.mp4
+-rw-r--r-- 1 runner runner     251 Dec 13 07:37 bundesliga-401884704.caption.txt
+-rw-r--r-- 1 runner runner   75286 Dec 13 07:37 bundesliga-401884704.jpg
+-rw-r--r-- 1 runner runner    1954 Dec 13 07:37 bundesliga-401884704.json
+-rw-r--r-- 1 runner runner 1121881 Dec 13 07:37 bundesliga-401884704.mp4
 -rw-r--r-- 1 runner runner     284 Dec 12 18:22 bundesliga-401884708.caption.txt
 -rw-r--r-- 1 runner runner   79249 Dec 12 18:22 bundesliga-401884708.jpg
 -rw-r--r-- 1 runner runner    1967 Dec 12 18:22 bundesliga-401884708.json
