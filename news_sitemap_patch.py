@@ -21,12 +21,13 @@ import io
 import os
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 SITE = sys.argv[1] if len(sys.argv) > 1 else "site"
 BASE = "https://goalzy.kw4s.com"
 OUT = os.path.join(SITE, "news-sitemap.xml")
 MAX_URLS = 1000
+WINDOW_DAYS = 2  # Google News: only articles created in the last two days
 
 H1_RE = re.compile(r"<h1[^>]*>([\s\S]*?)</h1>", re.I)
 TITLE_RE = re.compile(r"<title[^>]*>([\s\S]*?)</title>", re.I)
@@ -184,11 +185,15 @@ def main():
         url = "%s/blog/%s/" % (BASE, name)
         entries.append({"url": url, "title": title or name, "when": when, "page": page})
     entries.sort(key=lambda e: e["when"], reverse=True)
-    entries = entries[:MAX_URLS]
     for e in entries:
         stamped += stamp_page(e["page"], e["title"], e["when"])
+    # Google News only takes articles created in the last two days; older ones
+    # stay in sitemap.xml. A page's date is read from the page itself, never
+    # invented or moved, so nothing old is pushed into the window.
+    cutoff = datetime.now() - timedelta(days=WINDOW_DAYS)
+    recent = [e for e in entries if e["when"] >= cutoff][:MAX_URLS]
     body = []
-    for e in entries:
+    for e in recent:
         body.append(
             "<url><loc>%s</loc><news:news><news:publication>"
             "<news:name>Goalzy</news:name><news:language>ar</news:language>"
@@ -206,8 +211,10 @@ def main():
     if old != xml:
         with io.open(OUT, "w", encoding="utf-8") as fh:
             fh.write(xml)
-    print("news_sitemap: %d article page(s), %d in the sitemap, %d stamped, undated=%s"
-          % (len(pages), len(entries), stamped, ",".join(undated[:5]) if undated else "none"))
+    print("news_sitemap: %d article page(s), %d in the %d-day window, %d older kept out, "
+          "%d stamped, undated=%s"
+          % (len(pages), len(recent), WINDOW_DAYS, len(entries) - len(recent), stamped,
+             ",".join(undated[:5]) if undated else "none"))
 
 
 if __name__ == "__main__":
