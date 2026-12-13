@@ -254,6 +254,10 @@ jobs:
         continue-on-error: true
         working-directory: work
         run: python3 ../news_sitemap_patch.py site .
+      - name: Match pages SEO (title and description carry the score)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../match_seo_patch.py site
       - name: Deploy to Cloudflare Pages
         working-directory: work
         env:
