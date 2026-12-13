@@ -1,5 +1,5 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (34 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Al Ittihad Alexandria', 'Al Masry SC', 'Al Mokawloon Al Arab', 'Olympic El Qanah FC', "Tala'ea El Gaish", 'Modern Sport FC', 'Zamalek SC', 'Al Sharkeyah-ENPPI', 'Ghazl Al Mahalla', 'Wadi Degla FC', 'National Bank', 'Abo Qir Semad', 'Smouha SC', 'Suez Petrojet', 'Al Ahly SC', 'El Gouna FC', 'Pyramids FC', 'ZED FC']
+[goalzy] أخبار جديدة: 5 من 85 عنصرًا (38 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['National Bank', 'Al Mokawloon Al Arab', 'Al Ittihad Alexandria', 'ZED FC', 'El Gouna FC', 'Ghazl Al Mahalla', 'Suez Petrojet', 'Pyramids FC', 'Olympic El Qanah FC', 'Wadi Degla FC', 'Smouha SC', 'Al Masry SC', 'Modern Sport FC', 'Zamalek SC', 'Al Ahly SC', 'Al Sharkeyah-ENPPI', 'Abo Qir Semad', "Tala'ea El Gaish"]
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 330 — دوريات بجداول: 16
 summary: beat dumped premier-league-401879206-g1.png (photo=True)
@@ -62,9 +62,9 @@ summary: beat dumped bundesliga-401884704-g4.png (photo=True)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 733 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 330 مباراة، 16 جدولًا
-=== upload step 2026-12-13T04:22:51Z ===
-total 22768
-drwxr-xr-x 2 runner runner   20480 Dec 13 04:20 .
+=== upload step 2026-12-13T06:22:09Z ===
+total 22772
+drwxr-xr-x 2 runner runner   20480 Dec 13 06:20 .
 drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner     273 Dec 12 18:22 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 12 18:22 bundesliga-401884701.jpg
@@ -72,10 +72,10 @@ drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner     219 Dec 12 20:21 bundesliga-401884703.caption.txt
 -rw-r--r-- 1 runner runner   74648 Dec 12 20:21 bundesliga-401884703.jpg
 -rw-r--r-- 1 runner runner    1948 Dec 12 20:21 bundesliga-401884703.json
--rw-r--r-- 1 runner runner     251 Dec 13 04:20 bundesliga-401884704.caption.txt
--rw-r--r-- 1 runner runner   75286 Dec 13 04:20 bundesliga-401884704.jpg
--rw-r--r-- 1 runner runner    1954 Dec 13 04:20 bundesliga-401884704.json
--rw-r--r-- 1 runner runner 1121182 Dec 13 04:20 bundesliga-401884704.mp4
+-rw-r--r-- 1 runner runner     251 Dec 13 06:20 bundesliga-401884704.caption.txt
+-rw-r--r-- 1 runner runner   75286 Dec 13 06:20 bundesliga-401884704.jpg
+-rw-r--r-- 1 runner runner    1954 Dec 13 06:20 bundesliga-401884704.json
+-rw-r--r-- 1 runner runner 1122109 Dec 13 06:20 bundesliga-401884704.mp4
 -rw-r--r-- 1 runner runner     284 Dec 12 18:22 bundesliga-401884708.caption.txt
 -rw-r--r-- 1 runner runner   79249 Dec 12 18:22 bundesliga-401884708.jpg
 -rw-r--r-- 1 runner runner    1967 Dec 12 18:22 bundesliga-401884708.json
@@ -93,10 +93,10 @@ drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner    1511 Dec  7 21:23 caf-champions-league-401932156.json
 -rw-r--r-- 1 runner runner     311 Dec  7 21:23 caf-champions-league-401932158.caption.txt
 -rw-r--r-- 1 runner runner   83461 Dec  7 21:23 caf-champions-league-401932158.jpg
-thumb ok AV4IVGgHf1w try 1
-uploaded caf-confederation-cup-401932124 AV4IVGgHf1w private Goalzy | جولزي thumb=True
-thumb ok Ytfp_P_1Cjg try 1
-uploaded serie-a-401874821 Ytfp_P_1Cjg private Goalzy | جولزي thumb=True
-thumb ok 2fSFsq10-Yg try 1
-uploaded premier-league-401878744 2fSFsq10-Yg private Goalzy | جولزي thumb=True
+thumb ok H701HmOtEMo try 1
+uploaded la-liga-401882775 H701HmOtEMo private Goalzy | جولزي thumb=True
+thumb ok LDMX6qNQfQM try 1
+uploaded la-liga-401882767 LDMX6qNQfQM private Goalzy | جولزي thumb=True
+thumb ok h4a5T0OzsJ0 try 1
+uploaded premier-league-401879206 h4a5T0OzsJ0 private Goalzy | جولزي thumb=True
 yt_upload: uploaded 3 of 3
