@@ -1,5 +1,5 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (43 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Zamalek SC', 'Al Ittihad Alexandria', 'National Bank', 'Al Ahly SC', 'Abo Qir Semad', "Tala'ea El Gaish", 'Wadi Degla FC', 'El Gouna FC', 'Al Sharkeyah-ENPPI', 'ZED FC', 'Modern Sport FC', 'Suez Petrojet', 'Al Masry SC', 'Ghazl Al Mahalla', 'Smouha SC', 'Al Mokawloon Al Arab', 'Pyramids FC', 'Olympic El Qanah FC']
+[goalzy] أخبار جديدة: 5 من 85 عنصرًا (32 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Wadi Degla FC', 'Olympic El Qanah FC', 'Smouha SC', 'El Gouna FC', 'Abo Qir Semad', 'ZED FC', 'Al Masry SC', "Tala'ea El Gaish", 'Suez Petrojet', 'Modern Sport FC', 'Al Ahly SC', 'National Bank', 'Pyramids FC', 'Ghazl Al Mahalla', 'Al Sharkeyah-ENPPI', 'Al Ittihad Alexandria', 'Al Mokawloon Al Arab', 'Zamalek SC']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 330 — دوريات بجداول: 16
 summary: beat dumped premier-league-401879206-g1.png (photo=True)
@@ -46,9 +46,9 @@ summary: beat dumped bundesliga-401884704-g1.png (photo=True)
 summary: beat dumped bundesliga-401884704-g2.png (photo=True)
 summary: beat dumped bundesliga-401884704-g3.png (photo=True)
 summary: beat dumped bundesliga-401884704-g4.png (photo=True)
-[goalzy] فيديو أصلي: جديد 2، منشور 60
-[goalzy] فيديو: ملخصات رسمية مضمّنة 36 (جديد 1)
-[goalzy] مدونة: مقالات جديدة ['ligue-1-table-analysis-2026-12-13']
+[goalzy] فيديو أصلي: جديد 0، منشور 61
+[goalzy] فيديو: ملخصات رسمية مضمّنة 37 (جديد 1)
+[goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 20 مقال منشور
 [goalzy] EN pages skipped (incomplete translation): 1
 [goalzy]   /: arabic left ['مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy', 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعالمية. مجاني وبلا إعلانات، ويُحدَّث تلقائيًا كل 3 ساعات.', 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy']
@@ -62,9 +62,9 @@ summary: beat dumped bundesliga-401884704-g4.png (photo=True)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 735 pages, 60 articles, sections ['arab', 'europe', 'world', 'injuries']
 [goalzy] تم البناء: 80 خبرًا، 330 مباراة، 16 جدولًا
-=== upload step 2026-12-12T22:24:48Z ===
-total 22728
-drwxr-xr-x 2 runner runner   20480 Dec 12 22:22 .
+=== upload step 2026-12-13T00:24:16Z ===
+total 22780
+drwxr-xr-x 2 runner runner   28672 Dec 13 00:22 .
 drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner     273 Dec 12 18:22 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 12 18:22 bundesliga-401884701.jpg
@@ -72,10 +72,10 @@ drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner     219 Dec 12 20:21 bundesliga-401884703.caption.txt
 -rw-r--r-- 1 runner runner   74648 Dec 12 20:21 bundesliga-401884703.jpg
 -rw-r--r-- 1 runner runner    1948 Dec 12 20:21 bundesliga-401884703.json
--rw-r--r-- 1 runner runner     251 Dec 12 22:22 bundesliga-401884704.caption.txt
--rw-r--r-- 1 runner runner   75286 Dec 12 22:22 bundesliga-401884704.jpg
--rw-r--r-- 1 runner runner    1954 Dec 12 22:22 bundesliga-401884704.json
--rw-r--r-- 1 runner runner 1120903 Dec 12 22:22 bundesliga-401884704.mp4
+-rw-r--r-- 1 runner runner     251 Dec 13 00:21 bundesliga-401884704.caption.txt
+-rw-r--r-- 1 runner runner   75286 Dec 13 00:21 bundesliga-401884704.jpg
+-rw-r--r-- 1 runner runner    1954 Dec 13 00:21 bundesliga-401884704.json
+-rw-r--r-- 1 runner runner 1122577 Dec 13 00:21 bundesliga-401884704.mp4
 -rw-r--r-- 1 runner runner     284 Dec 12 18:22 bundesliga-401884708.caption.txt
 -rw-r--r-- 1 runner runner   79249 Dec 12 18:22 bundesliga-401884708.jpg
 -rw-r--r-- 1 runner runner    1967 Dec 12 18:22 bundesliga-401884708.json
