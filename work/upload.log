@@ -1,24 +1,23 @@
-total 23768
-drwxr-xr-x 2 runner runner   28672 Dec 13 12:21 .
+total 23288
+drwxr-xr-x 2 runner runner   28672 Dec 13 13:59 .
 drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
 -rw-r--r-- 1 runner runner    1914 Dec 13 12:21 bundesliga-401884701.json
--rw-r--r-- 1 runner runner 1385593 Dec 13 12:21 bundesliga-401884701.mp4
--rw-r--r-- 1 runner runner     219 Dec 13 12:21 bundesliga-401884703.caption.txt
--rw-r--r-- 1 runner runner   74648 Dec 13 12:21 bundesliga-401884703.jpg
--rw-r--r-- 1 runner runner    1948 Dec 13 12:21 bundesliga-401884703.json
--rw-r--r-- 1 runner runner 1270497 Dec 13 12:21 bundesliga-401884703.mp4
+-rw-r--r-- 1 runner runner     219 Dec 13 13:59 bundesliga-401884703.caption.txt
+-rw-r--r-- 1 runner runner   74648 Dec 13 13:59 bundesliga-401884703.jpg
+-rw-r--r-- 1 runner runner    1948 Dec 13 13:59 bundesliga-401884703.json
+-rw-r--r-- 1 runner runner 1268336 Dec 13 13:59 bundesliga-401884703.mp4
 -rw-r--r-- 1 runner runner     251 Dec 13 10:21 bundesliga-401884704.caption.txt
 -rw-r--r-- 1 runner runner   75286 Dec 13 10:21 bundesliga-401884704.jpg
 -rw-r--r-- 1 runner runner    1954 Dec 13 10:21 bundesliga-401884704.json
 -rw-r--r-- 1 runner runner     284 Dec 12 18:22 bundesliga-401884708.caption.txt
 -rw-r--r-- 1 runner runner   79249 Dec 12 18:22 bundesliga-401884708.jpg
 -rw-r--r-- 1 runner runner    1967 Dec 12 18:22 bundesliga-401884708.json
--rw-r--r-- 1 runner runner     294 Dec 13 12:21 bundesliga-401884709.caption.txt
--rw-r--r-- 1 runner runner   84112 Dec 13 12:21 bundesliga-401884709.jpg
--rw-r--r-- 1 runner runner    2182 Dec 13 12:21 bundesliga-401884709.json
--rw-r--r-- 1 runner runner 1265333 Dec 13 12:21 bundesliga-401884709.mp4
+-rw-r--r-- 1 runner runner     294 Dec 13 13:58 bundesliga-401884709.caption.txt
+-rw-r--r-- 1 runner runner   84112 Dec 13 13:58 bundesliga-401884709.jpg
+-rw-r--r-- 1 runner runner    2182 Dec 13 13:58 bundesliga-401884709.json
+-rw-r--r-- 1 runner runner 1267281 Dec 13 13:58 bundesliga-401884709.mp4
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
 -rw-r--r-- 1 runner runner    2146 Dec  8 06:22 bundesliga-401884710.json
@@ -28,6 +27,7 @@ drwxr-xr-x 5 runner runner    4096 Dec 10 21:46 ..
 -rw-r--r-- 1 runner runner     263 Dec  7 21:23 caf-champions-league-401932156.caption.txt
 -rw-r--r-- 1 runner runner   82728 Dec  7 21:23 caf-champions-league-401932156.jpg
 -rw-r--r-- 1 runner runner    1511 Dec  7 21:23 caf-champions-league-401932156.json
+-rw-r--r-- 1 runner runner     311 Dec  7 21:23 caf-champions-league-401932158.caption.txt
 upload failed bundesliga-401884709 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
@@ -42,7 +42,7 @@ upload failed bundesliga-401884709 HTTP Error 400: Bad Request {
   }
 }
 
-upload failed bundesliga-401884701 HTTP Error 400: Bad Request {
+upload failed bundesliga-401884703 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
     "message": "The user has exceeded the number of videos they may upload.",
@@ -56,7 +56,7 @@ upload failed bundesliga-401884701 HTTP Error 400: Bad Request {
   }
 }
 
-upload failed bundesliga-401884703 HTTP Error 400: Bad Request {
+upload failed serie-a-401875007 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
     "message": "The user has exceeded the number of videos they may upload.",
