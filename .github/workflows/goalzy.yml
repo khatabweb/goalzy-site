@@ -258,6 +258,10 @@ jobs:
         continue-on-error: true
         working-directory: work
         run: python3 ../match_seo_patch.py site
+      - name: Sitemap only lists pages that were built
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../sitemap_alive_patch.py site
       - name: Deploy to Cloudflare Pages
         working-directory: work
         env:
