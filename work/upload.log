@@ -1,4 +1,4 @@
-total 24608
+total 24620
 drwxr-xr-x 2 runner runner   28672 Dec 14 00:21 .
 drwxr-xr-x 5 runner runner    4096 Dec 13 18:00 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
@@ -28,46 +28,10 @@ drwxr-xr-x 5 runner runner    4096 Dec 13 18:00 ..
 -rw-r--r-- 1 runner runner     311 Dec  7 21:23 caf-champions-league-401932158.caption.txt
 -rw-r--r-- 1 runner runner   83461 Dec  7 21:23 caf-champions-league-401932158.jpg
 -rw-r--r-- 1 runner runner    1672 Dec  7 21:23 caf-champions-league-401932158.json
-upload failed premier-league-401879208 HTTP Error 400: Bad Request {
-  "error": {
-    "code": 400,
-    "message": "The user has exceeded the number of videos they may upload.",
-    "errors": [
-      {
-        "message": "The user has exceeded the number of videos they may upload.",
-        "domain": "youtube.video",
-        "reason": "uploadLimitExceeded"
-      }
-    ]
-  }
-}
-
-upload failed premier-league-401878746 HTTP Error 400: Bad Request {
-  "error": {
-    "code": 400,
-    "message": "The user has exceeded the number of videos they may upload.",
-    "errors": [
-      {
-        "message": "The user has exceeded the number of videos they may upload.",
-        "domain": "youtube.video",
-        "reason": "uploadLimitExceeded"
-      }
-    ]
-  }
-}
-
-upload failed la-liga-401882776 HTTP Error 400: Bad Request {
-  "error": {
-    "code": 400,
-    "message": "The user has exceeded the number of videos they may upload.",
-    "errors": [
-      {
-        "message": "The user has exceeded the number of videos they may upload.",
-        "domain": "youtube.video",
-        "reason": "uploadLimitExceeded"
-      }
-    ]
-  }
-}
-
-yt_upload: uploaded 0 of 3
+thumb ok 8dHcaQ-BaWI try 1
+uploaded premier-league-401879208 8dHcaQ-BaWI private Goalzy | جولزي thumb=True
+thumb ok TlShCV7pl7Q try 1
+uploaded premier-league-401878746 TlShCV7pl7Q private Goalzy | جولزي thumb=True
+thumb ok jlm4eI9uioI try 1
+uploaded la-liga-401882776 jlm4eI9uioI private Goalzy | جولزي thumb=True
+yt_upload: uploaded 3 of 3
