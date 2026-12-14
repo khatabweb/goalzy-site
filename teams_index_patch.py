@@ -19,7 +19,7 @@ SITE = sys.argv[1] if len(sys.argv) > 1 else "site"
 BASE = "https://goalzy.kw4s.com"
 LIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "teams_index.txt")
 ROBOTS_RE = re.compile(r'<meta name="robots" content="noindex[^"]*">\s*')
-MIN_MATCH_LINKS = 4
+MIN_BYTES = 7000
 
 
 def wanted():
@@ -39,7 +39,7 @@ def open_page(path):
         src = fh.read()
     if 'content="noindex' not in src:
         return 0
-    if src.count("/matches/") < MIN_MATCH_LINKS:
+    if len(src) < MIN_BYTES:
         return -1
     if u"آخر النتائج" not in src or u"المباريات القادمة" not in src:
         return -1
