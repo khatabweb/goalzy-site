@@ -1,5 +1,5 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (28 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Al Sharkeyah-ENPPI', 'Wadi Degla FC', 'Olympic El Qanah FC', 'Al Ittihad Alexandria', 'Al Masry SC', 'Smouha SC', "Tala'ea El Gaish", 'Zamalek SC', 'National Bank', 'Modern Sport FC', 'Al Mokawloon Al Arab', 'Ghazl Al Mahalla', 'Abo Qir Semad', 'Al Ahly SC', 'Suez Petrojet', 'Pyramids FC', 'El Gouna FC', 'ZED FC']
+[goalzy] أخبار جديدة: 5 من 85 عنصرًا (33 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Al Ittihad Alexandria', 'Al Sharkeyah-ENPPI', 'Al Masry SC', "Tala'ea El Gaish", 'Suez Petrojet', 'Zamalek SC', 'ZED FC', 'National Bank', 'Modern Sport FC', 'Ghazl Al Mahalla', 'Smouha SC', 'Al Ahly SC', 'Al Mokawloon Al Arab', 'Wadi Degla FC', 'Olympic El Qanah FC', 'Pyramids FC', 'Abo Qir Semad', 'El Gouna FC']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 354 — دوريات بجداول: 16
 photos: no P18 for James Hill (Q6136057)
@@ -55,14 +55,12 @@ photos: no P18 for Nesta Elphege (Q137999711)
 summary: beat dumped serie-a-401874761-g1.png (photo=False)
 summary: beat dumped serie-a-401875028-g1.png (photo=True)
 summary: beat dumped serie-a-401875028-g2.png (photo=True)
-photos: no P18 for Niklas Beste (Q36391177)
-summary: beat dumped bundesliga-401884706-g1.png (photo=True)
-summary: beat dumped bundesliga-401884706-g2.png (photo=True)
-summary: beat dumped bundesliga-401884706-g3.png (photo=True)
-summary: beat dumped bundesliga-401884706-g4.png (photo=False)
-summary: beat dumped bundesliga-401884706-g5.png (photo=True)
-[goalzy] فيديو أصلي: جديد 0، منشور 66
+summary: beat dumped serie-a-401875032-g1.png (photo=True)
+summary: beat dumped serie-a-401875032-g2.png (photo=True)
+summary: beat dumped serie-a-401875032-g3.png (photo=True)
+[goalzy] فيديو أصلي: جديد 1، منشور 67
 [goalzy] فيديو: ملخصات رسمية مضمّنة 49 (جديد 0)
+[goalzy] live pages: 20 written of 115 candidate matches
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 21 مقال منشور
 [goalzy] EN pages skipped (incomplete translation): 2
@@ -79,9 +77,9 @@ summary: beat dumped bundesliga-401884706-g5.png (photo=True)
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy] EN: 757 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 354 مباراة، 16 جدولًا
-=== upload step 2026-12-14T18:46:37Z ===
-total 24936
-drwxr-xr-x 2 runner runner   32768 Dec 14 12:21 .
+=== upload step 2026-12-14T20:22:44Z ===
+total 24528
+drwxr-xr-x 2 runner runner   32768 Dec 14 20:21 .
 drwxr-xr-x 5 runner runner    4096 Dec 13 18:00 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
@@ -95,7 +93,6 @@ drwxr-xr-x 5 runner runner    4096 Dec 13 18:00 ..
 -rw-r--r-- 1 runner runner     268 Dec 14 18:44 bundesliga-401884706.caption.txt
 -rw-r--r-- 1 runner runner   76874 Dec 14 18:44 bundesliga-401884706.jpg
 -rw-r--r-- 1 runner runner    2244 Dec 14 18:44 bundesliga-401884706.json
--rw-r--r-- 1 runner runner 1401929 Dec 14 18:44 bundesliga-401884706.mp4
 -rw-r--r-- 1 runner runner     284 Dec 12 18:22 bundesliga-401884708.caption.txt
 -rw-r--r-- 1 runner runner   79249 Dec 12 18:22 bundesliga-401884708.jpg
 -rw-r--r-- 1 runner runner    1967 Dec 12 18:22 bundesliga-401884708.json
@@ -110,6 +107,7 @@ drwxr-xr-x 5 runner runner    4096 Dec 13 18:00 ..
 -rw-r--r-- 1 runner runner    1560 Dec  8 06:22 bundesliga-401884711.json
 -rw-r--r-- 1 runner runner     263 Dec  7 21:23 caf-champions-league-401932156.caption.txt
 -rw-r--r-- 1 runner runner   82728 Dec  7 21:23 caf-champions-league-401932156.jpg
+-rw-r--r-- 1 runner runner    1511 Dec  7 21:23 caf-champions-league-401932156.json
 upload failed serie-a-401874766 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
@@ -124,7 +122,7 @@ upload failed serie-a-401874766 HTTP Error 400: Bad Request {
   }
 }
 
-upload failed bundesliga-401884706 HTTP Error 400: Bad Request {
+upload failed serie-a-401875032 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
     "message": "The user has exceeded the number of videos they may upload.",
