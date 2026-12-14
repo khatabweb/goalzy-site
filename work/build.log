@@ -1,12 +1,7 @@
 [goalzy] أخبار جديدة: 5 من 85 عنصرًا (34 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Pyramids FC', "Tala'ea El Gaish", 'El Gouna FC', 'Al Mokawloon Al Arab', 'Al Ittihad Alexandria', 'Ghazl Al Mahalla', 'Zamalek SC', 'Olympic El Qanah FC', 'Abo Qir Semad', 'ZED FC', 'Smouha SC', 'Suez Petrojet', 'Al Masry SC', 'Wadi Degla FC', 'National Bank', 'Al Ahly SC', 'Modern Sport FC', 'Al Sharkeyah-ENPPI']
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Pyramids FC', 'Suez Petrojet', 'Al Ittihad Alexandria', 'National Bank', 'ZED FC', 'Al Sharkeyah-ENPPI', 'Zamalek SC', 'Al Ahly SC', 'Al Masry SC', 'Al Mokawloon Al Arab', 'Smouha SC', 'Ghazl Al Mahalla', 'Abo Qir Semad', 'El Gouna FC', 'Wadi Degla FC', 'Olympic El Qanah FC', 'Modern Sport FC', "Tala'ea El Gaish"]
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 354 — دوريات بجداول: 16
-summary: beat dumped premier-league-401879206-g1.png (photo=True)
-summary: beat dumped premier-league-401879206-g2.png (photo=True)
-summary: beat dumped premier-league-401878744-g1.png (photo=True)
-summary: beat dumped premier-league-401878744-g2.png (photo=True)
-summary: beat dumped premier-league-401878744-g3.png (photo=True)
 summary: beat dumped premier-league-401878742-g1.png (photo=True)
 summary: beat dumped premier-league-401878742-g2.png (photo=True)
 summary: beat dumped premier-league-401878742-g3.png (photo=True)
@@ -38,8 +33,6 @@ summary: beat dumped premier-league-401879208-g6.png (photo=True)
 summary: beat dumped premier-league-401879207-g1.png (photo=True)
 summary: beat dumped premier-league-401879207-g2.png (photo=True)
 summary: beat dumped premier-league-401879207-g3.png (photo=True)
-summary: beat dumped la-liga-401882767-g1.png (photo=True)
-summary: beat dumped la-liga-401882767-g2.png (photo=True)
 summary: beat dumped la-liga-401882770-g1.png (photo=True)
 summary: beat dumped la-liga-401882770-g2.png (photo=True)
 summary: beat dumped la-liga-401882770-g3.png (photo=True)
@@ -55,11 +48,21 @@ summary: beat dumped la-liga-401882776-g4.png (photo=True)
 photos: no P18 for Bil Nsongo (Q137432242)
 summary: beat dumped la-liga-401882774-g1.png (photo=False)
 summary: beat dumped la-liga-401882774-g2.png (photo=True)
-[goalzy] فيديو أصلي: جديد 1، منشور 60
-[goalzy] فيديو: تعذّر جلب خلاصة Premier League: HTTP Error 503: Service Unavailable
-[goalzy] فيديو: تعذّر جلب خلاصة LALIGA EA SPORTS: HTTP Error 503: Service Unavailable
-[goalzy] فيديو: تعذّر جلب خلاصة Bundesliga: HTTP Error 503: Service Unavailable
-[goalzy] فيديو: تعذّر جلب خلاصة Serie A: HTTP Error 503: Service Unavailable
+summary: beat dumped la-liga-401882768-g1.png (photo=True)
+summary: beat dumped la-liga-401882768-g2.png (photo=True)
+photos: no P18 for Carlos Espí (Q124636010)
+summary: beat dumped la-liga-401882769-g1.png (photo=True)
+summary: beat dumped la-liga-401882769-g2.png (photo=True)
+summary: beat dumped la-liga-401882769-g3.png (photo=True)
+summary: beat dumped la-liga-401882769-g4.png (photo=True)
+summary: beat dumped la-liga-401882769-g5.png (photo=False)
+summary: beat dumped serie-a-401874982-g1.png (photo=True)
+photos: no P18 for Jacobo Ramón (Q121817143)
+photos: skip Alex Valle ACCI FCBARCELONA Turisme Catalunya gira pretemporada.jpg (licence 'Attribution')
+summary: beat dumped serie-a-401874821-g1.png (photo=True)
+summary: beat dumped serie-a-401874821-g2.png (photo=False)
+summary: beat dumped serie-a-401874821-g3.png (photo=False)
+[goalzy] فيديو أصلي: جديد 4، منشور 62
 [goalzy] فيديو: ملخصات رسمية مضمّنة 48 (جديد 0)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 21 مقال منشور
@@ -75,9 +78,9 @@ summary: beat dumped la-liga-401882774-g2.png (photo=True)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 758 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 354 مباراة، 16 جدولًا
-=== upload step 2026-12-14T06:24:16Z ===
-total 23656
-drwxr-xr-x 2 runner runner   28672 Dec 14 06:22 .
+=== upload step 2026-12-14T08:25:03Z ===
+total 24508
+drwxr-xr-x 2 runner runner   20480 Dec 14 08:22 .
 drwxr-xr-x 5 runner runner    4096 Dec 13 18:00 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
@@ -106,8 +109,8 @@ drwxr-xr-x 5 runner runner    4096 Dec 13 18:00 ..
 -rw-r--r-- 1 runner runner     311 Dec  7 21:23 caf-champions-league-401932158.caption.txt
 -rw-r--r-- 1 runner runner   83461 Dec  7 21:23 caf-champions-league-401932158.jpg
 -rw-r--r-- 1 runner runner    1672 Dec  7 21:23 caf-champions-league-401932158.json
-thumb ok d2G53S-iajo try 1
-uploaded la-liga-401882774 d2G53S-iajo private Goalzy | جولزي thumb=True
-thumb ok QpjLNJ4anzk try 1
-uploaded premier-league-401878743 QpjLNJ4anzk private Goalzy | جولزي thumb=True
+thumb ok 7DGxSvKknHc try 1
+uploaded la-liga-401882769 7DGxSvKknHc private Goalzy | جولزي thumb=True
+thumb ok I1n0m3ecpZ4 try 1
+uploaded la-liga-401882768 I1n0m3ecpZ4 private Goalzy | جولزي thumb=True
 yt_upload: uploaded 2 of 2
