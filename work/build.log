@@ -1,5 +1,5 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (29 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Olympic El Qanah FC', 'Wadi Degla FC', 'Al Ittihad Alexandria', 'Ghazl Al Mahalla', 'Suez Petrojet', 'Smouha SC', 'Pyramids FC', 'Al Sharkeyah-ENPPI', 'El Gouna FC', 'Modern Sport FC', 'Al Masry SC', "Tala'ea El Gaish", 'ZED FC', 'Zamalek SC', 'Al Mokawloon Al Arab', 'Abo Qir Semad', 'Al Ahly SC', 'National Bank']
+[goalzy] أخبار جديدة: 5 من 85 عنصرًا (28 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Al Sharkeyah-ENPPI', 'Wadi Degla FC', 'Olympic El Qanah FC', 'Al Ittihad Alexandria', 'Al Masry SC', 'Smouha SC', "Tala'ea El Gaish", 'Zamalek SC', 'National Bank', 'Modern Sport FC', 'Al Mokawloon Al Arab', 'Ghazl Al Mahalla', 'Abo Qir Semad', 'Al Ahly SC', 'Suez Petrojet', 'Pyramids FC', 'El Gouna FC', 'ZED FC']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 354 — دوريات بجداول: 16
 photos: no P18 for James Hill (Q6136057)
@@ -65,8 +65,9 @@ summary: beat dumped bundesliga-401884706-g5.png (photo=True)
 [goalzy] فيديو: ملخصات رسمية مضمّنة 49 (جديد 0)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 21 مقال منشور
-[goalzy] EN pages skipped (incomplete translation): 1
+[goalzy] EN pages skipped (incomplete translation): 2
 [goalzy]   /: arabic left ['مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy', 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعالمية. مجاني وبلا إعلانات، ويُحدَّث تلقائيًا كل 3 ساعات.', 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy']
+[goalzy]   /news/Charity-renews-calls-for-temporary-concussion-subs-090e3448/: arabic left ['لا توجد أخبار ذات صلة بعد.']
 [goalzy]   RESIDUAL 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'  e.g. 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'
 [goalzy]   RESIDUAL 'مباريات اليوم Cairo and Riyadh time: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، و'  e.g. 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، '
 [goalzy]   RESIDUAL 'مباريات اليوم Cairo and Riyadh time: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، و'  e.g. 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، '
@@ -75,10 +76,11 @@ summary: beat dumped bundesliga-401884706-g5.png (photo=True)
 [goalzy]   RESIDUAL 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات'  e.g. 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعال'  e.g. 'مواعيد المباريات بتوقيت القاهرة، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية وا'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
-[goalzy] EN: 758 pages, 60 articles, sections ['europe', 'world']
+[goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
+[goalzy] EN: 757 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 354 مباراة، 16 جدولًا
-=== upload step 2026-12-14T16:23:01Z ===
-total 24932
+=== upload step 2026-12-14T18:46:37Z ===
+total 24936
 drwxr-xr-x 2 runner runner   32768 Dec 14 12:21 .
 drwxr-xr-x 5 runner runner    4096 Dec 13 18:00 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
@@ -90,10 +92,10 @@ drwxr-xr-x 5 runner runner    4096 Dec 13 18:00 ..
 -rw-r--r-- 1 runner runner     251 Dec 13 10:21 bundesliga-401884704.caption.txt
 -rw-r--r-- 1 runner runner   75286 Dec 13 10:21 bundesliga-401884704.jpg
 -rw-r--r-- 1 runner runner    1954 Dec 13 10:21 bundesliga-401884704.json
--rw-r--r-- 1 runner runner     268 Dec 14 16:21 bundesliga-401884706.caption.txt
--rw-r--r-- 1 runner runner   76874 Dec 14 16:21 bundesliga-401884706.jpg
--rw-r--r-- 1 runner runner    2244 Dec 14 16:21 bundesliga-401884706.json
--rw-r--r-- 1 runner runner 1399148 Dec 14 16:21 bundesliga-401884706.mp4
+-rw-r--r-- 1 runner runner     268 Dec 14 18:44 bundesliga-401884706.caption.txt
+-rw-r--r-- 1 runner runner   76874 Dec 14 18:44 bundesliga-401884706.jpg
+-rw-r--r-- 1 runner runner    2244 Dec 14 18:44 bundesliga-401884706.json
+-rw-r--r-- 1 runner runner 1401929 Dec 14 18:44 bundesliga-401884706.mp4
 -rw-r--r-- 1 runner runner     284 Dec 12 18:22 bundesliga-401884708.caption.txt
 -rw-r--r-- 1 runner runner   79249 Dec 12 18:22 bundesliga-401884708.jpg
 -rw-r--r-- 1 runner runner    1967 Dec 12 18:22 bundesliga-401884708.json
