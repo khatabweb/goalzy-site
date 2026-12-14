@@ -36,6 +36,13 @@ def _live_when(m):
     return dt.astimezone(CAIRO), dt.astimezone(LIVE_TZ)
 
 
+def _live_head(m):
+    if m.get("state") == "post":
+        return u"بث مباشر.. مشاهدة مباراة %s و%s (انتهت) — النتيجة النهائية في %s" % (
+            m["home"], m["away"], m["league"])
+    return u"بث مباشر.. مشاهدة مباراة %s و%s الآن في %s" % (m["home"], m["away"], m["league"])
+
+
 def _live_render(m):
     cairo, riyadh = _live_when(m)
     if cairo is None:
@@ -45,8 +52,9 @@ def _live_render(m):
     rnd = m.get("round") or u""
     channel = m.get("broadcast") or u"راجع القناة الرسمية للبطولة قبل المباراة"
     if m.get("state") != "pre" and m.get("home_score") is not None:
-        score = u'<div class="panel" style="margin-bottom:16px"><h3>النتيجة الآن</h3><p style="font-size:28px;margin:0">%s - %s</p><p class="meta">%s</p></div>' % (
-            esc(str(m["home_score"])), esc(str(m["away_score"])), esc(m.get("status") or ""))
+        head = u"النتيجة النهائية" if m.get("state") == "post" else u"النتيجة الآن"
+        score = u'<div class="panel" style="margin-bottom:16px"><h3>%s</h3><p style="font-size:28px;margin:0">%s - %s</p><p class="meta">%s</p></div>' % (
+            esc(head), esc(str(m["home_score"])), esc(str(m["away_score"])), esc(m.get("status") or ""))
     else:
         score = u'<div class="panel" style="margin-bottom:16px"><h3>موعد المباراة</h3><p style="font-size:20px;margin:0">%s</p></div>' % esc(when)
     rows = u"".join([
@@ -57,14 +65,14 @@ def _live_render(m):
         u"<tr><td>التوقيت</td><td>%s</td></tr>" % esc(when),
     ])
     body = u"""<div class="crumbs"><a href="/">الرئيسية</a> / <a href="/matches/">المباريات</a> / بث مباشر</div>
-<div class="panel" style="margin-bottom:16px"><h1 style="margin:0 0 8px;font-size:22px">بث مباشر.. مشاهدة مباراة %s و%s الآن في %s</h1>
+<div class="panel" style="margin-bottom:16px"><h1 style="margin:0 0 8px;font-size:22px">%s</h1>
 <p style="margin:0;line-height:1.9">موعد مباراة %s و%s في %s، مع التوقيت بتوقيت القاهرة والرياض، والملعب، والقناة الناقلة، والنتيجة المباشرة من نفس بيانات الموقع. الموقع لا ينشر بثًا غير مرخّص ولا يعيد بث أي مباراة.</p></div>
 %s
 <div class="panel" style="margin-bottom:16px"><h3>بيانات المباراة</h3><div class="table-wrap"><table class="standings"><tbody>%s</tbody></table></div>
 <p class="meta"><a href="/matches/%s/">صفحة المباراة بالتفاصيل والنتيجة ←</a></p></div>
 <div class="panel" style="margin-bottom:16px"><h3>أين تشاهد</h3>
 <p style="margin:0;line-height:1.9">المشاهدة تكون عبر القناة أو المنصة الرسمية الناقلة للبطولة. قائمة المنصات الرسمية عندنا في <a href="/where-to-watch/">صفحة أين تشاهد</a>. لا نضع أي رابط بث غير مرخّص.</p></div>""" % (
-        esc(m["home"]), esc(m["away"]), esc(m["league"]),
+        esc(_live_head(m)),
         esc(m["home"]), esc(m["away"]), esc(m["league"]), score, rows, esc(m["slug"]))
     ld = [{"@context": "https://schema.org", "@type": "SportsEvent",
            "name": u"%s ضد %s" % (m["home"], m["away"]),
@@ -75,7 +83,7 @@ def _live_render(m):
            "url": url(f'/live/{m["slug"]}/')},
           breadcrumb_ld([("الرئيسية", "/"), ("المباريات", "/matches/"),
                          (u"بث مباشر %s و%s" % (m["home"], m["away"]), f'/live/{m["slug"]}/')])]
-    return page_html(u"بث مباشر.. مشاهدة مباراة %s و%s الآن في %s" % (m["home"], m["away"], m["league"]),
+    return page_html(_live_head(m),
                      u"موعد مباراة %s و%s في %s بتوقيت القاهرة والرياض، الملعب والقناة الناقلة والنتيجة المباشرة." % (
                          m["home"], m["away"], m["league"]),
                      f'/live/{m["slug"]}/', body, "/matches/", ld)
@@ -83,8 +91,9 @@ def _live_render(m):
 
 def _live_write_all(matches):
     made = 0
-    picks = [m for m in matches if m.get("league_code") in LIVE_CODES and m.get("state") != "post"]
-    picks.sort(key=lambda m: m.get("kickoff") or "")
+    order = {"in": 0, "pre": 1, "post": 2}
+    picks = [m for m in matches if m.get("league_code") in LIVE_CODES]
+    picks.sort(key=lambda m: (order.get(m.get("state"), 3), m.get("kickoff") or ""))
     for m in picks[:LIVE_MAX]:
         try:
             html_out = _live_render(m)
