@@ -1,5 +1,5 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (32 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Abo Qir Semad', 'Suez Petrojet', 'Zamalek SC', 'Ghazl Al Mahalla', 'Al Masry SC', 'Wadi Degla FC', "Tala'ea El Gaish", 'Olympic El Qanah FC', 'Smouha SC', 'El Gouna FC', 'Al Ittihad Alexandria', 'Al Sharkeyah-ENPPI', 'ZED FC', 'Al Mokawloon Al Arab', 'Modern Sport FC', 'Al Ahly SC', 'National Bank', 'Pyramids FC']
+[goalzy] أخبار جديدة: 5 من 85 عنصرًا (29 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Olympic El Qanah FC', 'Wadi Degla FC', 'Al Ittihad Alexandria', 'Ghazl Al Mahalla', 'Suez Petrojet', 'Smouha SC', 'Pyramids FC', 'Al Sharkeyah-ENPPI', 'El Gouna FC', 'Modern Sport FC', 'Al Masry SC', "Tala'ea El Gaish", 'ZED FC', 'Zamalek SC', 'Al Mokawloon Al Arab', 'Abo Qir Semad', 'Al Ahly SC', 'National Bank']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 354 — دوريات بجداول: 16
 photos: no P18 for James Hill (Q6136057)
@@ -77,7 +77,7 @@ summary: beat dumped bundesliga-401884706-g5.png (photo=True)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 758 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 354 مباراة، 16 جدولًا
-=== upload step 2026-12-14T14:23:41Z ===
+=== upload step 2026-12-14T16:23:01Z ===
 total 24932
 drwxr-xr-x 2 runner runner   32768 Dec 14 12:21 .
 drwxr-xr-x 5 runner runner    4096 Dec 13 18:00 ..
@@ -90,10 +90,10 @@ drwxr-xr-x 5 runner runner    4096 Dec 13 18:00 ..
 -rw-r--r-- 1 runner runner     251 Dec 13 10:21 bundesliga-401884704.caption.txt
 -rw-r--r-- 1 runner runner   75286 Dec 13 10:21 bundesliga-401884704.jpg
 -rw-r--r-- 1 runner runner    1954 Dec 13 10:21 bundesliga-401884704.json
--rw-r--r-- 1 runner runner     268 Dec 14 14:21 bundesliga-401884706.caption.txt
--rw-r--r-- 1 runner runner   76874 Dec 14 14:21 bundesliga-401884706.jpg
--rw-r--r-- 1 runner runner    2244 Dec 14 14:21 bundesliga-401884706.json
--rw-r--r-- 1 runner runner 1397486 Dec 14 14:21 bundesliga-401884706.mp4
+-rw-r--r-- 1 runner runner     268 Dec 14 16:21 bundesliga-401884706.caption.txt
+-rw-r--r-- 1 runner runner   76874 Dec 14 16:21 bundesliga-401884706.jpg
+-rw-r--r-- 1 runner runner    2244 Dec 14 16:21 bundesliga-401884706.json
+-rw-r--r-- 1 runner runner 1399148 Dec 14 16:21 bundesliga-401884706.mp4
 -rw-r--r-- 1 runner runner     284 Dec 12 18:22 bundesliga-401884708.caption.txt
 -rw-r--r-- 1 runner runner   79249 Dec 12 18:22 bundesliga-401884708.jpg
 -rw-r--r-- 1 runner runner    1967 Dec 12 18:22 bundesliga-401884708.json
