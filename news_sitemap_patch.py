@@ -199,6 +199,28 @@ def article_pages():
     return out
 
 
+
+def fix_meta_dates(page, when):
+    """Make published_time and the schema date say the page's own date."""
+    with io.open(page, encoding="utf-8") as fh:
+        src = fh.read()
+    before = src
+    want = iso(when)
+    src = re.sub(r'(<meta property="article:published_time" content=")([^"]*)(")',
+                 lambda m: m.group(1) + want + m.group(3), src)
+    src = re.sub(r'("datePublished":")([^"]*)(")',
+                 lambda m: m.group(1) + want + m.group(3), src)
+    src = re.sub(r'("dateModified":")([^"]*)(")',
+                 lambda m: m.group(1) + want + m.group(3), src)
+    if 'property="article:published_time"' not in src and "</head>" in src:
+        src = src.replace("</head>",
+                          '<meta property="article:published_time" content="%s">\n</head>' % want, 1)
+    if src != before:
+        with io.open(page, "w", encoding="utf-8") as fh:
+            fh.write(src)
+        return 1
+    return 0
+
 def stamp_page(page, title, when):
     """Visible line, published_time meta and schema date, once per page."""
     with io.open(page, encoding="utf-8") as fh:
@@ -251,6 +273,7 @@ def main():
     seed = seeded_dates(base)
     registered = 0
     restored = 0
+    fixed = 0
     for name, page in pages:
         with io.open(page, encoding="utf-8") as fh:
             src = fh.read()
@@ -276,6 +299,7 @@ def main():
         if owhen.date() != when.date():
             restored += retarget_dates(page, when, owhen)
             when = owhen
+        fixed += fix_meta_dates(page, when)
         url = "%s/blog/%s/" % (BASE, name)
         entries.append({"url": url, "title": title or name, "when": when, "page": page})
     entries.sort(key=lambda e: e["when"], reverse=True)
@@ -308,9 +332,10 @@ def main():
     save_registry(reg_path, reg)
     print("news_sitemap: %d article page(s), %d in the %d-day window, %d older kept out, "
           "%d stamped, %d newly registered, %d put back on their original date, "
+          "%d meta dates fixed, "
           "registry=%d entries, undated=%s"
           % (len(pages), len(recent), WINDOW_DAYS, len(entries) - len(recent), stamped,
-             registered, restored, len(reg),
+             registered, restored, fixed, len(reg),
              ",".join(undated[:5]) if undated else "none"))
 
 
