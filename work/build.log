@@ -1,5 +1,5 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (30 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Al Ahly SC', 'Pyramids FC', "Tala'ea El Gaish", 'Al Sharkeyah-ENPPI', 'National Bank', 'Modern Sport FC', 'Smouha SC', 'Suez Petrojet', 'El Gouna FC', 'ZED FC', 'Zamalek SC', 'Al Masry SC', 'Olympic El Qanah FC', 'Al Mokawloon Al Arab', 'Al Ittihad Alexandria', 'Ghazl Al Mahalla', 'Abo Qir Semad', 'Wadi Degla FC']
+[goalzy] أخبار جديدة: 5 من 85 عنصرًا (32 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Ghazl Al Mahalla', 'Modern Sport FC', 'National Bank', 'Zamalek SC', 'Suez Petrojet', "Tala'ea El Gaish", 'ZED FC', 'Al Mokawloon Al Arab', 'Olympic El Qanah FC', 'Al Sharkeyah-ENPPI', 'Pyramids FC', 'Wadi Degla FC', 'Smouha SC', 'Al Ittihad Alexandria', 'Al Masry SC', 'El Gouna FC', 'Al Ahly SC', 'Abo Qir Semad']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 354 — دوريات بجداول: 16
 photos: no P18 for James Hill (Q6136057)
@@ -27,8 +27,6 @@ summary: beat dumped premier-league-401879208-g6.png (photo=True)
 summary: beat dumped premier-league-401879207-g1.png (photo=True)
 summary: beat dumped premier-league-401879207-g2.png (photo=True)
 summary: beat dumped premier-league-401879207-g3.png (photo=True)
-summary: beat dumped la-liga-401882775-g1.png (photo=True)
-summary: beat dumped la-liga-401882775-g2.png (photo=True)
 summary: beat dumped la-liga-401882776-g1.png (photo=False)
 summary: beat dumped la-liga-401882776-g2.png (photo=True)
 summary: beat dumped la-liga-401882776-g3.png (photo=True)
@@ -44,11 +42,6 @@ summary: beat dumped la-liga-401882769-g2.png (photo=True)
 summary: beat dumped la-liga-401882769-g3.png (photo=True)
 summary: beat dumped la-liga-401882769-g4.png (photo=True)
 summary: beat dumped la-liga-401882769-g5.png (photo=False)
-photos: no P18 for Jacobo Ramón (Q121817143)
-photos: skip Alex Valle ACCI FCBARCELONA Turisme Catalunya gira pretemporada.jpg (licence 'Attribution')
-summary: beat dumped serie-a-401874821-g1.png (photo=True)
-summary: beat dumped serie-a-401874821-g2.png (photo=False)
-summary: beat dumped serie-a-401874821-g3.png (photo=False)
 summary: beat dumped serie-a-401875007-g1.png (photo=True)
 summary: beat dumped serie-a-401875007-g2.png (photo=True)
 summary: beat dumped serie-a-401875007-g3.png (photo=True)
@@ -60,7 +53,15 @@ summary: beat dumped serie-a-401874766-g5.png (photo=True)
 summary: beat dumped serie-a-401874766-g6.png (photo=True)
 photos: no P18 for Nesta Elphege (Q137999711)
 summary: beat dumped serie-a-401874761-g1.png (photo=False)
-[goalzy] فيديو أصلي: جديد 2، منشور 64
+summary: beat dumped serie-a-401875028-g1.png (photo=True)
+summary: beat dumped serie-a-401875028-g2.png (photo=True)
+photos: no P18 for Niklas Beste (Q36391177)
+summary: beat dumped bundesliga-401884706-g1.png (photo=True)
+summary: beat dumped bundesliga-401884706-g2.png (photo=True)
+summary: beat dumped bundesliga-401884706-g3.png (photo=True)
+summary: beat dumped bundesliga-401884706-g4.png (photo=False)
+summary: beat dumped bundesliga-401884706-g5.png (photo=True)
+[goalzy] فيديو أصلي: جديد 2، منشور 66
 [goalzy] فيديو: ملخصات رسمية مضمّنة 49 (جديد 0)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 21 مقال منشور
@@ -76,9 +77,9 @@ summary: beat dumped serie-a-401874761-g1.png (photo=False)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 758 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 354 مباراة، 16 جدولًا
-=== upload step 2026-12-14T10:23:44Z ===
-total 24160
-drwxr-xr-x 2 runner runner   20480 Dec 14 10:21 .
+=== upload step 2026-12-14T12:23:17Z ===
+total 24932
+drwxr-xr-x 2 runner runner   32768 Dec 14 12:21 .
 drwxr-xr-x 5 runner runner    4096 Dec 13 18:00 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
@@ -89,6 +90,10 @@ drwxr-xr-x 5 runner runner    4096 Dec 13 18:00 ..
 -rw-r--r-- 1 runner runner     251 Dec 13 10:21 bundesliga-401884704.caption.txt
 -rw-r--r-- 1 runner runner   75286 Dec 13 10:21 bundesliga-401884704.jpg
 -rw-r--r-- 1 runner runner    1954 Dec 13 10:21 bundesliga-401884704.json
+-rw-r--r-- 1 runner runner     268 Dec 14 12:21 bundesliga-401884706.caption.txt
+-rw-r--r-- 1 runner runner   76874 Dec 14 12:21 bundesliga-401884706.jpg
+-rw-r--r-- 1 runner runner    2244 Dec 14 12:21 bundesliga-401884706.json
+-rw-r--r-- 1 runner runner 1393099 Dec 14 12:21 bundesliga-401884706.mp4
 -rw-r--r-- 1 runner runner     284 Dec 12 18:22 bundesliga-401884708.caption.txt
 -rw-r--r-- 1 runner runner   79249 Dec 12 18:22 bundesliga-401884708.jpg
 -rw-r--r-- 1 runner runner    1967 Dec 12 18:22 bundesliga-401884708.json
@@ -103,10 +108,6 @@ drwxr-xr-x 5 runner runner    4096 Dec 13 18:00 ..
 -rw-r--r-- 1 runner runner    1560 Dec  8 06:22 bundesliga-401884711.json
 -rw-r--r-- 1 runner runner     263 Dec  7 21:23 caf-champions-league-401932156.caption.txt
 -rw-r--r-- 1 runner runner   82728 Dec  7 21:23 caf-champions-league-401932156.jpg
--rw-r--r-- 1 runner runner    1511 Dec  7 21:23 caf-champions-league-401932156.json
--rw-r--r-- 1 runner runner     311 Dec  7 21:23 caf-champions-league-401932158.caption.txt
--rw-r--r-- 1 runner runner   83461 Dec  7 21:23 caf-champions-league-401932158.jpg
--rw-r--r-- 1 runner runner    1672 Dec  7 21:23 caf-champions-league-401932158.json
 upload failed serie-a-401874766 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
@@ -121,7 +122,7 @@ upload failed serie-a-401874766 HTTP Error 400: Bad Request {
   }
 }
 
-upload failed serie-a-401875007 HTTP Error 400: Bad Request {
+upload failed bundesliga-401884706 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
     "message": "The user has exceeded the number of videos they may upload.",
@@ -135,7 +136,7 @@ upload failed serie-a-401875007 HTTP Error 400: Bad Request {
   }
 }
 
-upload failed serie-a-401874761 HTTP Error 400: Bad Request {
+upload failed serie-a-401875007 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
     "message": "The user has exceeded the number of videos they may upload.",
