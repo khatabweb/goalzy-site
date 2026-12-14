@@ -287,6 +287,10 @@ jobs:
         continue-on-error: true
         working-directory: work
         run: python3 ../news_sitemap_patch.py site .
+      - name: Redirects for dead old paths
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../redirects_patch.py site
       - name: Deploy to Cloudflare Pages
         working-directory: work
         env:
