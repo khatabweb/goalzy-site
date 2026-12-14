@@ -1,7 +1,7 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (33 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Al Ittihad Alexandria', 'Al Sharkeyah-ENPPI', 'Al Masry SC', "Tala'ea El Gaish", 'Suez Petrojet', 'Zamalek SC', 'ZED FC', 'National Bank', 'Modern Sport FC', 'Ghazl Al Mahalla', 'Smouha SC', 'Al Ahly SC', 'Al Mokawloon Al Arab', 'Wadi Degla FC', 'Olympic El Qanah FC', 'Pyramids FC', 'Abo Qir Semad', 'El Gouna FC']
+[goalzy] أخبار جديدة: 5 من 85 عنصرًا (37 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Modern Sport FC', 'Wadi Degla FC', 'Smouha SC', 'Al Masry SC', 'Pyramids FC', 'Zamalek SC', 'National Bank', 'El Gouna FC', 'Al Ittihad Alexandria', 'Al Mokawloon Al Arab', 'Ghazl Al Mahalla', 'Abo Qir Semad', "Tala'ea El Gaish", 'Al Sharkeyah-ENPPI', 'Al Ahly SC', 'Olympic El Qanah FC', 'ZED FC', 'Suez Petrojet']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
-[goalzy] مباريات: 354 — دوريات بجداول: 16
+[goalzy] مباريات: 377 — دوريات بجداول: 16
 photos: no P18 for James Hill (Q6136057)
 summary: beat dumped premier-league-401878746-g1.png (photo=True)
 summary: beat dumped premier-league-401878746-g2.png (photo=False)
@@ -27,6 +27,8 @@ summary: beat dumped premier-league-401879208-g6.png (photo=True)
 summary: beat dumped premier-league-401879207-g1.png (photo=True)
 summary: beat dumped premier-league-401879207-g2.png (photo=True)
 summary: beat dumped premier-league-401879207-g3.png (photo=True)
+summary: beat dumped premier-league-401879205-g1.png (photo=True)
+summary: beat dumped premier-league-401879205-g2.png (photo=True)
 summary: beat dumped la-liga-401882776-g1.png (photo=False)
 summary: beat dumped la-liga-401882776-g2.png (photo=True)
 summary: beat dumped la-liga-401882776-g3.png (photo=True)
@@ -42,6 +44,8 @@ summary: beat dumped la-liga-401882769-g2.png (photo=True)
 summary: beat dumped la-liga-401882769-g3.png (photo=True)
 summary: beat dumped la-liga-401882769-g4.png (photo=True)
 summary: beat dumped la-liga-401882769-g5.png (photo=False)
+summary: beat dumped la-liga-401882772-g1.png (photo=True)
+summary: beat dumped la-liga-401882772-g2.png (photo=True)
 summary: beat dumped serie-a-401875007-g1.png (photo=True)
 summary: beat dumped serie-a-401875007-g2.png (photo=True)
 summary: beat dumped serie-a-401875007-g3.png (photo=True)
@@ -53,16 +57,11 @@ summary: beat dumped serie-a-401874766-g5.png (photo=True)
 summary: beat dumped serie-a-401874766-g6.png (photo=True)
 photos: no P18 for Nesta Elphege (Q137999711)
 summary: beat dumped serie-a-401874761-g1.png (photo=False)
-summary: beat dumped serie-a-401875028-g1.png (photo=True)
-summary: beat dumped serie-a-401875028-g2.png (photo=True)
-summary: beat dumped serie-a-401875032-g1.png (photo=True)
-summary: beat dumped serie-a-401875032-g2.png (photo=True)
-summary: beat dumped serie-a-401875032-g3.png (photo=True)
-[goalzy] فيديو أصلي: جديد 1، منشور 67
-[goalzy] فيديو: ملخصات رسمية مضمّنة 49 (جديد 0)
-[goalzy] live pages: 20 written of 115 candidate matches
-[goalzy] مدونة: مقالات جديدة []
-[goalzy] مدونة: 21 مقال منشور
+[goalzy] فيديو أصلي: جديد 2، منشور 59
+[goalzy] فيديو: ملخصات رسمية مضمّنة 50 (جديد 1)
+[goalzy] live pages: 20 written of 216 candidate matches
+[goalzy] مدونة: مقالات جديدة ['premier-league-table-analysis-2026-12-15']
+[goalzy] مدونة: 22 مقال منشور
 [goalzy] EN pages skipped (incomplete translation): 2
 [goalzy]   /: arabic left ['مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy', 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعالمية. مجاني وبلا إعلانات، ويُحدَّث تلقائيًا كل 3 ساعات.', 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy']
 [goalzy]   /news/Charity-renews-calls-for-temporary-concussion-subs-090e3448/: arabic left ['لا توجد أخبار ذات صلة بعد.']
@@ -75,11 +74,11 @@ summary: beat dumped serie-a-401875032-g3.png (photo=True)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعال'  e.g. 'مواعيد المباريات بتوقيت القاهرة، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية وا'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
-[goalzy] EN: 757 pages, 60 articles, sections ['europe', 'world']
-[goalzy] تم البناء: 80 خبرًا، 354 مباراة، 16 جدولًا
-=== upload step 2026-12-14T20:22:44Z ===
-total 24528
-drwxr-xr-x 2 runner runner   32768 Dec 14 20:21 .
+[goalzy] EN: 781 pages, 60 articles, sections ['europe', 'world']
+[goalzy] تم البناء: 80 خبرًا، 377 مباراة، 16 جدولًا
+=== upload step 2026-12-14T22:23:10Z ===
+total 24372
+drwxr-xr-x 2 runner runner   32768 Dec 14 22:21 .
 drwxr-xr-x 5 runner runner    4096 Dec 13 18:00 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
@@ -122,7 +121,7 @@ upload failed serie-a-401874766 HTTP Error 400: Bad Request {
   }
 }
 
-upload failed serie-a-401875032 HTTP Error 400: Bad Request {
+upload failed serie-a-401875007 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
     "message": "The user has exceeded the number of videos they may upload.",
@@ -136,7 +135,7 @@ upload failed serie-a-401875032 HTTP Error 400: Bad Request {
   }
 }
 
-upload failed serie-a-401875007 HTTP Error 400: Bad Request {
+upload failed la-liga-401882772 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
     "message": "The user has exceeded the number of videos they may upload.",
