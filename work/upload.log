@@ -1,5 +1,5 @@
-total 24508
-drwxr-xr-x 2 runner runner   20480 Dec 14 08:22 .
+total 24920
+drwxr-xr-x 2 runner runner   28672 Dec 14 09:28 .
 drwxr-xr-x 5 runner runner    4096 Dec 13 18:00 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
@@ -28,8 +28,18 @@ drwxr-xr-x 5 runner runner    4096 Dec 13 18:00 ..
 -rw-r--r-- 1 runner runner     311 Dec  7 21:23 caf-champions-league-401932158.caption.txt
 -rw-r--r-- 1 runner runner   83461 Dec  7 21:23 caf-champions-league-401932158.jpg
 -rw-r--r-- 1 runner runner    1672 Dec  7 21:23 caf-champions-league-401932158.json
-thumb ok 7DGxSvKknHc try 1
-uploaded la-liga-401882769 7DGxSvKknHc private Goalzy | جولزي thumb=True
-thumb ok I1n0m3ecpZ4 try 1
-uploaded la-liga-401882768 I1n0m3ecpZ4 private Goalzy | جولزي thumb=True
-yt_upload: uploaded 2 of 2
+upload failed serie-a-401875007 HTTP Error 400: Bad Request {
+  "error": {
+    "code": 400,
+    "message": "The user has exceeded the number of videos they may upload.",
+    "errors": [
+      {
+        "message": "The user has exceeded the number of videos they may upload.",
+        "domain": "youtube.video",
+        "reason": "uploadLimitExceeded"
+      }
+    ]
+  }
+}
+
+yt_upload: uploaded 0 of 1
