@@ -30,12 +30,30 @@ def live_slugs():
     return out
 
 
+def label_for(live_page, lang):
+    """Match the link text to what the live page actually offers."""
+    try:
+        with io.open(live_page, encoding="utf-8") as fh:
+            head = fh.read(4000)
+    except OSError:
+        head = ""
+    if lang == "en":
+        if "Kick-off" in head or "kick-off" in head:
+            return "Kick-off time and match details"
+        return "Match result"
+    if "موعد مباراة" in head:
+        return "موعد المباراة وبياناتها"
+    if "النتيجة الآن" in head:
+        return "النتيجة الآن"
+    return "النتيجة النهائية"
+
+
 def link_into(page, slug, lang):
     with io.open(page, encoding="utf-8") as fh:
         src = fh.read()
     if MARK in src:
         return 0
-    label = "بث مباشر ومشاهدة المباراة" if lang == "ar" else "Live stream and how to watch"
+    label = label_for(os.path.join(SITE, "live", slug, "index.html"), lang)
     href = "/live/%s/" % slug
     if lang == "en":
         href = "/en" + href
