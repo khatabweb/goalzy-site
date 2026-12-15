@@ -58,6 +58,13 @@ ARAB_BRANCH_NEW = '''        if cfg.get("t365"):
                 live.append(cfg)
                 status[cfg["slug"]] = {"state": "live", "source": "365", "teams": len(trows)}
                 print("arab: %s live via open standings (teams=%d)" % (cfg["slug"], len(trows)))
+                try:
+                    eh, et = shell_parts_en(site)
+                    if eh is not None:
+                        build_country_en(site, eh, et, cfg, trows, [], [], live=live)
+                        status[cfg["slug"]]["en"] = True
+                except Exception as exc:  # noqa: BLE001
+                    print("arab: en %s skipped (%s)" % (cfg["slug"], exc))
             except Exception as exc:  # noqa: BLE001
                 status[cfg["slug"]] = {"state": "render_error", "err": str(exc)[:80]}
                 print("arab: %s render failed (%s)" % (cfg["slug"], exc))
