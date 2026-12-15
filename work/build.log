@@ -1,8 +1,5 @@
-[goalzy] مصدر غير متاح: اليوم السابع - رياضة (فشل الاتصال https://www.youm7.com/rss/SectionRss?SectionID=298: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.
-The last 30x error message was:
-Found)
-[goalzy] أخبار جديدة: 5 من 65 عنصرًا (23 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Olympic El Qanah FC', 'ZED FC', 'Smouha SC', 'Al Sharkeyah-ENPPI', 'Wadi Degla FC', 'Pyramids FC', "Tala'ea El Gaish", 'Modern Sport FC', 'Ghazl Al Mahalla', 'Zamalek SC', 'Al Ittihad Alexandria', 'El Gouna FC', 'National Bank', 'Suez Petrojet', 'Al Masry SC', 'Al Mokawloon Al Arab', 'Abo Qir Semad', 'Al Ahly SC']
+[goalzy] أخبار جديدة: 5 من 85 عنصرًا (32 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Ghazl Al Mahalla', 'ZED FC', 'Abo Qir Semad', 'Suez Petrojet', 'Al Sharkeyah-ENPPI', 'Al Ahly SC', 'Pyramids FC', 'Olympic El Qanah FC', 'Smouha SC', 'Al Masry SC', "Tala'ea El Gaish", 'El Gouna FC', 'National Bank', 'Wadi Degla FC', 'Al Ittihad Alexandria', 'Modern Sport FC', 'Al Mokawloon Al Arab', 'Zamalek SC']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 377 — دوريات بجداول: 16
 photos: no P18 for James Hill (Q6136057)
@@ -49,9 +46,6 @@ summary: beat dumped la-liga-401882769-g4.png (photo=True)
 summary: beat dumped la-liga-401882769-g5.png (photo=False)
 summary: beat dumped la-liga-401882772-g1.png (photo=True)
 summary: beat dumped la-liga-401882772-g2.png (photo=True)
-summary: beat dumped serie-a-401875007-g1.png (photo=True)
-summary: beat dumped serie-a-401875007-g2.png (photo=True)
-summary: beat dumped serie-a-401875007-g3.png (photo=True)
 summary: beat dumped serie-a-401874766-g1.png (photo=True)
 summary: beat dumped serie-a-401874766-g2.png (photo=True)
 summary: beat dumped serie-a-401874766-g3.png (photo=True)
@@ -60,7 +54,9 @@ summary: beat dumped serie-a-401874766-g5.png (photo=True)
 summary: beat dumped serie-a-401874766-g6.png (photo=True)
 photos: no P18 for Nesta Elphege (Q137999711)
 summary: beat dumped serie-a-401874761-g1.png (photo=False)
-[goalzy] فيديو أصلي: جديد 0، منشور 59
+summary: beat dumped serie-a-401875028-g1.png (photo=True)
+summary: beat dumped serie-a-401875028-g2.png (photo=True)
+[goalzy] فيديو أصلي: جديد 1، منشور 59
 [goalzy] فيديو: ملخصات رسمية مضمّنة 52 (جديد 0)
 [goalzy] live pages: 20 written of 216 candidate matches
 [goalzy] مدونة: مقالات جديدة []
@@ -79,9 +75,9 @@ summary: beat dumped serie-a-401874761-g1.png (photo=False)
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy] EN: 781 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 377 مباراة، 16 جدولًا
-=== upload step 2026-12-15T02:24:33Z ===
-total 24368
-drwxr-xr-x 2 runner runner   32768 Dec 14 22:21 .
+=== upload step 2026-12-15T04:23:53Z ===
+total 24220
+drwxr-xr-x 2 runner runner   32768 Dec 15 04:21 .
 drwxr-xr-x 5 runner runner    4096 Dec 13 18:00 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
@@ -110,10 +106,10 @@ drwxr-xr-x 5 runner runner    4096 Dec 13 18:00 ..
 -rw-r--r-- 1 runner runner     263 Dec  7 21:23 caf-champions-league-401932156.caption.txt
 -rw-r--r-- 1 runner runner   82728 Dec  7 21:23 caf-champions-league-401932156.jpg
 -rw-r--r-- 1 runner runner    1511 Dec  7 21:23 caf-champions-league-401932156.json
-thumb ok acri2Skz08E try 1
-uploaded serie-a-401874766 acri2Skz08E private Goalzy | جولزي thumb=True
-thumb ok qpXV3vtngLE try 1
-uploaded serie-a-401875007 qpXV3vtngLE private Goalzy | جولزي thumb=True
-thumb ok U2wKWRtSeag try 1
-uploaded la-liga-401882772 U2wKWRtSeag private Goalzy | جولزي thumb=True
+thumb ok R2gi83xDsSM try 1
+uploaded serie-a-401875028 R2gi83xDsSM private Goalzy | جولزي thumb=True
+thumb ok Xcg0iIX7P6s try 1
+uploaded premier-league-401879205 Xcg0iIX7P6s private Goalzy | جولزي thumb=True
+thumb ok MtQw4UMM7tQ try 1
+uploaded serie-a-401874761 MtQw4UMM7tQ private Goalzy | جولزي thumb=True
 yt_upload: uploaded 3 of 3
