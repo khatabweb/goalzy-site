@@ -330,6 +330,8 @@ jobs:
             echo "deploy attempt $i failed, retrying in 20s"; sleep 20
           done
           exit 1
+      - name: Smoke check (key pages live)
+        run: python3 smoke_gate.py
       - name: IndexNow
         working-directory: work
         env:
