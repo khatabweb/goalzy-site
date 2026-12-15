@@ -1,4 +1,5 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (34 بعد إزالة التكرار)
+[goalzy] مصدر غير متاح: سبورت 360 (فشل الاتصال https://arabic.sport360.com/feed: HTTP Error 403: Forbidden)
+[goalzy] أخبار جديدة: 5 من 75 عنصرًا (36 بعد إزالة التكرار)
 [goalzy] مباريات: 377 — دوريات بجداول: 16
 summary: beat dumped premier-league-401879205-g1.png (photo=True)
 summary: beat dumped premier-league-401879205-g2.png (photo=True)
@@ -19,6 +20,12 @@ summary: beat dumped saudi-league-401900851-g4.png (photo=True)
 summary: beat dumped saudi-league-401900851-g5.png (photo=True)
 summary: beat dumped saudi-league-401900851-g6.png (photo=True)
 summary: beat dumped saudi-league-401900851-g7.png (photo=False)
+photos: no P18 for Matheus Gonçalves (Q114658064)
+photos: no P18 for Galeno (Q30122100)
+summary: beat dumped saudi-league-401900854-g1.png (photo=False)
+summary: beat dumped saudi-league-401900854-g2.png (photo=False)
+summary: beat dumped saudi-league-401900854-g3.png (photo=True)
+summary: beat dumped saudi-league-401900854-g4.png (photo=True)
 summary: no report text for of00bf55a4, falling back to match facts
 summary: skip of00bf55a4 (goals exist but no scoring events in the feed)
 summary: no report text for of6957dd34, falling back to match facts
@@ -29,14 +36,13 @@ summary: no report text for ofbdf4c4fa, falling back to match facts
 summary: skip ofbdf4c4fa (goals exist but no scoring events in the feed)
 summary: no report text for of70e269ef, falling back to match facts
 summary: skip of70e269ef (goals exist but no scoring events in the feed)
-[goalzy] فيديو أصلي: جديد 6، منشور 64
+[goalzy] فيديو أصلي: جديد 6، منشور 65
 [goalzy] فيديو: ملخصات رسمية مضمّنة 52 (جديد 0)
 [goalzy] live pages: 20 written of 216 candidate matches (0 skipped: kick-off passed, feed still says not started)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 22 مقال منشور
-[goalzy] EN pages skipped (incomplete translation): 2
+[goalzy] EN pages skipped (incomplete translation): 1
 [goalzy]   /: arabic left ['مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy', 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعالمية. مجاني وبلا إعلانات، ويُحدَّث تلقائيًا كل 3 ساعات.', 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy']
-[goalzy]   /news/Charity-renews-calls-for-temporary-concussion-subs-090e3448/: arabic left ['لا توجد أخبار ذات صلة بعد.']
 [goalzy]   RESIDUAL 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'  e.g. 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'
 [goalzy]   RESIDUAL 'مباريات اليوم Cairo and Riyadh time: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، و'  e.g. 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، '
 [goalzy]   RESIDUAL 'مباريات اليوم Cairo and Riyadh time: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، و'  e.g. 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، '
@@ -45,12 +51,11 @@ summary: skip of70e269ef (goals exist but no scoring events in the feed)
 [goalzy]   RESIDUAL 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات'  e.g. 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعال'  e.g. 'مواعيد المباريات بتوقيت القاهرة، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية وا'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
-[goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
-[goalzy] EN: 782 pages, 60 articles, sections ['europe', 'world', 'transfers']
+[goalzy] EN: 783 pages, 60 articles, sections ['europe', 'world', 'transfers']
 [goalzy] تم البناء: 80 خبرًا، 377 مباراة، 16 جدولًا
-=== upload step 2026-12-15T18:21:34Z ===
-total 15952
-drwxr-xr-x 2 runner runner   32768 Dec 15 18:19 .
+=== upload step 2026-12-15T20:22:34Z ===
+total 17088
+drwxr-xr-x 2 runner runner   32768 Dec 15 20:20 .
 drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
@@ -93,6 +98,20 @@ upload failed saudi-league-401900851 HTTP Error 400: Bad Request {
   }
 }
 
+upload failed saudi-league-401900854 HTTP Error 400: Bad Request {
+  "error": {
+    "code": 400,
+    "message": "The user has exceeded the number of videos they may upload.",
+    "errors": [
+      {
+        "message": "The user has exceeded the number of videos they may upload.",
+        "domain": "youtube.video",
+        "reason": "uploadLimitExceeded"
+      }
+    ]
+  }
+}
+
 upload failed serie-a-401874783 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
@@ -107,4 +126,4 @@ upload failed serie-a-401874783 HTTP Error 400: Bad Request {
   }
 }
 
-yt_upload: uploaded 0 of 2
+yt_upload: uploaded 0 of 3
