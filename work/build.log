@@ -1,7 +1,9 @@
 [goalzy] أخبار جديدة: 5 من 85 عنصرًا (32 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Ghazl Al Mahalla', 'ZED FC', 'Abo Qir Semad', 'Suez Petrojet', 'Al Sharkeyah-ENPPI', 'Al Ahly SC', 'Pyramids FC', 'Olympic El Qanah FC', 'Smouha SC', 'Al Masry SC', "Tala'ea El Gaish", 'El Gouna FC', 'National Bank', 'Wadi Degla FC', 'Al Ittihad Alexandria', 'Modern Sport FC', 'Al Mokawloon Al Arab', 'Zamalek SC']
-[goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
+[goalzy] OpenFoot FAILED: RuntimeError: missing arabic names ['National Bank', "Tala'ea El Gaish", 'Smouha SC', 'Al Sharkeyah-ENPPI', 'El Gouna FC', 'Al Ittihad Alexandria', 'ZED FC', 'Zamalek SC', 'Al Mokawloon Al Arab', 'Ghazl Al Mahalla', 'Al Masry SC', 'Olympic El Qanah FC', 'Al Ahly SC', 'Suez Petrojet', 'Pyramids FC', 'Abo Qir Semad', 'Modern Sport FC', 'Wadi Degla FC']
+::error title=OpenFoot FAILED::competition=comp_egyptian_prem_egy season=2026/27 RuntimeError: missing arabic names ['National Bank', "Tala'ea El Gaish", 'Smouha SC', 'Al Sharkeyah-ENPPI', 'El Gouna FC', 'Al Ittihad Alexandria', 'ZED FC', 'Zamalek SC', 'Al Mokawloon Al Arab', 'Ghazl Al Mahalla', 'Al Masry SC', 'Olympic El Qanah FC', 'Al Ahly SC', 'Suez Petrojet', 'Pyramids FC', 'Abo Qir Semad', 'Modern Sport FC', 'Wadi Degla FC']
+[goalzy] OpenFoot: falling back to the saved copy from 2026-12-07T08:23:04Z — site data is stale until this is fixed
 [goalzy] مباريات: 377 — دوريات بجداول: 16
+[goalzy] matches: 14 past kick-off with no result marked غير مؤكد
 photos: no P18 for James Hill (Q6136057)
 summary: beat dumped premier-league-401878746-g1.png (photo=True)
 summary: beat dumped premier-league-401878746-g2.png (photo=False)
@@ -29,10 +31,6 @@ summary: beat dumped premier-league-401879207-g2.png (photo=True)
 summary: beat dumped premier-league-401879207-g3.png (photo=True)
 summary: beat dumped premier-league-401879205-g1.png (photo=True)
 summary: beat dumped premier-league-401879205-g2.png (photo=True)
-summary: beat dumped la-liga-401882776-g1.png (photo=False)
-summary: beat dumped la-liga-401882776-g2.png (photo=True)
-summary: beat dumped la-liga-401882776-g3.png (photo=True)
-summary: beat dumped la-liga-401882776-g4.png (photo=True)
 photos: no P18 for Bil Nsongo (Q137432242)
 summary: beat dumped la-liga-401882774-g1.png (photo=False)
 summary: beat dumped la-liga-401882774-g2.png (photo=True)
@@ -56,14 +54,30 @@ photos: no P18 for Nesta Elphege (Q137999711)
 summary: beat dumped serie-a-401874761-g1.png (photo=False)
 summary: beat dumped serie-a-401875028-g1.png (photo=True)
 summary: beat dumped serie-a-401875028-g2.png (photo=True)
+summary: beat dumped serie-a-401875032-g1.png (photo=True)
+summary: beat dumped serie-a-401875032-g2.png (photo=True)
+summary: beat dumped serie-a-401875032-g3.png (photo=True)
 [goalzy] فيديو أصلي: جديد 1، منشور 59
 [goalzy] فيديو: ملخصات رسمية مضمّنة 52 (جديد 0)
-[goalzy] live pages: 20 written of 216 candidate matches
+[goalzy] live pages: 20 written of 202 candidate matches (14 skipped: kick-off passed, feed still says not started)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 22 مقال منشور
-[goalzy] EN pages skipped (incomplete translation): 2
+[goalzy] EN pages skipped (incomplete translation): 16
 [goalzy]   /: arabic left ['مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy', 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعالمية. مجاني وبلا إعلانات، ويُحدَّث تلقائيًا كل 3 ساعات.', 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy']
 [goalzy]   /news/Charity-renews-calls-for-temporary-concussion-subs-090e3448/: arabic left ['لا توجد أخبار ذات صلة بعد.']
+[goalzy]   /matches/egyptian-league-of7b2529ba/: arabic left ['غير مؤكد']
+[goalzy]   /matches/egyptian-league-of80dc28ce/: arabic left ['غير مؤكد']
+[goalzy]   /matches/egyptian-league-ofe14db1d4/: arabic left ['غير مؤكد']
+[goalzy]   /matches/egyptian-league-ofd0f2a8c6/: arabic left ['غير مؤكد']
+[goalzy]   /matches/egyptian-league-ofccdf81be/: arabic left ['غير مؤكد']
+[goalzy]   /matches/egyptian-league-of1228ce0e/: arabic left ['غير مؤكد']
+[goalzy]   /matches/egyptian-league-of080d486a/: arabic left ['غير مؤكد']
+[goalzy]   /matches/egyptian-league-ofd6849222/: arabic left ['غير مؤكد']
+[goalzy]   /matches/egyptian-league-of968c8abb/: arabic left ['غير مؤكد']
+[goalzy]   /matches/egyptian-league-of6d38c95b/: arabic left ['غير مؤكد']
+[goalzy]   /matches/egyptian-league-of64f1efb4/: arabic left ['غير مؤكد']
+[goalzy]   /matches/egyptian-league-of17df96a5/: arabic left ['غير مؤكد']
+[goalzy]   /matches/egyptian-league-of2c9cf37c/: arabic left ['غير مؤكد']
 [goalzy]   RESIDUAL 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'  e.g. 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'
 [goalzy]   RESIDUAL 'مباريات اليوم Cairo and Riyadh time: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، و'  e.g. 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، '
 [goalzy]   RESIDUAL 'مباريات اليوم Cairo and Riyadh time: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، و'  e.g. 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، '
@@ -73,12 +87,13 @@ summary: beat dumped serie-a-401875028-g2.png (photo=True)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعال'  e.g. 'مواعيد المباريات بتوقيت القاهرة، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية وا'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
-[goalzy] EN: 781 pages, 60 articles, sections ['europe', 'world']
+[goalzy]   RESIDUAL 'غير مؤكد'  e.g. 'غير مؤكد'
+[goalzy] EN: 767 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 377 مباراة، 16 جدولًا
-=== upload step 2026-12-15T04:23:53Z ===
-total 24220
-drwxr-xr-x 2 runner runner   32768 Dec 15 04:21 .
-drwxr-xr-x 5 runner runner    4096 Dec 13 18:00 ..
+=== upload step 2026-12-15T05:22:32Z ===
+total 24204
+drwxr-xr-x 2 runner runner   24576 Dec 15 05:20 .
+drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
 -rw-r--r-- 1 runner runner    1914 Dec 13 12:21 bundesliga-401884701.json
@@ -106,10 +121,6 @@ drwxr-xr-x 5 runner runner    4096 Dec 13 18:00 ..
 -rw-r--r-- 1 runner runner     263 Dec  7 21:23 caf-champions-league-401932156.caption.txt
 -rw-r--r-- 1 runner runner   82728 Dec  7 21:23 caf-champions-league-401932156.jpg
 -rw-r--r-- 1 runner runner    1511 Dec  7 21:23 caf-champions-league-401932156.json
-thumb ok R2gi83xDsSM try 1
-uploaded serie-a-401875028 R2gi83xDsSM private Goalzy | جولزي thumb=True
-thumb ok Xcg0iIX7P6s try 1
-uploaded premier-league-401879205 Xcg0iIX7P6s private Goalzy | جولزي thumb=True
-thumb ok MtQw4UMM7tQ try 1
-uploaded serie-a-401874761 MtQw4UMM7tQ private Goalzy | جولزي thumb=True
-yt_upload: uploaded 3 of 3
+thumb ok z4giQv0sZhI try 1
+uploaded serie-a-401875032 z4giQv0sZhI private Goalzy | جولزي thumb=True
+yt_upload: uploaded 1 of 1
