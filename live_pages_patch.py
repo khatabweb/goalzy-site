@@ -88,13 +88,20 @@ def _live_crumb(m):
 
 def _live_rank_sentence(rows, home, away):
     rk = {r["team"]: r for r in (rows or [])}
-    h, a = rk.get(home), rk.get(away)
     bits = []
-    for r in (h, a):
+    for t in (home, away):
+        r = rk.get(t)
         if not r:
             continue
-        bits.append(u"%s في المركز %s برصيد %s نقطة من %s مباراة" % (
-            r["team"], _live_num(r["rank"]), _live_num(r["points"]), _live_num(r["played"])))
+        losses = r.get("losses")
+        if losses in (None, ""):
+            try:
+                losses = int(r["played"]) - int(r["wins"]) - int(r["ties"])
+            except (TypeError, ValueError, KeyError):
+                losses = ""
+        bits.append(u"%s: المركز %s، لعب %s، فاز %s، تعادل %s، خسر %s، له %s، عليه %s، %s نقطة" % (
+            t, _live_num(r["rank"]), _live_num(r["played"]), _live_num(r["wins"]), _live_num(r["ties"]),
+            _live_num(losses), _live_num(r.get("gf") or 0), _live_num(r.get("ga") or 0), _live_num(r["points"])))
     return u"، و".join(bits) + u"." if bits else u""
 
 
@@ -103,14 +110,33 @@ def _live_rank_table(rows, home, away):
     picks = [rk[t] for t in (home, away) if t in rk]
     if not picks:
         return u""
-    trs = u"".join(
-        u"<tr><td>%s</td><td style='text-align:right'>%s</td><td>%s</td><td>%s</td><td>%s</td><td><b>%s</b></td></tr>"
-        % (esc(r["rank"]), team_link(r["team"]), esc(r["played"]), esc(r["wins"]), esc(r["ties"]), esc(r["points"]))
-        for r in picks)
+    trs = u""
+    for r in picks:
+        losses = r.get("losses")
+        if losses in (None, ""):
+            try:
+                losses = int(r["played"]) - int(r["wins"]) - int(r["ties"])
+            except (TypeError, ValueError, KeyError):
+                losses = u"—"
+        trs += (u"<tr><td>%s</td><td style='text-align:right'>%s</td><td>%s</td><td>%s</td><td>%s</td>"
+                u"<td>%s</td><td><b>%s</b></td></tr>") % (
+                    esc(r["rank"]), team_link(r["team"]), esc(r["played"]), esc(r["wins"]), esc(r["ties"]),
+                    esc(losses), esc(r["points"]))
     return (u'<div class="panel" style="margin-bottom:16px"><h3>ترتيب الفريقين في الدوري</h3>'
             u'<div class="table-wrap"><table class="standings"><thead><tr><th>#</th>'
-            u'<th style="text-align:right">الفريق</th><th>لعب</th><th>فوز</th><th>تعادل</th><th>نقاط</th>'
-            u'</tr></thead><tbody>%s</tbody></table></div></div>' % trs)
+            u'<th style="text-align:right">الفريق</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th><th>نقاط</th>'
+            u'</tr></thead><tbody>%s</tbody></table></div>'
+            u'<p class="meta">لعب = فاز + تعادل + خسر، والنقاط = فاز × ٣ + تعادل.</p></div>' % trs)
+
+
+def _live_line(x):
+    """One match line with its Cairo date, so the reader can check it."""
+    try:
+        dt = datetime.fromisoformat(x["kickoff"].replace("Z", "+00:00")).astimezone(CAIRO)
+        stamp = u'<div class="meta" style="margin:6px 0 0">%s — %s</div>' % (esc(ar_date(dt)), esc(ar_time(dt)))
+    except Exception:  # noqa: BLE001
+        stamp = u""
+    return stamp + match_row(x)
 
 
 def _live_form(matches, name, limit=5):
@@ -118,14 +144,14 @@ def _live_form(matches, name, limit=5):
     res = [x for x in res if x.get("home_score") is not None]
     if not res:
         return u'<p class="meta">لا نتائج مسجّلة لهذا الفريق في نطاق البيانات الحالي.</p>'
-    return u"".join(match_row(x) for x in res[:limit])
+    return u"".join(_live_line(x) for x in res[:limit])
 
 
 def _live_next(matches, name, limit=3):
     _res, up = team_matches(name, matches)
     if not up:
         return u'<p class="meta">لا مباريات مجدولة لهذا الفريق في نطاق البيانات الحالي.</p>'
-    return u"".join(match_row(x) for x in up[:limit])
+    return u"".join(_live_line(x) for x in up[:limit])
 
 
 def _live_form_sentence(matches, name):
@@ -165,7 +191,7 @@ def _live_h2h(matches, m, limit=5):
     ms.sort(key=lambda x: x.get("kickoff") or "", reverse=True)
     if not ms:
         return u'<p class="meta">لا توجد مواجهات سابقة بين الفريقين في نطاق البيانات الحالي.</p>'
-    return u"".join(match_row(x) for x in ms[:limit])
+    return u"".join(_live_line(x) for x in ms[:limit])
 
 
 def _live_lineups(summary, home, away):
@@ -189,7 +215,16 @@ def _live_render(m, standings, all_leaders, summaries, matches):
     cairo, riyadh = _live_when(m)
     if cairo is None:
         return None
-    when = (u"%s بتوقيت القاهرة · %s بتوقيت الرياض" % (ar_time(cairo), ar_time(riyadh)))
+    when = (u"%s — %s بتوقيت القاهرة · %s بتوقيت الرياض" % (
+        ar_date(cairo), ar_time(cairo), ar_time(riyadh)))
+    try:
+        _stale = (m.get("state") == "pre"
+                  and datetime.fromisoformat(m["kickoff"].replace("Z", "+00:00"))
+                  < datetime.now(timezone.utc) - timedelta(hours=3))
+    except Exception:  # noqa: BLE001
+        _stale = False
+    stale_note = (u'<p class="meta">الموعد المعلن فات ولم تُسجَّل المباراة كنتيجة بعد؛ '
+                  u'راجع <a href="/matches/%s/">صفحة المباراة</a> لآخر تحديث.</p>' % esc(m["slug"])) if _stale else u""
     venue = m.get("venue") or u"غير معلن"
     rnd = _live_round(m.get("round"))
     channel = (m.get("broadcast") or u"").strip() or u"غير معروفة"
@@ -200,7 +235,8 @@ def _live_render(m, standings, all_leaders, summaries, matches):
         score = u'<div class="panel" style="margin-bottom:16px"><h3>%s</h3><p style="font-size:28px;margin:0">%s - %s</p><p class="meta">%s</p></div>' % (
             esc(head), esc(str(m["home_score"])), esc(str(m["away_score"])), esc(m.get("status") or ""))
     else:
-        score = u'<div class="panel" style="margin-bottom:16px"><h3>موعد المباراة</h3><p style="font-size:20px;margin:0">%s</p></div>' % esc(when)
+        score = u'<div class="panel" style="margin-bottom:16px"><h3>موعد المباراة</h3><p style="font-size:20px;margin:0">%s</p>%s</div>' % (
+            esc(when), stale_note)
     table_rows = u"".join([
         u"<tr><td>المسابقة</td><td>%s</td></tr>" % esc(m["league"]),
         u"<tr><td>الجولة</td><td>%s</td></tr>" % (esc(rnd) if rnd else u"—"),
