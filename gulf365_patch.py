@@ -45,14 +45,22 @@ ARAB_BRANCH_OLD = '''        if not cfg.get("tsdb"):
             status[cfg["slug"]] = {"state": "no_source", "note": "no free source with full data"}
             continue'''
 ARAB_BRANCH_NEW = '''        if cfg.get("t365"):
-            trows, s1 = t365_standings(cfg["t365"])
+            try:
+                trows, s1 = t365_standings(cfg["t365"])
+            except Exception as exc:  # noqa: BLE001
+                trows, s1 = [], "exc:%s" % str(exc)[:40]
             if s1 != "ok" or len(trows) < 6:
                 status[cfg["slug"]] = {"state": "no_data", "source": "365", "table": len(trows), "s1": s1}
+                print("arab: %s skipped (365 %s)" % (cfg["slug"], s1))
                 continue
-            pending.append((cfg, trows, [], [], None))
-            live.append(cfg)
-            status[cfg["slug"]] = {"state": "live", "source": "365", "teams": len(trows)}
-            print("arab: %s live via open standings (teams=%d)" % (cfg["slug"], len(trows)))
+            try:
+                build_country(site, head, tail, cfg, trows, [], [], live=live)
+                live.append(cfg)
+                status[cfg["slug"]] = {"state": "live", "source": "365", "teams": len(trows)}
+                print("arab: %s live via open standings (teams=%d)" % (cfg["slug"], len(trows)))
+            except Exception as exc:  # noqa: BLE001
+                status[cfg["slug"]] = {"state": "render_error", "err": str(exc)[:80]}
+                print("arab: %s render failed (%s)" % (cfg["slug"], exc))
             continue
         if not cfg.get("tsdb"):
             status[cfg["slug"]] = {"state": "no_source", "note": "no free source with full data"}
