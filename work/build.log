@@ -1,5 +1,4 @@
-[goalzy] مصدر غير متاح: هي كورة (فشل الاتصال https://hihi2.com/feed: <urlopen error [Errno 111] Connection refused>)
-[goalzy] أخبار جديدة: 4 من 60 عنصرًا (12 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 5 من 85 عنصرًا (18 بعد إزالة التكرار)
 [goalzy] مباريات: 377 — دوريات بجداول: 16
 summary: beat dumped premier-league-401879205-g1.png (photo=True)
 summary: beat dumped premier-league-401879205-g2.png (photo=True)
@@ -39,7 +38,7 @@ summary: skip ofbdf4c4fa (goals exist but no scoring events in the feed)
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy] EN: 782 pages, 60 articles, sections ['europe', 'world', 'transfers']
 [goalzy] تم البناء: 80 خبرًا، 377 مباراة، 16 جدولًا
-=== upload step 2026-12-15T12:25:37Z ===
+=== upload step 2026-12-15T12:30:33Z ===
 total 14208
 drwxr-xr-x 2 runner runner  32768 Dec 15 12:01 .
 drwxr-xr-x 5 runner runner   4096 Dec 15 05:17 ..
