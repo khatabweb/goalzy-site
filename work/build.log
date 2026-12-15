@@ -1,4 +1,4 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (36 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 5 من 85 عنصرًا (34 بعد إزالة التكرار)
 [goalzy] مباريات: 377 — دوريات بجداول: 16
 summary: beat dumped premier-league-401879205-g1.png (photo=True)
 summary: beat dumped premier-league-401879205-g2.png (photo=True)
@@ -11,6 +11,14 @@ photos: no P18 for Idrissa Touré (Q23047466)
 summary: beat dumped serie-a-401874783-g1.png (photo=True)
 summary: beat dumped serie-a-401874783-g2.png (photo=False)
 summary: beat dumped serie-a-401874783-g3.png (photo=True)
+photos: no P18 for Abdullah Al-Salem (Q22812678)
+summary: beat dumped saudi-league-401900851-g1.png (photo=True)
+summary: beat dumped saudi-league-401900851-g2.png (photo=True)
+summary: beat dumped saudi-league-401900851-g3.png (photo=False)
+summary: beat dumped saudi-league-401900851-g4.png (photo=True)
+summary: beat dumped saudi-league-401900851-g5.png (photo=True)
+summary: beat dumped saudi-league-401900851-g6.png (photo=True)
+summary: beat dumped saudi-league-401900851-g7.png (photo=False)
 summary: no report text for of00bf55a4, falling back to match facts
 summary: skip of00bf55a4 (goals exist but no scoring events in the feed)
 summary: no report text for of6957dd34, falling back to match facts
@@ -19,7 +27,9 @@ summary: no report text for of2f89f056, falling back to match facts
 summary: skip of2f89f056 (goals exist but no scoring events in the feed)
 summary: no report text for ofbdf4c4fa, falling back to match facts
 summary: skip ofbdf4c4fa (goals exist but no scoring events in the feed)
-[goalzy] فيديو أصلي: جديد 4، منشور 63
+summary: no report text for of70e269ef, falling back to match facts
+summary: skip of70e269ef (goals exist but no scoring events in the feed)
+[goalzy] فيديو أصلي: جديد 6، منشور 64
 [goalzy] فيديو: ملخصات رسمية مضمّنة 52 (جديد 0)
 [goalzy] live pages: 20 written of 216 candidate matches (0 skipped: kick-off passed, feed still says not started)
 [goalzy] مدونة: مقالات جديدة []
@@ -38,37 +48,51 @@ summary: skip ofbdf4c4fa (goals exist but no scoring events in the feed)
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy] EN: 782 pages, 60 articles, sections ['europe', 'world', 'transfers']
 [goalzy] تم البناء: 80 خبرًا، 377 مباراة، 16 جدولًا
-=== upload step 2026-12-15T16:21:48Z ===
-total 14212
-drwxr-xr-x 2 runner runner  32768 Dec 15 12:01 .
-drwxr-xr-x 5 runner runner   4096 Dec 15 05:17 ..
--rw-r--r-- 1 runner runner    273 Dec 13 12:21 bundesliga-401884701.caption.txt
--rw-r--r-- 1 runner runner  77169 Dec 13 12:21 bundesliga-401884701.jpg
--rw-r--r-- 1 runner runner   1914 Dec 13 12:21 bundesliga-401884701.json
--rw-r--r-- 1 runner runner    308 Dec 15 10:20 bundesliga-401884702.caption.txt
--rw-r--r-- 1 runner runner  81670 Dec 15 10:20 bundesliga-401884702.jpg
--rw-r--r-- 1 runner runner   1938 Dec 15 10:20 bundesliga-401884702.json
--rw-r--r-- 1 runner runner    219 Dec 13 14:21 bundesliga-401884703.caption.txt
--rw-r--r-- 1 runner runner  74648 Dec 13 14:21 bundesliga-401884703.jpg
--rw-r--r-- 1 runner runner   1948 Dec 13 14:21 bundesliga-401884703.json
--rw-r--r-- 1 runner runner    251 Dec 13 10:21 bundesliga-401884704.caption.txt
--rw-r--r-- 1 runner runner  75286 Dec 13 10:21 bundesliga-401884704.jpg
--rw-r--r-- 1 runner runner   1954 Dec 13 10:21 bundesliga-401884704.json
--rw-r--r-- 1 runner runner    268 Dec 15 06:21 bundesliga-401884706.caption.txt
--rw-r--r-- 1 runner runner  76874 Dec 15 06:21 bundesliga-401884706.jpg
--rw-r--r-- 1 runner runner   2244 Dec 15 06:21 bundesliga-401884706.json
--rw-r--r-- 1 runner runner    311 Dec 15 08:20 bundesliga-401884707.caption.txt
--rw-r--r-- 1 runner runner  84012 Dec 15 08:20 bundesliga-401884707.jpg
--rw-r--r-- 1 runner runner   2201 Dec 15 08:20 bundesliga-401884707.json
--rw-r--r-- 1 runner runner    284 Dec 12 18:22 bundesliga-401884708.caption.txt
--rw-r--r-- 1 runner runner  79249 Dec 12 18:22 bundesliga-401884708.jpg
--rw-r--r-- 1 runner runner   1967 Dec 12 18:22 bundesliga-401884708.json
--rw-r--r-- 1 runner runner    294 Dec 13 14:21 bundesliga-401884709.caption.txt
--rw-r--r-- 1 runner runner  84112 Dec 13 14:21 bundesliga-401884709.jpg
--rw-r--r-- 1 runner runner   2182 Dec 13 14:21 bundesliga-401884709.json
--rw-r--r-- 1 runner runner    270 Dec  8 06:22 bundesliga-401884710.caption.txt
--rw-r--r-- 1 runner runner  83887 Dec  8 06:22 bundesliga-401884710.jpg
--rw-r--r-- 1 runner runner   2146 Dec  8 06:22 bundesliga-401884710.json
+=== upload step 2026-12-15T18:21:34Z ===
+total 15952
+drwxr-xr-x 2 runner runner   32768 Dec 15 18:19 .
+drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
+-rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
+-rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
+-rw-r--r-- 1 runner runner    1914 Dec 13 12:21 bundesliga-401884701.json
+-rw-r--r-- 1 runner runner     308 Dec 15 10:20 bundesliga-401884702.caption.txt
+-rw-r--r-- 1 runner runner   81670 Dec 15 10:20 bundesliga-401884702.jpg
+-rw-r--r-- 1 runner runner    1938 Dec 15 10:20 bundesliga-401884702.json
+-rw-r--r-- 1 runner runner     219 Dec 13 14:21 bundesliga-401884703.caption.txt
+-rw-r--r-- 1 runner runner   74648 Dec 13 14:21 bundesliga-401884703.jpg
+-rw-r--r-- 1 runner runner    1948 Dec 13 14:21 bundesliga-401884703.json
+-rw-r--r-- 1 runner runner     251 Dec 13 10:21 bundesliga-401884704.caption.txt
+-rw-r--r-- 1 runner runner   75286 Dec 13 10:21 bundesliga-401884704.jpg
+-rw-r--r-- 1 runner runner    1954 Dec 13 10:21 bundesliga-401884704.json
+-rw-r--r-- 1 runner runner     268 Dec 15 06:21 bundesliga-401884706.caption.txt
+-rw-r--r-- 1 runner runner   76874 Dec 15 06:21 bundesliga-401884706.jpg
+-rw-r--r-- 1 runner runner    2244 Dec 15 06:21 bundesliga-401884706.json
+-rw-r--r-- 1 runner runner     311 Dec 15 08:20 bundesliga-401884707.caption.txt
+-rw-r--r-- 1 runner runner   84012 Dec 15 08:20 bundesliga-401884707.jpg
+-rw-r--r-- 1 runner runner    2201 Dec 15 08:20 bundesliga-401884707.json
+-rw-r--r-- 1 runner runner     284 Dec 12 18:22 bundesliga-401884708.caption.txt
+-rw-r--r-- 1 runner runner   79249 Dec 12 18:22 bundesliga-401884708.jpg
+-rw-r--r-- 1 runner runner    1967 Dec 12 18:22 bundesliga-401884708.json
+-rw-r--r-- 1 runner runner     294 Dec 13 14:21 bundesliga-401884709.caption.txt
+-rw-r--r-- 1 runner runner   84112 Dec 13 14:21 bundesliga-401884709.jpg
+-rw-r--r-- 1 runner runner    2182 Dec 13 14:21 bundesliga-401884709.json
+-rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
+-rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
+-rw-r--r-- 1 runner runner    2146 Dec  8 06:22 bundesliga-401884710.json
+upload failed saudi-league-401900851 HTTP Error 400: Bad Request {
+  "error": {
+    "code": 400,
+    "message": "The user has exceeded the number of videos they may upload.",
+    "errors": [
+      {
+        "message": "The user has exceeded the number of videos they may upload.",
+        "domain": "youtube.video",
+        "reason": "uploadLimitExceeded"
+      }
+    ]
+  }
+}
+
 upload failed serie-a-401874783 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
@@ -83,4 +107,4 @@ upload failed serie-a-401874783 HTTP Error 400: Bad Request {
   }
 }
 
-yt_upload: uploaded 0 of 1
+yt_upload: uploaded 0 of 2
