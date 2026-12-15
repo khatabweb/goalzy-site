@@ -97,6 +97,12 @@ def main():
     except Exception as exc:  # noqa: BLE001
         print("live cards: skipped (%s)" % exc)
 
+    try:
+        import match_index_patch
+        match_index_patch.main()
+    except Exception as exc:  # noqa: BLE001
+        print("match index: skipped (%s)" % exc)
+
 
 if __name__ == "__main__":
     main()
