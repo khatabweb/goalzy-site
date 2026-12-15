@@ -395,7 +395,7 @@ def run_openfoot_patch():
     import subprocess
     import sys as _sys
     here = os.path.dirname(os.path.abspath(__file__))
-    for name in ("openfoot_error_patch.py", "egy_names_patch.py"):
+    for name in ("openfoot_error_patch.py", "egy_names_patch.py", "gulf365_patch.py"):
         script = os.path.join(here, name)
         if not os.path.isfile(script):
             print(f"live pages: {name} not found, skipped")
