@@ -1,5 +1,5 @@
-total 18912
-drwxr-xr-x 2 runner runner   32768 Dec 15 10:20 .
+total 17100
+drwxr-xr-x 2 runner runner   32768 Dec 15 11:27 .
 drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
@@ -7,7 +7,6 @@ drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     308 Dec 15 10:20 bundesliga-401884702.caption.txt
 -rw-r--r-- 1 runner runner   81670 Dec 15 10:20 bundesliga-401884702.jpg
 -rw-r--r-- 1 runner runner    1938 Dec 15 10:20 bundesliga-401884702.json
--rw-r--r-- 1 runner runner  888660 Dec 15 10:20 bundesliga-401884702.mp4
 -rw-r--r-- 1 runner runner     219 Dec 13 14:21 bundesliga-401884703.caption.txt
 -rw-r--r-- 1 runner runner   74648 Dec 13 14:21 bundesliga-401884703.jpg
 -rw-r--r-- 1 runner runner    1948 Dec 13 14:21 bundesliga-401884703.json
@@ -28,6 +27,7 @@ drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner    2182 Dec 13 14:21 bundesliga-401884709.json
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
+-rw-r--r-- 1 runner runner    2146 Dec  8 06:22 bundesliga-401884710.json
 upload failed ligue-1-401876368 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
