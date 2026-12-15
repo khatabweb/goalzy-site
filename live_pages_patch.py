@@ -18,6 +18,7 @@ pages are written, so the pages follow the same data as everything else.
 Usage:  python3 ../live_pages_patch.py goalzy.py
 """
 import io
+import os
 import sys
 
 TARGET = sys.argv[1] if len(sys.argv) > 1 else "goalzy.py"
@@ -381,7 +382,23 @@ def patch_uncertain(src):
     return src
 
 
+def run_openfoot_patch():
+    """Also make OpenFoot failures loud (separate script, same generator pass)."""
+    import subprocess
+    import sys as _sys
+    here = os.path.dirname(os.path.abspath(__file__))
+    script = os.path.join(here, "openfoot_error_patch.py")
+    if not os.path.isfile(script):
+        print("live pages: openfoot_error_patch.py not found, skipped")
+        return
+    try:
+        subprocess.run([_sys.executable, script, TARGET], check=False, timeout=60)
+    except Exception as e:  # noqa: BLE001
+        print(f"live pages: openfoot patch failed: {e}")
+
+
 def main():
+    run_openfoot_patch()
     with io.open(TARGET, encoding="utf-8") as fh:
         src = fh.read()
     if "_live_write_all" in src:
