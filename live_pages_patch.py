@@ -387,14 +387,15 @@ def run_openfoot_patch():
     import subprocess
     import sys as _sys
     here = os.path.dirname(os.path.abspath(__file__))
-    script = os.path.join(here, "openfoot_error_patch.py")
-    if not os.path.isfile(script):
-        print("live pages: openfoot_error_patch.py not found, skipped")
-        return
-    try:
-        subprocess.run([_sys.executable, script, TARGET], check=False, timeout=60)
-    except Exception as e:  # noqa: BLE001
-        print(f"live pages: openfoot patch failed: {e}")
+    for name in ("openfoot_error_patch.py", "egy_names_patch.py"):
+        script = os.path.join(here, name)
+        if not os.path.isfile(script):
+            print(f"live pages: {name} not found, skipped")
+            continue
+        try:
+            subprocess.run([_sys.executable, script, TARGET], check=False, timeout=60)
+        except Exception as e:  # noqa: BLE001
+            print(f"live pages: {name} failed: {e}")
 
 
 def main():
