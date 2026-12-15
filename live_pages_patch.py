@@ -306,10 +306,25 @@ def _live_render(m, standings, all_leaders, summaries, matches):
                      f'/live/{m["slug"]}/', body, "/matches/", ld)
 
 
+def _live_stale(m):
+    """A fixture still marked "pre" long after kick-off means the feed is stale.
+
+    Publishing «موعد مباراة» for a match that was already played is worse than
+    publishing nothing, so those are skipped until the feed catches up.
+    """
+    if m.get("state") != "pre":
+        return False
+    try:
+        return datetime.fromisoformat(m["kickoff"].replace("Z", "+00:00")) < datetime.now(timezone.utc) - timedelta(hours=6)
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def _live_write_all(matches, standings, all_leaders, summaries):
     made = 0
     order = {"in": 0, "pre": 1, "post": 2}
-    picks = [m for m in matches if m.get("league_code") in LIVE_CODES]
+    stale = [m for m in matches if m.get("league_code") in LIVE_CODES and _live_stale(m)]
+    picks = [m for m in matches if m.get("league_code") in LIVE_CODES and not _live_stale(m)]
     picks.sort(key=lambda m: (order.get(m.get("state"), 3), m.get("kickoff") or ""))
     for m in picks[:LIVE_MAX]:
         try:
@@ -319,7 +334,7 @@ def _live_write_all(matches, standings, all_leaders, summaries):
                 made += 1
         except Exception as e:  # noqa: BLE001
             log(f"live page skip {m.get('slug')}: {e}")
-    log(f"live pages: {made} written of {len(picks)} candidate matches")
+    log(f"live pages: {made} written of {len(picks)} candidate matches ({len(stale)} skipped: kick-off passed, feed still says not started)")
 '''
 
 CALL = u'    _live_write_all(matches, standings, all_leaders, summaries)\n'
