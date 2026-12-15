@@ -81,6 +81,87 @@ def write_headers(site):
     print("site headers: written (_headers)")
 
 
+REQUIRED = [
+    ("index.html", 20000),
+    ("matches/index.html", 20000),
+    ("results/index.html", 10000),
+    ("fixtures/index.html", 10000),
+    ("standings/index.html", 10000),
+    ("scorers/index.html", 8000),
+    ("live/index.html", 8000),
+    ("blog/index.html", 5000),
+    ("countries/index.html", 5000),
+    ("sitemap.xml", 10000),
+    ("rss.xml", 5000),
+    ("news-sitemap.xml", 300),
+]
+
+
+def _size(path):
+    try:
+        return os.path.getsize(path)
+    except OSError:
+        return 0
+
+
+def gate(site):
+    """Refuse to publish a site that is missing pages we promise.
+
+    Every post-build step in the workflow is continue-on-error, so the only way
+    a broken site cannot go live is to leave nothing to deploy: the directory is
+    moved aside and the deploy step fails. The next build regenerates it.
+    """
+    problems = []
+    for rel, min_size in REQUIRED:
+        p = os.path.join(site, rel)
+        size = _size(p)
+        if size < min_size:
+            problems.append("%s (%d bytes, want >= %d)" % (rel, size, min_size))
+    idx = os.path.join(site, "countries", "index.html")
+    try:
+        with io.open(idx, encoding="utf-8") as fh:
+            html = fh.read()
+    except OSError:
+        html = ""
+    slugs = sorted(set(re.findall(r'href="/countries/([a-z-]+)/"', html)))
+    for slug in slugs:
+        for rel in ("countries/%s/index.html" % slug, "en/countries/%s/index.html" % slug):
+            if _size(os.path.join(site, rel)) < 3000:
+                problems.append("missing %s" % rel)
+    m = os.path.join(site, "matches", "index.html")
+    try:
+        with io.open(m, encoding="utf-8") as fh:
+            if "gz-live-scores" not in fh.read():
+                problems.append("matches/index.html lost gz-live-scores")
+    except OSError:
+        pass
+    sm = os.path.join(site, "sitemap.xml")
+    try:
+        with io.open(sm, encoding="utf-8") as fh:
+            n = fh.read().count("<loc>")
+        if n < 200:
+            problems.append("sitemap.xml has only %d urls" % n)
+    except OSError:
+        n = 0
+    print("gate: %d country pages checked, sitemap %d urls" % (len(slugs), n))
+    if not problems:
+        print("gate: all required pages present")
+        return True
+    for p in problems[:12]:
+        print("gate: MISSING " + p)
+    print("::error title=Site incomplete::%d problem(s); deploy blocked: %s" % (
+        len(problems), ", ".join(problems[:6])))
+    try:
+        broken = site.rstrip("/") + "-broken"
+        if os.path.isdir(broken):
+            shutil.rmtree(broken)
+        os.rename(site, broken)
+        print("gate: moved the site aside to %s so nothing broken gets published" % broken)
+    except OSError as exc:
+        print("gate: could not move the site aside: %s" % exc)
+    return False
+
+
 def main():
     if not os.path.isdir(LIVE):
         print("live cleanup: no live folder, skipped")
@@ -95,6 +176,8 @@ def main():
     print("live cleanup: removed %d stale page(s)%s" % (
         len(removed), (": " + ", ".join(removed[:5])) if removed else ""))
     write_headers(SITE)
+    if not gate(SITE):
+        sys.exit(1)
 
 
 if __name__ == "__main__":
