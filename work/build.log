@@ -1,5 +1,5 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (37 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Modern Sport FC', 'Wadi Degla FC', 'Smouha SC', 'Al Masry SC', 'Pyramids FC', 'Zamalek SC', 'National Bank', 'El Gouna FC', 'Al Ittihad Alexandria', 'Al Mokawloon Al Arab', 'Ghazl Al Mahalla', 'Abo Qir Semad', "Tala'ea El Gaish", 'Al Sharkeyah-ENPPI', 'Al Ahly SC', 'Olympic El Qanah FC', 'ZED FC', 'Suez Petrojet']
+[goalzy] أخبار جديدة: 5 من 85 عنصرًا (40 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['National Bank', 'Pyramids FC', 'Zamalek SC', "Tala'ea El Gaish", 'Wadi Degla FC', 'Smouha SC', 'Al Ahly SC', 'Suez Petrojet', 'ZED FC', 'El Gouna FC', 'Al Ittihad Alexandria', 'Abo Qir Semad', 'Olympic El Qanah FC', 'Al Mokawloon Al Arab', 'Ghazl Al Mahalla', 'Al Masry SC', 'Modern Sport FC', 'Al Sharkeyah-ENPPI']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 377 — دوريات بجداول: 16
 photos: no P18 for James Hill (Q6136057)
@@ -57,10 +57,10 @@ summary: beat dumped serie-a-401874766-g5.png (photo=True)
 summary: beat dumped serie-a-401874766-g6.png (photo=True)
 photos: no P18 for Nesta Elphege (Q137999711)
 summary: beat dumped serie-a-401874761-g1.png (photo=False)
-[goalzy] فيديو أصلي: جديد 2، منشور 59
-[goalzy] فيديو: ملخصات رسمية مضمّنة 50 (جديد 1)
+[goalzy] فيديو أصلي: جديد 0، منشور 59
+[goalzy] فيديو: ملخصات رسمية مضمّنة 52 (جديد 2)
 [goalzy] live pages: 20 written of 216 candidate matches
-[goalzy] مدونة: مقالات جديدة ['premier-league-table-analysis-2026-12-15']
+[goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 22 مقال منشور
 [goalzy] EN pages skipped (incomplete translation): 2
 [goalzy]   /: arabic left ['مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy', 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعالمية. مجاني وبلا إعلانات، ويُحدَّث تلقائيًا كل 3 ساعات.', 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy']
@@ -76,8 +76,8 @@ summary: beat dumped serie-a-401874761-g1.png (photo=False)
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy] EN: 781 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 377 مباراة، 16 جدولًا
-=== upload step 2026-12-14T22:23:10Z ===
-total 24372
+=== upload step 2026-12-15T00:24:00Z ===
+total 24368
 drwxr-xr-x 2 runner runner   32768 Dec 14 22:21 .
 drwxr-xr-x 5 runner runner    4096 Dec 13 18:00 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
