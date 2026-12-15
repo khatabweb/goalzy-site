@@ -78,18 +78,26 @@ ARAB_FUNC = '''def t365_standings(comp_id):
     for group in data.get("standings") or []:
         for row in group.get("rows") or []:
             team = row.get("competitor") or {}
+            gd = row.get("goalDifference")
+            if gd is None:
+                gd = (row.get("for") or 0) - (row.get("against") or 0)
+            def _s(v):
+                if v is None:
+                    return ""
+                if isinstance(v, float) and v == int(v):
+                    return str(int(v))
+                return str(v)
             rows.append({
-                "strTeam": team.get("name") or "",
-                "intRank": row.get("position"),
-                "intPlayed": row.get("gamePlayed"),
-                "intWin": row.get("gamesWon"),
-                "intDraw": row.get("gamesEven"),
-                "intLoss": row.get("gamesLost"),
-                "intGoalsFor": row.get("for"),
-                "intGoalsAgainst": row.get("against"),
-                "intGoalDifference": (row.get("goalDifference") if row.get("goalDifference") is not None
-                                      else (row.get("for") or 0) - (row.get("against") or 0)),
-                "intPoints": int(row.get("points") or 0) if isinstance(row.get("points"), (int, float)) else row.get("points"),
+                "strTeam": str(team.get("name") or ""),
+                "intRank": _s(row.get("position")),
+                "intPlayed": _s(row.get("gamePlayed")),
+                "intWin": _s(row.get("gamesWon")),
+                "intDraw": _s(row.get("gamesEven")),
+                "intLoss": _s(row.get("gamesLost")),
+                "intGoalsFor": _s(row.get("for")),
+                "intGoalsAgainst": _s(row.get("against")),
+                "intGoalDifference": _s(gd),
+                "intPoints": _s(row.get("points")),
             })
     ranks = sorted(int(r["intRank"] or 0) for r in rows)
     if not rows or ranks != list(range(1, len(rows) + 1)):
