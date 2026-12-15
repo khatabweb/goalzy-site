@@ -91,6 +91,12 @@ def main():
     print("live links: %d match page(s) linked to their live page (of %d live pages)"
           % (added, len(slugs)))
 
+    try:
+        import live_cards_times_patch
+        live_cards_times_patch.main()
+    except Exception as exc:  # noqa: BLE001
+        print("live cards: skipped (%s)" % exc)
+
 
 if __name__ == "__main__":
     main()
