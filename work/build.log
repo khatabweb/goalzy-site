@@ -1,19 +1,5 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (27 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 5 من 85 عنصرًا (29 بعد إزالة التكرار)
 [goalzy] مباريات: 377 — دوريات بجداول: 16
-photos: no P18 for James Hill (Q6136057)
-summary: beat dumped premier-league-401878746-g1.png (photo=True)
-summary: beat dumped premier-league-401878746-g2.png (photo=False)
-summary: beat dumped premier-league-401878746-g3.png (photo=True)
-summary: beat dumped premier-league-401878746-g4.png (photo=True)
-summary: beat dumped premier-league-401878746-g5.png (photo=True)
-photos: no P18 for Tyler Dibling (Q115973966)
-summary: beat dumped premier-league-401878745-g1.png (photo=True)
-summary: beat dumped premier-league-401878745-g2.png (photo=True)
-summary: beat dumped premier-league-401878745-g3.png (photo=False)
-summary: beat dumped premier-league-401878741-g1.png (photo=True)
-summary: beat dumped premier-league-401878741-g2.png (photo=True)
-summary: beat dumped premier-league-401878741-g3.png (photo=True)
-summary: beat dumped premier-league-401878741-g4.png (photo=True)
 photos: no P18 for Johan Manzambi (Q125376751)
 photos: no P18 for Alysson (Q129905714)
 summary: beat dumped premier-league-401879208-g1.png (photo=True)
@@ -40,12 +26,6 @@ summary: beat dumped la-liga-401882769-g4.png (photo=True)
 summary: beat dumped la-liga-401882769-g5.png (photo=False)
 summary: beat dumped la-liga-401882772-g1.png (photo=True)
 summary: beat dumped la-liga-401882772-g2.png (photo=True)
-summary: beat dumped serie-a-401874766-g1.png (photo=True)
-summary: beat dumped serie-a-401874766-g2.png (photo=True)
-summary: beat dumped serie-a-401874766-g3.png (photo=True)
-summary: beat dumped serie-a-401874766-g4.png (photo=True)
-summary: beat dumped serie-a-401874766-g5.png (photo=True)
-summary: beat dumped serie-a-401874766-g6.png (photo=True)
 photos: no P18 for Nesta Elphege (Q137999711)
 summary: beat dumped serie-a-401874761-g1.png (photo=False)
 summary: beat dumped serie-a-401875028-g1.png (photo=True)
@@ -53,10 +33,27 @@ summary: beat dumped serie-a-401875028-g2.png (photo=True)
 summary: beat dumped serie-a-401875032-g1.png (photo=True)
 summary: beat dumped serie-a-401875032-g2.png (photo=True)
 summary: beat dumped serie-a-401875032-g3.png (photo=True)
-[goalzy] فيديو أصلي: جديد 0، منشور 59
-[goalzy] فيديو: تعذّر جلب خلاصة Premier League: HTTP Error 503: Service Unavailable
+photos: no P18 for Idrissa Touré (Q23047466)
+summary: beat dumped serie-a-401874783-g1.png (photo=True)
+summary: beat dumped serie-a-401874783-g2.png (photo=False)
+summary: beat dumped serie-a-401874783-g3.png (photo=True)
+photos: no P18 for Niklas Beste (Q36391177)
+summary: beat dumped bundesliga-401884706-g1.png (photo=True)
+summary: beat dumped bundesliga-401884706-g2.png (photo=True)
+summary: beat dumped bundesliga-401884706-g3.png (photo=True)
+summary: beat dumped bundesliga-401884706-g4.png (photo=False)
+summary: beat dumped bundesliga-401884706-g5.png (photo=True)
+summary: beat dumped bundesliga-401884707-g1.png (photo=True)
+summary: beat dumped bundesliga-401884707-g2.png (photo=True)
+summary: beat dumped bundesliga-401884707-g3.png (photo=True)
+summary: beat dumped bundesliga-401884707-g4.png (photo=True)
+photos: no P18 for Afonso Moreira (Q121423143)
+summary: beat dumped bundesliga-401884702-g1.png (photo=True)
+summary: beat dumped bundesliga-401884702-g2.png (photo=False)
+summary: beat dumped bundesliga-401884702-g3.png (photo=True)
+[goalzy] فيديو أصلي: جديد 4، منشور 62
 [goalzy] فيديو: تعذّر جلب خلاصة LALIGA EA SPORTS: HTTP Error 503: Service Unavailable
-[goalzy] فيديو: تعذّر جلب خلاصة Bundesliga: HTTP Error 503: Service Unavailable
+[goalzy] فيديو: تعذّر جلب خلاصة Serie A: HTTP Error 503: Service Unavailable
 [goalzy] فيديو: ملخصات رسمية مضمّنة 52 (جديد 0)
 [goalzy] live pages: 20 written of 216 candidate matches (0 skipped: kick-off passed, feed still says not started)
 [goalzy] مدونة: مقالات جديدة []
@@ -75,35 +72,41 @@ summary: beat dumped serie-a-401875032-g3.png (photo=True)
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy] EN: 781 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 377 مباراة، 16 جدولًا
-=== upload step 2026-12-15T05:43:07Z ===
-total 24208
-drwxr-xr-x 2 runner runner   32768 Dec 15 05:20 .
+=== upload step 2026-12-15T06:23:51Z ===
+total 23592
+drwxr-xr-x 2 runner runner   32768 Dec 15 06:21 .
 drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
 -rw-r--r-- 1 runner runner    1914 Dec 13 12:21 bundesliga-401884701.json
+-rw-r--r-- 1 runner runner     308 Dec 15 06:21 bundesliga-401884702.caption.txt
+-rw-r--r-- 1 runner runner   81670 Dec 15 06:21 bundesliga-401884702.jpg
+-rw-r--r-- 1 runner runner    1938 Dec 15 06:21 bundesliga-401884702.json
+-rw-r--r-- 1 runner runner  889311 Dec 15 06:21 bundesliga-401884702.mp4
 -rw-r--r-- 1 runner runner     219 Dec 13 14:21 bundesliga-401884703.caption.txt
 -rw-r--r-- 1 runner runner   74648 Dec 13 14:21 bundesliga-401884703.jpg
 -rw-r--r-- 1 runner runner    1948 Dec 13 14:21 bundesliga-401884703.json
 -rw-r--r-- 1 runner runner     251 Dec 13 10:21 bundesliga-401884704.caption.txt
 -rw-r--r-- 1 runner runner   75286 Dec 13 10:21 bundesliga-401884704.jpg
 -rw-r--r-- 1 runner runner    1954 Dec 13 10:21 bundesliga-401884704.json
--rw-r--r-- 1 runner runner     268 Dec 14 18:44 bundesliga-401884706.caption.txt
--rw-r--r-- 1 runner runner   76874 Dec 14 18:44 bundesliga-401884706.jpg
--rw-r--r-- 1 runner runner    2244 Dec 14 18:44 bundesliga-401884706.json
+-rw-r--r-- 1 runner runner     268 Dec 15 06:21 bundesliga-401884706.caption.txt
+-rw-r--r-- 1 runner runner   76874 Dec 15 06:21 bundesliga-401884706.jpg
+-rw-r--r-- 1 runner runner    2244 Dec 15 06:21 bundesliga-401884706.json
+-rw-r--r-- 1 runner runner 1401109 Dec 15 06:21 bundesliga-401884706.mp4
+-rw-r--r-- 1 runner runner     311 Dec 15 06:21 bundesliga-401884707.caption.txt
+-rw-r--r-- 1 runner runner   84012 Dec 15 06:21 bundesliga-401884707.jpg
+-rw-r--r-- 1 runner runner    2201 Dec 15 06:21 bundesliga-401884707.json
+-rw-r--r-- 1 runner runner 1126983 Dec 15 06:21 bundesliga-401884707.mp4
 -rw-r--r-- 1 runner runner     284 Dec 12 18:22 bundesliga-401884708.caption.txt
 -rw-r--r-- 1 runner runner   79249 Dec 12 18:22 bundesliga-401884708.jpg
 -rw-r--r-- 1 runner runner    1967 Dec 12 18:22 bundesliga-401884708.json
 -rw-r--r-- 1 runner runner     294 Dec 13 14:21 bundesliga-401884709.caption.txt
 -rw-r--r-- 1 runner runner   84112 Dec 13 14:21 bundesliga-401884709.jpg
 -rw-r--r-- 1 runner runner    2182 Dec 13 14:21 bundesliga-401884709.json
--rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
--rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
--rw-r--r-- 1 runner runner    2146 Dec  8 06:22 bundesliga-401884710.json
--rw-r--r-- 1 runner runner     266 Dec  8 06:22 bundesliga-401884711.caption.txt
--rw-r--r-- 1 runner runner   83415 Dec  8 06:22 bundesliga-401884711.jpg
--rw-r--r-- 1 runner runner    1560 Dec  8 06:22 bundesliga-401884711.json
--rw-r--r-- 1 runner runner     263 Dec  7 21:23 caf-champions-league-401932156.caption.txt
--rw-r--r-- 1 runner runner   82728 Dec  7 21:23 caf-champions-league-401932156.jpg
--rw-r--r-- 1 runner runner    1511 Dec  7 21:23 caf-champions-league-401932156.json
-yt_upload: nothing new to upload (sidecars=125, registry=89, force=-)
+thumb ok 01YaSUvTJ_k try 1
+uploaded bundesliga-401884706 01YaSUvTJ_k private Goalzy | جولزي thumb=True
+thumb ok -E2M3Mt2coc try 1
+uploaded bundesliga-401884707 -E2M3Mt2coc private Goalzy | جولزي thumb=True
+thumb ok yvGBAcvr38g try 1
+uploaded bundesliga-401884702 yvGBAcvr38g private Goalzy | جولزي thumb=True
+yt_upload: uploaded 3 of 3
