@@ -1,5 +1,8 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (40 بعد إزالة التكرار)
-[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['National Bank', 'Pyramids FC', 'Zamalek SC', "Tala'ea El Gaish", 'Wadi Degla FC', 'Smouha SC', 'Al Ahly SC', 'Suez Petrojet', 'ZED FC', 'El Gouna FC', 'Al Ittihad Alexandria', 'Abo Qir Semad', 'Olympic El Qanah FC', 'Al Mokawloon Al Arab', 'Ghazl Al Mahalla', 'Al Masry SC', 'Modern Sport FC', 'Al Sharkeyah-ENPPI']
+[goalzy] مصدر غير متاح: اليوم السابع - رياضة (فشل الاتصال https://www.youm7.com/rss/SectionRss?SectionID=298: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.
+The last 30x error message was:
+Found)
+[goalzy] أخبار جديدة: 5 من 65 عنصرًا (23 بعد إزالة التكرار)
+[goalzy] OpenFoot فشل أو بيانات ناقصة: missing arabic names ['Olympic El Qanah FC', 'ZED FC', 'Smouha SC', 'Al Sharkeyah-ENPPI', 'Wadi Degla FC', 'Pyramids FC', "Tala'ea El Gaish", 'Modern Sport FC', 'Ghazl Al Mahalla', 'Zamalek SC', 'Al Ittihad Alexandria', 'El Gouna FC', 'National Bank', 'Suez Petrojet', 'Al Masry SC', 'Al Mokawloon Al Arab', 'Abo Qir Semad', 'Al Ahly SC']
 [goalzy] استخدام آخر نسخة كاملة محفوظة من OpenFoot
 [goalzy] مباريات: 377 — دوريات بجداول: 16
 photos: no P18 for James Hill (Q6136057)
@@ -58,7 +61,7 @@ summary: beat dumped serie-a-401874766-g6.png (photo=True)
 photos: no P18 for Nesta Elphege (Q137999711)
 summary: beat dumped serie-a-401874761-g1.png (photo=False)
 [goalzy] فيديو أصلي: جديد 0، منشور 59
-[goalzy] فيديو: ملخصات رسمية مضمّنة 52 (جديد 2)
+[goalzy] فيديو: ملخصات رسمية مضمّنة 52 (جديد 0)
 [goalzy] live pages: 20 written of 216 candidate matches
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 22 مقال منشور
@@ -76,7 +79,7 @@ summary: beat dumped serie-a-401874761-g1.png (photo=False)
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy] EN: 781 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 377 مباراة، 16 جدولًا
-=== upload step 2026-12-15T00:24:00Z ===
+=== upload step 2026-12-15T02:24:33Z ===
 total 24368
 drwxr-xr-x 2 runner runner   32768 Dec 14 22:21 .
 drwxr-xr-x 5 runner runner    4096 Dec 13 18:00 ..
@@ -107,46 +110,10 @@ drwxr-xr-x 5 runner runner    4096 Dec 13 18:00 ..
 -rw-r--r-- 1 runner runner     263 Dec  7 21:23 caf-champions-league-401932156.caption.txt
 -rw-r--r-- 1 runner runner   82728 Dec  7 21:23 caf-champions-league-401932156.jpg
 -rw-r--r-- 1 runner runner    1511 Dec  7 21:23 caf-champions-league-401932156.json
-upload failed serie-a-401874766 HTTP Error 400: Bad Request {
-  "error": {
-    "code": 400,
-    "message": "The user has exceeded the number of videos they may upload.",
-    "errors": [
-      {
-        "message": "The user has exceeded the number of videos they may upload.",
-        "domain": "youtube.video",
-        "reason": "uploadLimitExceeded"
-      }
-    ]
-  }
-}
-
-upload failed serie-a-401875007 HTTP Error 400: Bad Request {
-  "error": {
-    "code": 400,
-    "message": "The user has exceeded the number of videos they may upload.",
-    "errors": [
-      {
-        "message": "The user has exceeded the number of videos they may upload.",
-        "domain": "youtube.video",
-        "reason": "uploadLimitExceeded"
-      }
-    ]
-  }
-}
-
-upload failed la-liga-401882772 HTTP Error 400: Bad Request {
-  "error": {
-    "code": 400,
-    "message": "The user has exceeded the number of videos they may upload.",
-    "errors": [
-      {
-        "message": "The user has exceeded the number of videos they may upload.",
-        "domain": "youtube.video",
-        "reason": "uploadLimitExceeded"
-      }
-    ]
-  }
-}
-
-yt_upload: uploaded 0 of 3
+thumb ok acri2Skz08E try 1
+uploaded serie-a-401874766 acri2Skz08E private Goalzy | جولزي thumb=True
+thumb ok qpXV3vtngLE try 1
+uploaded serie-a-401875007 qpXV3vtngLE private Goalzy | جولزي thumb=True
+thumb ok U2wKWRtSeag try 1
+uploaded la-liga-401882772 U2wKWRtSeag private Goalzy | جولزي thumb=True
+yt_upload: uploaded 3 of 3
