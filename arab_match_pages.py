@@ -199,7 +199,96 @@ def last_results(entry, team_id, lang, limit=3):
     return "".join(out)
 
 
-def build_page(entry, m, lang, en_names, head, tail, target_country="iraq"):
+def form_line(entry, team_id, lang, limit=3):
+    """'فوز، تعادل، خسارة' from the team's last results, most recent first."""
+    seq = []
+    for m in entry.get("matches") or []:
+        if m.get("status") != "finished":
+            continue
+        hs, as_ = m["home"].get("score"), m["away"].get("score")
+        if hs is None or as_ is None:
+            continue
+        if team_id == m["home"].get("id"):
+            mine, theirs = hs, as_
+        elif team_id == m["away"].get("id"):
+            mine, theirs = as_, hs
+        else:
+            continue
+        seq.append("W" if mine > theirs else ("D" if mine == theirs else "L"))
+        if len(seq) >= limit:
+            break
+    if not seq:
+        return ""
+    if lang == "en":
+        names = {"W": "win", "D": "draw", "L": "loss"}
+        return ", ".join(names[x] for x in seq)
+    names = {"W": "فوز", "D": "تعادل", "L": "خسارة"}
+    return "، ".join(names[x] for x in seq)
+
+
+def table_row(entry, team_id):
+    for row in entry.get("table") or []:
+        if row.get("team_id") == team_id:
+            return row
+    return None
+
+
+def summary_text(entry, m, lang, home, away, league, score, finished):
+    """Two honest sentences built only from the numbers on the page."""
+    rh, ra = table_row(entry, m["home"].get("id")), table_row(entry, m["away"].get("id"))
+    fh, fa = form_line(entry, m["home"].get("id"), lang), form_line(entry, m["away"].get("id"), lang)
+    if lang == "en":
+        parts = []
+        if finished and score and score != "—":
+            a, b = score.split(" - ")
+            if a == b:
+                parts.append("%s and %s drew %s in %s." % (home, away, score, league))
+            else:
+                winner, loser = (home, away) if int(a) > int(b) else (away, home)
+                parts.append("%s beat %s %s in %s." % (winner, loser, score, league))
+        else:
+            parts.append("%s meet %s in %s." % (home, away, league))
+        pos = []
+        for team, row in ((home, rh), (away, ra)):
+            if row:
+                pos.append("%s are %s with %s points from %s games" % (
+                    team, row.get("rank"), num(row.get("points")), num(row.get("played"))))
+        if pos:
+            parts.append("In the table, " + " and ".join(pos) + ".")
+        if fh:
+            parts.append("%s's last results: %s." % (home, fh))
+        if fa:
+            parts.append("%s's last results: %s." % (away, fa))
+        return " ".join(parts[:4])
+    parts = []
+    if finished and score and score != "—":
+        a, b = score.split(" - ")
+        if a == b:
+            parts.append("تعادل %s و%s %s في %s." % (home, away, score, league))
+        else:
+            winner, loser = (home, away) if int(a) > int(b) else (away, home)
+            parts.append("فاز %s على %s %s في %s." % (winner, loser, score, league))
+    else:
+        parts.append("يلتقي %s و%s في %s." % (home, away, league))
+    pos = []
+    for team, row in ((home, rh), (away, ra)):
+        if row:
+            played = num(row.get("played"))
+            pts = num(row.get("points"))
+            unit = "مباريات" if isinstance(played, int) and played <= 10 else "مباراة"
+            punit = "نقاط" if isinstance(pts, int) and pts <= 10 else "نقطة"
+            pos.append("%s في المركز %s برصيد %s %s من %s %s" % (
+                team, num(row.get("rank")), pts, punit, played, unit))
+    if pos:
+        parts.append("وفي الجدول " + " و".join(pos) + ".")
+    if fh:
+        parts.append("آخر نتائج %s: %s." % (home, fh))
+    if fa:
+        parts.append("آخر نتائج %s: %s." % (away, fa))
+    return " ".join(parts[:4])
+
+
+def build_page(entry, m, lang, en_names, head, tail, target_country="iraq", indexable=True):
     slug = "%s-%s" % (entry["slug"], m["id"])
     path = "/en/matches/%s/" if lang == "en" else "/matches/%s/"
     url = BASE + path % slug
@@ -261,6 +350,7 @@ def build_page(entry, m, lang, en_names, head, tail, target_country="iraq"):
         "country": "All %s matches" % league if lang == "en" else "كل مباريات %s" % league,
     }
 
+    lede = summary_text(entry, m, lang, home, away, league, score, finished)
     rows = standings_rows(entry, {m["home"].get("id"), m["away"].get("id")}, lang)
     table_block = ""
     if rows:
@@ -286,6 +376,7 @@ def build_page(entry, m, lang, en_names, head, tail, target_country="iraq"):
         '<div class="wrap"><div class="crumbs"><a href="/">%s</a> / '
         '<a href="/matches/">%s</a> / <a href="%s">%s</a></div>'
         '<h1 style="font-size:22px;margin:0 0 12px;line-height:1.5">%s</h1>'
+        '<p class="lede" style="margin:0 0 14px;line-height:1.9">%s</p>'
         '<div class="panel" style="margin-bottom:16px">'
         '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">'
         '<span class="tag">%s</span><span class="meta">%s</span></div>'
@@ -304,7 +395,7 @@ def build_page(entry, m, lang, en_names, head, tail, target_country="iraq"):
         '<p class="meta"><a href="%s">%s</a> · <a href="/matches/">%s</a></p></div>'
         "%s%s</div>"
         % ("الرئيسية" if lang != "en" else "Home", "المباريات" if lang != "en" else "Matches",
-           country_href, esc(league), h1, esc(league), esc(when),
+           country_href, esc(league), h1, esc(lede), esc(league), esc(when),
            esc(home), score, state, esc(away),
            L["data"], zone_line,
            L["comp"], esc(league), L["round"], esc(rnd), L["venue"], esc(venue),
@@ -313,6 +404,8 @@ def build_page(entry, m, lang, en_names, head, tail, target_country="iraq"):
            table_block, last_block)
     )
     alt_head = head_for(head, lang, title, desc, url, alt_url)
+    if not indexable:
+        alt_head = alt_head.replace("</head>", '<meta name="robots" content="noindex,follow">\n</head>', 1)
     alt_head = re.sub(r'(?is)<script type="application/ld\+json">.*?</script>',
                       jsonld(h1, m.get("kickoff") or "", url, league, home, away),
                       alt_head, count=1)
@@ -452,23 +545,36 @@ def main(site=None, data=None):
                     "home": (em.get("home") or {}).get("name"),
                     "away": (em.get("away") or {}).get("name")}
         made = 0
+        cut = now - timedelta(days=7)
+        horizon = now + timedelta(days=target["live_days"])
         for m in entry["matches"]:
             if not m.get("id"):
                 continue
             for lang, head, tail in (("ar", head_ar, tail_ar), ("en", head_en, tail_en)):
                 if not head:
                     continue
-                slug, dt, finished = build_page(entry, m, lang, en_names, head, tail, target["country"])
+                dt = kickoff_dt(m.get("kickoff"))
+                finished = m.get("status") == "finished"
+                indexable = True
+                if dt is not None and ZoneInfo is not None:
+                    indexable = bool(
+                        (finished and dt >= cut)
+                        or (not finished and dt <= horizon)
+                        or dt.astimezone(ZoneInfo("Africa/Cairo")).date() == now.date()
+                    )
+                slug, dt, finished = build_page(entry, m, lang, en_names, head, tail,
+                                                target["country"], indexable)
                 made += 1
                 if lang == "ar":
-                    urls.append(BASE + "/matches/%s/" % slug)
+                    if indexable:
+                        urls.append(BASE + "/matches/%s/" % slug)
                     if (not finished and dt is not None
                             and now <= dt <= now + timedelta(days=target["live_days"])):
                         total_live += build_live(entry, m, lang, en_names, head, tail, slug)
                         if total_live:
                             add_live_button(slug)
                         urls.append(BASE + "/live/%s/" % slug)
-                else:
+                elif indexable:
                     urls.append(BASE + "/en/matches/%s/" % slug)
         total_pages += made
         for lang in ("ar", "en"):
