@@ -1,20 +1,10 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (23 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 5 من 85 عنصرًا (29 بعد إزالة التكرار)
 [goalzy] مباريات: 377 — دوريات بجداول: 16
-photos: no P18 for Johan Manzambi (Q125376751)
-photos: no P18 for Alysson (Q129905714)
-summary: beat dumped premier-league-401879208-g1.png (photo=True)
-summary: beat dumped premier-league-401879208-g2.png (photo=False)
-summary: beat dumped premier-league-401879208-g3.png (photo=True)
-summary: beat dumped premier-league-401879208-g4.png (photo=False)
-summary: beat dumped premier-league-401879208-g5.png (photo=False)
-summary: beat dumped premier-league-401879208-g6.png (photo=True)
 summary: beat dumped premier-league-401879207-g1.png (photo=True)
 summary: beat dumped premier-league-401879207-g2.png (photo=True)
 summary: beat dumped premier-league-401879207-g3.png (photo=True)
 summary: beat dumped premier-league-401879205-g1.png (photo=True)
 summary: beat dumped premier-league-401879205-g2.png (photo=True)
-summary: beat dumped la-liga-401882768-g1.png (photo=True)
-summary: beat dumped la-liga-401882768-g2.png (photo=True)
 photos: no P18 for Carlos Espí (Q124636010)
 summary: beat dumped la-liga-401882769-g1.png (photo=True)
 summary: beat dumped la-liga-401882769-g2.png (photo=True)
@@ -23,8 +13,6 @@ summary: beat dumped la-liga-401882769-g4.png (photo=True)
 summary: beat dumped la-liga-401882769-g5.png (photo=False)
 summary: beat dumped la-liga-401882772-g1.png (photo=True)
 summary: beat dumped la-liga-401882772-g2.png (photo=True)
-photos: no P18 for Nesta Elphege (Q137999711)
-summary: beat dumped serie-a-401874761-g1.png (photo=False)
 summary: beat dumped serie-a-401875028-g1.png (photo=True)
 summary: beat dumped serie-a-401875028-g2.png (photo=True)
 summary: beat dumped serie-a-401875032-g1.png (photo=True)
@@ -34,10 +22,6 @@ photos: no P18 for Idrissa Touré (Q23047466)
 summary: beat dumped serie-a-401874783-g1.png (photo=True)
 summary: beat dumped serie-a-401874783-g2.png (photo=False)
 summary: beat dumped serie-a-401874783-g3.png (photo=True)
-summary: beat dumped bundesliga-401884707-g1.png (photo=True)
-summary: beat dumped bundesliga-401884707-g2.png (photo=True)
-summary: beat dumped bundesliga-401884707-g3.png (photo=True)
-summary: beat dumped bundesliga-401884707-g4.png (photo=True)
 photos: no P18 for Afonso Moreira (Q121423143)
 summary: beat dumped bundesliga-401884702-g1.png (photo=True)
 summary: beat dumped bundesliga-401884702-g2.png (photo=False)
@@ -48,13 +32,20 @@ summary: beat dumped ligue-1-401876368-g2.png (photo=False)
 summary: beat dumped ligue-1-401876368-g3.png (photo=True)
 summary: no report text for of00bf55a4, falling back to match facts
 summary: skip of00bf55a4 (goals exist but no scoring events in the feed)
-[goalzy] فيديو أصلي: جديد 2، منشور 63
+summary: no report text for of6957dd34, falling back to match facts
+summary: skip of6957dd34 (goals exist but no scoring events in the feed)
+summary: no report text for of2f89f056, falling back to match facts
+summary: skip of2f89f056 (goals exist but no scoring events in the feed)
+summary: no report text for ofbdf4c4fa, falling back to match facts
+summary: skip ofbdf4c4fa (goals exist but no scoring events in the feed)
+[goalzy] فيديو أصلي: جديد 4، منشور 63
 [goalzy] فيديو: ملخصات رسمية مضمّنة 52 (جديد 0)
 [goalzy] live pages: 20 written of 216 candidate matches (0 skipped: kick-off passed, feed still says not started)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 22 مقال منشور
-[goalzy] EN pages skipped (incomplete translation): 2
+[goalzy] EN pages skipped (incomplete translation): 3
 [goalzy]   /: arabic left ['مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy', 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعالمية. مجاني وبلا إعلانات، ويُحدَّث تلقائيًا كل 3 ساعات.', 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy']
+[goalzy]   /news/Ex-Scotland-defender-Pressley-resigns-as-Dundee-boss-10888b77/: arabic left ['لا توجد أخبار ذات صلة بعد.']
 [goalzy]   /news/Charity-renews-calls-for-temporary-concussion-subs-090e3448/: arabic left ['لا توجد أخبار ذات صلة بعد.']
 [goalzy]   RESIDUAL 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'  e.g. 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'
 [goalzy]   RESIDUAL 'مباريات اليوم Cairo and Riyadh time: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، و'  e.g. 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، '
@@ -65,19 +56,19 @@ summary: skip of00bf55a4 (goals exist but no scoring events in the feed)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعال'  e.g. 'مواعيد المباريات بتوقيت القاهرة، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية وا'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
-[goalzy] EN: 781 pages, 60 articles, sections ['europe', 'world']
+[goalzy] EN: 780 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 377 مباراة، 16 جدولًا
-=== upload step 2026-12-15T08:22:35Z ===
-total 22612
-drwxr-xr-x 2 runner runner   32768 Dec 15 08:20 .
+=== upload step 2026-12-15T10:22:41Z ===
+total 18912
+drwxr-xr-x 2 runner runner   32768 Dec 15 10:20 .
 drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
 -rw-r--r-- 1 runner runner    1914 Dec 13 12:21 bundesliga-401884701.json
--rw-r--r-- 1 runner runner     308 Dec 15 08:20 bundesliga-401884702.caption.txt
--rw-r--r-- 1 runner runner   81670 Dec 15 08:20 bundesliga-401884702.jpg
--rw-r--r-- 1 runner runner    1938 Dec 15 08:20 bundesliga-401884702.json
--rw-r--r-- 1 runner runner  889300 Dec 15 08:20 bundesliga-401884702.mp4
+-rw-r--r-- 1 runner runner     308 Dec 15 10:20 bundesliga-401884702.caption.txt
+-rw-r--r-- 1 runner runner   81670 Dec 15 10:20 bundesliga-401884702.jpg
+-rw-r--r-- 1 runner runner    1938 Dec 15 10:20 bundesliga-401884702.json
+-rw-r--r-- 1 runner runner  888660 Dec 15 10:20 bundesliga-401884702.mp4
 -rw-r--r-- 1 runner runner     219 Dec 13 14:21 bundesliga-401884703.caption.txt
 -rw-r--r-- 1 runner runner   74648 Dec 13 14:21 bundesliga-401884703.jpg
 -rw-r--r-- 1 runner runner    1948 Dec 13 14:21 bundesliga-401884703.json
@@ -90,7 +81,6 @@ drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     311 Dec 15 08:20 bundesliga-401884707.caption.txt
 -rw-r--r-- 1 runner runner   84012 Dec 15 08:20 bundesliga-401884707.jpg
 -rw-r--r-- 1 runner runner    2201 Dec 15 08:20 bundesliga-401884707.json
--rw-r--r-- 1 runner runner 1129036 Dec 15 08:20 bundesliga-401884707.mp4
 -rw-r--r-- 1 runner runner     284 Dec 12 18:22 bundesliga-401884708.caption.txt
 -rw-r--r-- 1 runner runner   79249 Dec 12 18:22 bundesliga-401884708.jpg
 -rw-r--r-- 1 runner runner    1967 Dec 12 18:22 bundesliga-401884708.json
@@ -98,6 +88,7 @@ drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner   84112 Dec 13 14:21 bundesliga-401884709.jpg
 -rw-r--r-- 1 runner runner    2182 Dec 13 14:21 bundesliga-401884709.json
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
+-rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
 upload failed ligue-1-401876368 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
