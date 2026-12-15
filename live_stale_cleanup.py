@@ -39,6 +39,48 @@ def stale(page):
     return start < datetime.now(timezone.utc) - timedelta(hours=GRACE_HOURS)
 
 
+HEADERS = u"""# HTML must revalidate on every request so a new build shows immediately.
+# Static assets keep a long cache; their names change with the build.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.css
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.svg
+  Cache-Control: public, max-age=604800
+
+/*.png
+  Cache-Control: public, max-age=604800
+
+/*.jpg
+  Cache-Control: public, max-age=604800
+
+/*.webp
+  Cache-Control: public, max-age=604800
+
+/*
+  Cache-Control: public, max-age=0, must-revalidate
+"""
+
+
+def write_headers(site):
+    path = os.path.join(site, "_headers")
+    try:
+        with io.open(path, encoding="utf-8") as fh:
+            if fh.read() == HEADERS:
+                print("site headers: already current")
+                return
+    except OSError:
+        pass
+    with io.open(path, "w", encoding="utf-8") as fh:
+        fh.write(HEADERS)
+    print("site headers: written (_headers)")
+
+
 def main():
     if not os.path.isdir(LIVE):
         print("live cleanup: no live folder, skipped")
@@ -52,6 +94,7 @@ def main():
             removed.append(name)
     print("live cleanup: removed %d stale page(s)%s" % (
         len(removed), (": " + ", ".join(removed[:5])) if removed else ""))
+    write_headers(SITE)
 
 
 if __name__ == "__main__":
