@@ -439,6 +439,12 @@ def main():
     except Exception as exc:  # noqa: BLE001
         print("arab match pages: skipped (%s)" % exc)
 
+    try:
+        import match_index_patch
+        match_index_patch.main(SITE, DATA)
+    except Exception as exc:  # noqa: BLE001
+        print("match index: skipped (%s)" % exc)
+
 
 if __name__ == "__main__":
     try:
