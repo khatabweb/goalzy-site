@@ -1,6 +1,5 @@
-[goalzy] مصدر غير متاح: سبورت 360 (فشل الاتصال https://arabic.sport360.com/feed: HTTP Error 403: Forbidden)
-[goalzy] أخبار جديدة: 5 من 75 عنصرًا (36 بعد إزالة التكرار)
-[goalzy] مباريات: 377 — دوريات بجداول: 16
+[goalzy] أخبار جديدة: 5 من 85 عنصرًا (32 بعد إزالة التكرار)
+[goalzy] مباريات: 363 — دوريات بجداول: 16
 summary: beat dumped premier-league-401879205-g1.png (photo=True)
 summary: beat dumped premier-league-401879205-g2.png (photo=True)
 summary: beat dumped la-liga-401882772-g1.png (photo=True)
@@ -36,11 +35,13 @@ summary: no report text for ofbdf4c4fa, falling back to match facts
 summary: skip ofbdf4c4fa (goals exist but no scoring events in the feed)
 summary: no report text for of70e269ef, falling back to match facts
 summary: skip of70e269ef (goals exist but no scoring events in the feed)
-[goalzy] فيديو أصلي: جديد 6، منشور 65
+summary: no report text for of7dd38aaa, falling back to match facts
+summary: skip of7dd38aaa (goals exist but no scoring events in the feed)
+[goalzy] فيديو أصلي: جديد 6، منشور 46
 [goalzy] فيديو: ملخصات رسمية مضمّنة 52 (جديد 0)
-[goalzy] live pages: 20 written of 216 candidate matches (0 skipped: kick-off passed, feed still says not started)
-[goalzy] مدونة: مقالات جديدة []
-[goalzy] مدونة: 22 مقال منشور
+[goalzy] live pages: 20 written of 215 candidate matches (0 skipped: kick-off passed, feed still says not started)
+[goalzy] مدونة: مقالات جديدة ['la-liga-table-analysis-2026-12-16']
+[goalzy] مدونة: 23 مقال منشور
 [goalzy] EN pages skipped (incomplete translation): 1
 [goalzy]   /: arabic left ['مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy', 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعالمية. مجاني وبلا إعلانات، ويُحدَّث تلقائيًا كل 3 ساعات.', 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy']
 [goalzy]   RESIDUAL 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'  e.g. 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'
@@ -51,11 +52,11 @@ summary: skip of70e269ef (goals exist but no scoring events in the feed)
 [goalzy]   RESIDUAL 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات'  e.g. 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعال'  e.g. 'مواعيد المباريات بتوقيت القاهرة، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية وا'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
-[goalzy] EN: 783 pages, 60 articles, sections ['europe', 'world', 'transfers']
-[goalzy] تم البناء: 80 خبرًا، 377 مباراة، 16 جدولًا
-=== upload step 2026-12-15T20:22:34Z ===
-total 17088
-drwxr-xr-x 2 runner runner   32768 Dec 15 20:20 .
+[goalzy] EN: 770 pages, 60 articles, sections ['europe', 'world', 'transfers']
+[goalzy] تم البناء: 80 خبرًا، 363 مباراة، 16 جدولًا
+=== upload step 2026-12-15T22:22:52Z ===
+total 17084
+drwxr-xr-x 2 runner runner   24576 Dec 15 20:20 .
 drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
