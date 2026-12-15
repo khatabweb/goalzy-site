@@ -1,4 +1,4 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (29 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 5 من 85 عنصرًا (23 بعد إزالة التكرار)
 [goalzy] مباريات: 377 — دوريات بجداول: 16
 photos: no P18 for Johan Manzambi (Q125376751)
 photos: no P18 for Alysson (Q129905714)
@@ -13,9 +13,6 @@ summary: beat dumped premier-league-401879207-g2.png (photo=True)
 summary: beat dumped premier-league-401879207-g3.png (photo=True)
 summary: beat dumped premier-league-401879205-g1.png (photo=True)
 summary: beat dumped premier-league-401879205-g2.png (photo=True)
-photos: no P18 for Bil Nsongo (Q137432242)
-summary: beat dumped la-liga-401882774-g1.png (photo=False)
-summary: beat dumped la-liga-401882774-g2.png (photo=True)
 summary: beat dumped la-liga-401882768-g1.png (photo=True)
 summary: beat dumped la-liga-401882768-g2.png (photo=True)
 photos: no P18 for Carlos Espí (Q124636010)
@@ -37,12 +34,6 @@ photos: no P18 for Idrissa Touré (Q23047466)
 summary: beat dumped serie-a-401874783-g1.png (photo=True)
 summary: beat dumped serie-a-401874783-g2.png (photo=False)
 summary: beat dumped serie-a-401874783-g3.png (photo=True)
-photos: no P18 for Niklas Beste (Q36391177)
-summary: beat dumped bundesliga-401884706-g1.png (photo=True)
-summary: beat dumped bundesliga-401884706-g2.png (photo=True)
-summary: beat dumped bundesliga-401884706-g3.png (photo=True)
-summary: beat dumped bundesliga-401884706-g4.png (photo=False)
-summary: beat dumped bundesliga-401884706-g5.png (photo=True)
 summary: beat dumped bundesliga-401884707-g1.png (photo=True)
 summary: beat dumped bundesliga-401884707-g2.png (photo=True)
 summary: beat dumped bundesliga-401884707-g3.png (photo=True)
@@ -51,9 +42,13 @@ photos: no P18 for Afonso Moreira (Q121423143)
 summary: beat dumped bundesliga-401884702-g1.png (photo=True)
 summary: beat dumped bundesliga-401884702-g2.png (photo=False)
 summary: beat dumped bundesliga-401884702-g3.png (photo=True)
-[goalzy] فيديو أصلي: جديد 4، منشور 62
-[goalzy] فيديو: تعذّر جلب خلاصة LALIGA EA SPORTS: HTTP Error 503: Service Unavailable
-[goalzy] فيديو: تعذّر جلب خلاصة Serie A: HTTP Error 503: Service Unavailable
+photos: no P18 for Zachary Athekame (Q130315786)
+summary: beat dumped ligue-1-401876368-g1.png (photo=True)
+summary: beat dumped ligue-1-401876368-g2.png (photo=False)
+summary: beat dumped ligue-1-401876368-g3.png (photo=True)
+summary: no report text for of00bf55a4, falling back to match facts
+summary: skip of00bf55a4 (goals exist but no scoring events in the feed)
+[goalzy] فيديو أصلي: جديد 2، منشور 63
 [goalzy] فيديو: ملخصات رسمية مضمّنة 52 (جديد 0)
 [goalzy] live pages: 20 written of 216 candidate matches (0 skipped: kick-off passed, feed still says not started)
 [goalzy] مدونة: مقالات جديدة []
@@ -72,17 +67,17 @@ summary: beat dumped bundesliga-401884702-g3.png (photo=True)
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy] EN: 781 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 377 مباراة، 16 جدولًا
-=== upload step 2026-12-15T06:23:51Z ===
-total 23592
-drwxr-xr-x 2 runner runner   32768 Dec 15 06:21 .
+=== upload step 2026-12-15T08:22:35Z ===
+total 22612
+drwxr-xr-x 2 runner runner   32768 Dec 15 08:20 .
 drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
 -rw-r--r-- 1 runner runner    1914 Dec 13 12:21 bundesliga-401884701.json
--rw-r--r-- 1 runner runner     308 Dec 15 06:21 bundesliga-401884702.caption.txt
--rw-r--r-- 1 runner runner   81670 Dec 15 06:21 bundesliga-401884702.jpg
--rw-r--r-- 1 runner runner    1938 Dec 15 06:21 bundesliga-401884702.json
--rw-r--r-- 1 runner runner  889311 Dec 15 06:21 bundesliga-401884702.mp4
+-rw-r--r-- 1 runner runner     308 Dec 15 08:20 bundesliga-401884702.caption.txt
+-rw-r--r-- 1 runner runner   81670 Dec 15 08:20 bundesliga-401884702.jpg
+-rw-r--r-- 1 runner runner    1938 Dec 15 08:20 bundesliga-401884702.json
+-rw-r--r-- 1 runner runner  889300 Dec 15 08:20 bundesliga-401884702.mp4
 -rw-r--r-- 1 runner runner     219 Dec 13 14:21 bundesliga-401884703.caption.txt
 -rw-r--r-- 1 runner runner   74648 Dec 13 14:21 bundesliga-401884703.jpg
 -rw-r--r-- 1 runner runner    1948 Dec 13 14:21 bundesliga-401884703.json
@@ -92,21 +87,43 @@ drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     268 Dec 15 06:21 bundesliga-401884706.caption.txt
 -rw-r--r-- 1 runner runner   76874 Dec 15 06:21 bundesliga-401884706.jpg
 -rw-r--r-- 1 runner runner    2244 Dec 15 06:21 bundesliga-401884706.json
--rw-r--r-- 1 runner runner 1401109 Dec 15 06:21 bundesliga-401884706.mp4
--rw-r--r-- 1 runner runner     311 Dec 15 06:21 bundesliga-401884707.caption.txt
--rw-r--r-- 1 runner runner   84012 Dec 15 06:21 bundesliga-401884707.jpg
--rw-r--r-- 1 runner runner    2201 Dec 15 06:21 bundesliga-401884707.json
--rw-r--r-- 1 runner runner 1126983 Dec 15 06:21 bundesliga-401884707.mp4
+-rw-r--r-- 1 runner runner     311 Dec 15 08:20 bundesliga-401884707.caption.txt
+-rw-r--r-- 1 runner runner   84012 Dec 15 08:20 bundesliga-401884707.jpg
+-rw-r--r-- 1 runner runner    2201 Dec 15 08:20 bundesliga-401884707.json
+-rw-r--r-- 1 runner runner 1129036 Dec 15 08:20 bundesliga-401884707.mp4
 -rw-r--r-- 1 runner runner     284 Dec 12 18:22 bundesliga-401884708.caption.txt
 -rw-r--r-- 1 runner runner   79249 Dec 12 18:22 bundesliga-401884708.jpg
 -rw-r--r-- 1 runner runner    1967 Dec 12 18:22 bundesliga-401884708.json
 -rw-r--r-- 1 runner runner     294 Dec 13 14:21 bundesliga-401884709.caption.txt
 -rw-r--r-- 1 runner runner   84112 Dec 13 14:21 bundesliga-401884709.jpg
 -rw-r--r-- 1 runner runner    2182 Dec 13 14:21 bundesliga-401884709.json
-thumb ok 01YaSUvTJ_k try 1
-uploaded bundesliga-401884706 01YaSUvTJ_k private Goalzy | جولزي thumb=True
-thumb ok -E2M3Mt2coc try 1
-uploaded bundesliga-401884707 -E2M3Mt2coc private Goalzy | جولزي thumb=True
-thumb ok yvGBAcvr38g try 1
-uploaded bundesliga-401884702 yvGBAcvr38g private Goalzy | جولزي thumb=True
-yt_upload: uploaded 3 of 3
+-rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
+upload failed ligue-1-401876368 HTTP Error 400: Bad Request {
+  "error": {
+    "code": 400,
+    "message": "The user has exceeded the number of videos they may upload.",
+    "errors": [
+      {
+        "message": "The user has exceeded the number of videos they may upload.",
+        "domain": "youtube.video",
+        "reason": "uploadLimitExceeded"
+      }
+    ]
+  }
+}
+
+upload failed serie-a-401874783 HTTP Error 400: Bad Request {
+  "error": {
+    "code": 400,
+    "message": "The user has exceeded the number of videos they may upload.",
+    "errors": [
+      {
+        "message": "The user has exceeded the number of videos they may upload.",
+        "domain": "youtube.video",
+        "reason": "uploadLimitExceeded"
+      }
+    ]
+  }
+}
+
+yt_upload: uploaded 0 of 2
