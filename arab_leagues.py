@@ -31,7 +31,8 @@ UA = "Mozilla/5.0 (compatible; Goalzy/1.0; +https://goalzy.pages.dev)"
 LANG = 27          # Arabic locale: team, player and competition names come back in Arabic
 EN_LANG = 1        # English locale, used only for the English pages
 # Competitions whose English page carries results, fixtures and scorers too.
-EN_SLUGS = ("qatar-stars-league", "iraq-stars-league", "jordan-pro-league")
+EN_SLUGS = ("qatar-stars-league", "iraq-stars-league", "jordan-pro-league",
+            "bahrain-premier-league")
 TZ = "Africa/Cairo"
 COUNTRY = 63       # Egypt (365scores country id used by their web client)
 SLEEP = 0.4        # polite gap between requests
@@ -44,6 +45,7 @@ COMPETITIONS = [
     {"slug": "kuwait-premier-league", "id": 5473, "group": "gulf",  "country": "الكويت"},
     {"slug": "qatar-stars-league",    "id": 408,  "group": "gulf",  "country": "قطر"},
     {"slug": "iraq-stars-league",     "id": 6822, "group": "arab",  "country": "العراق"},
+    {"slug": "bahrain-premier-league", "id": 5479, "group": "gulf", "country": "البحرين"},
     {"slug": "jordan-pro-league",     "id": 565,  "group": "arab",  "country": "الأردن"},
     {"slug": "caf-champions-league",  "id": 624,  "group": "caf",   "country": "أفريقيا"},
     {"slug": "caf-confederation-cup", "id": 627,  "group": "caf",   "country": "أفريقيا"},
