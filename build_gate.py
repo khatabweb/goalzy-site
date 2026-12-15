@@ -56,6 +56,19 @@ def check(site):
                 problems.append("matches/index.html lost gz-live-scores")
     except OSError:
         pass
+    for slug in ("iraq", "bahrain"):
+        try:
+            with io.open(os.path.join(site, "countries", slug, "index.html"), encoding="utf-8") as fh:
+                country = fh.read()
+        except OSError:
+            continue
+        links = sorted(set(re.findall(r'href="/matches/((?:iraq-stars-league|bahrain-premier-league)-[a-z0-9-]+)/"', country)))
+        for ms in links:
+            for rel in ("matches/%s/index.html" % ms, "en/matches/%s/index.html" % ms):
+                if _size(os.path.join(site, rel)) < 3000:
+                    problems.append("missing " + rel)
+        if links:
+            print("gate: %s page links %d match pages" % (slug, len(links)))
     try:
         with io.open(os.path.join(site, "sitemap.xml"), encoding="utf-8") as fh:
             urls = fh.read().count("<loc>")
