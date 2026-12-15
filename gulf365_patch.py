@@ -135,7 +135,7 @@ def main():
     patch("arab365.py", [(ARAB365_SRC_OLD, ARAB365_SRC_NEW),
                          (ARAB365_SRCEN_OLD, ARAB365_SRCEN_NEW),
                          (ARAB365_TARGET_OLD, ARAB365_TARGET_NEW)])
-    patch("arab_leagues.py", [(LEAGUES_OLD, LEAGUES_NEW)])
+    # arab_leagues.py now carries Bahrain itself; nothing to patch here.
     patch("arab.py", [(BAHRAIN_OLD, BAHRAIN_NEW),
                       (ARAB_FUNC_ANCHOR, ARAB_FUNC),
                       (ARAB_BRANCH_OLD, ARAB_BRANCH_NEW)])
