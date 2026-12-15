@@ -433,6 +433,12 @@ def main():
                 print("arab365: scorers page updated")
     print("arab365: pages updated %d (%s)" % (len(done), ", ".join(done)))
 
+    try:
+        import arab_match_pages
+        arab_match_pages.main(SITE, DATA)
+    except Exception as exc:  # noqa: BLE001
+        print("arab match pages: skipped (%s)" % exc)
+
 
 if __name__ == "__main__":
     try:
