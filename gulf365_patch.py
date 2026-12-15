@@ -131,6 +131,7 @@ def patch(path, pairs, required=True):
 
 
 def main():
+    wire_build_gate()
     patch("arab365.py", [(ARAB365_SRC_OLD, ARAB365_SRC_NEW),
                          (ARAB365_SRCEN_OLD, ARAB365_SRCEN_NEW),
                          (ARAB365_TARGET_OLD, ARAB365_TARGET_NEW)])
@@ -139,6 +140,40 @@ def main():
                       (ARAB_FUNC_ANCHOR, ARAB_FUNC),
                       (ARAB_BRANCH_OLD, ARAB_BRANCH_NEW)])
 
+
+GATE_ANCHOR = '    print("live cleanup: removed %d stale page(s)%s" % ('
+
+GATE_CALL = (
+    '    try:\n'
+    '        import build_gate\n'
+    '        if not build_gate.check(SITE):\n'
+    '            sys.exit(1)\n'
+    '    except SystemExit:\n'
+    '        raise\n'
+    '    except Exception as _exc:  # noqa: BLE001\n'
+    '        print("::error title=Build gate missing::%s" % _exc)\n'
+    '        sys.exit(1)\n'
+    '\n')
+
+
+def wire_build_gate():
+    path = os.path.join(ROOT, 'live_stale_cleanup.py')
+    try:
+        with io.open(path, encoding='utf-8') as fh:
+            src = fh.read()
+    except OSError:
+        print('gulf365: live_stale_cleanup.py not found, gate not wired')
+        return
+    if 'build_gate.check' in src:
+        print('gulf365: build gate already wired')
+        return
+    if GATE_ANCHOR not in src:
+        print('gulf365: gate anchor not found, gate not wired')
+        return
+    src = src.replace(GATE_ANCHOR, GATE_CALL + GATE_ANCHOR, 1)
+    with io.open(path, 'w', encoding='utf-8') as fh:
+        fh.write(src)
+    print('gulf365: build gate wired into live_stale_cleanup.py')
 
 if __name__ == "__main__":
     main()
