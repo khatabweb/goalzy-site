@@ -344,8 +344,12 @@ CALL = u'    _live_write_all(matches, standings, all_leaders, summaries)\n'
 
 UNCERTAIN_OLD = '    status = "مباشر الآن" if m["state"] == "in" else ("انتهت" if m["completed"] else "لم تبدأ")'
 UNCERTAIN_NEW = ('    status = "مباشر الآن" if m["state"] == "in" else ('
-                 '"انتهت" if m["completed"] else ("غير مؤكد" if m.get("uncertain") else "لم تبدأ"))')
+                 '"انتهت" if m["completed"] else ("غير مؤكد" if m.get("uncertain") else "لم تبدأ"))\n'
+                 '    _unc_note = (u\'<p class="meta" style="margin-top:10px">بيانات هذه المباراة غير مؤكدة من المصدر: '
+                 'الموعد فات ولم تُسجَّل النتيجة بعد.</p>\') if m.get("uncertain") else u""')
 UNCERTAIN_ANCHOR = '    write_page("/matches/", render_matches_index(matches))'
+UNCERTAIN_TPL_OLD = '{team_block("away", m["away"])}\n</div>\n</div>'
+UNCERTAIN_TPL_NEW = '{team_block("away", m["away"])}\n</div>\n{_unc_note}</div>'
 
 UNCERTAIN_CODE = u'''
 def _mark_uncertain(matches, hours=3):
@@ -375,6 +379,10 @@ def patch_uncertain(src):
         print("live pages: uncertain anchors not found, skipped")
         return src
     src = src.replace(UNCERTAIN_OLD, UNCERTAIN_NEW, 1)
+    if UNCERTAIN_TPL_OLD in src:
+        src = src.replace(UNCERTAIN_TPL_OLD, UNCERTAIN_TPL_NEW, 1)
+    else:
+        print("live pages: uncertain template anchor not found")
     src = src.replace(UNCERTAIN_ANCHOR, "    _mark_uncertain(matches)\n" + UNCERTAIN_ANCHOR, 1)
     src = src.replace("def render_match_page(m, summary, related):",
                       UNCERTAIN_CODE + "\n\ndef render_match_page(m, summary, related):", 1)
