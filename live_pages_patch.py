@@ -340,17 +340,62 @@ def _live_write_all(matches, standings, all_leaders, summaries):
 CALL = u'    _live_write_all(matches, standings, all_leaders, summaries)\n'
 
 
+
+UNCERTAIN_OLD = '    status = "مباشر الآن" if m["state"] == "in" else ("انتهت" if m["completed"] else "لم تبدأ")'
+UNCERTAIN_NEW = ('    status = "مباشر الآن" if m["state"] == "in" else ('
+                 '"انتهت" if m["completed"] else ("غير مؤكد" if m.get("uncertain") else "لم تبدأ"))')
+UNCERTAIN_ANCHOR = '    write_page("/matches/", render_matches_index(matches))'
+
+UNCERTAIN_CODE = u'''
+def _mark_uncertain(matches, hours=3):
+    """Flag fixtures still marked not-started long after kick-off."""
+    n = 0
+    now = datetime.now(timezone.utc)
+    for m in matches:
+        if m.get("state") != "pre":
+            continue
+        try:
+            ko = datetime.fromisoformat(m["kickoff"].replace("Z", "+00:00"))
+        except Exception:  # noqa: BLE001
+            continue
+        if ko < now - timedelta(hours=hours):
+            m["uncertain"] = True
+            m["status"] = u"غير مؤكد"
+            n += 1
+    if n:
+        log(f"matches: {n} past kick-off with no result marked غير مؤكد")
+'''
+
+
+def patch_uncertain(src):
+    if "_mark_uncertain" in src:
+        return src
+    if UNCERTAIN_OLD not in src or UNCERTAIN_ANCHOR not in src:
+        print("live pages: uncertain anchors not found, skipped")
+        return src
+    src = src.replace(UNCERTAIN_OLD, UNCERTAIN_NEW, 1)
+    src = src.replace(UNCERTAIN_ANCHOR, "    _mark_uncertain(matches)\n" + UNCERTAIN_ANCHOR, 1)
+    src = src.replace("def render_match_page(m, summary, related):",
+                      UNCERTAIN_CODE + "\n\ndef render_match_page(m, summary, related):", 1)
+    print("live pages: uncertain matches marked")
+    return src
+
+
 def main():
     with io.open(TARGET, encoding="utf-8") as fh:
         src = fh.read()
     if "_live_write_all" in src:
         print("live pages: goalzy.py already patched")
+        if patch_uncertain(src) != src:
+            with io.open(TARGET, "w", encoding="utf-8") as fh:
+                fh.write(patch_uncertain(src))
         return
     if ANCHOR_DEF not in src or ANCHOR_CALL not in src:
         print("live pages: anchors not found, skipped")
         return
     src = src.replace(ANCHOR_DEF, CODE + "\n\n" + ANCHOR_DEF, 1)
     src = src.replace(ANCHOR_CALL, CALL + ANCHOR_CALL, 1)
+    src = patch_uncertain(src)
     with io.open(TARGET, "w", encoding="utf-8") as fh:
         fh.write(src)
     print("live pages: goalzy.py patched (renderer + call)")
