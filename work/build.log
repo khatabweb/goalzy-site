@@ -1,4 +1,4 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (32 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 5 من 85 عنصرًا (35 بعد إزالة التكرار)
 [goalzy] مباريات: 363 — دوريات بجداول: 16
 photos: no P18 for Abdullah Al-Salem (Q22812678)
 summary: beat dumped saudi-league-401900851-g1.png (photo=True)
@@ -38,13 +38,14 @@ summary: no report text for of4d60a6ac, falling back to match facts
 summary: skip of4d60a6ac (goals exist but no scoring events in the feed)
 summary: no report text for of435231f6, falling back to match facts
 summary: skip of435231f6 (goals exist but no scoring events in the feed)
-[goalzy] فيديو أصلي: جديد 5، منشور 49
+[goalzy] فيديو أصلي: جديد 4، منشور 49
 [goalzy] فيديو: ملخصات رسمية مضمّنة 52 (جديد 0)
 [goalzy] live pages: 20 written of 215 candidate matches (0 skipped: kick-off passed, feed still says not started)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 23 مقال منشور
-[goalzy] EN pages skipped (incomplete translation): 2
+[goalzy] EN pages skipped (incomplete translation): 3
 [goalzy]   /: arabic left ['مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy', 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعالمية. مجاني وبلا إعلانات، ويُحدَّث تلقائيًا كل 3 ساعات.', 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy']
+[goalzy]   /news/Injustice-and-safety-behind-Senegals-Afcon-final-walk-off-1cc37961/: arabic left ['لا توجد أخبار ذات صلة بعد.']
 [goalzy]   /news/Those-moments-restore-my-faith-in-humanity-12000-runners-fro-5207ef75/: arabic left ['لا توجد أخبار ذات صلة بعد.']
 [goalzy]   RESIDUAL 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'  e.g. 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'
 [goalzy]   RESIDUAL 'مباريات اليوم Cairo and Riyadh time: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، و'  e.g. 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، '
@@ -55,11 +56,11 @@ summary: skip of435231f6 (goals exist but no scoring events in the feed)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعال'  e.g. 'مواعيد المباريات بتوقيت القاهرة، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية وا'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
-[goalzy] EN: 770 pages, 60 articles, sections ['europe', 'world', 'transfers', 'injuries']
+[goalzy] EN: 769 pages, 60 articles, sections ['europe', 'world', 'transfers', 'injuries']
 [goalzy] تم البناء: 80 خبرًا، 363 مباراة، 16 جدولًا
-=== upload step 2026-12-16T18:21:59Z ===
-total 18692
-drwxr-xr-x 2 runner runner   24576 Dec 16 18:20 .
+=== upload step 2026-12-16T20:21:47Z ===
+total 18704
+drwxr-xr-x 2 runner runner   32768 Dec 16 18:20 .
 drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
@@ -88,6 +89,4 @@ drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
 -rw-r--r-- 1 runner runner    2146 Dec  8 06:22 bundesliga-401884710.json
-thumb ok 8p9w9NALW4I try 1
-uploaded saudi-league-401900852 8p9w9NALW4I private Goalzy | جولزي thumb=True
-yt_upload: uploaded 1 of 1
+yt_upload: nothing new to upload (sidecars=134, registry=98, force=-)
