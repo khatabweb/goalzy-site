@@ -1,7 +1,7 @@
 [goalzy] مصدر غير متاح: اليوم السابع - رياضة (فشل الاتصال https://www.youm7.com/rss/SectionRss?SectionID=298: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.
 The last 30x error message was:
 Found)
-[goalzy] أخبار جديدة: 4 من 65 عنصرًا (25 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 4 من 65 عنصرًا (26 بعد إزالة التكرار)
 [goalzy] مباريات: 363 — دوريات بجداول: 16
 summary: beat dumped premier-league-401879205-g1.png (photo=True)
 summary: beat dumped premier-league-401879205-g2.png (photo=True)
@@ -26,10 +26,6 @@ summary: beat dumped saudi-league-401900854-g1.png (photo=True)
 summary: beat dumped saudi-league-401900854-g2.png (photo=True)
 summary: beat dumped saudi-league-401900854-g3.png (photo=True)
 summary: beat dumped saudi-league-401900854-g4.png (photo=True)
-summary: no report text for of00bf55a4, falling back to match facts
-summary: skip of00bf55a4 (goals exist but no scoring events in the feed)
-summary: no report text for of6957dd34, falling back to match facts
-summary: skip of6957dd34 (goals exist but no scoring events in the feed)
 summary: no report text for of2f89f056, falling back to match facts
 summary: skip of2f89f056 (goals exist but no scoring events in the feed)
 summary: no report text for ofbdf4c4fa, falling back to match facts
@@ -38,7 +34,9 @@ summary: no report text for of70e269ef, falling back to match facts
 summary: skip of70e269ef (goals exist but no scoring events in the feed)
 summary: no report text for of7dd38aaa, falling back to match facts
 summary: skip of7dd38aaa (goals exist but no scoring events in the feed)
-[goalzy] فيديو أصلي: جديد 6، منشور 46
+summary: no report text for of4d60a6ac, falling back to match facts
+summary: skip of4d60a6ac (goals exist but no scoring events in the feed)
+[goalzy] فيديو أصلي: جديد 5، منشور 46
 [goalzy] فيديو: ملخصات رسمية مضمّنة 52 (جديد 0)
 [goalzy] live pages: 20 written of 215 candidate matches (0 skipped: kick-off passed, feed still says not started)
 [goalzy] مدونة: مقالات جديدة []
@@ -53,11 +51,11 @@ summary: skip of7dd38aaa (goals exist but no scoring events in the feed)
 [goalzy]   RESIDUAL 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات'  e.g. 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعال'  e.g. 'مواعيد المباريات بتوقيت القاهرة، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية وا'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
-[goalzy] EN: 770 pages, 60 articles, sections ['europe', 'world', 'transfers']
+[goalzy] EN: 771 pages, 60 articles, sections ['europe', 'world', 'transfers', 'injuries']
 [goalzy] تم البناء: 80 خبرًا، 363 مباراة، 16 جدولًا
-=== upload step 2026-12-16T06:22:16Z ===
-total 17132
-drwxr-xr-x 2 runner runner   28672 Dec 15 20:20 .
+=== upload step 2026-12-16T08:22:21Z ===
+total 17140
+drwxr-xr-x 2 runner runner   32768 Dec 15 20:20 .
 drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
