@@ -1,5 +1,8 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (35 بعد إزالة التكرار)
-[goalzy] مباريات: 363 — دوريات بجداول: 16
+[goalzy] مصدر غير متاح: اليوم السابع - رياضة (فشل الاتصال https://www.youm7.com/rss/SectionRss?SectionID=298: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.
+The last 30x error message was:
+Found)
+[goalzy] أخبار جديدة: 4 من 65 عنصرًا (25 بعد إزالة التكرار)
+[goalzy] مباريات: 356 — دوريات بجداول: 16
 photos: no P18 for Abdullah Al-Salem (Q22812678)
 summary: beat dumped saudi-league-401900851-g1.png (photo=True)
 summary: beat dumped saudi-league-401900851-g2.png (photo=True)
@@ -24,7 +27,7 @@ summary: beat dumped saudi-league-401900847-g3.png (photo=True)
 summary: beat dumped saudi-league-401900847-g4.png (photo=True)
 summary: beat dumped saudi-league-401900847-g5.png (photo=True)
 summary: beat dumped saudi-league-401900847-g6.png (photo=True)
-summary: beat dumped saudi-league-401900852-g1.png (photo=True)
+summary: beat dumped saudi-league-401900852-g1.png (photo=False)
 summary: beat dumped saudi-league-401900852-g2.png (photo=True)
 summary: beat dumped saudi-league-401900852-g3.png (photo=True)
 summary: beat dumped saudi-league-401900852-g4.png (photo=True)
@@ -38,11 +41,15 @@ summary: no report text for of4d60a6ac, falling back to match facts
 summary: skip of4d60a6ac (goals exist but no scoring events in the feed)
 summary: no report text for of435231f6, falling back to match facts
 summary: skip of435231f6 (goals exist but no scoring events in the feed)
-[goalzy] فيديو أصلي: جديد 4، منشور 49
+summary: no report text for of28bca305, falling back to match facts
+summary: skip of28bca305 (goals exist but no scoring events in the feed)
+summary: no report text for ofceec33db, falling back to match facts
+summary: skip ofceec33db (goals exist but no scoring events in the feed)
+[goalzy] فيديو أصلي: جديد 6، منشور 42
 [goalzy] فيديو: ملخصات رسمية مضمّنة 52 (جديد 0)
-[goalzy] live pages: 20 written of 215 candidate matches (0 skipped: kick-off passed, feed still says not started)
-[goalzy] مدونة: مقالات جديدة []
-[goalzy] مدونة: 23 مقال منشور
+[goalzy] live pages: 20 written of 212 candidate matches (0 skipped: kick-off passed, feed still says not started)
+[goalzy] مدونة: مقالات جديدة ['serie-a-table-analysis-2026-12-17']
+[goalzy] مدونة: 24 مقال منشور
 [goalzy] EN pages skipped (incomplete translation): 3
 [goalzy]   /: arabic left ['مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy', 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعالمية. مجاني وبلا إعلانات، ويُحدَّث تلقائيًا كل 3 ساعات.', 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy']
 [goalzy]   /news/Injustice-and-safety-behind-Senegals-Afcon-final-walk-off-1cc37961/: arabic left ['لا توجد أخبار ذات صلة بعد.']
@@ -56,10 +63,10 @@ summary: skip of435231f6 (goals exist but no scoring events in the feed)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعال'  e.g. 'مواعيد المباريات بتوقيت القاهرة، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية وا'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
-[goalzy] EN: 769 pages, 60 articles, sections ['europe', 'world', 'transfers', 'injuries']
-[goalzy] تم البناء: 80 خبرًا، 363 مباراة، 16 جدولًا
-=== upload step 2026-12-16T20:21:47Z ===
-total 18704
+[goalzy] EN: 763 pages, 60 articles, sections ['europe', 'world', 'transfers', 'injuries']
+[goalzy] تم البناء: 80 خبرًا، 356 مباراة، 16 جدولًا
+=== upload step 2026-12-16T22:22:02Z ===
+total 18692
 drwxr-xr-x 2 runner runner   32768 Dec 16 18:20 .
 drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
