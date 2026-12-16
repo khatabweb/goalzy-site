@@ -1,4 +1,4 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (34 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 5 من 85 عنصرًا (33 بعد إزالة التكرار)
 [goalzy] مباريات: 363 — دوريات بجداول: 16
 photos: no P18 for Abdullah Al-Salem (Q22812678)
 summary: beat dumped saudi-league-401900851-g1.png (photo=True)
@@ -12,13 +12,25 @@ summary: beat dumped saudi-league-401900854-g1.png (photo=True)
 summary: beat dumped saudi-league-401900854-g2.png (photo=True)
 summary: beat dumped saudi-league-401900854-g3.png (photo=True)
 summary: beat dumped saudi-league-401900854-g4.png (photo=True)
+photos: no P18 for Guga (Q122839902)
+photos: no P18 for Coba da Costa (Q129167815)
+summary: beat dumped saudi-league-401900853-g1.png (photo=True)
+summary: beat dumped saudi-league-401900853-g2.png (photo=False)
+summary: beat dumped saudi-league-401900853-g3.png (photo=False)
+photos: no P18 for Mohannad Abu Taha (Q124397380)
+summary: beat dumped saudi-league-401900847-g1.png (photo=False)
+summary: beat dumped saudi-league-401900847-g2.png (photo=True)
+summary: beat dumped saudi-league-401900847-g3.png (photo=True)
+summary: beat dumped saudi-league-401900847-g4.png (photo=True)
+summary: beat dumped saudi-league-401900847-g5.png (photo=True)
+summary: beat dumped saudi-league-401900847-g6.png (photo=True)
 summary: no report text for of70e269ef, falling back to match facts
 summary: skip of70e269ef (goals exist but no scoring events in the feed)
 summary: no report text for of7dd38aaa, falling back to match facts
 summary: skip of7dd38aaa (goals exist but no scoring events in the feed)
 summary: no report text for of4d60a6ac, falling back to match facts
 summary: skip of4d60a6ac (goals exist but no scoring events in the feed)
-[goalzy] فيديو أصلي: جديد 3، منشور 46
+[goalzy] فيديو أصلي: جديد 5، منشور 48
 [goalzy] فيديو: ملخصات رسمية مضمّنة 52 (جديد 0)
 [goalzy] live pages: 20 written of 215 candidate matches (0 skipped: kick-off passed, feed still says not started)
 [goalzy] مدونة: مقالات جديدة []
@@ -37,9 +49,9 @@ summary: skip of4d60a6ac (goals exist but no scoring events in the feed)
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy] EN: 770 pages, 60 articles, sections ['europe', 'world', 'transfers', 'injuries']
 [goalzy] تم البناء: 80 خبرًا، 363 مباراة، 16 جدولًا
-=== upload step 2026-12-16T16:21:58Z ===
-total 14304
-drwxr-xr-x 2 runner runner   24576 Dec 16 12:20 .
+=== upload step 2026-12-16T17:16:05Z ===
+total 16932
+drwxr-xr-x 2 runner runner   32768 Dec 16 17:14 .
 drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
@@ -68,4 +80,8 @@ drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
 -rw-r--r-- 1 runner runner    2146 Dec  8 06:22 bundesliga-401884710.json
-yt_upload: nothing new to upload (sidecars=131, registry=95, force=-)
+thumb ok IlMOuOV9kN4 try 1
+uploaded saudi-league-401900847 IlMOuOV9kN4 private Goalzy | جولزي thumb=True
+thumb ok -gZKl2X0_Kw try 1
+uploaded saudi-league-401900853 -gZKl2X0_Kw private Goalzy | جولزي thumb=True
+yt_upload: uploaded 2 of 2
