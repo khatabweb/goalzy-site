@@ -166,7 +166,10 @@ def scan_matches(site):
     # An English page asks about the same team: reuse the Arabic results.
     for ar_name, en_name in ar_to_en(site).items():
         slot = forms["ar"].get(ar_name)
-        if slot and slot["rows"] and norm(en_name) not in forms["en"]:
+        if not slot or not slot["rows"]:
+            continue
+        have = forms["en"].get(norm(en_name))
+        if have is None or len(have["rows"]) < len(slot["rows"]):
             forms["en"][norm(en_name)] = {"name": en_name, "rows": slot["rows"]}
 
     return forms, pages, extra, src
