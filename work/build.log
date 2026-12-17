@@ -33,7 +33,7 @@ summary: skip ofceec33db (goals exist but no scoring events in the feed)
 [goalzy] فيديو أصلي: جديد 3، منشور 28
 [goalzy] فيديو: ملخصات رسمية مضمّنة 52 (جديد 0)
 [goalzy] live pages: 20 written of 209 candidate matches (0 skipped: kick-off passed, feed still says not started)
-[goalzy] مدونة: مقالات جديدة ['bundesliga-table-analysis-2026-12-18']
+[goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 25 مقال منشور
 [goalzy] EN pages skipped (incomplete translation): 2
 [goalzy]   /: arabic left ['مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy', 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعالمية. مجاني وبلا إعلانات، ويُحدَّث تلقائيًا كل 3 ساعات.', 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy']
@@ -49,9 +49,9 @@ summary: skip ofceec33db (goals exist but no scoring events in the feed)
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy] EN: 729 pages, 60 articles, sections ['europe', 'world', 'injuries']
 [goalzy] تم البناء: 80 خبرًا، 321 مباراة، 16 جدولًا
-=== upload step 2026-12-17T22:16:33Z ===
-total 17176
-drwxr-xr-x 2 runner runner   28672 Dec 17 18:20 .
+=== upload step 2026-12-17T22:22:09Z ===
+total 17180
+drwxr-xr-x 2 runner runner   32768 Dec 17 18:20 .
 drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
