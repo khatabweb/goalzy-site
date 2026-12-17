@@ -15,10 +15,11 @@ read straight off the build's own output. No external call, nothing invented.
 A page is opened only when all of these hold:
   * the local kickoff line is on the page,
   * the venue line is on the page,
-  * the last-five block was written by this step.
+  * the results block was written by this step: the team's last five results when
+    the build has five, fewer when it does not.
 
-A team with fewer than five finished matches gets the results it has; a page
-whose teams cannot be matched keeps its noindex.
+A team with fewer than five finished matches gets the results the build has; a
+page whose teams cannot be matched keeps its noindex.
 
 Runs after the build and before the sitemap is written:
     python3 ../prematch_form_patch.py site
@@ -168,9 +169,8 @@ def scan_matches(site):
         slot = forms["ar"].get(ar_name)
         if not slot or not slot["rows"]:
             continue
-        have = forms["en"].get(norm(en_name))
-        if have is None or len(have["rows"]) < len(slot["rows"]):
-            forms["en"][norm(en_name)] = {"name": en_name, "rows": slot["rows"]}
+        # The Arabic rows always win: they carry dates and come from the same run.
+        forms["en"][norm(en_name)] = {"name": en_name, "rows": slot["rows"]}
 
     return forms, pages, extra, src
 
