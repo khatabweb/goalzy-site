@@ -36,7 +36,11 @@ LEAGUES = {
     "egyptian-league": (u"الدوري المصري الممتاز", u"Egyptian Premier League"),
 }
 MARK = "<!--gz-last5-->"
-NOINDEX = re.compile(r'<meta name="robots" content="noindex[^"]*">\s*', re.I)
+BASE = "https://goalzy.kw4s.com"
+NOINDEX = re.compile(
+    r'<meta[^>]*name=["\']robots["\'][^>]*content=["\'][^"\']*noindex[^"\']*["\'][^>]*>\s*'
+    r'|<meta[^>]*content=["\'][^"\']*noindex[^"\']*["\'][^>]*name=["\']robots["\'][^>]*>\s*',
+    re.I)
 TITLE = re.compile(r"<title[^>]*>(.*?)</title>", re.S | re.I)
 H1 = re.compile(r"<h1[^>]*>(.*?)</h1>", re.S | re.I)
 # "سندرلاند 2-2 نوتنغهام فورست — نتيجة ..." / "Arsenal 2-2 Chelsea - result"
@@ -149,6 +153,25 @@ def block(team, rows, league, lang):
             % (team, chips, league))
 
 
+def sitemap_add(site, urls):
+    """Put the pages we just opened into sitemap.xml (one entry each)."""
+    sm = os.path.join(site, "sitemap.xml")
+    if not urls or not os.path.isfile(sm):
+        return 0
+    with io.open(sm, encoding="utf-8") as f:
+        t = f.read()
+    fresh = [u for u in urls if u not in t]
+    if not fresh:
+        return 0
+    block = "".join("<url><loc>%s</loc></url>\n" % u for u in fresh)
+    if "</urlset>" not in t:
+        return 0
+    t = t.replace("</urlset>", block + "</urlset>", 1)
+    with io.open(sm, "w", encoding="utf-8") as f:
+        f.write(t)
+    return len(fresh)
+
+
 def main(site="site", data=None):
     if not os.path.isdir(site):
         site = "site"
@@ -156,7 +179,7 @@ def main(site="site", data=None):
     print("prematch_form: scanned %d match page(s); form known for %d Arabic and %d English team(s)"
           % (pages, len(forms["ar"]), len(forms["en"])))
 
-    opened, skipped = {}, 0
+    opened, skipped, add = {}, 0, []
     for lang, sub in (("ar", "matches"), ("en", os.path.join("en", "matches"))):
         d = os.path.join(site, sub)
         if not os.path.isdir(d):
@@ -201,7 +224,10 @@ def main(site="site", data=None):
             with io.open(p, "w", encoding="utf-8") as f:
                 f.write(h)
             opened[league] = opened.get(league, 0) + 1
+            add.append("%s/%s/%s/" % (BASE, "en/matches" if lang == "en" else "matches", name))
     total = sum(opened.values())
+    listed = sitemap_add(site, add)
+    print("prematch_form: %d url(s) added to the sitemap" % listed)
     print("prematch_form: %d page(s) opened for indexing %s, %d skipped" % (total, opened, skipped))
     try:
         with io.open(os.path.join(site, "_form_debug.json"), "w", encoding="utf-8") as f:

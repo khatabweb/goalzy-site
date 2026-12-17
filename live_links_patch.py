@@ -98,16 +98,16 @@ def main():
         print("live cards: skipped (%s)" % exc)
 
     try:
-        import prematch_form_patch
-        prematch_form_patch.main("site")
-    except Exception as exc:  # noqa: BLE001
-        print("prematch form: skipped (%s)" % exc)
-
-    try:
         import match_index_patch
         match_index_patch.main()
     except Exception as exc:  # noqa: BLE001
         print("match index: skipped (%s)" % exc)
+
+    try:
+        import prematch_form_patch
+        prematch_form_patch.main("site")
+    except Exception as exc:  # noqa: BLE001
+        print("prematch form: skipped (%s)" % exc)
 
 
 if __name__ == "__main__":
