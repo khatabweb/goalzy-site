@@ -162,7 +162,26 @@ def scan_matches(site):
                 seen.add(tag)
                 uniq.append(r)
             forms[lang][k]["rows"] = uniq[-5:]
+    # An English page asks about the same team: reuse the Arabic results.
+    for ar_name, en_name in ar_to_en(site).items():
+        slot = forms["ar"].get(ar_name)
+        if slot and slot["rows"] and norm(en_name) not in forms["en"]:
+            forms["en"][norm(en_name)] = {"name": en_name, "rows": slot["rows"]}
+
     return forms, pages, extra, src
+
+
+def ar_to_en(site):
+    """The build's own teams-ar.json, flipped: normalised Arabic name -> English."""
+    p = os.path.join(site, "assets", "teams-ar.json")
+    if not os.path.isfile(p):
+        return {}
+    try:
+        with io.open(p, encoding="utf-8") as f:
+            d = json.load(f)
+        return {norm(v): k for k, v in d.items() if v}
+    except Exception:
+        return {}
 
 
 def h1n(html):
@@ -184,7 +203,8 @@ def teams_in(head, table):
 def block(team, rows, league, lang):
     if not rows:
         return ""
-    chips = "".join('<span class="tag">%s %s</span>' % (CHIP[r], d) for _, r, d in rows)
+    chips = "".join('<span class="tag">%s%s</span>' % (CHIP[r], (" " + d) if d else "")
+                    for _, r, d in rows)
     if lang == "en":
         return ('<div class="panel"><h3>Last 5 — %s</h3><p class="chips">%s</p>'
                 '<p class="meta">%s · from this build\'s own results</p></div>'
