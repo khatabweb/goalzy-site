@@ -194,6 +194,51 @@ def block(team, rows, league, lang):
             % (team, chips, league))
 
 
+NOINDEX_TAG = '<meta name="robots" content="noindex,follow">'
+
+
+def enforce(site):
+    """No pre-match page may sit in the sitemap without its last-five block.
+
+    The sitemap is written before this step by the match index patch, which
+    lists every upcoming match. A page whose teams we could not match has no
+    block, so it is closed here and taken out of the sitemap: asking Google to
+    index a page that shows nothing about the two teams is what Search Console
+    flagged before.
+    """
+    sm = os.path.join(site, "sitemap.xml")
+    if not os.path.isfile(sm):
+        return 0
+    with io.open(sm, encoding="utf-8") as f:
+        t = f.read()
+    urls = re.findall(r"<loc>([^<]+)</loc>", t)
+    closed = 0
+    for u in urls:
+        if "/matches/" not in u:
+            continue
+        rel = u[len(BASE):].strip("/") if u.startswith(BASE) else ""
+        if not rel:
+            continue
+        p = os.path.join(site, rel, "index.html")
+        if not os.path.isfile(p):
+            continue
+        h = read(p)
+        title = clean(TITLE.search(h).group(1)) if TITLE.search(h) else ""
+        if SCORED.match(title) or MARK in h:
+            continue
+        if not NOINDEX.search(h) and "<head>" in h:
+            h = h.replace("<head>", "<head>" + NOINDEX_TAG, 1)
+            with io.open(p, "w", encoding="utf-8") as f:
+                f.write(h)
+        t = re.sub(r"[ \t]*<url>\s*<loc>%s</loc>[^\n]*\n?" % re.escape(u), "", t, count=1)
+        t = re.sub(r"[ \t]*<loc>%s</loc>\s*\n?" % re.escape(u), "", t, count=1)
+        closed += 1
+    if closed:
+        with io.open(sm, "w", encoding="utf-8") as f:
+            f.write(t)
+    return closed
+
+
 def sitemap_add(site, urls):
     """Put the pages we just opened into sitemap.xml (one entry each)."""
     sm = os.path.join(site, "sitemap.xml")
@@ -269,15 +314,16 @@ def main(site="site", data=None):
             add.append("%s/%s/%s/" % (BASE, "en/matches" if lang == "en" else "matches", name))
     total = sum(opened.values())
     listed = sitemap_add(site, add)
-    print("prematch_form: %d url(s) added to the sitemap" % listed)
+    closed = enforce(site)
+    print("prematch_form: %d url(s) added to the sitemap, %d pre-match url(s) closed for having no block"
+          % (listed, closed))
     print("prematch_form: %d page(s) opened for indexing %s, %d skipped" % (total, opened, skipped))
-    try:
-        with io.open(os.path.join(site, "_form_debug.json"), "w", encoding="utf-8") as f:
-            json.dump({"pages_scanned": pages,
-                       "ar_teams": len(forms["ar"]), "en_teams": len(forms["en"]),
-                       "opened": opened, "skipped": skipped}, f, ensure_ascii=False, indent=1)
-    except Exception as e:
-        print("prematch_form: debug write failed: %s" % e)
+    leftover = os.path.join(site, "_form_debug.json")
+    if os.path.isfile(leftover):
+        try:
+            os.remove(leftover)
+        except Exception as e:
+            print("prematch_form: could not remove the old debug file: %s" % e)
     return total
 
 
