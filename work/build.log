@@ -1,4 +1,4 @@
-[goalzy] أخبار جديدة: 2 من 85 عنصرًا (3 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 2 من 85 عنصرًا (2 بعد إزالة التكرار)
 [goalzy] مباريات: 356 — دوريات بجداول: 16
 photos: no P18 for Guga (Q122839902)
 photos: no P18 for Coba da Costa (Q129167815)
@@ -44,9 +44,9 @@ summary: skip ofceec33db (goals exist but no scoring events in the feed)
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy] EN: 762 pages, 60 articles, sections ['europe', 'world', 'injuries']
 [goalzy] تم البناء: 80 خبرًا، 356 مباراة، 16 جدولًا
-=== upload step 2026-12-17T13:35:34Z ===
-total 15940
-drwxr-xr-x 2 runner runner   32768 Dec 17 10:19 .
+=== upload step 2026-12-17T13:43:39Z ===
+total 15932
+drwxr-xr-x 2 runner runner   24576 Dec 17 10:19 .
 drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
