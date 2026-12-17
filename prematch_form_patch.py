@@ -92,6 +92,35 @@ def read(p):
         return f.read()
 
 
+def load_arab(site):
+    """Finished matches from arab-leagues.json (this build's 365scores data)."""
+    cands = ["arab-leagues.json", os.path.join("..", "arab-leagues.json"),
+             os.path.join(site, "..", "arab-leagues.json")]
+    path = next((c for c in cands if os.path.isfile(c)), None)
+    if not path:
+        return [], None
+    try:
+        with io.open(path, encoding="utf-8") as f:
+            doc = json.load(f)
+    except Exception:
+        return [], path
+    out = []
+    for comp in doc.get("competitions") or []:
+        for m in comp.get("matches") or []:
+            if m.get("status") != "finished":
+                continue
+            h, a = m.get("home") or {}, m.get("away") or {}
+            hs, as_ = h.get("score"), a.get("score")
+            if hs is None or as_ is None or not h.get("name") or not a.get("name"):
+                continue
+            date = (m.get("date") or m.get("kickoff") or "")[:10]
+            key = int(date.replace("-", "")) if len(date) == 10 else 0
+            shown = "%d/%d" % (int(date[8:10]), int(date[5:7])) if len(date) == 10 else ""
+            for team, gf, ga in ((h["name"], hs, as_), (a["name"], as_, hs)):
+                out.append((team, key, shown, "W" if gf > ga else ("D" if gf == ga else "L")))
+    return out, path
+
+
 def scan_matches(site):
     """Two form tables built from the finished match pages this build wrote."""
     forms = {"ar": {}, "en": {}}
@@ -117,11 +146,23 @@ def scan_matches(site):
                 k = norm(team)
                 slot = forms[lang].setdefault(k, {"name": team.strip(), "rows": []})
                 slot["rows"].append((key, res, date_s))
+    extra, src = load_arab(site)
+    for team, key, shown, res in extra:
+        k = norm(team)
+        slot = forms["ar"].setdefault(k, {"name": team.strip(), "rows": []})
+        slot["rows"].append((key, res, shown))
     for lang in forms:
         for k in forms[lang]:
-            rows = sorted(forms[lang][k]["rows"], key=lambda x: x[0])[-5:]
-            forms[lang][k]["rows"] = rows
-    return forms, pages
+            rows = sorted(forms[lang][k]["rows"], key=lambda x: x[0])
+            seen, uniq = set(), []
+            for r in rows:
+                tag = (r[0], r[1])
+                if tag in seen:
+                    continue
+                seen.add(tag)
+                uniq.append(r)
+            forms[lang][k]["rows"] = uniq[-5:]
+    return forms, pages, extra, src
 
 
 def h1n(html):
@@ -175,9 +216,10 @@ def sitemap_add(site, urls):
 def main(site="site", data=None):
     if not os.path.isdir(site):
         site = "site"
-    forms, pages = scan_matches(site)
-    print("prematch_form: scanned %d match page(s); form known for %d Arabic and %d English team(s)"
-          % (pages, len(forms["ar"]), len(forms["en"])))
+    forms, pages, extra, src = scan_matches(site)
+    print("prematch_form: scanned %d match page(s), %d arab-league result(s) from %s; "
+          "form known for %d Arabic and %d English team(s)"
+          % (pages, len(extra), src, len(forms["ar"]), len(forms["en"])))
 
     opened, skipped, add = {}, 0, []
     for lang, sub in (("ar", "matches"), ("en", os.path.join("en", "matches"))):
