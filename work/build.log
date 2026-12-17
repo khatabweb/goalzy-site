@@ -1,4 +1,4 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (32 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 5 من 85 عنصرًا (33 بعد إزالة التكرار)
 [goalzy] مباريات: 356 — دوريات بجداول: 16
 photos: no P18 for Guga (Q122839902)
 photos: no P18 for Coba da Costa (Q129167815)
@@ -27,7 +27,7 @@ summary: no report text for of28bca305, falling back to match facts
 summary: skip of28bca305 (goals exist but no scoring events in the feed)
 summary: no report text for ofceec33db, falling back to match facts
 summary: skip ofceec33db (goals exist but no scoring events in the feed)
-[goalzy] فيديو أصلي: جديد 5، منشور 44
+[goalzy] فيديو أصلي: جديد 3، منشور 44
 [goalzy] فيديو: ملخصات رسمية مضمّنة 52 (جديد 0)
 [goalzy] live pages: 20 written of 212 candidate matches (0 skipped: kick-off passed, feed still says not started)
 [goalzy] مدونة: مقالات جديدة []
@@ -46,9 +46,9 @@ summary: skip ofceec33db (goals exist but no scoring events in the feed)
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy] EN: 763 pages, 60 articles, sections ['europe', 'world', 'injuries']
 [goalzy] تم البناء: 80 خبرًا، 356 مباراة، 16 جدولًا
-=== upload step 2026-12-17T18:22:22Z ===
-total 17176
-drwxr-xr-x 2 runner runner   32768 Dec 17 18:20 .
+=== upload step 2026-12-17T20:22:35Z ===
+total 17184
+drwxr-xr-x 2 runner runner   28672 Dec 17 18:20 .
 drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
@@ -77,8 +77,4 @@ drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
 -rw-r--r-- 1 runner runner    2146 Dec  8 06:22 bundesliga-401884710.json
-thumb ok C_-YplHF1x8 try 1
-uploaded saudi-league-401900848 C_-YplHF1x8 private Goalzy | جولزي thumb=True
-thumb ok Tm0FHFV-rTE try 1
-uploaded saudi-league-401900850 Tm0FHFV-rTE private Goalzy | جولزي thumb=True
-yt_upload: uploaded 2 of 2
+yt_upload: nothing new to upload (sidecars=136, registry=100, force=-)
