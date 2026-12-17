@@ -36,6 +36,7 @@ LEAGUES = {
     "egyptian-league": (u"الدوري المصري الممتاز", u"Egyptian Premier League"),
 }
 MARK = "<!--gz-last5-->"
+END = "<!--/gz-last5-->"
 BASE = "https://goalzy.kw4s.com"
 NOINDEX = re.compile(
     r'<meta[^>]*name=["\']robots["\'][^>]*content=["\'][^"\']*noindex[^"\']*["\'][^>]*>\s*'
@@ -304,11 +305,20 @@ def main(site="site", data=None):
             if not os.path.isfile(p):
                 continue
             h = read(p)
-            if MARK in h:
-                continue
             title = clean(TITLE.search(h).group(1)) if TITLE.search(h) else ""
             if SCORED.match(title):
                 continue
+            anchor = u'<div class="panel"><h3>القناة الناقلة</h3>'
+            cut = anchor if anchor in h else "</main>"
+            if MARK in h:
+                # An earlier build may have written a weaker block (no dates, fewer
+                # rows). Rebuild it instead of leaving the old one in place.
+                if END in h and h.index(END) > h.index(MARK):
+                    h = h[:h.index(MARK)] + h[h.index(END) + len(END):]
+                elif cut in h and h.index(cut) > h.index(MARK):
+                    h = h[:h.index(MARK)] + h[h.index(cut):]
+                else:
+                    continue
             if u"موعد انطلاق المباراة" not in h and "Kick-off" not in h and "kick-off" not in h:
                 skipped += 1
                 continue
@@ -319,11 +329,10 @@ def main(site="site", data=None):
             blocks = "".join(block(table[t]["name"], table[t]["rows"],
                                    LEAGUES[league][0 if lang == "ar" else 1], lang)
                              for t in found)
-            anchor = u'<div class="panel"><h3>القناة الناقلة</h3>'
             if anchor in h:
-                h = h.replace(anchor, MARK + blocks + anchor, 1)
+                h = h.replace(anchor, MARK + blocks + END + anchor, 1)
             elif "</main>" in h:
-                h = h.replace("</main>", MARK + blocks + "</main>", 1)
+                h = h.replace("</main>", MARK + blocks + END + "</main>", 1)
             else:
                 skipped += 1
                 continue
