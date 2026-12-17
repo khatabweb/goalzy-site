@@ -86,6 +86,11 @@ def when(html):
     if m:
         d, mo, y = int(m.group(1)), EN_MONTH.get(m.group(2), 0), int(m.group(3))
         return y * 10000 + mo * 100 + d, "%d/%d" % (d, mo)
+    # "December 13, 2026" (the form the English pages use)
+    m = re.search(u"(" + u"|".join(EN_MONTH) + u")\\s+(\\d{1,2}),?\\s+(\\d{4})", txt)
+    if m:
+        mo, d, y = EN_MONTH[m.group(1)], int(m.group(2)), int(m.group(3))
+        return y * 10000 + mo * 100 + d, "%d/%d" % (d, mo)
     return 0, ""
 
 
