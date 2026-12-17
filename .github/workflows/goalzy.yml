@@ -1,0 +1,362 @@
+name: goalzy-build-deploy
+on:
+  schedule:
+    - cron: "17 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: "Cloudflare Pages branch for the deploy (main = production, anything else = preview)"
+        required: false
+        default: "main"
+concurrency:
+  group: goalzy
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      run: ${{ steps.g.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decide
+        id: g
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "${{ github.event.schedule }}" = "17 */2 * * *" ]; then
+            echo "run=1" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          python3 final_gate.py > gate.out 2>&1 || true
+          cat gate.out
+          if grep -q '^TRIGGER' gate.out; then
+            echo "run=1" >> "$GITHUB_OUTPUT"
+            git config user.name "goalzy-bot"
+            git config user.email "goalzy-bot@users.noreply.github.com"
+            git add live_seen.json || true
+            git commit -q -m "gate $(date -u +%FT%TZ)" || true
+            git push -q origin HEAD:main || true
+          else
+            echo "run=0" >> "$GITHUB_OUTPUT"
+          fi
+  build:
+    needs: gate
+    if: needs.gate.outputs.run == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Tools
+        run: |
+          for i in 1 2 3; do sudo apt-get update -y >/dev/null && sudo apt-get install -y --no-install-recommends fonts-noto-core ffmpeg >/dev/null && break; sleep 10; done
+          for i in 1 2 3; do pip install edge-tts pillow && break; sleep 10; done
+      - name: Unpack project and saved state
+        run: |
+          mkdir -p work && cd work
+          tar xzf ../code.tgz
+          tar xzf ../state.tgz
+      - name: Use animated video builder
+        run: cp mksummary.py work/mkvideo.py && cp mksummary.py work/mksummary.py && cp gphotos.py arlatin.py players_ar.py cafvideo.py work/
+
+      - name: News sources (add the ones a build server can reach)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../news_sources_patch.py goalzy.py
+      - name: Team names (Arabic name for every feed spelling)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../team_names_patch.py goalzy.py
+      - name: Live stream pages (generator patch)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../live_pages_patch.py goalzy.py
+      - name: Uncertain matches (generator patch)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../uncertain_matches_patch.py goalzy.py
+      - name: SEO patch
+        working-directory: work
+        run: python3 ../seo_patch.py
+      - name: Build
+        working-directory: work
+        env:
+          GOALZY_BASE_URL: https://goalzy.kw4s.com
+          OPENFOOT_KEY: ${{ secrets.OPENFOOT_KEY }}
+          GOALZY_BEAT_DUMP: beats
+        run: |
+          set -o pipefail
+          python3 goalzy.py --limit 5 2>&1 | tee build.log
+      - name: English homepage guard
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../en_home_patch.py || true
+      - name: Drop stale renders
+        working-directory: work
+        run: find data/vids -name '*.mp4' -mmin +10 -delete 2>/dev/null || true
+      - name: African competitions video
+        working-directory: work
+        env:
+          GOALZY_BEAT_DUMP: beats
+        run: python3 cafvideo.py || true
+      - name: Live rows patch
+        working-directory: work
+        run: python3 ../live_patch.py
+      - name: Arab leagues data (365scores)
+        continue-on-error: true
+        timeout-minutes: 8
+        working-directory: work
+        run: |
+          python3 ../arab_leagues.py --out arab-leagues.json --cache data/arab-cache.json --scorer-days 21 || true
+          ls -la arab-leagues.json || true
+      - name: Arab country pages
+        working-directory: work
+        run: python3 ../arab.py || true
+      - name: Keyword blog and match summaries
+        working-directory: work
+        run: python3 ../kwpatch.py || true
+      - name: Videos section
+        working-directory: work
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python3 ../videopatch.py || true
+      - name: Daily patch names (Arabic team names in news pages)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../daily_names_patch.py ../daily_patch.py
+      - name: Daily freshness (today's matches strip, last-updated stamps)
+        working-directory: work
+        run: python3 ../daily_patch.py || true
+      - name: Set flagged videos private
+        working-directory: work
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        continue-on-error: true
+        run: |
+          python3 ../yt_privacy.py private LjZRqhpOd34 DjnMWJCmZNw W4y3nFNJWYI DjxbI0beA1E > privacy.log 2>&1 || true
+          cat privacy.log
+      - name: YouTube upload (private)
+        working-directory: work
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YT_MAX: "3"
+          YT_PRIVACY: "private"
+        run: |
+          ls -la data/vids | head -30 > upload.log
+          python3 ../yt_upload.py >> upload.log 2>&1 || true
+          cat upload.log
+          echo "=== upload step $(date -u +%FT%TZ) ===" >> build.log
+          cat upload.log >> build.log
+      - name: Arab leagues render (365scores)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../arab365.py || true
+      - name: Blog consolidation (one canonical article per league)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../blog_consolidate.py || true
+      - name: Blog articles (site data)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../blog_patch.py || true
+      - name: English blog index
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../en_blog_patch.py || true
+      - name: About policy page
+        working-directory: work
+        run: python3 ../about_patch.py
+      - name: AdSense readiness (policy pages, footer links)
+        working-directory: work
+        env:
+          GOALZY_ADSENSE: ${{ (inputs.branch || 'main') == 'main' && '1' || '0' }}
+        run: python3 ../adsense_patch.py
+      - name: Homepage hreflang and language switch
+        working-directory: work
+        run: python3 ../hreflang_home_patch.py || true
+      - name: Arab league internal links
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../arab_links.py || true
+      - name: Match center (today's matches page)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../matchcenter_patch.py || true
+      - name: Homepage layout (front page blocks)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../home_patch.py || true
+      - name: Match pages polish (where-to-watch, real content, no empty templates)
+        working-directory: work
+        run: python3 ../matchpage_patch.py || true
+      - name: Match page content (numbers from the league tables)
+        working-directory: work
+        run: python3 ../matchcontent_patch.py || true
+      - name: Dead match URLs (301 to league page)
+        working-directory: work
+        run: python3 ../deadlinks_patch.py || true
+      - name: Remove ad network slots (Adsterra/Adcash) and stray badge
+        working-directory: work
+        run: python3 ../ads_cleanup_patch.py site
+      - name: Match centre live scores (client refresh)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../live_scores_patch.py site
+      - name: SEO keyword pages (results, fixtures, Al-Ahly, Al-Hilal)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../seo_pages.py site
+      - name: Match pages thin content (H1 + noindex for pre-match pages without data)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../thin_patch.py site
+      - name: Google News sitemap and article dates
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../news_sitemap_patch.py site .
+      - name: 1200px social covers
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../cover1200_patch.py site .
+      - name: Hero image local
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../hero_img_patch.py site .
+      - name: English keyword pages
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../seo_pages_en.py site .
+      - name: Standings tables from the fresher feed
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../standings_sync_patch.py site arab-leagues.json || (sleep 20; python3 ../standings_sync_patch.py site arab-leagues.json)
+      - name: RSS links from this build's news pages
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../rss_fix_patch.py site || (sleep 20; python3 ../rss_fix_patch.py site)
+      - name: Article dates (own date on the page and in the sitemap)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../article_dates_patch.py site || (sleep 20; python3 ../article_dates_patch.py site)
+      - name: News archive (keep every news page alive)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../news_archive_patch.py site || (sleep 20; python3 ../news_archive_patch.py site)
+
+      - name: Blog hreflang (each article points at itself)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../blog_hreflang_patch.py site
+
+      - name: Results and reports links (one row per match)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../results_news_patch.py site
+
+      - name: Article (points gap across the five Arab leagues)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../article_gap_patch.py site
+
+      - name: News sitemap (final pass, after every article is written)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../news_sitemap_patch.py site .
+      - name: Settle finished matches (final score, no live badge)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../live_settle_patch.py site
+      - name: Match pages SEO (title and description carry the score)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../match_seo_patch.py site
+      - name: Sitemap only lists pages that were built
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../sitemap_alive_patch.py site
+      - name: Team names check (report any untranslated team)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../team_names_check.py site
+      - name: Daily article (one new dated article per day)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../daily_article_patch.py site arab-leagues.json
+      - name: News sitemap (after the daily article)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../news_sitemap_patch.py site .
+      - name: Redirects for dead old paths
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../redirects_patch.py site
+      - name: Team pages open for indexing (first batch)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../teams_index_patch.py site
+      - name: 404 page help (search and latest headlines)
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../notfound_patch.py site
+      - name: Drop live pages for stale fixtures
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../live_stale_cleanup.py site
+      - name: Live pages in sitemap
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../live_sitemap_patch.py site
+      - name: Link match pages to their live page
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../live_links_patch.py site
+      - name: Deploy to Cloudflare Pages
+        working-directory: work
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          for i in 1 2 3; do
+            npx --yes wrangler@3 pages deploy site --project-name=goalzy --branch=${{ inputs.branch || 'main' }} --commit-dirty=true && exit 0
+            echo "deploy attempt $i failed, retrying in 20s"; sleep 20
+          done
+          exit 1
+      - name: Smoke check (key pages live)
+        run: python3 smoke_gate.py
+      - name: IndexNow
+        working-directory: work
+        env:
+          GOALZY_BASE_URL: https://goalzy.kw4s.com
+        run: python3 indexnow.py site/sitemap.xml || true
+      - name: Save state
+        continue-on-error: true
+        working-directory: work
+        run: |
+          find data/vids -name '*.mp4' -mtime +2 -delete 2>/dev/null || true
+          tar czf ../state.tgz data blog/posts news_archive
+          cd ..
+          git config user.name "goalzy-bot"
+          git config user.email "goalzy-bot@users.noreply.github.com"
+          for i in 1 2 3; do
+            git fetch -q origin main
+            git reset -q --mixed origin/main
+            find work/beats -name '*.png' -mmin +180 -delete 2>/dev/null || true
+            git add state.tgz work/privacy.log work/upload.log
+            git add work/build.log 2>/dev/null || true
+            git add work/beats 2>/dev/null || true
+            git commit -q -m "state $(date -u +%F-%H%M)" || exit 0
+            if git push -q origin main; then exit 0; fi
+            sleep 5
+          done
+          echo "state push failed after 3 tries (non-fatal: next run rebuilds from the previous state)"
+
+
