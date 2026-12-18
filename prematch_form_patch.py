@@ -246,7 +246,8 @@ def enforce(site):
         if "/matches/" not in u:
             continue
         rel = u[len(BASE):].strip("/") if u.startswith(BASE) else ""
-        if not rel:
+        if not rel or rel.split("/")[-1] in ("matches", ""):
+            # the match centre index is not a match page: never close it
             continue
         p = os.path.join(site, rel, "index.html")
         if not os.path.isfile(p):

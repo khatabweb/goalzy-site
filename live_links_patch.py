@@ -104,6 +104,12 @@ def main():
         print("articles 18dec: skipped (%s)" % exc)
 
     try:
+        import home_text_patch
+        home_text_patch.main("site")
+    except Exception as exc:  # noqa: BLE001
+        print("home text: skipped (%s)" % exc)
+
+    try:
         import match_index_patch
         match_index_patch.main()
     except Exception as exc:  # noqa: BLE001
