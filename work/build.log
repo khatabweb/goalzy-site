@@ -1,4 +1,4 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (31 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 5 من 85 عنصرًا (29 بعد إزالة التكرار)
 [goalzy] مباريات: 321 — دوريات بجداول: 16
 summary: beat dumped saudi-league-401900848-g1.png (photo=True)
 summary: beat dumped saudi-league-401900848-g2.png (photo=True)
@@ -9,7 +9,14 @@ summary: beat dumped saudi-league-401900849-g3.png (photo=True)
 summary: beat dumped saudi-league-401900849-g4.png (photo=True)
 summary: beat dumped saudi-league-401900849-g5.png (photo=True)
 summary: beat dumped saudi-league-401900849-g6.png (photo=True)
-[goalzy] فيديو أصلي: جديد 0، منشور 29
+photos: no P18 for Younes El Bahraoui (Q136526443)
+summary: beat dumped saudi-league-401900846-g1.png (photo=False)
+summary: beat dumped saudi-league-401900846-g2.png (photo=False)
+photos: no P18 for Ahmed Samy (Q27942672)
+photos: no P18 for Ahmed El Moctar (Q135685227)
+summary: beat dumped caf-champions-league-401932134-g1.png (photo=False)
+summary: beat dumped caf-champions-league-401932134-g2.png (photo=False)
+[goalzy] فيديو أصلي: جديد 2، منشور 31
 [goalzy] فيديو: ملخصات رسمية مضمّنة 52 (جديد 0)
 [goalzy] live pages: 20 written of 209 candidate matches (0 skipped: kick-off passed, feed still says not started)
 [goalzy] مدونة: مقالات جديدة []
@@ -26,9 +33,9 @@ summary: beat dumped saudi-league-401900849-g6.png (photo=True)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 730 pages, 60 articles, sections ['europe', 'world', 'injuries']
 [goalzy] تم البناء: 80 خبرًا، 321 مباراة، 16 جدولًا
-=== upload step 2026-12-18T16:43:42Z ===
-total 14668
-drwxr-xr-x 2 runner runner   32768 Dec 18 16:20 .
+=== upload step 2026-12-18T18:22:51Z ===
+total 16024
+drwxr-xr-x 2 runner runner   32768 Dec 18 18:20 .
 drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
@@ -57,4 +64,8 @@ drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
 -rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
 -rw-r--r-- 1 runner runner    2146 Dec  8 06:22 bundesliga-401884710.json
-yt_upload: nothing new to upload (sidecars=137, registry=101, force=-)
+thumb ok 2xS26oW05Pc try 1
+uploaded caf-champions-league-401932134 2xS26oW05Pc private Goalzy | جولزي thumb=True
+thumb ok E56GPZ54TnQ try 1
+uploaded saudi-league-401900846 E56GPZ54TnQ private Goalzy | جولزي thumb=True
+yt_upload: uploaded 2 of 2
