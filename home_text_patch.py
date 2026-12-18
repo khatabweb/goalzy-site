@@ -187,6 +187,10 @@ def link_match_pages():
             t = read(p)
             if "<!--gz-index-links-->" in t:
                 continue
+            # the page template already prints a breadcrumb back to the homepage
+            # and the match centre; only add ours when that breadcrumb is missing
+            if 'href="/"' in t and ('href="/matches/"' in t or 'href="/en/matches/"' in t):
+                continue
             block = "<!--gz-index-links-->" + crumb
             if "<main>" in t:
                 t = t.replace("<main>", "<main>" + block, 1)
