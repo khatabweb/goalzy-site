@@ -1,5 +1,8 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (38 بعد إزالة التكرار)
-[goalzy] مباريات: 321 — دوريات بجداول: 16
+[goalzy] مصدر غير متاح: اليوم السابع - رياضة (فشل الاتصال https://www.youm7.com/rss/SectionRss?SectionID=298: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.
+The last 30x error message was:
+Found)
+[goalzy] أخبار جديدة: 4 من 65 عنصرًا (31 بعد إزالة التكرار)
+[goalzy] مباريات: 289 — دوريات بجداول: 16
 photos: no P18 for Fisayo Dele-Bashiru (Q98959093)
 photos: no P18 for Gustav Isaksen (Q70007561)
 photos: no P18 for Antonio Raimondo (Q107999124)
@@ -11,6 +14,15 @@ summary: beat dumped serie-a-401875016-g5.png (photo=True)
 summary: beat dumped serie-a-401875016-g6.png (photo=True)
 summary: beat dumped serie-a-401875016-g7.png (photo=False)
 summary: beat dumped serie-a-401875016-g8.png (photo=True)
+photos: no P18 for Pio Esposito (Q136813682)
+summary: beat dumped serie-a-401874996-g1.png (photo=False)
+summary: beat dumped serie-a-401874996-g2.png (photo=True)
+summary: beat dumped serie-a-401874996-g3.png (photo=True)
+summary: beat dumped serie-a-401874996-g4.png (photo=True)
+summary: beat dumped serie-a-401874996-g5.png (photo=True)
+summary: beat dumped serie-a-401874996-g6.png (photo=True)
+summary: beat dumped bundesliga-401884700-g1.png (photo=True)
+summary: beat dumped bundesliga-401884700-g2.png (photo=True)
 summary: beat dumped saudi-league-401900848-g1.png (photo=True)
 summary: beat dumped saudi-league-401900848-g2.png (photo=True)
 summary: beat dumped saudi-league-401900850-g1.png (photo=True)
@@ -27,11 +39,23 @@ photos: no P18 for Ahmed Samy (Q27942672)
 photos: no P18 for Ahmed El Moctar (Q135685227)
 summary: beat dumped caf-champions-league-401932134-g1.png (photo=False)
 summary: beat dumped caf-champions-league-401932134-g2.png (photo=False)
-[goalzy] فيديو أصلي: جديد 1، منشور 32
-[goalzy] فيديو: ملخصات رسمية مضمّنة 53 (جديد 1)
+photos: no P18 for Imad Faraj (Q38429432)
+photos: no P18 for Tiago Reis (Q63309377)
+summary: beat dumped caf-champions-league-401932154-g1.png (photo=False)
+summary: beat dumped caf-champions-league-401932154-g2.png (photo=True)
+summary: beat dumped caf-champions-league-401932154-g3.png (photo=True)
+summary: beat dumped caf-champions-league-401932154-g4.png (photo=True)
+summary: beat dumped caf-champions-league-401932154-g5.png (photo=True)
+summary: beat dumped caf-champions-league-401932154-g6.png (photo=False)
+summary: beat dumped caf-champions-league-401932154-g7.png (photo=True)
+photos: no P18 for Yousri Bouzok (Q106426884)
+summary: beat dumped caf-confederation-cup-401932111-g1.png (photo=False)
+summary: beat dumped caf-confederation-cup-401932111-g2.png (photo=False)
+[goalzy] فيديو أصلي: جديد 4، منشور 19
+[goalzy] فيديو: ملخصات رسمية مضمّنة 53 (جديد 0)
 [goalzy] live pages: 20 written of 209 candidate matches (0 skipped: kick-off passed, feed still says not started)
-[goalzy] مدونة: مقالات جديدة []
-[goalzy] مدونة: 25 مقال منشور
+[goalzy] مدونة: مقالات جديدة ['ligue-1-table-analysis-2026-12-19']
+[goalzy] مدونة: 26 مقال منشور
 [goalzy] EN pages skipped (incomplete translation): 1
 [goalzy]   /: arabic left ['مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy', 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعالمية. مجاني وبلا إعلانات، ويُحدَّث تلقائيًا كل 3 ساعات.', 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy']
 [goalzy]   RESIDUAL 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'  e.g. 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'
@@ -42,12 +66,16 @@ summary: beat dumped caf-champions-league-401932134-g2.png (photo=False)
 [goalzy]   RESIDUAL 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات'  e.g. 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعال'  e.g. 'مواعيد المباريات بتوقيت القاهرة، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية وا'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
-[goalzy] EN: 730 pages, 60 articles, sections ['europe', 'world', 'injuries']
-[goalzy] تم البناء: 80 خبرًا، 321 مباراة، 16 جدولًا
-=== upload step 2026-12-18T20:22:53Z ===
-total 17908
-drwxr-xr-x 2 runner runner   32768 Dec 18 20:20 .
+[goalzy] EN: 699 pages, 60 articles, sections ['europe', 'world', 'injuries']
+[goalzy] تم البناء: 80 خبرًا، 289 مباراة، 16 جدولًا
+=== upload step 2026-12-18T22:15:04Z ===
+total 22968
+drwxr-xr-x 2 runner runner   36864 Dec 18 22:11 .
 drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
+-rw-r--r-- 1 runner runner     296 Dec 18 22:10 bundesliga-401884700.caption.txt
+-rw-r--r-- 1 runner runner   83340 Dec 18 22:10 bundesliga-401884700.jpg
+-rw-r--r-- 1 runner runner    1897 Dec 18 22:10 bundesliga-401884700.json
+-rw-r--r-- 1 runner runner  680579 Dec 18 22:10 bundesliga-401884700.mp4
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
 -rw-r--r-- 1 runner runner    1914 Dec 13 12:21 bundesliga-401884701.json
@@ -71,10 +99,10 @@ drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner    1967 Dec 12 18:22 bundesliga-401884708.json
 -rw-r--r-- 1 runner runner     294 Dec 13 14:21 bundesliga-401884709.caption.txt
 -rw-r--r-- 1 runner runner   84112 Dec 13 14:21 bundesliga-401884709.jpg
--rw-r--r-- 1 runner runner    2182 Dec 13 14:21 bundesliga-401884709.json
--rw-r--r-- 1 runner runner     270 Dec  8 06:22 bundesliga-401884710.caption.txt
--rw-r--r-- 1 runner runner   83887 Dec  8 06:22 bundesliga-401884710.jpg
--rw-r--r-- 1 runner runner    2146 Dec  8 06:22 bundesliga-401884710.json
-thumb ok fxsmFtySKsw try 1
-uploaded serie-a-401875016 fxsmFtySKsw private Goalzy | جولزي thumb=True
-yt_upload: uploaded 1 of 1
+thumb ok hHRl-C7Fw2U try 1
+uploaded caf-champions-league-401932154 hHRl-C7Fw2U private Goalzy | جولزي thumb=True
+thumb ok BaUS32Y65kc try 1
+uploaded serie-a-401874996 BaUS32Y65kc private Goalzy | جولزي thumb=True
+thumb ok Tkiqev04AqM try 1
+uploaded caf-confederation-cup-401932111 Tkiqev04AqM private Goalzy | جولزي thumb=True
+yt_upload: uploaded 3 of 3
