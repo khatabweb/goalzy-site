@@ -20,13 +20,77 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 try:
     import adsense_patch as ap
-    import adsense_articles_patch as base
 except Exception:  # outside the build
     ap = None
-    base = None
 
 BASE = "https://goalzy.kw4s.com"
 SITE = "site"
+STAMP = u"18 ديسمبر 2026"
+
+
+def cover_for(slug, headline, kicker, hue):
+    rel = "/assets/covers/gz-%s.svg" % slug
+    path = os.path.join(SITE, "assets", "covers", "gz-%s.svg" % slug)
+    d = os.path.dirname(path)
+    if d and not os.path.isdir(d):
+        os.makedirs(d)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(ap.cover_svg(headline, kicker, hue, STAMP))
+    return rel
+
+
+def set_og_image(t, url):
+    if '<meta property="og:image"' in t:
+        return re.sub(r'<meta property="og:image" content="[^"]*">',
+                      lambda m: '<meta property="og:image" content="' + url + '">', t, count=1)
+    return t.replace("</head>", '<meta property="og:image" content="' + url + '">\n</head>', 1)
+
+
+def add_index_cards(cards):
+    idx = os.path.join(SITE, "blog", "index.html")
+    if not os.path.isfile(idx):
+        return 0
+    with open(idx, encoding="utf-8") as f:
+        t = f.read()
+    fresh = [c for c in cards if c not in t]
+    if not fresh:
+        return 0
+    block = "".join(fresh)
+    if "<!--/gz-analyses-->" in t:
+        t = t.replace("<!--/gz-analyses-->", block + "<!--/gz-analyses-->", 1)
+    elif '<section class="panel">' in t:
+        pos = t.find('<section class="panel">')
+        t = (t[:pos] + '<!--gz-analyses--><section class="panel"><h2>تحليلات وقراءات</h2>'
+             '<div class="grid">' + block + '</div></section><!--/gz-analyses-->' + t[pos:])
+    elif "</main>" in t:
+        pos = t.find("</main>")
+        t = (t[:pos] + '<!--gz-analyses--><section class="panel"><h2>تحليلات وقراءات</h2>'
+             '<div class="grid">' + block + '</div></section><!--/gz-analyses-->' + t[pos:])
+    else:
+        return 0
+    with open(idx, "w", encoding="utf-8") as f:
+        f.write(t)
+    return 1
+
+
+def add_sitemap(slugs):
+    p = os.path.join(SITE, "sitemap.xml")
+    if not os.path.isfile(p):
+        return 0
+    with open(p, encoding="utf-8") as f:
+        t = f.read()
+    added = 0
+    for s in slugs:
+        loc = BASE + "/blog/" + s + "/"
+        if loc in t:
+            continue
+        if "</urlset>" in t:
+            t = t.replace("</urlset>", "  <url><loc>%s</loc></url>\n</urlset>" % loc, 1)
+            added += 1
+    if added:
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(t)
+    return added
 
 
 def esc(s):
@@ -190,8 +254,8 @@ ARTICLES = [
 
 
 def main():
-    if ap is None or base is None:
-        print("articles_18dec: helpers missing")
+    if ap is None:
+        print("articles_18dec: adsense_patch missing")
         return 1
     if not os.path.isdir(SITE):
         print("articles_18dec: no site/ directory")
@@ -205,7 +269,7 @@ def main():
     cards, written = [], []
     for a in ARTICLES:
         url = BASE + "/blog/" + a["slug"] + "/"
-        cover = base.cover_for(a["slug"], a["title"], a["kicker"], a["hue"])
+        cover = cover_for(a["slug"], a["title"], a["kicker"], a["hue"])
         fig = ('<figure><img src="%s" alt="%s" width="800" height="450" '
                'style="max-width:100%%;height:auto;border-radius:12px">'
                '</figure>' % (cover, esc(a["title"])))
@@ -214,13 +278,13 @@ def main():
                       lambda m: m.group(1) + "\n" + fig, inner, count=1, flags=re.S)
         html_text = ap.build_page(tpl, a["title"] + u" | Goalzy جولزي", a["desc"],
                                   url, body, "ar", BASE + "/blog/")
-        html_text = base.set_og_image(html_text, BASE + cover)
+        html_text = set_og_image(html_text, BASE + cover)
         written.append(ap.write_page("blog/" + a["slug"], html_text))
         cards.append('<article class="card"><h3><a href="/blog/%s/">%s</a></h3>'
                      '<p>%s</p></article>' % (a["slug"], a["title"], a["desc"]))
 
-    idx = base.add_index_cards(cards)
-    sm = base.add_sitemap([a["slug"] for a in ARTICLES])
+    idx = add_index_cards(cards)
+    sm = add_sitemap([a["slug"] for a in ARTICLES])
     print("articles_18dec: articles %d, blog index %d, sitemap %d" % (len(written), idx, sm))
     for w in written:
         print("  %s" % w)
