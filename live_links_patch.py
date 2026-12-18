@@ -98,6 +98,12 @@ def main():
         print("live cards: skipped (%s)" % exc)
 
     try:
+        import adsense_articles_18dec_patch
+        adsense_articles_18dec_patch.main()
+    except Exception as exc:  # noqa: BLE001
+        print("articles 18dec: skipped (%s)" % exc)
+
+    try:
         import match_index_patch
         match_index_patch.main()
     except Exception as exc:  # noqa: BLE001
