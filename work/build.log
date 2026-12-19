@@ -1,5 +1,5 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (39 بعد إزالة التكرار)
-[goalzy] مباريات: 289 — دوريات بجداول: 16
+[goalzy] أخبار جديدة: 5 من 85 عنصرًا (37 بعد إزالة التكرار)
+[goalzy] مباريات: 283 — دوريات بجداول: 16
 summary: beat dumped premier-league-401879203-g1.png (photo=True)
 summary: beat dumped premier-league-401879203-g2.png (photo=True)
 summary: beat dumped premier-league-401879203-g3.png (photo=True)
@@ -30,6 +30,9 @@ summary: beat dumped la-liga-401882760-g1.png (photo=True)
 summary: beat dumped la-liga-401882760-g2.png (photo=False)
 summary: beat dumped la-liga-401882760-g3.png (photo=True)
 summary: beat dumped la-liga-401882760-g4.png (photo=True)
+summary: beat dumped la-liga-401882762-g1.png (photo=True)
+summary: beat dumped la-liga-401882762-g2.png (photo=True)
+summary: beat dumped la-liga-401882762-g3.png (photo=True)
 photos: no P18 for Fisayo Dele-Bashiru (Q98959093)
 photos: no P18 for Gustav Isaksen (Q70007561)
 photos: no P18 for Antonio Raimondo (Q107999124)
@@ -57,20 +60,14 @@ summary: beat dumped serie-a-401874973-g4.png (photo=False)
 summary: beat dumped serie-a-401874973-g5.png (photo=False)
 summary: beat dumped serie-a-401875044-g1.png (photo=True)
 summary: beat dumped serie-a-401875044-g2.png (photo=True)
-summary: beat dumped bundesliga-401884700-g1.png (photo=True)
-summary: beat dumped bundesliga-401884700-g2.png (photo=True)
-photos: no P18 for Afonso Moreira (Q121423143)
-photos: no P18 for Malik Pimpong (Q140435636)
-summary: beat dumped bundesliga-401884698-g1.png (photo=False)
-summary: beat dumped bundesliga-401884698-g2.png (photo=True)
-summary: beat dumped bundesliga-401884698-g3.png (photo=False)
-summary: beat dumped bundesliga-401884698-g4.png (photo=False)
-summary: beat dumped bundesliga-401884698-g5.png (photo=True)
-[goalzy] فيديو أصلي: جديد 3، منشور 37
-[goalzy] فيديو: ملخصات رسمية مضمّنة 61 (جديد 3)
+summary: beat dumped serie-a-401874813-g1.png (photo=True)
+summary: beat dumped serie-a-401874813-g2.png (photo=True)
+summary: beat dumped serie-a-401874813-g3.png (photo=True)
+[goalzy] فيديو أصلي: جديد 2، منشور 35
+[goalzy] فيديو: ملخصات رسمية مضمّنة 61 (جديد 0)
 [goalzy] live pages: 20 written of 209 candidate matches (0 skipped: kick-off passed, feed still says not started)
-[goalzy] مدونة: مقالات جديدة []
-[goalzy] مدونة: 26 مقال منشور
+[goalzy] مدونة: مقالات جديدة ['saudi-league-table-analysis-2026-12-20']
+[goalzy] مدونة: 27 مقال منشور
 [goalzy] EN pages skipped (incomplete translation): 2
 [goalzy]   /: arabic left ['مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy', 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعالمية. مجاني وبلا إعلانات، ويُحدَّث تلقائيًا كل 3 ساعات.', 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy']
 [goalzy]   /news/Rays-of-hope-in-difficult-times---what-to-look-out-for-in-th-d1eb8ad6/: arabic left ['لا توجد أخبار ذات صلة بعد.']
@@ -83,11 +80,11 @@ summary: beat dumped bundesliga-401884698-g5.png (photo=True)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعال'  e.g. 'مواعيد المباريات بتوقيت القاهرة، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية وا'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
-[goalzy] EN: 697 pages, 60 articles, sections ['europe', 'world']
-[goalzy] تم البناء: 80 خبرًا، 289 مباراة، 16 جدولًا
-=== upload step 2026-12-19T20:25:55Z ===
-total 34416
-drwxr-xr-x 2 runner runner   40960 Dec 19 20:23 .
+[goalzy] EN: 692 pages, 60 articles, sections ['europe', 'world']
+[goalzy] تم البناء: 80 خبرًا، 283 مباراة، 16 جدولًا
+=== upload step 2026-12-19T22:26:06Z ===
+total 37904
+drwxr-xr-x 2 runner runner   40960 Dec 19 22:24 .
 drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
 -rw-r--r-- 1 runner runner   76106 Dec 19 18:41 bundesliga-401884692.jpg
@@ -101,11 +98,9 @@ drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     324 Dec 19 20:22 bundesliga-401884698.caption.txt
 -rw-r--r-- 1 runner runner   88189 Dec 19 20:22 bundesliga-401884698.jpg
 -rw-r--r-- 1 runner runner    2066 Dec 19 20:22 bundesliga-401884698.json
--rw-r--r-- 1 runner runner 1316408 Dec 19 20:22 bundesliga-401884698.mp4
 -rw-r--r-- 1 runner runner     296 Dec 19 20:22 bundesliga-401884700.caption.txt
 -rw-r--r-- 1 runner runner   83340 Dec 19 20:22 bundesliga-401884700.jpg
 -rw-r--r-- 1 runner runner    1897 Dec 19 20:22 bundesliga-401884700.json
--rw-r--r-- 1 runner runner  681397 Dec 19 20:22 bundesliga-401884700.mp4
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
 -rw-r--r-- 1 runner runner    1914 Dec 13 12:21 bundesliga-401884701.json
@@ -116,10 +111,36 @@ drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner   74648 Dec 13 14:21 bundesliga-401884703.jpg
 -rw-r--r-- 1 runner runner    1948 Dec 13 14:21 bundesliga-401884703.json
 -rw-r--r-- 1 runner runner     251 Dec 13 10:21 bundesliga-401884704.caption.txt
-thumb ok cYkqvdI_LYw try 1
-uploaded la-liga-401882760 cYkqvdI_LYw private Goalzy | جولزي thumb=True
-thumb ok vbpa25YB1-w try 1
-uploaded premier-league-401879200 vbpa25YB1-w private Goalzy | جولزي thumb=True
-thumb ok Qb4pLnkrfkw try 1
-uploaded caf-confederation-cup-401932116 Qb4pLnkrfkw private Goalzy | جولزي thumb=True
-yt_upload: uploaded 3 of 3
+-rw-r--r-- 1 runner runner   75286 Dec 13 10:21 bundesliga-401884704.jpg
+-rw-r--r-- 1 runner runner    1954 Dec 13 10:21 bundesliga-401884704.json
+thumb ok -N-VquWH1wg try 1
+uploaded caf-confederation-cup-401932117 -N-VquWH1wg private Goalzy | جولزي thumb=True
+upload failed caf-champions-league-401932149 HTTP Error 400: Bad Request {
+  "error": {
+    "code": 400,
+    "message": "The user has exceeded the number of videos they may upload.",
+    "errors": [
+      {
+        "message": "The user has exceeded the number of videos they may upload.",
+        "domain": "youtube.video",
+        "reason": "uploadLimitExceeded"
+      }
+    ]
+  }
+}
+
+upload failed serie-a-401874813 HTTP Error 400: Bad Request {
+  "error": {
+    "code": 400,
+    "message": "The user has exceeded the number of videos they may upload.",
+    "errors": [
+      {
+        "message": "The user has exceeded the number of videos they may upload.",
+        "domain": "youtube.video",
+        "reason": "uploadLimitExceeded"
+      }
+    ]
+  }
+}
+
+yt_upload: uploaded 1 of 3
