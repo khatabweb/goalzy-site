@@ -222,7 +222,7 @@ def ensure_index_pages():
                 f.write(h)
             fixed += 1
         loc = BASE + url
-        if loc in t:
+        if ("<loc>%s</loc>" % loc) in t:
             continue
         if "</urlset>" in t:
             t = t.replace("</urlset>", "  <url><loc>%s</loc></url>\n</urlset>" % loc, 1)
