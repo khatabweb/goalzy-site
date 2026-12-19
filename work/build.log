@@ -1,5 +1,16 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (27 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 5 من 85 عنصرًا (37 بعد إزالة التكرار)
 [goalzy] مباريات: 289 — دوريات بجداول: 16
+summary: beat dumped premier-league-401879203-g1.png (photo=True)
+summary: beat dumped premier-league-401879203-g2.png (photo=True)
+summary: beat dumped premier-league-401879203-g3.png (photo=True)
+summary: beat dumped premier-league-401879203-g4.png (photo=True)
+summary: beat dumped premier-league-401879203-g5.png (photo=True)
+photos: no P18 for Robbie Ure (Q115181709)
+photos: no P18 for Giorgi Kochorashvili (Q97303836)
+summary: beat dumped la-liga-401882758-g1.png (photo=False)
+summary: beat dumped la-liga-401882758-g2.png (photo=True)
+summary: beat dumped la-liga-401882758-g3.png (photo=False)
+summary: beat dumped la-liga-401882758-g4.png (photo=False)
 photos: no P18 for Fisayo Dele-Bashiru (Q98959093)
 photos: no P18 for Gustav Isaksen (Q70007561)
 photos: no P18 for Antonio Raimondo (Q107999124)
@@ -18,6 +29,13 @@ summary: beat dumped serie-a-401874996-g3.png (photo=True)
 summary: beat dumped serie-a-401874996-g4.png (photo=True)
 summary: beat dumped serie-a-401874996-g5.png (photo=True)
 summary: beat dumped serie-a-401874996-g6.png (photo=True)
+photos: no P18 for Emanuele Valeri (Q102156391)
+photos: no P18 for Benjamín Domínguez (Q110062672)
+summary: beat dumped serie-a-401874973-g1.png (photo=False)
+summary: beat dumped serie-a-401874973-g2.png (photo=True)
+summary: beat dumped serie-a-401874973-g3.png (photo=True)
+summary: beat dumped serie-a-401874973-g4.png (photo=False)
+summary: beat dumped serie-a-401874973-g5.png (photo=False)
 summary: beat dumped bundesliga-401884700-g1.png (photo=True)
 summary: beat dumped bundesliga-401884700-g2.png (photo=True)
 summary: beat dumped saudi-league-401900849-g1.png (photo=True)
@@ -45,8 +63,11 @@ summary: beat dumped caf-champions-league-401932154-g7.png (photo=True)
 photos: no P18 for Yousri Bouzok (Q106426884)
 summary: beat dumped caf-confederation-cup-401932111-g1.png (photo=False)
 summary: beat dumped caf-confederation-cup-401932111-g2.png (photo=False)
-[goalzy] فيديو أصلي: جديد 0، منشور 19
-[goalzy] فيديو: ملخصات رسمية مضمّنة 54 (جديد 0)
+photos: no P18 for Ibrahim Imoro (Q105437857)
+summary: beat dumped caf-confederation-cup-401932116-g1.png (photo=False)
+summary: beat dumped caf-confederation-cup-401932116-g2.png (photo=False)
+[goalzy] فيديو أصلي: جديد 4، منشور 23
+[goalzy] فيديو: ملخصات رسمية مضمّنة 55 (جديد 1)
 [goalzy] live pages: 20 written of 209 candidate matches (0 skipped: kick-off passed, feed still says not started)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 26 مقال منشور
@@ -62,14 +83,14 @@ summary: beat dumped caf-confederation-cup-401932111-g2.png (photo=False)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 698 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 289 مباراة، 16 جدولًا
-=== upload step 2026-12-19T14:30:05Z ===
-total 21900
-drwxr-xr-x 2 runner runner   36864 Dec 19 08:02 .
+=== upload step 2026-12-19T16:24:41Z ===
+total 26428
+drwxr-xr-x 2 runner runner   32768 Dec 19 16:21 .
 drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
--rw-r--r-- 1 runner runner     296 Dec 19 14:25 bundesliga-401884700.caption.txt
--rw-r--r-- 1 runner runner   83340 Dec 19 14:25 bundesliga-401884700.jpg
--rw-r--r-- 1 runner runner    1897 Dec 19 14:25 bundesliga-401884700.json
--rw-r--r-- 1 runner runner  682175 Dec 19 14:25 bundesliga-401884700.mp4
+-rw-r--r-- 1 runner runner     296 Dec 19 16:21 bundesliga-401884700.caption.txt
+-rw-r--r-- 1 runner runner   83340 Dec 19 16:21 bundesliga-401884700.jpg
+-rw-r--r-- 1 runner runner    1897 Dec 19 16:21 bundesliga-401884700.json
+-rw-r--r-- 1 runner runner  680080 Dec 19 16:21 bundesliga-401884700.mp4
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
 -rw-r--r-- 1 runner runner    1914 Dec 13 12:21 bundesliga-401884701.json
@@ -93,4 +114,10 @@ drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner    1967 Dec 12 18:22 bundesliga-401884708.json
 -rw-r--r-- 1 runner runner     294 Dec 13 14:21 bundesliga-401884709.caption.txt
 -rw-r--r-- 1 runner runner   84112 Dec 13 14:21 bundesliga-401884709.jpg
-yt_upload: nothing new to upload (sidecars=144, registry=108, force=-)
+thumb ok r6RlGy3x8sg try 1
+uploaded serie-a-401874973 r6RlGy3x8sg private Goalzy | جولزي thumb=True
+thumb ok YE6k6btg82w try 1
+uploaded premier-league-401879203 YE6k6btg82w private Goalzy | جولزي thumb=True
+thumb ok 9Dm7kaIAvBw try 1
+uploaded la-liga-401882758 9Dm7kaIAvBw private Goalzy | جولزي thumb=True
+yt_upload: uploaded 3 of 3
