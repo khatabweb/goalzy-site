@@ -1,4 +1,4 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (37 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 5 من 85 عنصرًا (41 بعد إزالة التكرار)
 [goalzy] مباريات: 283 — دوريات بجداول: 16
 summary: beat dumped premier-league-401879203-g1.png (photo=True)
 summary: beat dumped premier-league-401879203-g2.png (photo=True)
@@ -40,7 +40,7 @@ summary: beat dumped serie-a-401875016-g1.png (photo=False)
 summary: beat dumped serie-a-401875016-g2.png (photo=False)
 summary: beat dumped serie-a-401875016-g3.png (photo=True)
 summary: beat dumped serie-a-401875016-g4.png (photo=True)
-summary: beat dumped serie-a-401875016-g5.png (photo=True)
+summary: beat dumped serie-a-401875016-g5.png (photo=False)
 summary: beat dumped serie-a-401875016-g6.png (photo=True)
 summary: beat dumped serie-a-401875016-g7.png (photo=False)
 summary: beat dumped serie-a-401875016-g8.png (photo=True)
@@ -63,14 +63,13 @@ summary: beat dumped serie-a-401875044-g2.png (photo=True)
 summary: beat dumped serie-a-401874813-g1.png (photo=True)
 summary: beat dumped serie-a-401874813-g2.png (photo=True)
 summary: beat dumped serie-a-401874813-g3.png (photo=True)
-[goalzy] فيديو أصلي: جديد 2، منشور 35
-[goalzy] فيديو: ملخصات رسمية مضمّنة 61 (جديد 0)
+[goalzy] فيديو أصلي: جديد 0، منشور 39
+[goalzy] فيديو: ملخصات رسمية مضمّنة 63 (جديد 2)
 [goalzy] live pages: 20 written of 209 candidate matches (0 skipped: kick-off passed, feed still says not started)
-[goalzy] مدونة: مقالات جديدة ['saudi-league-table-analysis-2026-12-20']
+[goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 27 مقال منشور
-[goalzy] EN pages skipped (incomplete translation): 2
+[goalzy] EN pages skipped (incomplete translation): 1
 [goalzy]   /: arabic left ['مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy', 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعالمية. مجاني وبلا إعلانات، ويُحدَّث تلقائيًا كل 3 ساعات.', 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy']
-[goalzy]   /news/Rays-of-hope-in-difficult-times---what-to-look-out-for-in-th-d1eb8ad6/: arabic left ['لا توجد أخبار ذات صلة بعد.']
 [goalzy]   RESIDUAL 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'  e.g. 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'
 [goalzy]   RESIDUAL 'مباريات اليوم Cairo and Riyadh time: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، و'  e.g. 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، '
 [goalzy]   RESIDUAL 'مباريات اليوم Cairo and Riyadh time: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، و'  e.g. 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، '
@@ -79,12 +78,11 @@ summary: beat dumped serie-a-401874813-g3.png (photo=True)
 [goalzy]   RESIDUAL 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات'  e.g. 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعال'  e.g. 'مواعيد المباريات بتوقيت القاهرة، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية وا'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
-[goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
-[goalzy] EN: 692 pages, 60 articles, sections ['europe', 'world']
+[goalzy] EN: 693 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 283 مباراة، 16 جدولًا
-=== upload step 2026-12-19T22:26:06Z ===
-total 37904
-drwxr-xr-x 2 runner runner   40960 Dec 19 22:24 .
+=== upload step 2026-12-19T23:15:18Z ===
+total 37884
+drwxr-xr-x 2 runner runner   36864 Dec 19 23:13 .
 drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
 -rw-r--r-- 1 runner runner   76106 Dec 19 18:41 bundesliga-401884692.jpg
@@ -113,8 +111,6 @@ drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     251 Dec 13 10:21 bundesliga-401884704.caption.txt
 -rw-r--r-- 1 runner runner   75286 Dec 13 10:21 bundesliga-401884704.jpg
 -rw-r--r-- 1 runner runner    1954 Dec 13 10:21 bundesliga-401884704.json
-thumb ok -N-VquWH1wg try 1
-uploaded caf-confederation-cup-401932117 -N-VquWH1wg private Goalzy | جولزي thumb=True
 upload failed caf-champions-league-401932149 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
@@ -143,4 +139,18 @@ upload failed serie-a-401874813 HTTP Error 400: Bad Request {
   }
 }
 
-yt_upload: uploaded 1 of 3
+upload failed la-liga-401882762 HTTP Error 400: Bad Request {
+  "error": {
+    "code": 400,
+    "message": "The user has exceeded the number of videos they may upload.",
+    "errors": [
+      {
+        "message": "The user has exceeded the number of videos they may upload.",
+        "domain": "youtube.video",
+        "reason": "uploadLimitExceeded"
+      }
+    ]
+  }
+}
+
+yt_upload: uploaded 0 of 3
