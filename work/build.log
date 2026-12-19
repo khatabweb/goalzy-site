@@ -1,4 +1,4 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (34 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 5 من 85 عنصرًا (32 بعد إزالة التكرار)
 [goalzy] مباريات: 289 — دوريات بجداول: 16
 photos: no P18 for Fisayo Dele-Bashiru (Q98959093)
 photos: no P18 for Gustav Isaksen (Q70007561)
@@ -49,7 +49,7 @@ photos: no P18 for Yousri Bouzok (Q106426884)
 summary: beat dumped caf-confederation-cup-401932111-g1.png (photo=False)
 summary: beat dumped caf-confederation-cup-401932111-g2.png (photo=False)
 [goalzy] فيديو أصلي: جديد 0، منشور 19
-[goalzy] فيديو: ملخصات رسمية مضمّنة 54 (جديد 1)
+[goalzy] فيديو: ملخصات رسمية مضمّنة 54 (جديد 0)
 [goalzy] live pages: 20 written of 209 candidate matches (0 skipped: kick-off passed, feed still says not started)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 26 مقال منشور
@@ -65,14 +65,14 @@ summary: beat dumped caf-confederation-cup-401932111-g2.png (photo=False)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 699 pages, 60 articles, sections ['europe', 'world', 'injuries']
 [goalzy] تم البناء: 80 خبرًا، 289 مباراة، 16 جدولًا
-=== upload step 2026-12-19T00:24:15Z ===
-total 22968
+=== upload step 2026-12-19T01:29:17Z ===
+total 22972
 drwxr-xr-x 2 runner runner   36864 Dec 18 22:11 .
 drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
--rw-r--r-- 1 runner runner     296 Dec 19 00:20 bundesliga-401884700.caption.txt
--rw-r--r-- 1 runner runner   83340 Dec 19 00:20 bundesliga-401884700.jpg
--rw-r--r-- 1 runner runner    1897 Dec 19 00:20 bundesliga-401884700.json
--rw-r--r-- 1 runner runner  681419 Dec 19 00:20 bundesliga-401884700.mp4
+-rw-r--r-- 1 runner runner     296 Dec 19 01:25 bundesliga-401884700.caption.txt
+-rw-r--r-- 1 runner runner   83340 Dec 19 01:25 bundesliga-401884700.jpg
+-rw-r--r-- 1 runner runner    1897 Dec 19 01:25 bundesliga-401884700.json
+-rw-r--r-- 1 runner runner  681249 Dec 19 01:25 bundesliga-401884700.mp4
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
 -rw-r--r-- 1 runner runner    1914 Dec 13 12:21 bundesliga-401884701.json
