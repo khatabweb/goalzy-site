@@ -1,10 +1,10 @@
-total 22944
+total 22968
 drwxr-xr-x 2 runner runner   36864 Dec 18 22:11 .
 drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
--rw-r--r-- 1 runner runner     296 Dec 18 22:20 bundesliga-401884700.caption.txt
--rw-r--r-- 1 runner runner   83340 Dec 18 22:20 bundesliga-401884700.jpg
--rw-r--r-- 1 runner runner    1897 Dec 18 22:20 bundesliga-401884700.json
--rw-r--r-- 1 runner runner  681657 Dec 18 22:20 bundesliga-401884700.mp4
+-rw-r--r-- 1 runner runner     296 Dec 19 00:20 bundesliga-401884700.caption.txt
+-rw-r--r-- 1 runner runner   83340 Dec 19 00:20 bundesliga-401884700.jpg
+-rw-r--r-- 1 runner runner    1897 Dec 19 00:20 bundesliga-401884700.json
+-rw-r--r-- 1 runner runner  681419 Dec 19 00:20 bundesliga-401884700.mp4
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
 -rw-r--r-- 1 runner runner    1914 Dec 13 12:21 bundesliga-401884701.json
@@ -28,6 +28,4 @@ drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner    1967 Dec 12 18:22 bundesliga-401884708.json
 -rw-r--r-- 1 runner runner     294 Dec 13 14:21 bundesliga-401884709.caption.txt
 -rw-r--r-- 1 runner runner   84112 Dec 13 14:21 bundesliga-401884709.jpg
-thumb ok mLcoJOJP2jY try 1
-uploaded bundesliga-401884700 mLcoJOJP2jY private Goalzy | جولزي thumb=True
-yt_upload: uploaded 1 of 1
+yt_upload: nothing new to upload (sidecars=144, registry=108, force=-)
