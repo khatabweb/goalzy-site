@@ -102,6 +102,30 @@ def main():
                 out = re.sub(r"[ \t]*<loc>%s</loc>\s*\n?" % re.escape(u), "", out, count=1)
         t = out
 
+    # Every article page on disk belongs in the sitemap: an article is a page
+    # we wrote ourselves and want indexed, and a step earlier in the run can
+    # add it to a sitemap file that a later step replaces.
+    blog_added = 0
+    bdir = os.path.join(SITE, "blog")
+    if os.path.isdir(bdir):
+        for slug in sorted(os.listdir(bdir)):
+            bp = os.path.join(bdir, slug, "index.html")
+            if not os.path.isfile(bp):
+                continue
+            bu = BASE + "/blog/" + slug + "/"
+            if ("<loc>%s</loc>" % bu) in t:
+                continue
+            try:
+                with io.open(bp, encoding="utf-8", errors="ignore") as fh:
+                    bhead = fh.read(4000)
+            except Exception:
+                continue
+            if NOINDEX_RE.search(bhead):
+                continue
+            if "</urlset>" in t:
+                t = t.replace("</urlset>", "  <url><loc>%s</loc></url>\n</urlset>" % bu, 1)
+                blog_added += 1
+
     # Put back the index pages that exist and may be indexed.
     restored = 0
     for u, p in index_pages():
@@ -118,12 +142,12 @@ def main():
             t = t.replace("</urlset>", "  <url><loc>%s</loc></url>\n</urlset>" % u, 1)
             restored += 1
 
-    if dropped_missing or dropped_noindex or restored:
+    if dropped_missing or dropped_noindex or restored or blog_added:
         with io.open(sm, "w", encoding="utf-8") as f:
             f.write(t)
 
-    print("sitemap_clean: kept %d, dropped %d missing, dropped %d noindex (of %d), index pages restored %d"
-          % (len(keep), dropped_missing, dropped_noindex, len(urls), restored))
+    print("sitemap_clean: kept %d, dropped %d missing, dropped %d noindex (of %d), index pages restored %d, blog pages restored %d"
+          % (len(keep), dropped_missing, dropped_noindex, len(urls), restored, blog_added))
     return 0
 
 
