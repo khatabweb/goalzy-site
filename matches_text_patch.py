@@ -93,7 +93,10 @@ def block(finished, upcoming):
     return "".join(out)
 
 
-def main():
+def main(site=None):
+    global SITE
+    if site:
+        SITE = site
     p = os.path.join(SITE, "matches", "index.html")
     if not os.path.isfile(p):
         print("matches_text: no match centre page")
