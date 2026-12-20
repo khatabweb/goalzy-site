@@ -29,6 +29,11 @@ summary: beat dumped premier-league-401878738-g1.png (photo=True)
 summary: beat dumped premier-league-401878738-g2.png (photo=True)
 summary: beat dumped premier-league-401878738-g3.png (photo=True)
 summary: beat dumped premier-league-401878738-g4.png (photo=True)
+summary: beat dumped premier-league-401879204-g1.png (photo=True)
+summary: beat dumped premier-league-401879204-g2.png (photo=True)
+summary: beat dumped premier-league-401879204-g3.png (photo=True)
+summary: beat dumped premier-league-401879204-g4.png (photo=True)
+summary: beat dumped premier-league-401879204-g5.png (photo=True)
 photos: no P18 for Robbie Ure (Q115181709)
 photos: no P18 for Giorgi Kochorashvili (Q97303836)
 summary: beat dumped la-liga-401882758-g1.png (photo=False)
@@ -54,15 +59,8 @@ summary: beat dumped la-liga-401882759-g2.png (photo=False)
 summary: beat dumped la-liga-401882759-g3.png (photo=True)
 summary: beat dumped la-liga-401882759-g4.png (photo=False)
 summary: beat dumped la-liga-401882759-g5.png (photo=False)
-photos: no P18 for Emanuele Valeri (Q102156391)
-photos: no P18 for Benjamín Domínguez (Q110062672)
-summary: beat dumped serie-a-401874973-g1.png (photo=False)
-summary: beat dumped serie-a-401874973-g2.png (photo=True)
-summary: beat dumped serie-a-401874973-g3.png (photo=True)
-summary: beat dumped serie-a-401874973-g4.png (photo=False)
-summary: beat dumped serie-a-401874973-g5.png (photo=False)
-[goalzy] فيديو أصلي: جديد 4، منشور 44
-[goalzy] فيديو: ملخصات رسمية مضمّنة 65 (جديد 2)
+[goalzy] فيديو أصلي: جديد 1، منشور 45
+[goalzy] فيديو: ملخصات رسمية مضمّنة 69 (جديد 4)
 [goalzy] live pages: 20 written of 209 candidate matches (0 skipped: kick-off passed, feed still says not started)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 27 مقال منشور
@@ -78,9 +76,9 @@ summary: beat dumped serie-a-401874973-g5.png (photo=False)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 693 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 283 مباراة، 16 جدولًا
-=== upload step 2026-12-20T16:25:32Z ===
-total 34576
-drwxr-xr-x 2 runner runner   45056 Dec 20 16:23 .
+=== upload step 2026-12-20T18:41:45Z ===
+total 38484
+drwxr-xr-x 2 runner runner   36864 Dec 20 18:39 .
 drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
 -rw-r--r-- 1 runner runner   76106 Dec 19 18:41 bundesliga-401884692.jpg
@@ -109,46 +107,10 @@ drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     251 Dec 13 10:21 bundesliga-401884704.caption.txt
 -rw-r--r-- 1 runner runner   75286 Dec 13 10:21 bundesliga-401884704.jpg
 -rw-r--r-- 1 runner runner    1954 Dec 13 10:21 bundesliga-401884704.json
-upload failed la-liga-401882759 HTTP Error 400: Bad Request {
-  "error": {
-    "code": 400,
-    "message": "The user has exceeded the number of videos they may upload.",
-    "errors": [
-      {
-        "message": "The user has exceeded the number of videos they may upload.",
-        "domain": "youtube.video",
-        "reason": "uploadLimitExceeded"
-      }
-    ]
-  }
-}
-
-upload failed caf-champions-league-401932149 HTTP Error 400: Bad Request {
-  "error": {
-    "code": 400,
-    "message": "The user has exceeded the number of videos they may upload.",
-    "errors": [
-      {
-        "message": "The user has exceeded the number of videos they may upload.",
-        "domain": "youtube.video",
-        "reason": "uploadLimitExceeded"
-      }
-    ]
-  }
-}
-
-upload failed premier-league-401878738 HTTP Error 400: Bad Request {
-  "error": {
-    "code": 400,
-    "message": "The user has exceeded the number of videos they may upload.",
-    "errors": [
-      {
-        "message": "The user has exceeded the number of videos they may upload.",
-        "domain": "youtube.video",
-        "reason": "uploadLimitExceeded"
-      }
-    ]
-  }
-}
-
-yt_upload: uploaded 0 of 3
+thumb ok 5XYVqBVlEJ0 try 1
+uploaded la-liga-401882759 5XYVqBVlEJ0 private Goalzy | جولزي thumb=True
+thumb ok 6ScMadAaMa8 try 1
+uploaded premier-league-401879204 6ScMadAaMa8 private Goalzy | جولزي thumb=True
+thumb ok q6hwbB4h2bQ try 1
+uploaded caf-confederation-cup-401932097 q6hwbB4h2bQ private Goalzy | جولزي thumb=True
+yt_upload: uploaded 3 of 3
