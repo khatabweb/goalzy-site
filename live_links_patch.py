@@ -104,6 +104,12 @@ def main():
         print("articles 18dec: skipped (%s)" % exc)
 
     try:
+        import adsense_articles_20dec_patch
+        adsense_articles_20dec_patch.main()
+    except Exception as exc:  # noqa: BLE001
+        print("articles 20dec: skipped (%s)" % exc)
+
+    try:
         import home_text_patch
         home_text_patch.main("site")
     except Exception as exc:  # noqa: BLE001
