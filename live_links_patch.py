@@ -122,6 +122,12 @@ def main():
         print("match index: skipped (%s)" % exc)
 
     try:
+        import matches_text_patch
+        matches_text_patch.main("site")
+    except Exception as exc:  # noqa: BLE001
+        print("matches text: skipped (%s)" % exc)
+
+    try:
         import prematch_form_patch
         prematch_form_patch.main("site")
     except Exception as exc:  # noqa: BLE001
