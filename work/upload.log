@@ -1,5 +1,5 @@
-total 33912
-drwxr-xr-x 2 runner runner   40960 Dec 20 12:34 .
+total 33956
+drwxr-xr-x 2 runner runner   45056 Dec 20 14:22 .
 drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
 -rw-r--r-- 1 runner runner   76106 Dec 19 18:41 bundesliga-401884692.jpg
@@ -10,11 +10,10 @@ drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     282 Dec 20 12:34 bundesliga-401884696.caption.txt
 -rw-r--r-- 1 runner runner   77077 Dec 20 12:34 bundesliga-401884696.jpg
 -rw-r--r-- 1 runner runner    2114 Dec 20 12:34 bundesliga-401884696.json
--rw-r--r-- 1 runner runner 1106757 Dec 20 12:34 bundesliga-401884696.mp4
--rw-r--r-- 1 runner runner     324 Dec 20 12:33 bundesliga-401884698.caption.txt
--rw-r--r-- 1 runner runner   88189 Dec 20 12:33 bundesliga-401884698.jpg
--rw-r--r-- 1 runner runner    2066 Dec 20 12:33 bundesliga-401884698.json
--rw-r--r-- 1 runner runner 1314965 Dec 20 12:33 bundesliga-401884698.mp4
+-rw-r--r-- 1 runner runner     324 Dec 20 14:21 bundesliga-401884698.caption.txt
+-rw-r--r-- 1 runner runner   88189 Dec 20 14:21 bundesliga-401884698.jpg
+-rw-r--r-- 1 runner runner    2066 Dec 20 14:21 bundesliga-401884698.json
+-rw-r--r-- 1 runner runner 1316872 Dec 20 14:21 bundesliga-401884698.mp4
 -rw-r--r-- 1 runner runner     296 Dec 20 10:21 bundesliga-401884700.caption.txt
 -rw-r--r-- 1 runner runner   83340 Dec 20 10:21 bundesliga-401884700.jpg
 -rw-r--r-- 1 runner runner    1897 Dec 20 10:21 bundesliga-401884700.json
@@ -28,6 +27,7 @@ drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner   74648 Dec 13 14:21 bundesliga-401884703.jpg
 -rw-r--r-- 1 runner runner    1948 Dec 13 14:21 bundesliga-401884703.json
 -rw-r--r-- 1 runner runner     251 Dec 13 10:21 bundesliga-401884704.caption.txt
+-rw-r--r-- 1 runner runner   75286 Dec 13 10:21 bundesliga-401884704.jpg
 upload failed caf-champions-league-401932149 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
@@ -42,7 +42,7 @@ upload failed caf-champions-league-401932149 HTTP Error 400: Bad Request {
   }
 }
 
-upload failed serie-a-401874813 HTTP Error 400: Bad Request {
+upload failed serie-a-401874836 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
     "message": "The user has exceeded the number of videos they may upload.",
@@ -56,7 +56,7 @@ upload failed serie-a-401874813 HTTP Error 400: Bad Request {
   }
 }
 
-upload failed la-liga-401882762 HTTP Error 400: Bad Request {
+upload failed serie-a-401874813 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
     "message": "The user has exceeded the number of videos they may upload.",
