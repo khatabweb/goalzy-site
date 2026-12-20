@@ -1,4 +1,4 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (32 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 5 من 85 عنصرًا (34 بعد إزالة التكرار)
 [goalzy] مباريات: 283 — دوريات بجداول: 16
 summary: beat dumped premier-league-401879203-g1.png (photo=True)
 summary: beat dumped premier-league-401879203-g2.png (photo=True)
@@ -59,8 +59,8 @@ summary: beat dumped la-liga-401882759-g2.png (photo=False)
 summary: beat dumped la-liga-401882759-g3.png (photo=True)
 summary: beat dumped la-liga-401882759-g4.png (photo=False)
 summary: beat dumped la-liga-401882759-g5.png (photo=False)
-[goalzy] فيديو أصلي: جديد 1، منشور 45
-[goalzy] فيديو: ملخصات رسمية مضمّنة 70 (جديد 5)
+[goalzy] فيديو أصلي: جديد 0، منشور 49
+[goalzy] فيديو: ملخصات رسمية مضمّنة 73 (جديد 3)
 [goalzy] live pages: 20 written of 209 candidate matches (0 skipped: kick-off passed, feed still says not started)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 27 مقال منشور
@@ -76,9 +76,9 @@ summary: beat dumped la-liga-401882759-g5.png (photo=False)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 693 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 283 مباراة، 16 جدولًا
-=== upload step 2026-12-20T18:49:15Z ===
-total 38464
-drwxr-xr-x 2 runner runner   36864 Dec 20 18:47 .
+=== upload step 2026-12-20T20:26:17Z ===
+total 38468
+drwxr-xr-x 2 runner runner   36864 Dec 20 20:23 .
 drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
 -rw-r--r-- 1 runner runner   76106 Dec 19 18:41 bundesliga-401884692.jpg
@@ -107,10 +107,10 @@ drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     251 Dec 13 10:21 bundesliga-401884704.caption.txt
 -rw-r--r-- 1 runner runner   75286 Dec 13 10:21 bundesliga-401884704.jpg
 -rw-r--r-- 1 runner runner    1954 Dec 13 10:21 bundesliga-401884704.json
-thumb ok y1gfCAbIlCU try 1
-uploaded la-liga-401882759 y1gfCAbIlCU private Goalzy | جولزي thumb=True
-thumb ok 7qAzBF1W09o try 1
-uploaded premier-league-401879204 7qAzBF1W09o private Goalzy | جولزي thumb=True
-thumb ok KU4JkAjCv1Q try 1
-uploaded caf-confederation-cup-401932097 KU4JkAjCv1Q private Goalzy | جولزي thumb=True
+thumb ok HJNPvNp2G-E try 1
+uploaded caf-confederation-cup-401932099 HJNPvNp2G-E private Goalzy | جولزي thumb=True
+thumb ok gaZRcqceOwQ try 1
+uploaded caf-champions-league-401932149 gaZRcqceOwQ private Goalzy | جولزي thumb=True
+thumb ok 5xCTQIxjn3E try 1
+uploaded premier-league-401878738 5xCTQIxjn3E private Goalzy | جولزي thumb=True
 yt_upload: uploaded 3 of 3
