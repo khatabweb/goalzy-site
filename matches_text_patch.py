@@ -57,6 +57,18 @@ def scan():
         else:
             label, tail = head, ""
         label = label.strip()
+        # Some leagues title the page "نتيجة مباراة أ و ب" with no score. The meta
+        # description of those pages carries the score, so read it from there.
+        if not re.search(r"\d+\s*-\s*\d+", label):
+            desc = re.search(r'<meta name="description" content="([^"]*)"', h)
+            if desc:
+                dm = re.search(u"انتهت مباراة\\s+(.+?)\\s+و(.+?)\\s+بنتيجة\\s*(\\d+)\\s*-\\s*(\\d+)", desc.group(1))
+                if dm:
+                    label = u"%s %s-%s %s" % (dm.group(1).strip(), dm.group(3), dm.group(4), dm.group(2).strip())
+                else:
+                    label = re.sub(u"^(نتيجة مباراة|موعد مباراة)\\s*", "", label)
+            else:
+                label = re.sub(u"^(نتيجة مباراة|موعد مباراة)\\s*", "", label)
         league = tail.replace("نتيجة مباراة", "").replace("موعد مباراة", "").strip()
         league = re.sub(r"^(في|من)\s+", "", league)
         href = "/matches/%s/" % slug
