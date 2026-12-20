@@ -36,6 +36,39 @@ def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+def strip_tags(t):
+    return re.sub(r"<[^>]+>", "", t).strip()
+
+
+def score_of(h, desc):
+    """The final score, from the score element or from the page description."""
+    m = re.search(r'<div[^>]*>\s*(\d{1,2})\s*-\s*(\d{1,2})\s*</div>', h)
+    if m:
+        return m.group(1), m.group(2)
+    m = re.search(u"\u0627\u0644\u0646\u062a\u064a\u062c\u0629 \u0627\u0644\u0646\u0647\u0627\u0626\u064a\u0629\\s*(\\d{1,2})\\s*-\\s*(\\d{1,2})", desc or "")
+    if m:
+        return m.group(1), m.group(2)
+    return None
+
+
+def teams_of(h, desc, label):
+    """(team A, team B) from the h1, else from the description, else None."""
+    m = re.search(r"<h1[^>]*>(.*?)</h1>", h, re.S)
+    h1 = strip_tags(m.group(1)) if m else ""
+    h1 = h1.split(u"\u2014")[0].strip()
+    if u" \u0636\u062f " in h1:
+        a, b = h1.split(u" \u0636\u062f ", 1)
+        return a.strip(), b.strip()
+    for sep in (u" \u0645\u0639 ", u" \u0648"):
+        m2 = re.search(u"^(.+?)" + re.escape(sep) + u"(.+?)(?:\\s+\u0641\u064a|$)", desc or "")
+        if m2:
+            return m2.group(1).strip(), m2.group(2).strip()
+    if u" \u0648" in label:
+        a, b = label.split(u" \u0648", 1)
+        return a.strip(), b.strip()
+    return None
+
+
 def scan():
     """(finished, upcoming) lists of (label, href, league) from the match pages."""
     d = os.path.join(SITE, "matches")
@@ -52,27 +85,23 @@ def scan():
             continue
         title = re.sub(r"\s+", " ", m.group(1)).strip()
         head = title.split("|")[0].strip()
-        if " — " in head:
-            label, tail = head.split(" — ", 1)
+        if u" \u2014 " in head:
+            label, tail = head.split(u" \u2014 ", 1)
         else:
             label, tail = head, ""
         label = label.strip()
-        # Some leagues title the page "نتيجة مباراة أ و ب" with no score. The meta
-        # description of those pages carries the score, so read it from there.
-        if not re.search(r"\d+\s*-\s*\d+", label):
-            desc = re.search(r'<meta name="description" content="([^"]*)"', h)
-            if desc:
-                dm = re.search(u"انتهت مباراة\\s+(.+?)\\s+و(.+?)\\s+بنتيجة\\s*(\\d+)\\s*-\\s*(\\d+)", desc.group(1))
-                if dm:
-                    label = u"%s %s-%s %s" % (dm.group(1).strip(), dm.group(3), dm.group(4), dm.group(2).strip())
-                else:
-                    label = re.sub(u"^(نتيجة مباراة|موعد مباراة)\\s*", "", label)
-            else:
-                label = re.sub(u"^(نتيجة مباراة|موعد مباراة)\\s*", "", label)
-        league = tail.replace("نتيجة مباراة", "").replace("موعد مباراة", "").strip()
-        league = re.sub(r"^(في|من)\s+", "", league)
+        dm = re.search(r'<meta name="description" content="([^"]*)"', h)
+        desc = dm.group(1) if dm else ""
+        score = score_of(h, desc)
+        teams = teams_of(h, desc, label)
+        if score and teams:
+            label = u"%s %s-%s %s" % (teams[0], score[0], score[1], teams[1])
+        else:
+            label = re.sub(u"^(\u0646\u062a\u064a\u062c\u0629 \u0645\u0628\u0627\u0631\u0627\u0629|\u0645\u0648\u0639\u062f \u0645\u0628\u0627\u0631\u0627\u0629)\\s*", "", label)
+        league = tail.replace(u"\u0646\u062a\u064a\u062c\u0629 \u0645\u0628\u0627\u0631\u0627\u0629", "").replace(u"\u0645\u0648\u0639\u062f \u0645\u0628\u0627\u0631\u0627\u0629", "").strip()
+        league = re.sub(u"^(\u0641\u064a|\u0645\u0646)\\s+", "", league)
         href = "/matches/%s/" % slug
-        if u"انتهت" in h:
+        if u"\u0627\u0646\u062a\u0647\u062a" in h:
             finished.append((label, href, league))
         else:
             upcoming.append((label, href, league))
