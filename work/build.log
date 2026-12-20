@@ -1,5 +1,4 @@
-[goalzy] مصدر غير متاح: سبورت 360 (فشل الاتصال https://arabic.sport360.com/feed: HTTP Error 403: Forbidden)
-[goalzy] أخبار جديدة: 5 من 75 عنصرًا (36 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 5 من 85 عنصرًا (34 بعد إزالة التكرار)
 [goalzy] مباريات: 283 — دوريات بجداول: 16
 summary: beat dumped premier-league-401879203-g1.png (photo=True)
 summary: beat dumped premier-league-401879203-g2.png (photo=True)
@@ -81,9 +80,9 @@ summary: beat dumped serie-a-401874813-g3.png (photo=True)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 693 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 283 مباراة، 16 جدولًا
-=== upload step 2026-12-20T02:24:00Z ===
-total 34904
-drwxr-xr-x 2 runner runner   40960 Dec 20 02:22 .
+=== upload step 2026-12-20T04:25:24Z ===
+total 34884
+drwxr-xr-x 2 runner runner   40960 Dec 20 04:23 .
 drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
 -rw-r--r-- 1 runner runner   76106 Dec 19 18:41 bundesliga-401884692.jpg
