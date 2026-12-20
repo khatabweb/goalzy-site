@@ -59,7 +59,7 @@ summary: beat dumped bundesliga-401884696-g2.png (photo=True)
 summary: beat dumped bundesliga-401884696-g3.png (photo=False)
 summary: beat dumped bundesliga-401884696-g4.png (photo=True)
 summary: beat dumped bundesliga-401884696-g5.png (photo=False)
-[goalzy] فيديو أصلي: جديد 2، منشور 39
+[goalzy] فيديو أصلي: جديد 0، منشور 39
 [goalzy] فيديو: ملخصات رسمية مضمّنة 63 (جديد 0)
 [goalzy] live pages: 20 written of 209 candidate matches (0 skipped: kick-off passed, feed still says not started)
 [goalzy] مدونة: مقالات جديدة []
@@ -76,9 +76,9 @@ summary: beat dumped bundesliga-401884696-g5.png (photo=False)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 693 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 283 مباراة، 16 جدولًا
-=== upload step 2026-12-20T12:25:37Z ===
-total 33896
-drwxr-xr-x 2 runner runner   40960 Dec 20 12:23 .
+=== upload step 2026-12-20T12:36:37Z ===
+total 33912
+drwxr-xr-x 2 runner runner   40960 Dec 20 12:34 .
 drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
 -rw-r--r-- 1 runner runner   76106 Dec 19 18:41 bundesliga-401884692.jpg
@@ -86,14 +86,14 @@ drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     238 Dec 19 18:41 bundesliga-401884695.caption.txt
 -rw-r--r-- 1 runner runner   79143 Dec 19 18:41 bundesliga-401884695.jpg
 -rw-r--r-- 1 runner runner    1806 Dec 19 18:41 bundesliga-401884695.json
--rw-r--r-- 1 runner runner     282 Dec 20 12:22 bundesliga-401884696.caption.txt
--rw-r--r-- 1 runner runner   77077 Dec 20 12:22 bundesliga-401884696.jpg
--rw-r--r-- 1 runner runner    2114 Dec 20 12:22 bundesliga-401884696.json
--rw-r--r-- 1 runner runner 1105068 Dec 20 12:22 bundesliga-401884696.mp4
--rw-r--r-- 1 runner runner     324 Dec 20 12:21 bundesliga-401884698.caption.txt
--rw-r--r-- 1 runner runner   88189 Dec 20 12:21 bundesliga-401884698.jpg
--rw-r--r-- 1 runner runner    2066 Dec 20 12:21 bundesliga-401884698.json
--rw-r--r-- 1 runner runner 1316566 Dec 20 12:21 bundesliga-401884698.mp4
+-rw-r--r-- 1 runner runner     282 Dec 20 12:34 bundesliga-401884696.caption.txt
+-rw-r--r-- 1 runner runner   77077 Dec 20 12:34 bundesliga-401884696.jpg
+-rw-r--r-- 1 runner runner    2114 Dec 20 12:34 bundesliga-401884696.json
+-rw-r--r-- 1 runner runner 1106757 Dec 20 12:34 bundesliga-401884696.mp4
+-rw-r--r-- 1 runner runner     324 Dec 20 12:33 bundesliga-401884698.caption.txt
+-rw-r--r-- 1 runner runner   88189 Dec 20 12:33 bundesliga-401884698.jpg
+-rw-r--r-- 1 runner runner    2066 Dec 20 12:33 bundesliga-401884698.json
+-rw-r--r-- 1 runner runner 1314965 Dec 20 12:33 bundesliga-401884698.mp4
 -rw-r--r-- 1 runner runner     296 Dec 20 10:21 bundesliga-401884700.caption.txt
 -rw-r--r-- 1 runner runner   83340 Dec 20 10:21 bundesliga-401884700.jpg
 -rw-r--r-- 1 runner runner    1897 Dec 20 10:21 bundesliga-401884700.json
