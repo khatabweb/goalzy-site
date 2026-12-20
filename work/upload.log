@@ -1,5 +1,5 @@
 total 39644
-drwxr-xr-x 2 runner runner   45056 Dec 20 22:23 .
+drwxr-xr-x 2 runner runner   36864 Dec 20 23:43 .
 drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
 -rw-r--r-- 1 runner runner   76106 Dec 19 18:41 bundesliga-401884692.jpg
@@ -28,8 +28,6 @@ drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     251 Dec 13 10:21 bundesliga-401884704.caption.txt
 -rw-r--r-- 1 runner runner   75286 Dec 13 10:21 bundesliga-401884704.jpg
 -rw-r--r-- 1 runner runner    1954 Dec 13 10:21 bundesliga-401884704.json
-thumb ok 5gGAGdaWpIM try 1
-uploaded caf-confederation-cup-401932115 5gGAGdaWpIM private Goalzy | جولزي thumb=True
 upload failed premier-league-401878739 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
@@ -58,4 +56,18 @@ upload failed la-liga-401882762 HTTP Error 400: Bad Request {
   }
 }
 
-yt_upload: uploaded 1 of 3
+upload failed premier-league-401879198 HTTP Error 400: Bad Request {
+  "error": {
+    "code": 400,
+    "message": "The user has exceeded the number of videos they may upload.",
+    "errors": [
+      {
+        "message": "The user has exceeded the number of videos they may upload.",
+        "domain": "youtube.video",
+        "reason": "uploadLimitExceeded"
+      }
+    ]
+  }
+}
+
+yt_upload: uploaded 0 of 3
