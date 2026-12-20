@@ -1,5 +1,5 @@
-total 34884
-drwxr-xr-x 2 runner runner   36864 Dec 20 08:24 .
+total 33776
+drwxr-xr-x 2 runner runner   45056 Dec 20 10:22 .
 drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
 -rw-r--r-- 1 runner runner   76106 Dec 19 18:41 bundesliga-401884692.jpg
@@ -13,9 +13,10 @@ drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     324 Dec 19 20:22 bundesliga-401884698.caption.txt
 -rw-r--r-- 1 runner runner   88189 Dec 19 20:22 bundesliga-401884698.jpg
 -rw-r--r-- 1 runner runner    2066 Dec 19 20:22 bundesliga-401884698.json
--rw-r--r-- 1 runner runner     296 Dec 19 20:22 bundesliga-401884700.caption.txt
--rw-r--r-- 1 runner runner   83340 Dec 19 20:22 bundesliga-401884700.jpg
--rw-r--r-- 1 runner runner    1897 Dec 19 20:22 bundesliga-401884700.json
+-rw-r--r-- 1 runner runner     296 Dec 20 10:21 bundesliga-401884700.caption.txt
+-rw-r--r-- 1 runner runner   83340 Dec 20 10:21 bundesliga-401884700.jpg
+-rw-r--r-- 1 runner runner    1897 Dec 20 10:21 bundesliga-401884700.json
+-rw-r--r-- 1 runner runner  681442 Dec 20 10:21 bundesliga-401884700.mp4
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
 -rw-r--r-- 1 runner runner    1914 Dec 13 12:21 bundesliga-401884701.json
@@ -27,7 +28,6 @@ drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner    1948 Dec 13 14:21 bundesliga-401884703.json
 -rw-r--r-- 1 runner runner     251 Dec 13 10:21 bundesliga-401884704.caption.txt
 -rw-r--r-- 1 runner runner   75286 Dec 13 10:21 bundesliga-401884704.jpg
--rw-r--r-- 1 runner runner    1954 Dec 13 10:21 bundesliga-401884704.json
 upload failed caf-champions-league-401932149 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
