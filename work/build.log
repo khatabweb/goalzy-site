@@ -1,10 +1,8 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (35 بعد إزالة التكرار)
+[goalzy] مصدر غير متاح: اليوم السابع - رياضة (فشل الاتصال https://www.youm7.com/rss/SectionRss?SectionID=298: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.
+The last 30x error message was:
+Found)
+[goalzy] أخبار جديدة: 4 من 65 عنصرًا (24 بعد إزالة التكرار)
 [goalzy] مباريات: 288 — دوريات بجداول: 16
-summary: beat dumped premier-league-401879203-g1.png (photo=True)
-summary: beat dumped premier-league-401879203-g2.png (photo=True)
-summary: beat dumped premier-league-401879203-g3.png (photo=True)
-summary: beat dumped premier-league-401879203-g4.png (photo=True)
-summary: beat dumped premier-league-401879203-g5.png (photo=True)
 summary: beat dumped premier-league-401878740-g1.png (photo=True)
 summary: beat dumped premier-league-401878740-g2.png (photo=True)
 summary: beat dumped premier-league-401879201-g1.png (photo=True)
@@ -34,12 +32,6 @@ summary: beat dumped premier-league-401879204-g2.png (photo=True)
 summary: beat dumped premier-league-401879204-g3.png (photo=True)
 summary: beat dumped premier-league-401879204-g4.png (photo=True)
 summary: beat dumped premier-league-401879204-g5.png (photo=True)
-photos: no P18 for Robbie Ure (Q115181709)
-photos: no P18 for Giorgi Kochorashvili (Q97303836)
-summary: beat dumped la-liga-401882758-g1.png (photo=False)
-summary: beat dumped la-liga-401882758-g2.png (photo=True)
-summary: beat dumped la-liga-401882758-g3.png (photo=False)
-summary: beat dumped la-liga-401882758-g4.png (photo=False)
 photos: no P18 for Roberto Fernández (Q340054)
 summary: beat dumped la-liga-401882757-g1.png (photo=False)
 summary: beat dumped la-liga-401882757-g2.png (photo=False)
@@ -59,9 +51,11 @@ summary: beat dumped la-liga-401882759-g2.png (photo=False)
 summary: beat dumped la-liga-401882759-g3.png (photo=True)
 summary: beat dumped la-liga-401882759-g4.png (photo=False)
 summary: beat dumped la-liga-401882759-g5.png (photo=False)
-[goalzy] فيديو أصلي: جديد 0، منشور 48
-[goalzy] فيديو: تعذّر جلب خلاصة Bundesliga: HTTP Error 503: Service Unavailable
-[goalzy] فيديو: تعذّر جلب خلاصة Serie A: HTTP Error 503: Service Unavailable
+summary: beat dumped la-liga-401882764-g1.png (photo=True)
+summary: beat dumped la-liga-401882764-g2.png (photo=True)
+summary: beat dumped la-liga-401882766-g1.png (photo=True)
+summary: beat dumped la-liga-401882766-g2.png (photo=True)
+[goalzy] فيديو أصلي: جديد 2، منشور 50
 [goalzy] فيديو: ملخصات رسمية مضمّنة 77 (جديد 0)
 [goalzy] live pages: 20 written of 207 candidate matches (0 skipped: kick-off passed, feed still says not started)
 [goalzy] مدونة: مقالات جديدة []
@@ -78,9 +72,9 @@ summary: beat dumped la-liga-401882759-g5.png (photo=False)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 699 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 288 مباراة، 16 جدولًا
-=== upload step 2026-12-21T04:25:21Z ===
-total 33932
-drwxr-xr-x 2 runner runner   36864 Dec 21 04:23 .
+=== upload step 2026-12-21T05:57:18Z ===
+total 33020
+drwxr-xr-x 2 runner runner   45056 Dec 21 05:55 .
 drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
 -rw-r--r-- 1 runner runner   76106 Dec 19 18:41 bundesliga-401884692.jpg
