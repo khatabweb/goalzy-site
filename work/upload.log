@@ -1,5 +1,5 @@
-total 33008
-drwxr-xr-x 2 runner runner   49152 Dec 21 16:22 .
+total 32972
+drwxr-xr-x 2 runner runner   49152 Dec 21 18:21 .
 drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
 -rw-r--r-- 1 runner runner   76106 Dec 19 18:41 bundesliga-401884692.jpg
@@ -28,46 +28,10 @@ drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     251 Dec 13 10:21 bundesliga-401884704.caption.txt
 -rw-r--r-- 1 runner runner   75286 Dec 13 10:21 bundesliga-401884704.jpg
 -rw-r--r-- 1 runner runner    1954 Dec 13 10:21 bundesliga-401884704.json
-upload failed serie-a-401874777 HTTP Error 400: Bad Request {
-  "error": {
-    "code": 400,
-    "message": "The user has exceeded the number of videos they may upload.",
-    "errors": [
-      {
-        "message": "The user has exceeded the number of videos they may upload.",
-        "domain": "youtube.video",
-        "reason": "uploadLimitExceeded"
-      }
-    ]
-  }
-}
-
-upload failed serie-a-401874836 HTTP Error 400: Bad Request {
-  "error": {
-    "code": 400,
-    "message": "The user has exceeded the number of videos they may upload.",
-    "errors": [
-      {
-        "message": "The user has exceeded the number of videos they may upload.",
-        "domain": "youtube.video",
-        "reason": "uploadLimitExceeded"
-      }
-    ]
-  }
-}
-
-upload failed premier-league-401878739 HTTP Error 400: Bad Request {
-  "error": {
-    "code": 400,
-    "message": "The user has exceeded the number of videos they may upload.",
-    "errors": [
-      {
-        "message": "The user has exceeded the number of videos they may upload.",
-        "domain": "youtube.video",
-        "reason": "uploadLimitExceeded"
-      }
-    ]
-  }
-}
-
-yt_upload: uploaded 0 of 3
+thumb ok qGtUAUQ-2zo try 1
+uploaded serie-a-401874777 qGtUAUQ-2zo private Goalzy | جولزي thumb=True
+thumb ok tlNTFIpMG7s try 1
+uploaded serie-a-401874836 tlNTFIpMG7s private Goalzy | جولزي thumb=True
+thumb ok 5k06j-69IRk try 1
+uploaded premier-league-401878739 5k06j-69IRk private Goalzy | جولزي thumb=True
+yt_upload: uploaded 3 of 3

@@ -1,4 +1,4 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (33 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 5 من 85 عنصرًا (34 بعد إزالة التكرار)
 [goalzy] مباريات: 288 — دوريات بجداول: 16
 photos: no P18 for Diego Gómez (Q114450609)
 summary: beat dumped premier-league-401878739-g1.png (photo=False)
@@ -20,7 +20,6 @@ summary: beat dumped premier-league-401879204-g4.png (photo=True)
 summary: beat dumped premier-league-401879204-g5.png (photo=True)
 photos: no P18 for Adrián Niño (Q117847874)
 photos: no P18 for Alfonso Herrero (Q38827144)
-photos: no P18 for Jorge de Frutos (Q65159565)
 summary: beat dumped la-liga-401882759-g1.png (photo=False)
 summary: beat dumped la-liga-401882759-g2.png (photo=False)
 summary: beat dumped la-liga-401882759-g3.png (photo=True)
@@ -38,7 +37,7 @@ photos: no P18 for Mateo Pellegrino (Q106308522)
 summary: beat dumped serie-a-401874836-g1.png (photo=False)
 summary: beat dumped serie-a-401874836-g2.png (photo=True)
 summary: beat dumped serie-a-401874836-g3.png (photo=True)
-summary: beat dumped serie-a-401874836-g4.png (photo=True)
+summary: beat dumped serie-a-401874836-g4.png (photo=False)
 summary: beat dumped serie-a-401874785-g1.png (photo=True)
 photos: no P18 for Ebenezer Akinsanmiro (Q116788482)
 summary: beat dumped serie-a-401875118-g1.png (photo=True)
@@ -67,9 +66,9 @@ summary: beat dumped serie-a-401874777-g4.png (photo=True)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 699 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 288 مباراة، 16 جدولًا
-=== upload step 2026-12-21T16:24:20Z ===
-total 33008
-drwxr-xr-x 2 runner runner   49152 Dec 21 16:22 .
+=== upload step 2026-12-21T18:24:02Z ===
+total 32972
+drwxr-xr-x 2 runner runner   49152 Dec 21 18:21 .
 drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
 -rw-r--r-- 1 runner runner   76106 Dec 19 18:41 bundesliga-401884692.jpg
@@ -98,46 +97,10 @@ drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     251 Dec 13 10:21 bundesliga-401884704.caption.txt
 -rw-r--r-- 1 runner runner   75286 Dec 13 10:21 bundesliga-401884704.jpg
 -rw-r--r-- 1 runner runner    1954 Dec 13 10:21 bundesliga-401884704.json
-upload failed serie-a-401874777 HTTP Error 400: Bad Request {
-  "error": {
-    "code": 400,
-    "message": "The user has exceeded the number of videos they may upload.",
-    "errors": [
-      {
-        "message": "The user has exceeded the number of videos they may upload.",
-        "domain": "youtube.video",
-        "reason": "uploadLimitExceeded"
-      }
-    ]
-  }
-}
-
-upload failed serie-a-401874836 HTTP Error 400: Bad Request {
-  "error": {
-    "code": 400,
-    "message": "The user has exceeded the number of videos they may upload.",
-    "errors": [
-      {
-        "message": "The user has exceeded the number of videos they may upload.",
-        "domain": "youtube.video",
-        "reason": "uploadLimitExceeded"
-      }
-    ]
-  }
-}
-
-upload failed premier-league-401878739 HTTP Error 400: Bad Request {
-  "error": {
-    "code": 400,
-    "message": "The user has exceeded the number of videos they may upload.",
-    "errors": [
-      {
-        "message": "The user has exceeded the number of videos they may upload.",
-        "domain": "youtube.video",
-        "reason": "uploadLimitExceeded"
-      }
-    ]
-  }
-}
-
-yt_upload: uploaded 0 of 3
+thumb ok qGtUAUQ-2zo try 1
+uploaded serie-a-401874777 qGtUAUQ-2zo private Goalzy | جولزي thumb=True
+thumb ok tlNTFIpMG7s try 1
+uploaded serie-a-401874836 tlNTFIpMG7s private Goalzy | جولزي thumb=True
+thumb ok 5k06j-69IRk try 1
+uploaded premier-league-401878739 5k06j-69IRk private Goalzy | جولزي thumb=True
+yt_upload: uploaded 3 of 3
