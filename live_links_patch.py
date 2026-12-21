@@ -92,6 +92,12 @@ def main():
           % (added, len(slugs)))
 
     try:
+        import live_gone_patch
+        live_gone_patch.main()
+    except Exception as exc:  # noqa: BLE001
+        print("live gone: skipped (%s)" % exc)
+
+    try:
         import live_cards_times_patch
         live_cards_times_patch.main()
     except Exception as exc:  # noqa: BLE001
