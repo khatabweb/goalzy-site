@@ -1,5 +1,5 @@
-total 32744
-drwxr-xr-x 2 runner runner   49152 Dec 21 22:21 .
+total 32716
+drwxr-xr-x 2 runner runner   49152 Dec 21 23:09 .
 drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
 -rw-r--r-- 1 runner runner   76106 Dec 19 18:41 bundesliga-401884692.jpg
@@ -28,10 +28,34 @@ drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     251 Dec 13 10:21 bundesliga-401884704.caption.txt
 -rw-r--r-- 1 runner runner   75286 Dec 13 10:21 bundesliga-401884704.jpg
 -rw-r--r-- 1 runner runner    1954 Dec 13 10:21 bundesliga-401884704.json
-thumb ok WZ1P2OzxdSo try 1
-uploaded la-liga-401882765 WZ1P2OzxdSo private Goalzy | جولزي thumb=True
-thumb ok wF7CK74p_eY try 1
-uploaded la-liga-401882766 wF7CK74p_eY private Goalzy | جولزي thumb=True
-thumb ok mTBv13YSUzk try 1
-uploaded la-liga-401882764 mTBv13YSUzk private Goalzy | جولزي thumb=True
-yt_upload: uploaded 3 of 3
+thumb ok CfQloQBTncU try 1
+uploaded premier-league-401879202 CfQloQBTncU private Goalzy | جولزي thumb=True
+upload failed caf-champions-league-401932155 HTTP Error 400: Bad Request {
+  "error": {
+    "code": 400,
+    "message": "The user has exceeded the number of videos they may upload.",
+    "errors": [
+      {
+        "message": "The user has exceeded the number of videos they may upload.",
+        "domain": "youtube.video",
+        "reason": "uploadLimitExceeded"
+      }
+    ]
+  }
+}
+
+upload failed caf-champions-league-401932151 HTTP Error 400: Bad Request {
+  "error": {
+    "code": 400,
+    "message": "The user has exceeded the number of videos they may upload.",
+    "errors": [
+      {
+        "message": "The user has exceeded the number of videos they may upload.",
+        "domain": "youtube.video",
+        "reason": "uploadLimitExceeded"
+      }
+    ]
+  }
+}
+
+yt_upload: uploaded 1 of 3
