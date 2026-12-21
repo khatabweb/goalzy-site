@@ -1,4 +1,7 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (32 بعد إزالة التكرار)
+[goalzy] مصدر غير متاح: اليوم السابع - رياضة (فشل الاتصال https://www.youm7.com/rss/SectionRss?SectionID=298: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.
+The last 30x error message was:
+Found)
+[goalzy] أخبار جديدة: 4 من 65 عنصرًا (21 بعد إزالة التكرار)
 [goalzy] مباريات: 288 — دوريات بجداول: 16
 photos: no P18 for Diego Gómez (Q114450609)
 summary: beat dumped premier-league-401878739-g1.png (photo=False)
@@ -18,9 +21,6 @@ summary: beat dumped premier-league-401879204-g2.png (photo=True)
 summary: beat dumped premier-league-401879204-g3.png (photo=True)
 summary: beat dumped premier-league-401879204-g4.png (photo=True)
 summary: beat dumped premier-league-401879204-g5.png (photo=True)
-summary: beat dumped la-liga-401882762-g1.png (photo=True)
-summary: beat dumped la-liga-401882762-g2.png (photo=True)
-summary: beat dumped la-liga-401882762-g3.png (photo=True)
 photos: no P18 for Adrián Niño (Q117847874)
 photos: no P18 for Alfonso Herrero (Q38827144)
 photos: no P18 for Jorge de Frutos (Q65159565)
@@ -37,9 +37,6 @@ summary: beat dumped la-liga-401882761-g1.png (photo=True)
 summary: beat dumped la-liga-401882763-g1.png (photo=True)
 summary: beat dumped la-liga-401882763-g2.png (photo=True)
 summary: beat dumped la-liga-401882763-g3.png (photo=True)
-summary: beat dumped serie-a-401874813-g1.png (photo=True)
-summary: beat dumped serie-a-401874813-g2.png (photo=True)
-summary: beat dumped serie-a-401874813-g3.png (photo=True)
 photos: no P18 for Mateo Pellegrino (Q106308522)
 summary: beat dumped serie-a-401874836-g1.png (photo=False)
 summary: beat dumped serie-a-401874836-g2.png (photo=True)
@@ -50,7 +47,13 @@ photos: no P18 for Ebenezer Akinsanmiro (Q116788482)
 summary: beat dumped serie-a-401875118-g1.png (photo=True)
 summary: beat dumped serie-a-401875118-g2.png (photo=False)
 summary: beat dumped serie-a-401875118-g3.png (photo=True)
-[goalzy] فيديو أصلي: جديد 3، منشور 54
+summary: beat dumped serie-a-401875045-g1.png (photo=True)
+summary: beat dumped serie-a-401875045-g2.png (photo=True)
+summary: beat dumped serie-a-401874777-g1.png (photo=True)
+summary: beat dumped serie-a-401874777-g2.png (photo=True)
+summary: beat dumped serie-a-401874777-g3.png (photo=True)
+summary: beat dumped serie-a-401874777-g4.png (photo=True)
+[goalzy] فيديو أصلي: جديد 2، منشور 56
 [goalzy] فيديو: ملخصات رسمية مضمّنة 77 (جديد 0)
 [goalzy] live pages: 20 written of 207 candidate matches (0 skipped: kick-off passed, feed still says not started)
 [goalzy] مدونة: مقالات جديدة []
@@ -65,11 +68,11 @@ summary: beat dumped serie-a-401875118-g3.png (photo=True)
 [goalzy]   RESIDUAL 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات'  e.g. 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعال'  e.g. 'مواعيد المباريات بتوقيت القاهرة، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية وا'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
-[goalzy] EN: 700 pages, 60 articles, sections ['europe', 'world', 'injuries']
+[goalzy] EN: 699 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 288 مباراة، 16 جدولًا
-=== upload step 2026-12-21T10:24:59Z ===
-total 32804
-drwxr-xr-x 2 runner runner   45056 Dec 21 10:23 .
+=== upload step 2026-12-21T12:24:01Z ===
+total 33012
+drwxr-xr-x 2 runner runner   45056 Dec 21 12:22 .
 drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
 -rw-r--r-- 1 runner runner   76106 Dec 19 18:41 bundesliga-401884692.jpg
@@ -98,6 +101,20 @@ drwxr-xr-x 5 runner runner    4096 Dec 15 05:17 ..
 -rw-r--r-- 1 runner runner     251 Dec 13 10:21 bundesliga-401884704.caption.txt
 -rw-r--r-- 1 runner runner   75286 Dec 13 10:21 bundesliga-401884704.jpg
 -rw-r--r-- 1 runner runner    1954 Dec 13 10:21 bundesliga-401884704.json
+upload failed serie-a-401874777 HTTP Error 400: Bad Request {
+  "error": {
+    "code": 400,
+    "message": "The user has exceeded the number of videos they may upload.",
+    "errors": [
+      {
+        "message": "The user has exceeded the number of videos they may upload.",
+        "domain": "youtube.video",
+        "reason": "uploadLimitExceeded"
+      }
+    ]
+  }
+}
+
 upload failed serie-a-401874836 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
@@ -113,20 +130,6 @@ upload failed serie-a-401874836 HTTP Error 400: Bad Request {
 }
 
 upload failed premier-league-401878739 HTTP Error 400: Bad Request {
-  "error": {
-    "code": 400,
-    "message": "The user has exceeded the number of videos they may upload.",
-    "errors": [
-      {
-        "message": "The user has exceeded the number of videos they may upload.",
-        "domain": "youtube.video",
-        "reason": "uploadLimitExceeded"
-      }
-    ]
-  }
-}
-
-upload failed serie-a-401875118 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
     "message": "The user has exceeded the number of videos they may upload.",
