@@ -1,4 +1,4 @@
-[goalzy] أخبار جديدة: 4 من 65 عنصرًا (20 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 5 من 85 عنصرًا (34 بعد إزالة التكرار)
 [goalzy] مباريات: 289 — دوريات بجداول: 16
 photos: no P18 for Alysson (Q129905714)
 summary: beat dumped premier-league-401879202-g1.png (photo=False)
@@ -23,7 +23,7 @@ summary: beat dumped saudi-league-401900903-g8.png (photo=True)
 summary: no report text for of75caff77, falling back to match facts
 summary: no report text for of3711d893, falling back to match facts
 summary: skip of3711d893 (goals exist but no scoring events in the feed)
-[goalzy] فيديو أصلي: جديد 2، منشور 61
+[goalzy] فيديو أصلي: جديد 1، منشور 61
 [goalzy] فيديو: ملخصات رسمية مضمّنة 78 (جديد 0)
 [goalzy] live pages: 20 written of 204 candidate matches (0 skipped: kick-off passed, feed still says not started)
 [goalzy] مدونة: مقالات جديدة []
@@ -42,8 +42,8 @@ summary: skip of3711d893 (goals exist but no scoring events in the feed)
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy] EN: 702 pages, 60 articles, sections ['europe', 'world', 'transfers', 'injuries']
 [goalzy] تم البناء: 80 خبرًا، 289 مباراة، 16 جدولًا
-=== upload step 2026-12-22T18:22:33Z ===
-total 22288
+=== upload step 2026-12-22T20:22:19Z ===
+total 22292
 drwxr-xr-x 2 runner runner   49152 Dec 22 18:20 .
 drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
@@ -73,10 +73,4 @@ drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
 -rw-r--r-- 1 runner runner    1914 Dec 13 12:21 bundesliga-401884701.json
-thumb ok TqaaquTVJKo try 1
-uploaded saudi-league-401900903 TqaaquTVJKo private Goalzy | جولزي thumb=True
-thumb ok 7Aj61isT7M0 try 1
-uploaded saudi-league-401900900 7Aj61isT7M0 private Goalzy | جولزي thumb=True
-thumb ok GI2HvYWsyaU try 1
-uploaded egyptian-league-of75caff77 GI2HvYWsyaU private Goalzy | جولزي thumb=True
-yt_upload: uploaded 3 of 3
+yt_upload: nothing new to upload (sidecars=195, registry=141, force=-)
