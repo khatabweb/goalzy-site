@@ -1,5 +1,6 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (41 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 5 من 85 عنصرًا (36 بعد إزالة التكرار)
 [goalzy] مباريات: 289 — دوريات بجداول: 16
+photos: no P18 for Diego Gómez (Q114450609)
 summary: beat dumped premier-league-401878739-g1.png (photo=False)
 summary: beat dumped premier-league-401878739-g2.png (photo=False)
 summary: beat dumped premier-league-401878739-g3.png (photo=True)
@@ -17,6 +18,7 @@ summary: beat dumped premier-league-401879204-g2.png (photo=True)
 summary: beat dumped premier-league-401879204-g3.png (photo=True)
 summary: beat dumped premier-league-401879204-g4.png (photo=True)
 summary: beat dumped premier-league-401879204-g5.png (photo=True)
+photos: no P18 for Alysson (Q129905714)
 summary: beat dumped premier-league-401879202-g1.png (photo=False)
 summary: beat dumped premier-league-401879202-g2.png (photo=False)
 photos: no P18 for Adrián Niño (Q117847874)
@@ -24,7 +26,7 @@ photos: no P18 for Alfonso Herrero (Q38827144)
 photos: no P18 for Jorge de Frutos (Q65159565)
 summary: beat dumped la-liga-401882759-g1.png (photo=False)
 summary: beat dumped la-liga-401882759-g2.png (photo=False)
-summary: beat dumped la-liga-401882759-g3.png (photo=False)
+summary: beat dumped la-liga-401882759-g3.png (photo=True)
 summary: beat dumped la-liga-401882759-g4.png (photo=False)
 summary: beat dumped la-liga-401882759-g5.png (photo=False)
 summary: beat dumped la-liga-401882764-g1.png (photo=True)
@@ -34,22 +36,24 @@ summary: beat dumped la-liga-401882766-g2.png (photo=True)
 summary: beat dumped la-liga-401882761-g1.png (photo=True)
 summary: beat dumped la-liga-401882763-g1.png (photo=True)
 summary: beat dumped la-liga-401882763-g2.png (photo=True)
-summary: beat dumped la-liga-401882763-g3.png (photo=True)
+summary: beat dumped la-liga-401882763-g3.png (photo=False)
 photos: no P18 for Nelson Deossa (Q113330923)
 photos: no P18 for Robert Navarro (Q60050053)
 summary: beat dumped la-liga-401882765-g1.png (photo=False)
 summary: beat dumped la-liga-401882765-g2.png (photo=False)
 summary: beat dumped la-liga-401882765-g3.png (photo=True)
+photos: no P18 for Mateo Pellegrino (Q106308522)
 summary: beat dumped serie-a-401874836-g1.png (photo=False)
 summary: beat dumped serie-a-401874836-g2.png (photo=True)
 summary: beat dumped serie-a-401874836-g3.png (photo=True)
-summary: beat dumped serie-a-401874836-g4.png (photo=False)
+summary: beat dumped serie-a-401874836-g4.png (photo=True)
 summary: beat dumped serie-a-401874785-g1.png (photo=True)
-summary: beat dumped serie-a-401875118-g1.png (photo=False)
+photos: no P18 for Ebenezer Akinsanmiro (Q116788482)
+summary: beat dumped serie-a-401875118-g1.png (photo=True)
 summary: beat dumped serie-a-401875118-g2.png (photo=False)
 summary: beat dumped serie-a-401875118-g3.png (photo=True)
 [goalzy] فيديو أصلي: جديد 0، منشور 55
-[goalzy] فيديو: ملخصات رسمية مضمّنة 78 (جديد 1)
+[goalzy] فيديو: ملخصات رسمية مضمّنة 78 (جديد 0)
 [goalzy] live pages: 20 written of 204 candidate matches (0 skipped: kick-off passed, feed still says not started)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 29 مقال منشور
@@ -65,9 +69,9 @@ summary: beat dumped serie-a-401875118-g3.png (photo=True)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 701 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 289 مباراة، 16 جدولًا
-=== upload step 2026-12-21T23:11:14Z ===
-total 32716
-drwxr-xr-x 2 runner runner   49152 Dec 21 23:09 .
+=== upload step 2026-12-22T00:22:31Z ===
+total 28616
+drwxr-xr-x 2 runner runner   49152 Dec 22 00:20 .
 drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
 -rw-r--r-- 1 runner runner   76106 Dec 19 18:41 bundesliga-401884692.jpg
@@ -96,9 +100,7 @@ drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     251 Dec 13 10:21 bundesliga-401884704.caption.txt
 -rw-r--r-- 1 runner runner   75286 Dec 13 10:21 bundesliga-401884704.jpg
 -rw-r--r-- 1 runner runner    1954 Dec 13 10:21 bundesliga-401884704.json
-thumb ok CfQloQBTncU try 1
-uploaded premier-league-401879202 CfQloQBTncU private Goalzy | جولزي thumb=True
-upload failed caf-champions-league-401932155 HTTP Error 400: Bad Request {
+upload failed serie-a-401874785 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
     "message": "The user has exceeded the number of videos they may upload.",
@@ -112,7 +114,7 @@ upload failed caf-champions-league-401932155 HTTP Error 400: Bad Request {
   }
 }
 
-upload failed caf-champions-league-401932151 HTTP Error 400: Bad Request {
+upload failed la-liga-401882761 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
     "message": "The user has exceeded the number of videos they may upload.",
@@ -126,4 +128,4 @@ upload failed caf-champions-league-401932151 HTTP Error 400: Bad Request {
   }
 }
 
-yt_upload: uploaded 1 of 3
+yt_upload: uploaded 0 of 2
