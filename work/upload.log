@@ -1,5 +1,5 @@
-total 21720
-drwxr-xr-x 2 runner runner   49152 Dec 22 12:20 .
+total 22288
+drwxr-xr-x 2 runner runner   49152 Dec 22 18:20 .
 drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
 -rw-r--r-- 1 runner runner   76106 Dec 19 18:41 bundesliga-401884692.jpg
@@ -28,32 +28,10 @@ drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
 -rw-r--r-- 1 runner runner    1914 Dec 13 12:21 bundesliga-401884701.json
-upload failed saudi-league-401900903 HTTP Error 400: Bad Request {
-  "error": {
-    "code": 400,
-    "message": "The user has exceeded the number of videos they may upload.",
-    "errors": [
-      {
-        "message": "The user has exceeded the number of videos they may upload.",
-        "domain": "youtube.video",
-        "reason": "uploadLimitExceeded"
-      }
-    ]
-  }
-}
-
-upload failed saudi-league-401900900 HTTP Error 400: Bad Request {
-  "error": {
-    "code": 400,
-    "message": "The user has exceeded the number of videos they may upload.",
-    "errors": [
-      {
-        "message": "The user has exceeded the number of videos they may upload.",
-        "domain": "youtube.video",
-        "reason": "uploadLimitExceeded"
-      }
-    ]
-  }
-}
-
-yt_upload: uploaded 0 of 2
+thumb ok TqaaquTVJKo try 1
+uploaded saudi-league-401900903 TqaaquTVJKo private Goalzy | جولزي thumb=True
+thumb ok 7Aj61isT7M0 try 1
+uploaded saudi-league-401900900 7Aj61isT7M0 private Goalzy | جولزي thumb=True
+thumb ok GI2HvYWsyaU try 1
+uploaded egyptian-league-of75caff77 GI2HvYWsyaU private Goalzy | جولزي thumb=True
+yt_upload: uploaded 3 of 3
