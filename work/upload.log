@@ -1,5 +1,5 @@
-total 25692
-drwxr-xr-x 2 runner runner   49152 Dec 22 10:21 .
+total 21720
+drwxr-xr-x 2 runner runner   49152 Dec 22 12:20 .
 drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
 -rw-r--r-- 1 runner runner   76106 Dec 19 18:41 bundesliga-401884692.jpg
@@ -7,7 +7,6 @@ drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     332 Dec 22 10:20 bundesliga-401884693.caption.txt
 -rw-r--r-- 1 runner runner   76709 Dec 22 10:20 bundesliga-401884693.jpg
 -rw-r--r-- 1 runner runner    1941 Dec 22 10:20 bundesliga-401884693.json
--rw-r--r-- 1 runner runner  870902 Dec 22 10:20 bundesliga-401884693.mp4
 -rw-r--r-- 1 runner runner     270 Dec 22 08:21 bundesliga-401884694.caption.txt
 -rw-r--r-- 1 runner runner   75626 Dec 22 08:21 bundesliga-401884694.jpg
 -rw-r--r-- 1 runner runner    2425 Dec 22 08:21 bundesliga-401884694.json
@@ -28,6 +27,7 @@ drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner    1897 Dec 20 10:21 bundesliga-401884700.json
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
+-rw-r--r-- 1 runner runner    1914 Dec 13 12:21 bundesliga-401884701.json
 upload failed saudi-league-401900903 HTTP Error 400: Bad Request {
   "error": {
     "code": 400,
@@ -56,18 +56,4 @@ upload failed saudi-league-401900900 HTTP Error 400: Bad Request {
   }
 }
 
-upload failed bundesliga-401884693 HTTP Error 400: Bad Request {
-  "error": {
-    "code": 400,
-    "message": "The user has exceeded the number of videos they may upload.",
-    "errors": [
-      {
-        "message": "The user has exceeded the number of videos they may upload.",
-        "domain": "youtube.video",
-        "reason": "uploadLimitExceeded"
-      }
-    ]
-  }
-}
-
-yt_upload: uploaded 0 of 3
+yt_upload: uploaded 0 of 2
