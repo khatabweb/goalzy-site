@@ -1,4 +1,7 @@
-[goalzy] أخبار جديدة: 5 من 85 عنصرًا (27 بعد إزالة التكرار)
+[goalzy] مصدر غير متاح: اليوم السابع - رياضة (فشل الاتصال https://www.youm7.com/rss/SectionRss?SectionID=298: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.
+The last 30x error message was:
+Found)
+[goalzy] أخبار جديدة: 4 من 65 عنصرًا (22 بعد إزالة التكرار)
 [goalzy] مباريات: 289 — دوريات بجداول: 16
 photos: no P18 for Alysson (Q129905714)
 summary: beat dumped premier-league-401879202-g1.png (photo=False)
@@ -37,8 +40,8 @@ summary: beat dumped saudi-league-401900903-g8.png (photo=True)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 702 pages, 60 articles, sections ['europe', 'world', 'injuries']
 [goalzy] تم البناء: 80 خبرًا، 289 مباراة، 16 جدولًا
-=== upload step 2026-12-22T12:21:58Z ===
-total 21720
+=== upload step 2026-12-22T14:22:20Z ===
+total 21724
 drwxr-xr-x 2 runner runner   49152 Dec 22 12:20 .
 drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
