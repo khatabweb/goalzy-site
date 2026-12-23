@@ -15,6 +15,7 @@ build; a 404, a 5xx or an empty body still fails it.
 import random
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -38,15 +39,22 @@ def fetch(path):
 
 
 def get(path):
-    for attempt in (1, 2):
+    """A page that answers 404 straight after a deploy is usually still
+    propagating through the CDN, so it is retried twice with a pause before it
+    counts as missing. A real 404 still fails the build."""
+    for attempt in (1, 2, 3):
         try:
             return fetch(path)
         except urllib.error.HTTPError as exc:
-            if exc.code == 403 and attempt == 1:
+            if exc.code == 403 and attempt < 3:
+                continue
+            if exc.code == 404 and attempt < 3:
+                time.sleep(10)
                 continue
             return exc.code, ""
         except Exception as exc:  # noqa: BLE001
-            if attempt == 1:
+            if attempt < 3:
+                time.sleep(5)
                 continue
             return "err:%s" % str(exc)[:40], ""
     return "blocked", ""
@@ -87,3 +95,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
