@@ -323,6 +323,10 @@ jobs:
         continue-on-error: true
         working-directory: work
         run: python3 ../live_links_patch.py site
+      - name: Match pages link to their match report
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../match_report_link_patch.py site
       - name: Unplayed match pages out of the index and the sitemap
         continue-on-error: true
         working-directory: work
@@ -366,6 +370,7 @@ jobs:
             sleep 5
           done
           echo "state push failed after 3 tries (non-fatal: next run rebuilds from the previous state)"
+
 
 
 
