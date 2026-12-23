@@ -35,16 +35,18 @@ ROBOTS_RE = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]*>', re.I)
 
 
 def is_prematch(html):
-    m = SCORE_RE.search(html)
-    if not m:
-        return False
-    if RESULT_RE.search(m.group(1)):
-        return False
+    score = SCORE_RE.search(html)
     status = STATUS_RE.search(html)
+    if score and RESULT_RE.search(score.group(1)):
+        return False
     if status:
         text = status.group(1)
-        return any(marker in text for marker in NOT_STARTED)
-    return "VS" in m.group(1) or "vs" in m.group(1)
+        if any(marker in text for marker in NOT_STARTED):
+            return True
+        return False
+    if score:
+        return "VS" in score.group(1) or "vs" in score.group(1)
+    return False
 
 
 def patch_page(path):
