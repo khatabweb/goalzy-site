@@ -1,7 +1,4 @@
-[goalzy] مصدر غير متاح: اليوم السابع - رياضة (فشل الاتصال https://www.youm7.com/rss/SectionRss?SectionID=298: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.
-The last 30x error message was:
-Found)
-[goalzy] أخبار جديدة: 4 من 65 عنصرًا (21 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 4 من 65 عنصرًا (22 بعد إزالة التكرار)
 [goalzy] مباريات: 284 — دوريات بجداول: 16
 summary: no report text for of88ae0f29, falling back to match facts
 summary: skip of88ae0f29 (goals exist but no scoring events in the feed)
@@ -13,8 +10,9 @@ summary: skip of0df705fe (goals exist but no scoring events in the feed)
 [goalzy] live pages: 20 written of 198 candidate matches (0 skipped: kick-off passed, feed still says not started)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 31 مقال منشور
-[goalzy] EN pages skipped (incomplete translation): 2
+[goalzy] EN pages skipped (incomplete translation): 3
 [goalzy]   /: arabic left ['مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy', 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعالمية. مجاني وبلا إعلانات، ويُحدَّث تلقائيًا كل 3 ساعات.', 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy']
+[goalzy]   /news/Ronaldo-scores-992nd-goal-as-Al-Nassr-win-Super-Cup-a483f7a4/: arabic left ['لا توجد أخبار ذات صلة بعد.']
 [goalzy]   /matches/: arabic left ['يوجد غدًا 0 مباراة. من أبرزها: لم تُجدول مباريات كبرى بعد.', 'يوجد غدًا 0 مباراة. من أبرزها: لم تُجدول مباريات كبرى بعد.']
 [goalzy]   RESIDUAL 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'  e.g. 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'
 [goalzy]   RESIDUAL 'مباريات اليوم Cairo and Riyadh time: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، و'  e.g. 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، '
@@ -24,12 +22,13 @@ summary: skip of0df705fe (goals exist but no scoring events in the feed)
 [goalzy]   RESIDUAL 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات'  e.g. 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعال'  e.g. 'مواعيد المباريات بتوقيت القاهرة، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية وا'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
+[goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy]   RESIDUAL 'يوجد غدًا «H0» مباراة. من أبرزها: لم تُجدول مباريات كبرى بعد.'  e.g. 'يوجد غدًا 0 مباراة. من أبرزها: لم تُجدول مباريات كبرى بعد.'
 [goalzy]   RESIDUAL 'من أبرزها: لم تُجدول مباريات كبرى بعد.'  e.g. 'من أبرزها: لم تُجدول مباريات كبرى بعد.'
 [goalzy]   RESIDUAL 'لم تُجدول مباريات كبرى بعد.'  e.g. 'لم تُجدول مباريات كبرى بعد.'
-[goalzy] EN: 699 pages, 60 articles, sections ['europe', 'world', 'transfers', 'injuries']
+[goalzy] EN: 698 pages, 60 articles, sections ['europe', 'world', 'transfers', 'injuries']
 [goalzy] تم البناء: 80 خبرًا، 284 مباراة، 16 جدولًا
-=== upload step 2026-12-24T14:21:30Z ===
+=== upload step 2026-12-24T16:20:59Z ===
 total 17780
 drwxr-xr-x 2 runner runner  49152 Dec 24 08:19 .
 drwxr-xr-x 5 runner runner   4096 Dec 21 12:37 ..
