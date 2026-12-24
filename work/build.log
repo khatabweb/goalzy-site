@@ -1,11 +1,16 @@
-[goalzy] أخبار جديدة: 4 من 65 عنصرًا (21 بعد إزالة التكرار)
+[goalzy] مصدر غير متاح: اليوم السابع - رياضة (فشل الاتصال https://www.youm7.com/rss/SectionRss?SectionID=298: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.
+The last 30x error message was:
+Found)
+[goalzy] أخبار جديدة: 4 من 65 عنصرًا (23 بعد إزالة التكرار)
 [goalzy] مباريات: 284 — دوريات بجداول: 16
 summary: no report text for of88ae0f29, falling back to match facts
 summary: skip of88ae0f29 (goals exist but no scoring events in the feed)
 summary: no report text for of1f9ec400, falling back to match facts
 summary: no report text for of0df705fe, falling back to match facts
 summary: skip of0df705fe (goals exist but no scoring events in the feed)
-[goalzy] فيديو أصلي: جديد 2، منشور 52
+summary: no report text for of08136bb7, falling back to match facts
+summary: skip of08136bb7 (goals exist but no scoring events in the feed)
+[goalzy] فيديو أصلي: جديد 3، منشور 52
 [goalzy] فيديو: ملخصات رسمية مضمّنة 78 (جديد 0)
 [goalzy] live pages: 20 written of 198 candidate matches (0 skipped: kick-off passed, feed still says not started)
 [goalzy] مدونة: مقالات جديدة []
@@ -28,7 +33,7 @@ summary: skip of0df705fe (goals exist but no scoring events in the feed)
 [goalzy]   RESIDUAL 'لم تُجدول مباريات كبرى بعد.'  e.g. 'لم تُجدول مباريات كبرى بعد.'
 [goalzy] EN: 697 pages, 60 articles, sections ['europe', 'world', 'injuries']
 [goalzy] تم البناء: 80 خبرًا، 284 مباراة، 16 جدولًا
-=== upload step 2026-12-24T17:23:29Z ===
+=== upload step 2026-12-24T18:21:39Z ===
 total 17780
 drwxr-xr-x 2 runner runner  49152 Dec 24 08:19 .
 drwxr-xr-x 5 runner runner   4096 Dec 21 12:37 ..
