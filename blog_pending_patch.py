@@ -31,6 +31,7 @@ SITE = sys.argv[1] if len(sys.argv) > 1 else "site"
 PENDING = sys.argv[2] if len(sys.argv) > 2 else os.path.join("..", "blog", "pending")
 BASE = "https://goalzy.kw4s.com"
 MARK = '<!--gz-post-->'
+PAGE_MARK = '<!--gz-post-page-->'
 
 MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
           "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
@@ -115,10 +116,13 @@ def render(shell, post):
     meta = u'<p class="meta gz-published">نُشر في %s</p>' % pub if pub else u""
     subject = post.get("subject")
     subj = u'<p class="meta">%s</p>' % esc(subject) if subject else u""
+    inner = post.get("html") or ""
+    inner = re.sub(r"<h3(\s[^>]*)?>", "<h2>", inner)
+    inner = inner.replace("</h3>", "</h2>")
     body = (
-        u'<main><div class="wrap">'
+        u'<main>%s<div class="wrap">'
         u'<p class="crumbs"><a href="/">الرئيسية</a> / <a href="/blog/">المدونة</a></p>'
-        u'<h1>%s</h1>%s%s%s</div></main>' % (title, meta, subj, post.get("html") or "")
+        u'<h1>%s</h1>%s%s%s</div></main>' % (PAGE_MARK, title, meta, subj, inner)
     )
     return head + body + tail
 
@@ -207,7 +211,11 @@ def main():
     index_path = os.path.join(SITE, "blog", "index.html")
     for post in posts:
         target = os.path.join(SITE, "blog", post["slug"], "index.html")
-        if not os.path.isfile(target):
+        ours = False
+        if os.path.isfile(target):
+            have = io.open(target, encoding="utf-8").read()
+            ours = PAGE_MARK in have or ("<h1>%s</h1>" % esc(post["title"])) in have
+        if (not os.path.isfile(target)) or ours:
             page = render(shell, post)
             if not page:
                 print("blogpending: could not render %s" % post["slug"])
