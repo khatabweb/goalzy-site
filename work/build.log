@@ -1,5 +1,5 @@
-[goalzy] أخبار جديدة: 4 من 65 عنصرًا (24 بعد إزالة التكرار)
-[goalzy] مباريات: 284 — دوريات بجداول: 16
+[goalzy] أخبار جديدة: 4 من 65 عنصرًا (25 بعد إزالة التكرار)
+[goalzy] مباريات: 259 — دوريات بجداول: 16
 summary: no report text for of88ae0f29, falling back to match facts
 summary: skip of88ae0f29 (goals exist but no scoring events in the feed)
 summary: no report text for of1f9ec400, falling back to match facts
@@ -11,15 +11,15 @@ summary: no report text for of6d515a0b, falling back to match facts
 summary: skip of6d515a0b (goals exist but no scoring events in the feed)
 summary: no report text for ofd70e0a34, falling back to match facts
 summary: skip ofd70e0a34 (goals exist but no scoring events in the feed)
-[goalzy] فيديو أصلي: جديد 5، منشور 52
+[goalzy] فيديو أصلي: جديد 5، منشور 28
 [goalzy] فيديو: ملخصات رسمية مضمّنة 78 (جديد 0)
-[goalzy] live pages: 20 written of 198 candidate matches (0 skipped: kick-off passed, feed still says not started)
-[goalzy] مدونة: مقالات جديدة []
-[goalzy] مدونة: 31 مقال منشور
+[goalzy] live pages: 20 written of 194 candidate matches (0 skipped: kick-off passed, feed still says not started)
+[goalzy] مدونة: مقالات جديدة ['ligue-1-table-analysis-2026-12-25']
+[goalzy] مدونة: 32 مقال منشور
 [goalzy] EN pages skipped (incomplete translation): 3
 [goalzy]   /: arabic left ['مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy', 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعالمية. مجاني وبلا إعلانات، ويُحدَّث تلقائيًا كل 3 ساعات.', 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy']
 [goalzy]   /news/Ronaldo-scores-992nd-goal-as-Al-Nassr-win-Super-Cup-a483f7a4/: arabic left ['لا توجد أخبار ذات صلة بعد.']
-[goalzy]   /matches/: arabic left ['يوجد غدًا 0 مباراة. من أبرزها: لم تُجدول مباريات كبرى بعد.', 'يوجد غدًا 0 مباراة. من أبرزها: لم تُجدول مباريات كبرى بعد.']
+[goalzy]   /matches/: arabic left ['يوجد اليوم 0 مباراة في البطولات التي نتابعها. من أبرزها: لا توجد مباريات كبرى اليوم.', 'لا توجد مباريات كبرى اليوم. التوقيتات في الجدول أعلاه بتوقيت القاهرة وبتوقيت الرياض.', 'لا توجد مباريات كبرى مجدولة اليوم ضمن البطولات المتابعة، وتجد مباريات الغد أدناه.']
 [goalzy]   RESIDUAL 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'  e.g. 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'
 [goalzy]   RESIDUAL 'مباريات اليوم Cairo and Riyadh time: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، و'  e.g. 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، '
 [goalzy]   RESIDUAL 'مباريات اليوم Cairo and Riyadh time: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، و'  e.g. 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، '
@@ -29,12 +29,17 @@ summary: skip ofd70e0a34 (goals exist but no scoring events in the feed)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعال'  e.g. 'مواعيد المباريات بتوقيت القاهرة، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية وا'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
-[goalzy]   RESIDUAL 'يوجد غدًا «H0» مباراة. من أبرزها: لم تُجدول مباريات كبرى بعد.'  e.g. 'يوجد غدًا 0 مباراة. من أبرزها: لم تُجدول مباريات كبرى بعد.'
-[goalzy]   RESIDUAL 'من أبرزها: لم تُجدول مباريات كبرى بعد.'  e.g. 'من أبرزها: لم تُجدول مباريات كبرى بعد.'
-[goalzy]   RESIDUAL 'لم تُجدول مباريات كبرى بعد.'  e.g. 'لم تُجدول مباريات كبرى بعد.'
-[goalzy] EN: 696 pages, 60 articles, sections ['europe', 'world']
-[goalzy] تم البناء: 80 خبرًا، 284 مباراة، 16 جدولًا
-=== upload step 2026-12-24T20:21:28Z ===
+[goalzy]   RESIDUAL 'يوجد اليوم «H0» مباراة في البطولات التي نتابعها. من أبرزها: لا توجد مباريات كبرى اليوم.'  e.g. 'يوجد اليوم 0 مباراة في البطولات التي نتابعها. من أبرزها: لا توجد مباريات كبرى اليوم.'
+[goalzy]   RESIDUAL 'من أبرزها: لا توجد مباريات كبرى اليوم.'  e.g. 'من أبرزها: لا توجد مباريات كبرى اليوم.'
+[goalzy]   RESIDUAL 'لا توجد مباريات كبرى اليوم.'  e.g. 'لا توجد مباريات كبرى اليوم.'
+[goalzy]   RESIDUAL 'لا توجد مباريات كبرى اليوم. التوقيتات في الجدول أعلاه Cairo time and Riyadh time.'  e.g. 'لا توجد مباريات كبرى اليوم. التوقيتات في الجدول أعلاه بتوقيت القاهرة وبتوقيت الرياض.'
+[goalzy]   RESIDUAL 'لا توجد مباريات كبرى اليوم'  e.g. 'لا توجد مباريات كبرى اليوم'
+[goalzy]   RESIDUAL 'لا توجد مباريات كبرى مجدولة اليوم ضمن البطولات المتابعة، وتجد مباريات الغد أدناه.'  e.g. 'لا توجد مباريات كبرى مجدولة اليوم ضمن البطولات المتابعة، وتجد مباريات الغد أدناه.'
+[goalzy]   RESIDUAL 'لا توجد مباريات كبرى مجدولة اليوم ضمن البطولات المتابعة'  e.g. 'لا توجد مباريات كبرى مجدولة اليوم ضمن البطولات المتابعة'
+[goalzy]   RESIDUAL 'لا توجد مباريات اليوم في البطولات المتابعة.'  e.g. 'لا توجد مباريات اليوم في البطولات المتابعة.'
+[goalzy] EN: 672 pages, 60 articles, sections ['europe', 'world']
+[goalzy] تم البناء: 80 خبرًا، 259 مباراة، 16 جدولًا
+=== upload step 2026-12-24T22:20:36Z ===
 total 17780
 drwxr-xr-x 2 runner runner  49152 Dec 24 08:19 .
 drwxr-xr-x 5 runner runner   4096 Dec 21 12:37 ..
