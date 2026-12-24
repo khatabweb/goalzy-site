@@ -1,8 +1,5 @@
-[goalzy] أخبار جديدة: 4 من 65 عنصرًا (22 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 4 من 65 عنصرًا (23 بعد إزالة التكرار)
 [goalzy] مباريات: 284 — دوريات بجداول: 16
-summary: no report text for of75caff77, falling back to match facts
-summary: no report text for of3711d893, falling back to match facts
-summary: skip of3711d893 (goals exist but no scoring events in the feed)
 summary: no report text for of31a35d0b, falling back to match facts
 summary: skip of31a35d0b (goals exist but no scoring events in the feed)
 summary: no report text for of3a2ed4d1, falling back to match facts
@@ -12,11 +9,7 @@ summary: skip of88ae0f29 (goals exist but no scoring events in the feed)
 summary: no report text for of1f9ec400, falling back to match facts
 summary: no report text for of0df705fe, falling back to match facts
 summary: skip of0df705fe (goals exist but no scoring events in the feed)
-[goalzy] فيديو أصلي: جديد 5، منشور 52
-[goalzy] فيديو: تعذّر جلب خلاصة Premier League: HTTP Error 503: Service Unavailable
-[goalzy] فيديو: تعذّر جلب خلاصة LALIGA EA SPORTS: HTTP Error 503: Service Unavailable
-[goalzy] فيديو: تعذّر جلب خلاصة Bundesliga: HTTP Error 503: Service Unavailable
-[goalzy] فيديو: تعذّر جلب خلاصة Serie A: HTTP Error 503: Service Unavailable
+[goalzy] فيديو أصلي: جديد 4، منشور 52
 [goalzy] فيديو: ملخصات رسمية مضمّنة 78 (جديد 0)
 [goalzy] live pages: 20 written of 198 candidate matches (0 skipped: kick-off passed, feed still says not started)
 [goalzy] مدونة: مقالات جديدة []
@@ -37,9 +30,9 @@ summary: skip of0df705fe (goals exist but no scoring events in the feed)
 [goalzy]   RESIDUAL 'لم تُجدول مباريات كبرى بعد.'  e.g. 'لم تُجدول مباريات كبرى بعد.'
 [goalzy] EN: 699 pages, 60 articles, sections ['europe', 'world', 'transfers', 'injuries']
 [goalzy] تم البناء: 80 خبرًا، 284 مباراة، 16 جدولًا
-=== upload step 2026-12-24T06:21:10Z ===
-total 18272
-drwxr-xr-x 2 runner runner  49152 Dec 24 00:19 .
+=== upload step 2026-12-24T08:20:59Z ===
+total 17780
+drwxr-xr-x 2 runner runner  49152 Dec 24 08:19 .
 drwxr-xr-x 5 runner runner   4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner    270 Dec 19 18:41 bundesliga-401884692.caption.txt
 -rw-r--r-- 1 runner runner  76106 Dec 19 18:41 bundesliga-401884692.jpg
