@@ -1,4 +1,4 @@
-[goalzy] أخبار جديدة: 4 من 65 عنصرًا (27 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 4 من 65 عنصرًا (26 بعد إزالة التكرار)
 [goalzy] مباريات: 259 — دوريات بجداول: 16
 summary: no report text for of08136bb7, falling back to match facts
 summary: skip of08136bb7 (goals exist but no scoring events in the feed)
@@ -38,7 +38,7 @@ summary: skip ofd70e0a34 (goals exist but no scoring events in the feed)
 [goalzy]   RESIDUAL '— غير متاح مؤقتًا'  e.g. '— غير متاح مؤقتًا'
 [goalzy] EN: 670 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 259 مباراة، 16 جدولًا
-=== upload step 2026-12-25T18:22:37Z ===
+=== upload step 2026-12-25T20:22:21Z ===
 total 17324
 drwxr-xr-x 2 runner runner 49152 Dec 25 10:20 .
 drwxr-xr-x 5 runner runner  4096 Dec 21 12:37 ..
