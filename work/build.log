@@ -1,4 +1,4 @@
-[goalzy] أخبار جديدة: 4 من 65 عنصرًا (20 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 4 من 65 عنصرًا (18 بعد إزالة التكرار)
 [goalzy] مباريات: 259 — دوريات بجداول: 16
 summary: no report text for of88ae0f29, falling back to match facts
 summary: skip of88ae0f29 (goals exist but no scoring events in the feed)
@@ -12,6 +12,8 @@ summary: skip of6d515a0b (goals exist but no scoring events in the feed)
 summary: no report text for ofd70e0a34, falling back to match facts
 summary: skip ofd70e0a34 (goals exist but no scoring events in the feed)
 [goalzy] فيديو أصلي: جديد 5، منشور 28
+[goalzy] فيديو: تعذّر جلب خلاصة Premier League: HTTP Error 503: Service Unavailable
+[goalzy] فيديو: تعذّر جلب خلاصة Bundesliga: HTTP Error 503: Service Unavailable
 [goalzy] فيديو: ملخصات رسمية مضمّنة 78 (جديد 0)
 [goalzy] live pages: 20 written of 194 candidate matches (0 skipped: kick-off passed, feed still says not started)
 [goalzy] مدونة: مقالات جديدة []
@@ -40,7 +42,7 @@ summary: skip ofd70e0a34 (goals exist but no scoring events in the feed)
 [goalzy]   RESIDUAL 'لا توجد مباريات اليوم في البطولات المتابعة.'  e.g. 'لا توجد مباريات اليوم في البطولات المتابعة.'
 [goalzy] EN: 671 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 259 مباراة، 16 جدولًا
-=== upload step 2026-12-25T00:21:06Z ===
+=== upload step 2026-12-25T02:21:49Z ===
 total 17780
 drwxr-xr-x 2 runner runner  49152 Dec 24 08:19 .
 drwxr-xr-x 5 runner runner   4096 Dec 21 12:37 ..
