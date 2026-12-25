@@ -1,4 +1,4 @@
-[goalzy] أخبار جديدة: 4 من 65 عنصرًا (21 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 4 من 65 عنصرًا (27 بعد إزالة التكرار)
 [goalzy] مباريات: 259 — دوريات بجداول: 16
 summary: no report text for of08136bb7, falling back to match facts
 summary: skip of08136bb7 (goals exist but no scoring events in the feed)
@@ -11,11 +11,13 @@ summary: skip ofd70e0a34 (goals exist but no scoring events in the feed)
 [goalzy] live pages: 20 written of 194 candidate matches (0 skipped: kick-off passed, feed still says not started)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 32 مقال منشور
-[goalzy] EN pages skipped (incomplete translation): 4
+[goalzy] EN feed failed Daily News Egypt: فشل الاتصال https://www.dailynewsegypt.com/category/sports/feed/: The read operation timed out
+[goalzy] EN pages skipped (incomplete translation): 5
 [goalzy]   /: arabic left ['مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy', 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعالمية. مجاني وبلا إعلانات، ويُحدَّث تلقائيًا كل 3 ساعات.', 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy']
 [goalzy]   /news/Ronaldo-scores-992nd-goal-as-Al-Nassr-win-Super-Cup-a483f7a4/: arabic left ['لا توجد أخبار ذات صلة بعد.']
 [goalzy]   /news/Oxford-given-January-transfer-fee-restriction-272e6291/: arabic left ['لا توجد أخبار ذات صلة بعد.']
 [goalzy]   /matches/: arabic left ['يوجد اليوم 0 مباراة في البطولات التي نتابعها. من أبرزها: لا توجد مباريات كبرى اليوم.', 'لا توجد مباريات كبرى اليوم. التوقيتات في الجدول أعلاه بتوقيت القاهرة وبتوقيت الرياض.', 'لا توجد مباريات كبرى مجدولة اليوم ضمن البطولات المتابعة، وتجد مباريات الغد أدناه.']
+[goalzy]   /about/: arabic left [' — غير متاح مؤقتًا']
 [goalzy]   RESIDUAL 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'  e.g. 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'
 [goalzy]   RESIDUAL 'مباريات اليوم Cairo and Riyadh time: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، و'  e.g. 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، '
 [goalzy]   RESIDUAL 'مباريات اليوم Cairo and Riyadh time: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، و'  e.g. 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، '
@@ -33,9 +35,10 @@ summary: skip ofd70e0a34 (goals exist but no scoring events in the feed)
 [goalzy]   RESIDUAL 'لا توجد مباريات كبرى مجدولة اليوم ضمن البطولات المتابعة، وتجد مباريات الغد أدناه.'  e.g. 'لا توجد مباريات كبرى مجدولة اليوم ضمن البطولات المتابعة، وتجد مباريات الغد أدناه.'
 [goalzy]   RESIDUAL 'لا توجد مباريات كبرى مجدولة اليوم ضمن البطولات المتابعة'  e.g. 'لا توجد مباريات كبرى مجدولة اليوم ضمن البطولات المتابعة'
 [goalzy]   RESIDUAL 'لا توجد مباريات اليوم في البطولات المتابعة.'  e.g. 'لا توجد مباريات اليوم في البطولات المتابعة.'
-[goalzy] EN: 671 pages, 60 articles, sections ['europe', 'world']
+[goalzy]   RESIDUAL '— غير متاح مؤقتًا'  e.g. '— غير متاح مؤقتًا'
+[goalzy] EN: 670 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 259 مباراة، 16 جدولًا
-=== upload step 2026-12-25T16:29:37Z ===
+=== upload step 2026-12-25T18:22:37Z ===
 total 17324
 drwxr-xr-x 2 runner runner 49152 Dec 25 10:20 .
 drwxr-xr-x 5 runner runner  4096 Dec 21 12:37 ..
