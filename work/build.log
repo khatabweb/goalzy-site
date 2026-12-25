@@ -44,9 +44,9 @@ summary: skip ofd70e0a34 (goals exist but no scoring events in the feed)
 [goalzy]   RESIDUAL 'لا توجد مباريات اليوم في البطولات المتابعة.'  e.g. 'لا توجد مباريات اليوم في البطولات المتابعة.'
 [goalzy] EN: 671 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 259 مباراة، 16 جدولًا
-=== upload step 2026-12-25T06:20:40Z ===
-total 17780
-drwxr-xr-x 2 runner runner  49152 Dec 24 08:19 .
+=== upload step 2026-12-25T06:25:28Z ===
+total 17772
+drwxr-xr-x 2 runner runner  36864 Dec 24 08:19 .
 drwxr-xr-x 5 runner runner   4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner    270 Dec 19 18:41 bundesliga-401884692.caption.txt
 -rw-r--r-- 1 runner runner  76106 Dec 19 18:41 bundesliga-401884692.jpg
