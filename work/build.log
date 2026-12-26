@@ -1,4 +1,4 @@
-[goalzy] أخبار جديدة: 4 من 65 عنصرًا (27 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 4 من 65 عنصرًا (26 بعد إزالة التكرار)
 [goalzy] مباريات: 229 — دوريات بجداول: 16
 summary: beat dumped premier-league-401878737-g1.png (photo=True)
 summary: beat dumped premier-league-401878737-g2.png (photo=True)
@@ -10,12 +10,15 @@ summary: beat dumped premier-league-401878734-g3.png (photo=True)
 summary: beat dumped premier-league-401878734-g4.png (photo=True)
 summary: beat dumped premier-league-401878731-g1.png (photo=True)
 summary: beat dumped premier-league-401878733-g1.png (photo=True)
-summary: beat dumped premier-league-401878733-g2.png (photo=True)
-[goalzy] فيديو أصلي: جديد 1، منشور 12
+summary: beat dumped premier-league-401878733-g2.png (photo=False)
+summary: beat dumped premier-league-401878732-g1.png (photo=True)
+summary: beat dumped premier-league-401878732-g2.png (photo=True)
+summary: beat dumped premier-league-401878732-g3.png (photo=True)
+[goalzy] فيديو أصلي: جديد 1، منشور 13
 [goalzy] فيديو: ملخصات رسمية مضمّنة 78 (جديد 0)
 [goalzy] live pages: 20 written of 195 candidate matches (0 skipped: kick-off passed, feed still says not started)
-[goalzy] مدونة: مقالات جديدة []
-[goalzy] مدونة: 33 مقال منشور
+[goalzy] مدونة: مقالات جديدة ['premier-league-table-analysis-2026-12-27']
+[goalzy] مدونة: 34 مقال منشور
 [goalzy] EN pages skipped (incomplete translation): 2
 [goalzy]   /: arabic left ['مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy', 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعالمية. مجاني وبلا إعلانات، ويُحدَّث تلقائيًا كل 3 ساعات.', 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy']
 [goalzy]   /news/Ronaldo-scores-992nd-goal-as-Al-Nassr-win-Super-Cup-a483f7a4/: arabic left ['لا توجد أخبار ذات صلة بعد.']
@@ -28,11 +31,11 @@ summary: beat dumped premier-league-401878733-g2.png (photo=True)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعال'  e.g. 'مواعيد المباريات بتوقيت القاهرة، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية وا'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
-[goalzy] EN: 645 pages, 60 articles, sections ['europe', 'world', 'transfers']
+[goalzy] EN: 645 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 229 مباراة، 16 جدولًا
-=== upload step 2026-12-26T20:22:26Z ===
-total 21772
-drwxr-xr-x 2 runner runner   36864 Dec 26 20:20 .
+=== upload step 2026-12-26T22:02:22Z ===
+total 22808
+drwxr-xr-x 2 runner runner   36864 Dec 26 22:00 .
 drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
 -rw-r--r-- 1 runner runner   76106 Dec 19 18:41 bundesliga-401884692.jpg
@@ -61,6 +64,6 @@ drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
 -rw-r--r-- 1 runner runner    1914 Dec 13 12:21 bundesliga-401884701.json
-thumb ok a9Tz3gwsFY0 try 1
-uploaded premier-league-401878733 a9Tz3gwsFY0 private Goalzy | جولزي thumb=True
+thumb ok 3IEEI5qByYc try 1
+uploaded premier-league-401878732 3IEEI5qByYc private Goalzy | جولزي thumb=True
 yt_upload: uploaded 1 of 1
