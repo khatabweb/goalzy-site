@@ -1,4 +1,4 @@
-[goalzy] أخبار جديدة: 4 من 65 عنصرًا (25 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 4 من 65 عنصرًا (24 بعد إزالة التكرار)
 [goalzy] مباريات: 229 — دوريات بجداول: 16
 summary: no report text for of08136bb7, falling back to match facts
 summary: skip of08136bb7 (goals exist but no scoring events in the feed)
@@ -9,7 +9,7 @@ summary: skip ofd70e0a34 (goals exist but no scoring events in the feed)
 [goalzy] فيديو أصلي: جديد 3، منشور 6
 [goalzy] فيديو: ملخصات رسمية مضمّنة 78 (جديد 0)
 [goalzy] live pages: 20 written of 195 candidate matches (0 skipped: kick-off passed, feed still says not started)
-[goalzy] مدونة: مقالات جديدة ['saudi-league-table-analysis-2026-12-26']
+[goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 33 مقال منشور
 [goalzy] EN pages skipped (incomplete translation): 3
 [goalzy]   /: arabic left ['مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy', 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعالمية. مجاني وبلا إعلانات، ويُحدَّث تلقائيًا كل 3 ساعات.', 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy']
@@ -26,7 +26,7 @@ summary: skip ofd70e0a34 (goals exist but no scoring events in the feed)
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy] EN: 643 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 229 مباراة، 16 جدولًا
-=== upload step 2026-12-25T22:21:18Z ===
+=== upload step 2026-12-26T00:21:03Z ===
 total 17324
 drwxr-xr-x 2 runner runner 49152 Dec 25 10:20 .
 drwxr-xr-x 5 runner runner  4096 Dec 21 12:37 ..
