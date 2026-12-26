@@ -1,31 +1,33 @@
-total 17324
-drwxr-xr-x 2 runner runner 49152 Dec 25 10:20 .
-drwxr-xr-x 5 runner runner  4096 Dec 21 12:37 ..
--rw-r--r-- 1 runner runner   270 Dec 19 18:41 bundesliga-401884692.caption.txt
--rw-r--r-- 1 runner runner 76106 Dec 19 18:41 bundesliga-401884692.jpg
--rw-r--r-- 1 runner runner  1410 Dec 19 18:41 bundesliga-401884692.json
--rw-r--r-- 1 runner runner   332 Dec 22 10:20 bundesliga-401884693.caption.txt
--rw-r--r-- 1 runner runner 76709 Dec 22 10:20 bundesliga-401884693.jpg
--rw-r--r-- 1 runner runner  1941 Dec 22 10:20 bundesliga-401884693.json
--rw-r--r-- 1 runner runner   270 Dec 22 08:21 bundesliga-401884694.caption.txt
--rw-r--r-- 1 runner runner 75626 Dec 22 08:21 bundesliga-401884694.jpg
--rw-r--r-- 1 runner runner  2425 Dec 22 08:21 bundesliga-401884694.json
--rw-r--r-- 1 runner runner   238 Dec 19 18:41 bundesliga-401884695.caption.txt
--rw-r--r-- 1 runner runner 79143 Dec 19 18:41 bundesliga-401884695.jpg
--rw-r--r-- 1 runner runner  1806 Dec 19 18:41 bundesliga-401884695.json
--rw-r--r-- 1 runner runner   282 Dec 20 12:34 bundesliga-401884696.caption.txt
--rw-r--r-- 1 runner runner 77077 Dec 20 12:34 bundesliga-401884696.jpg
--rw-r--r-- 1 runner runner  2114 Dec 20 12:34 bundesliga-401884696.json
--rw-r--r-- 1 runner runner   315 Dec 22 06:21 bundesliga-401884697.caption.txt
--rw-r--r-- 1 runner runner 79555 Dec 22 06:21 bundesliga-401884697.jpg
--rw-r--r-- 1 runner runner  1842 Dec 22 06:21 bundesliga-401884697.json
--rw-r--r-- 1 runner runner   324 Dec 20 14:21 bundesliga-401884698.caption.txt
--rw-r--r-- 1 runner runner 88189 Dec 20 14:21 bundesliga-401884698.jpg
--rw-r--r-- 1 runner runner  2066 Dec 20 14:21 bundesliga-401884698.json
--rw-r--r-- 1 runner runner   296 Dec 20 10:21 bundesliga-401884700.caption.txt
--rw-r--r-- 1 runner runner 83340 Dec 20 10:21 bundesliga-401884700.jpg
--rw-r--r-- 1 runner runner  1897 Dec 20 10:21 bundesliga-401884700.json
--rw-r--r-- 1 runner runner   273 Dec 13 12:21 bundesliga-401884701.caption.txt
--rw-r--r-- 1 runner runner 77169 Dec 13 12:21 bundesliga-401884701.jpg
--rw-r--r-- 1 runner runner  1914 Dec 13 12:21 bundesliga-401884701.json
-yt_upload: nothing new to upload (sidecars=196, registry=142, force=-)
+total 18020
+drwxr-xr-x 2 runner runner  49152 Dec 26 16:19 .
+drwxr-xr-x 5 runner runner   4096 Dec 21 12:37 ..
+-rw-r--r-- 1 runner runner    270 Dec 19 18:41 bundesliga-401884692.caption.txt
+-rw-r--r-- 1 runner runner  76106 Dec 19 18:41 bundesliga-401884692.jpg
+-rw-r--r-- 1 runner runner   1410 Dec 19 18:41 bundesliga-401884692.json
+-rw-r--r-- 1 runner runner    332 Dec 22 10:20 bundesliga-401884693.caption.txt
+-rw-r--r-- 1 runner runner  76709 Dec 22 10:20 bundesliga-401884693.jpg
+-rw-r--r-- 1 runner runner   1941 Dec 22 10:20 bundesliga-401884693.json
+-rw-r--r-- 1 runner runner    270 Dec 22 08:21 bundesliga-401884694.caption.txt
+-rw-r--r-- 1 runner runner  75626 Dec 22 08:21 bundesliga-401884694.jpg
+-rw-r--r-- 1 runner runner   2425 Dec 22 08:21 bundesliga-401884694.json
+-rw-r--r-- 1 runner runner    238 Dec 19 18:41 bundesliga-401884695.caption.txt
+-rw-r--r-- 1 runner runner  79143 Dec 19 18:41 bundesliga-401884695.jpg
+-rw-r--r-- 1 runner runner   1806 Dec 19 18:41 bundesliga-401884695.json
+-rw-r--r-- 1 runner runner    282 Dec 20 12:34 bundesliga-401884696.caption.txt
+-rw-r--r-- 1 runner runner  77077 Dec 20 12:34 bundesliga-401884696.jpg
+-rw-r--r-- 1 runner runner   2114 Dec 20 12:34 bundesliga-401884696.json
+-rw-r--r-- 1 runner runner    315 Dec 22 06:21 bundesliga-401884697.caption.txt
+-rw-r--r-- 1 runner runner  79555 Dec 22 06:21 bundesliga-401884697.jpg
+-rw-r--r-- 1 runner runner   1842 Dec 22 06:21 bundesliga-401884697.json
+-rw-r--r-- 1 runner runner    324 Dec 20 14:21 bundesliga-401884698.caption.txt
+-rw-r--r-- 1 runner runner  88189 Dec 20 14:21 bundesliga-401884698.jpg
+-rw-r--r-- 1 runner runner   2066 Dec 20 14:21 bundesliga-401884698.json
+-rw-r--r-- 1 runner runner    296 Dec 20 10:21 bundesliga-401884700.caption.txt
+-rw-r--r-- 1 runner runner  83340 Dec 20 10:21 bundesliga-401884700.jpg
+-rw-r--r-- 1 runner runner   1897 Dec 20 10:21 bundesliga-401884700.json
+-rw-r--r-- 1 runner runner    273 Dec 13 12:21 bundesliga-401884701.caption.txt
+-rw-r--r-- 1 runner runner  77169 Dec 13 12:21 bundesliga-401884701.jpg
+-rw-r--r-- 1 runner runner   1914 Dec 13 12:21 bundesliga-401884701.json
+thumb ok giNxHYuzFP8 try 1
+uploaded premier-league-401878737 giNxHYuzFP8 private Goalzy | جولزي thumb=True
+yt_upload: uploaded 1 of 1
