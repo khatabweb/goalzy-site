@@ -112,6 +112,24 @@ def render(shell, post):
                   lambda x: x.group(1) + title + x.group(2), head, count=1)
     head = re.sub(r'(<link rel="alternate" hreflang="ar" href=")[^"]*(")',
                   lambda x: x.group(1) + url + x.group(2), head, count=1)
+    head = re.sub(r'(<link rel="alternate" hreflang="x-default" href=")[^"]*(")',
+                  lambda x: x.group(1) + url + x.group(2), head, count=1)
+    head = re.sub(r'(<meta property="og:description" content=")[^"]*(")',
+                  lambda x: x.group(1) + desc + x.group(2), head, count=1)
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": post["title"],
+        "datePublished": post.get("date") or "",
+        "dateModified": post.get("date") or "",
+        "inLanguage": "ar",
+        "mainEntityOfPage": {"@type": "WebPage", "@id": url},
+        "publisher": {"@type": "Organization", "name": "Goalzy", "url": BASE + "/"},
+    }
+    head = re.sub(r'<script type="application/ld\+json">[\s\S]*?</script>',
+                  lambda x: '<script type="application/ld+json">'
+                            + json.dumps(ld, ensure_ascii=False) + '</script>',
+                  head, count=1)
     pub = ar_date(post.get("date") or "")
     meta = u'<p class="meta gz-published">نُشر في %s</p>' % pub if pub else u""
     subject = post.get("subject")
@@ -133,7 +151,20 @@ def add_card(index_path, post):
     h = io.open(index_path, encoding="utf-8").read()
     slug = post["slug"]
     if ('/blog/%s/' % slug) in h:
-        return False
+        # The card is already there: keep it, but carry a corrected title or
+        # description through, so a fixed post stops showing the old words.
+        pat = re.compile(r'(<h3><a href="/blog/%s/">)([\s\S]*?)(</a></h3><p>)([\s\S]*?)(</p>)'
+                         % re.escape(slug))
+        m = pat.search(h)
+        if not m:
+            return False
+        title, desc = esc(post["title"]), esc(post.get("desc") or "")
+        if m.group(2) == title and m.group(4) == desc:
+            return False
+        h = (h[:m.start()] + m.group(1) + title + m.group(3) + desc
+             + m.group(5) + h[m.end():])
+        io.open(index_path, "w", encoding="utf-8").write(h)
+        return True
     card = (u'%s<article class="card"><h3><a href="/blog/%s/">%s</a></h3><p>%s</p></article>'
             % (MARK, slug, esc(post["title"]), esc(post.get("desc") or "")))
     m = re.search(r'<div class="grid">', h)
@@ -236,3 +267,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
