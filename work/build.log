@@ -16,7 +16,9 @@ summary: beat dumped premier-league-401878732-g2.png (photo=True)
 summary: beat dumped premier-league-401878732-g3.png (photo=True)
 [goalzy] فيديو أصلي: جديد 0، منشور 9
 [goalzy] فيديو: تعذّر جلب خلاصة Premier League: HTTP Error 503: Service Unavailable
+[goalzy] فيديو: تعذّر جلب خلاصة LALIGA EA SPORTS: HTTP Error 503: Service Unavailable
 [goalzy] فيديو: تعذّر جلب خلاصة Bundesliga: HTTP Error 503: Service Unavailable
+[goalzy] فيديو: تعذّر جلب خلاصة Serie A: HTTP Error 503: Service Unavailable
 [goalzy] فيديو: ملخصات رسمية مضمّنة 78 (جديد 0)
 [goalzy] live pages: 20 written of 196 candidate matches (0 skipped: kick-off passed, feed still says not started)
 [goalzy] مدونة: مقالات جديدة []
@@ -33,8 +35,8 @@ summary: beat dumped premier-league-401878732-g3.png (photo=True)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 643 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 226 مباراة، 16 جدولًا
-=== upload step 2026-12-27T06:22:21Z ===
-total 22820
+=== upload step 2026-12-27T07:06:11Z ===
+total 22816
 drwxr-xr-x 2 runner runner   36864 Dec 26 22:00 .
 drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
