@@ -1,18 +1,25 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Index the match pages that matter, and leave the rest out of Google.
+"""Keep Google on the pages that are worth indexing.
 
-The build writes a page for every match the feed carries. Most of those are
-leagues nobody searches for here, and Search Console shows what Google did with
-them: "crawled - currently not indexed" on 892 URLs and "discovered - currently
-not indexed" on 240, while only 387 pages of the site are indexed at all.
+Search Console shows the shape of the problem: 387 pages indexed, and 1,132
+crawled or discovered and then refused. The build writes a page for every match
+in the feed, plus a team page and a section page for everything else, and most
+of those carry well under a page of real text.
 
-This step keeps every match page that is already indexable inside the leagues
-we cover, puts noindex,follow on the match pages outside them, and writes the
-sitemap from pages that are actually indexable: it drops any URL whose page
-carries noindex and adds the in-scope match pages that are missing.
+This step applies two filters to every generated page:
 
-It never deletes a page and never touches the design. Runs after the pages are
+  * league scope: a match page only stays indexable if its league is one we
+    cover (the Arab leagues, the big five, the Champions League);
+  * content: a page under 300 words of real text is not indexable, whatever
+    league it belongs to.
+
+Pages that fail either test get noindex,follow and leave the sitemap. The
+sitemap is then written from the pages that are indexable, plus the match pages
+that qualify and were missing from it. The homepage, the match centre and the
+other listing pages are never touched.
+
+It never deletes a page and never changes a layout. Runs after the pages are
 built and before the sitemap step.
 
 Usage (from work/): python3 ../match_scope_patch.py [site]
@@ -24,7 +31,8 @@ import sys
 
 SITE = sys.argv[1] if len(sys.argv) > 1 else "site"
 BASE = "https://goalzy.kw4s.com"
-MAX_ADD = 200
+MIN_WORDS = 300
+MAX_ADD = 120
 
 KEEP_EXACT = {
     "egyptian-league",
@@ -38,6 +46,15 @@ KEEP_EXACT = {
     "champions-league",
 }
 KEEP_PREFIX = ("uae-", "qatar-", "kuwait-", "morocco-")
+
+# Listing and hub pages: thin by nature, and not what this step is about.
+PROTECTED = (
+    "/", "/en/", "/matches/", "/en/matches/", "/fixtures/", "/en/fixtures/",
+    "/results/", "/en/results/", "/standings/", "/en/standings/",
+    "/scorers/", "/en/scorers/", "/live/", "/en/live/", "/blog/", "/en/blog/",
+    "/news/", "/en/news/", "/leagues/", "/en/leagues/", "/countries/",
+    "/about/", "/en/about/", "/where-to-watch/", "/summaries/", "/videos/",
+)
 
 NOINDEX = '<meta name="robots" content="noindex,follow">'
 
@@ -76,61 +93,82 @@ def add_noindex(h):
     return h
 
 
-def sitemap_drop_and_add(sm, add_urls):
-    dropped = 0
-    blocks = re.findall(r"<url>[\s\S]*?</url>", sm)
-    for b in blocks:
-        m = re.search(r"<loc>\s*([^<\s]+)\s*</loc>", b)
-        if not m:
-            continue
-        u = m.group(1)
-        if not u.startswith(BASE + "/"):
-            continue
-        path = u[len(BASE):]
-        fp = os.path.join(SITE, path.strip("/"), "index.html")
-        if not os.path.isfile(fp):
-            continue
-        if has_noindex(read(fp)):
-            sm = sm.replace(b, "")
-            dropped += 1
-    added = 0
-    for u in add_urls:
-        if added >= MAX_ADD:
-            break
-        if "<loc>%s</loc>" % u in sm:
-            continue
-        block = "  <url><loc>%s</loc></url>\n" % u
-        sm = sm.replace("</urlset>", block + "</urlset>", 1)
-        added += 1
-    return sm, dropped, added
+def words(h):
+    h = re.sub(r"<(script|style)[\s\S]*?</\1>", " ", h, flags=re.I)
+    t = re.sub(r"<[^>]+>", " ", h)
+    t = t.replace("&nbsp;", " ")
+    return len(re.findall(u"[0-9A-Za-z\u0600-\u06FF]+", t))
+
+
+def url_of(rel_dir):
+    p = "/" + rel_dir.strip("/") + "/" if rel_dir.strip("/") else "/"
+    return BASE + p
 
 
 def main():
-    md = os.path.join(SITE, "matches")
-    if not os.path.isdir(md):
-        print("matchscope: no matches directory, skipped")
+    if not os.path.isdir(SITE):
+        print("matchscope: no site directory, skipped")
         return 0
     marked = 0
-    candidates = []
-    for name in sorted(os.listdir(md)):
-        p = os.path.join(md, name, "index.html")
-        if not os.path.isfile(p):
+    addable = []
+    for root, dirs, files in os.walk(SITE):
+        if "index.html" not in files:
             continue
-        h = read(p)
-        if not in_scope(name):
+        full = os.path.join(root, "index.html")
+        rel = os.path.relpath(root, SITE)
+        rel = "" if rel == "." else rel.replace(os.sep, "/")
+        url_path = "/" + rel + "/" if rel else "/"
+        if url_path in PROTECTED:
+            continue
+        try:
+            h = read(full)
+        except Exception:
+            continue
+        is_match = rel.startswith("matches/") and rel.count("/") == 1
+        if is_match and not in_scope(rel.split("/")[1]):
             h2 = add_noindex(h)
             if h2 != h:
-                write(p, h2)
+                write(full, h2)
                 marked += 1
-        elif not has_noindex(h):
-            candidates.append(BASE + "/matches/%s/" % name)
+            continue
+        if words(h) < MIN_WORDS:
+            h2 = add_noindex(h)
+            if h2 != h:
+                write(full, h2)
+                marked += 1
+            continue
+        if is_match:
+            addable.append(url_of(rel))
     sm_path = os.path.join(SITE, "sitemap.xml")
     dropped = added = 0
     if os.path.isfile(sm_path):
-        sm, dropped, added = sitemap_drop_and_add(read(sm_path), candidates)
+        sm = read(sm_path)
+        for b in re.findall(r"<url>[\s\S]*?</url>", sm):
+            m = re.search(r"<loc>\s*([^<\s]+)\s*</loc>", b)
+            if not m:
+                continue
+            u = m.group(1)
+            if not u.startswith(BASE + "/"):
+                continue
+            path = u[len(BASE):].strip("/")
+            if path.split("/")[0] == "sections":
+                sm = sm.replace(b, "")
+                dropped += 1
+                continue
+            fp = os.path.join(SITE, path, "index.html") if path else os.path.join(SITE, "index.html")
+            if os.path.isfile(fp) and has_noindex(read(fp)):
+                sm = sm.replace(b, "")
+                dropped += 1
+        for u in addable:
+            if added >= MAX_ADD:
+                break
+            if "<loc>%s</loc>" % u in sm:
+                continue
+            sm = sm.replace("</urlset>", "  <url><loc>%s</loc></url>\n</urlset>" % u, 1)
+            added += 1
         write(sm_path, sm)
-    print("matchscope: %d out-of-scope pages set to noindex, %d in-scope indexable "
-          "match pages, sitemap -%d +%d" % (marked, len(candidates), dropped, added))
+    print("matchscope: %d pages set to noindex, %d match pages qualify, sitemap -%d +%d"
+          % (marked, len(addable), dropped, added))
     return 0
 
 
