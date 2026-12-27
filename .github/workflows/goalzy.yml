@@ -291,6 +291,10 @@ jobs:
         continue-on-error: true
         working-directory: work
         run: python3 ../blog_pending_patch.py site ../blog/pending || true
+      - name: Match pages limited to the leagues we cover
+        continue-on-error: true
+        working-directory: work
+        run: python3 ../match_scope_patch.py site
       - name: Sitemap only lists pages that were built
         continue-on-error: true
         working-directory: work
@@ -378,6 +382,7 @@ jobs:
             sleep 5
           done
           echo "state push failed after 3 tries (non-fatal: next run rebuilds from the previous state)"
+
 
 
 
