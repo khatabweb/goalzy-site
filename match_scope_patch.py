@@ -150,13 +150,22 @@ def hub_text(site):
     d = datetime.date.today()
     day = "%s %d %s %d" % (DAYS_AR[d.weekday()], d.day, MONTHS_AR[d.month - 1], d.year)
     leagues = {}
+    clean = []
     for body, league in data["all"]:
+        league = re.sub(r"\s*الساعة[\s\S]*$", "", league).strip()
+        if not league or "موعد المباراة" in league or "التشكيل" in league:
+            league = "مباريات أخرى"
         leagues[league] = leagues.get(league, 0) + 1
+        clean.append((body, league))
+    data["all"] = clean
     top = sorted(leagues.items(), key=lambda x: -x[1])[:6]
     lg_txt = "، ".join("%s (%d)" % (k, v) for k, v in top)
     parts = []
     parts.append("النهاردة %s: %d مباراة في %d دوري. أكتر الدوريات مباريات: %s."
                  % (day, len(data["all"]), len(leagues), lg_txt))
+    fin = [(b, l) for b, l in data["all"] if re.search(r"\d+\s*-\s*\d+", b)]
+    up = [(b, l) for b, l in data["all"] if (b, l) not in fin]
+    data["finished"], data["upcoming"] = fin, up
     if data["finished"]:
         res = "، ".join("%s — %s" % (b, l) for b, l in data["finished"][:6])
         parts.append("نتائج انتهت اليوم: %s." % res)
