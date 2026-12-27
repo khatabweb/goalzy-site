@@ -1,8 +1,8 @@
-[goalzy] أخبار جديدة: 4 من 65 عنصرًا (25 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 4 من 65 عنصرًا (22 بعد إزالة التكرار)
 [goalzy] مباريات: 226 — دوريات بجداول: 16
 summary: beat dumped premier-league-401878737-g1.png (photo=True)
 summary: beat dumped premier-league-401878737-g2.png (photo=True)
-summary: beat dumped premier-league-401879197-g1.png (photo=False)
+summary: beat dumped premier-league-401879197-g1.png (photo=True)
 summary: beat dumped premier-league-401879197-g2.png (photo=True)
 summary: beat dumped premier-league-401878734-g1.png (photo=True)
 summary: beat dumped premier-league-401878734-g2.png (photo=True)
@@ -19,9 +19,8 @@ summary: beat dumped premier-league-401878732-g3.png (photo=True)
 [goalzy] live pages: 20 written of 196 candidate matches (0 skipped: kick-off passed, feed still says not started)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 34 مقال منشور
-[goalzy] EN pages skipped (incomplete translation): 2
+[goalzy] EN pages skipped (incomplete translation): 1
 [goalzy]   /: arabic left ['مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy', 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعالمية. مجاني وبلا إعلانات، ويُحدَّث تلقائيًا كل 3 ساعات.', 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy']
-[goalzy]   /news/Ronaldo-scores-992nd-goal-as-Al-Nassr-win-Super-Cup-a483f7a4/: arabic left ['لا توجد أخبار ذات صلة بعد.']
 [goalzy]   RESIDUAL 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'  e.g. 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'
 [goalzy]   RESIDUAL 'مباريات اليوم Cairo and Riyadh time: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، و'  e.g. 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، '
 [goalzy]   RESIDUAL 'مباريات اليوم Cairo and Riyadh time: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، و'  e.g. 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، '
@@ -30,11 +29,10 @@ summary: beat dumped premier-league-401878732-g3.png (photo=True)
 [goalzy]   RESIDUAL 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات'  e.g. 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعال'  e.g. 'مواعيد المباريات بتوقيت القاهرة، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية وا'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
-[goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
-[goalzy] EN: 642 pages, 60 articles, sections ['europe', 'world']
+[goalzy] EN: 644 pages, 60 articles, sections ['europe', 'world', 'injuries']
 [goalzy] تم البناء: 80 خبرًا، 226 مباراة، 16 جدولًا
-=== upload step 2026-12-26T22:21:19Z ===
-total 22820
+=== upload step 2026-12-27T00:22:19Z ===
+total 22828
 drwxr-xr-x 2 runner runner   49152 Dec 26 22:00 .
 drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
