@@ -170,8 +170,26 @@ def main():
             sm = sm.replace("</urlset>", "  <url><loc>%s</loc></url>\n</urlset>" % u, 1)
             added += 1
         write(sm_path, sm)
-    print("matchscope: %d pages set to noindex, %d match pages qualify, sitemap -%d +%d"
-          % (marked, len(addable), dropped, added))
+    # Old URLs Search Console still reports as 404: point them at a real page
+    # instead of leaving the 404 in place. A path that exists in this build is
+    # never redirected, so a live page cannot be shadowed by a stale list.
+    rules = []
+    rf = os.path.join("..", "redirects_404.txt")
+    if os.path.isfile(rf):
+        for line in io.open(rf, encoding="utf-8").read().splitlines():
+            parts = line.split()
+            if len(parts) < 2:
+                continue
+            path, target = parts[0], parts[1]
+            if os.path.isfile(os.path.join(SITE, path.strip("/"), "index.html")):
+                continue
+            rules.append("%s  %s  301" % (path, target))
+        if rules:
+            rp = os.path.join(SITE, "_redirects")
+            old = io.open(rp, encoding="utf-8").read() if os.path.isfile(rp) else ""
+            io.open(rp, "w", encoding="utf-8").write("\n".join(rules) + "\n" + old)
+    print("matchscope: %d pages set to noindex, %d match pages qualify, sitemap -%d +%d, %d old urls redirected"
+          % (marked, len(addable), dropped, added, len(rules)))
     return 0
 
 
