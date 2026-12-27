@@ -108,6 +108,80 @@ def url_of(rel_dir):
     return BASE + p
 
 
+
+MONTHS_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+             "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+DAYS_AR = ["الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد"]
+
+
+def today_matches():
+    """Read today's matches off the built match centre: name, league, score."""
+    p = os.path.join(SITE, "matches", "index.html")
+    if not os.path.isfile(p):
+        return None
+    h = read(p)
+    items = re.findall(r"<li>([\s\S]*?)</li>", h)
+    rows = []
+    for it in items:
+        t = re.sub(r"<[^>]+>", " ", it)
+        t = re.sub(r"\s+", " ", t).strip()
+        if "—" not in t:
+            continue
+        body, league = t.rsplit("—", 1)
+        rows.append((body.strip(), league.strip()))
+    if not rows:
+        return None
+    finished = [r for r in rows if re.search(r"\d+\s*-\s*\d+", r[0])]
+    upcoming = [r for r in rows if r not in finished]
+    return {"all": rows, "finished": finished, "upcoming": upcoming}
+
+
+def hub_text(site):
+    """Put real sentences on the homepage and the match centre.
+
+    Google crawled both and left them out of the index; a page that is only
+    cards and links gives it nothing to read. The words here come from the
+    match centre this build wrote, so they change with every build.
+    """
+    data = today_matches()
+    if not data:
+        return 0
+    import datetime
+    d = datetime.date.today()
+    day = "%s %d %s %d" % (DAYS_AR[d.weekday()], d.day, MONTHS_AR[d.month - 1], d.year)
+    leagues = {}
+    for body, league in data["all"]:
+        leagues[league] = leagues.get(league, 0) + 1
+    top = sorted(leagues.items(), key=lambda x: -x[1])[:6]
+    lg_txt = "، ".join("%s (%d)" % (k, v) for k, v in top)
+    parts = []
+    parts.append("النهاردة %s: %d مباراة في %d دوري. أكتر الدوريات مباريات: %s."
+                 % (day, len(data["all"]), len(leagues), lg_txt))
+    if data["finished"]:
+        res = "، ".join("%s — %s" % (b, l) for b, l in data["finished"][:6])
+        parts.append("نتائج انتهت اليوم: %s." % res)
+    if data["upcoming"]:
+        up = "، ".join("%s — %s" % (b, l) for b, l in data["upcoming"][:6])
+        parts.append("مباريات لسه ما بدأتش: %s." % up)
+    parts.append("كل مباراة ليها صفحة بالتفاصيل: المواعيد والملعب والترتيب وآخر خمس نتائج للفريقين، "
+                 "والصفحات بتتحدّث مع كل بناء كل ساعتين.")
+    block = "<p>" + "</p><p>".join(parts) + "</p>"
+    marker = "<!--gz-hub-text-->"
+    changed = 0
+    for path in (os.path.join(SITE, "index.html"), os.path.join(SITE, "matches", "index.html")):
+        if not os.path.isfile(path):
+            continue
+        h = read(path)
+        if marker in h:
+            h = re.sub(re.escape(marker) + r"[\s\S]*?" + re.escape("<!--/gz-hub-text-->"), "", h)
+        m = re.search(r"<main[\s\S]*?</p>", h)
+        if not m:
+            continue
+        h = h[:m.end()] + marker + block + "<!--/gz-hub-text-->" + h[m.end():]
+        write(path, h)
+        changed += 1
+    return changed
+
 def main():
     if not os.path.isdir(SITE):
         print("matchscope: no site directory, skipped")
@@ -188,6 +262,8 @@ def main():
             rp = os.path.join(SITE, "_redirects")
             old = io.open(rp, encoding="utf-8").read() if os.path.isfile(rp) else ""
             io.open(rp, "w", encoding="utf-8").write("\n".join(rules) + "\n" + old)
+    hubs = hub_text(SITE)
+    print("matchscope: hub text on %d pages" % hubs)
     print("matchscope: %d pages set to noindex, %d match pages qualify, sitemap -%d +%d, %d old urls redirected"
           % (marked, len(addable), dropped, added, len(rules)))
     return 0
