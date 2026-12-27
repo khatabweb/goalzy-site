@@ -98,7 +98,6 @@ def words(h):
     # carries: those made a 120-word team page look like a 300-word one.
     for tag in ("script", "style", "nav", "header", "footer", "aside", "form"):
         h = re.sub(r"<%s[\s\S]*?</%s>" % (tag, tag), " ", h, flags=re.I)
-    h = re.sub(r"<li[\s\S]*?</li>", " ", h, flags=re.I)
     t = re.sub(r"<[^>]+>", " ", h)
     t = t.replace("&nbsp;", " ")
     return len(re.findall(u"[0-9A-Za-z\u0600-\u06FF]+", t))
