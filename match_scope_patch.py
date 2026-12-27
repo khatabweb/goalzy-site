@@ -94,6 +94,11 @@ def add_noindex(h):
 
 
 def words(h):
+    # Count the article itself, not the navigation and footer that every page
+    # carries: those made a 120-word team page look like a 300-word one.
+    m = re.search(r"<main[\s\S]*?</main>", h, re.I)
+    if m:
+        h = m.group(0)
     h = re.sub(r"<(script|style)[\s\S]*?</\1>", " ", h, flags=re.I)
     t = re.sub(r"<[^>]+>", " ", h)
     t = t.replace("&nbsp;", " ")
