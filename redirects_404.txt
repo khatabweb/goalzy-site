@@ -3,7 +3,7 @@
 /en/matches/caf-champions-league-401932157/  /en/leagues/caf-champions-league/  301
 /en/matches/saudi-league-401900867/  /en/leagues/saudi-league/  301
 /en/matches/super-lig-401888224/  /en/leagues/super-lig/  301
-/en/reports/mex.1-401938871/  /matches/  301
+/en/reports/mex.1-401938871/  /en/matches/  301
 /leagues/mls/  /matches/  301
 /matches/brasileirao-401841338/  /leagues/brasileirao/  301
 /matches/brasileirao-401841344/  /leagues/brasileirao/  301
