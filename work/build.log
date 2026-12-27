@@ -1,4 +1,4 @@
-[goalzy] أخبار جديدة: 4 من 65 عنصرًا (19 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 4 من 65 عنصرًا (22 بعد إزالة التكرار)
 [goalzy] مباريات: 226 — دوريات بجداول: 16
 summary: beat dumped premier-league-401878737-g1.png (photo=True)
 summary: beat dumped premier-league-401878737-g2.png (photo=True)
@@ -14,7 +14,12 @@ summary: beat dumped premier-league-401878733-g2.png (photo=True)
 summary: beat dumped premier-league-401878732-g1.png (photo=True)
 summary: beat dumped premier-league-401878732-g2.png (photo=True)
 summary: beat dumped premier-league-401878732-g3.png (photo=True)
-[goalzy] فيديو أصلي: جديد 0، منشور 9
+photos: no P18 for Ephron Mason-Clark (Q27107132)
+summary: beat dumped premier-league-401878736-g1.png (photo=True)
+summary: beat dumped premier-league-401878736-g2.png (photo=True)
+summary: beat dumped premier-league-401878736-g3.png (photo=True)
+summary: beat dumped premier-league-401878736-g4.png (photo=False)
+[goalzy] فيديو أصلي: جديد 1، منشور 10
 [goalzy] فيديو: ملخصات رسمية مضمّنة 78 (جديد 0)
 [goalzy] live pages: 20 written of 196 candidate matches (0 skipped: kick-off passed, feed still says not started)
 [goalzy] مدونة: مقالات جديدة []
@@ -31,9 +36,9 @@ summary: beat dumped premier-league-401878732-g3.png (photo=True)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 644 pages, 60 articles, sections ['europe', 'world', 'injuries']
 [goalzy] تم البناء: 80 خبرًا، 226 مباراة، 16 جدولًا
-=== upload step 2026-12-27T14:22:35Z ===
-total 22816
-drwxr-xr-x 2 runner runner   36864 Dec 26 22:00 .
+=== upload step 2026-12-27T16:22:33Z ===
+total 24368
+drwxr-xr-x 2 runner runner   36864 Dec 27 16:20 .
 drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
 -rw-r--r-- 1 runner runner   76106 Dec 19 18:41 bundesliga-401884692.jpg
@@ -62,4 +67,6 @@ drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
 -rw-r--r-- 1 runner runner    1914 Dec 13 12:21 bundesliga-401884701.json
-yt_upload: nothing new to upload (sidecars=203, registry=149, force=-)
+thumb ok BUAEGbBjALE try 1
+uploaded premier-league-401878736 BUAEGbBjALE private Goalzy | جولزي thumb=True
+yt_upload: uploaded 1 of 1
