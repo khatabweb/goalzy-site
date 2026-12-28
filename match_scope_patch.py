@@ -185,17 +185,24 @@ def live_links(site):
             continue
         items = "".join('<li><a href="%s%s/">%s</a></li>' % (prefix, slug, esc(title))
                         for slug, title in entries[:12])
-        block = ('%s<nav class="gz-live-links"><h2>%s</h2><ul>%s</ul></nav>%s'
-                 % (OPEN, head, items, CLOSE))
+        block = ('%s<nav class="gz-live-links" style="margin:20px 0;padding:14px 18px;'
+                 'border:1px solid #e6e8eb;border-radius:14px;background:#f7f9fb">'
+                 '<h2 style="font-size:16px;margin:0 0 8px">%s</h2>'
+                 '<ul style="margin:0;padding-inline-start:20px;line-height:2;font-size:14px">%s</ul>'
+                 '</nav>%s' % (OPEN, head, items, CLOSE))
         for path in hubs:
             if not os.path.isfile(path):
                 continue
             h = read(path)
             h = re.sub(re.escape(OPEN) + r"[\s\S]*?" + re.escape(CLOSE), "", h)
-            m = re.search(r"<!--gz-hub-text-->", h) or re.search(r"<main[^>]*>", h)
-            if not m:
-                continue
-            h = h[:m.start()] + block + h[m.start():]
+            m = re.search(r"<!--/gz-hub-text-->", h)
+            if m:
+                h = h[:m.end()] + block + h[m.end():]
+            else:
+                m = re.search(r"<main[^>]*>", h)
+                if not m:
+                    continue
+                h = h[:m.end()] + block + h[m.end():]
             write(path, h)
             added += 1
         if lang == "ar":
