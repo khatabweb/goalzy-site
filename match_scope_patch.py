@@ -232,6 +232,106 @@ def live_links(site):
     return added
 
 
+def drop_noindex(h):
+    """Take back the noindex this pipeline adds to pre-match pages.
+
+    thin_patch marks every match page without events or line-ups as thin.
+    Once the page carries a real context block and clears MIN_WORDS it is not
+    thin any more, so the noindex has to go again.
+    """
+    if not has_noindex(h):
+        return h
+    return re.sub(r'<meta[^>]+name="robots"[^>]*>', "", h, count=1)
+
+
+def team_summary(site, slug):
+    """The one-line record and top scorer a team page already carries."""
+    fp = os.path.join(site, "teams", slug, "index.html")
+    if not os.path.isfile(fp):
+        return ""
+    h = read(fp)
+    m = re.search(r'<p style="margin:0;line-height:1\.9">([\s\S]*?)</p>', h)
+    if not m:
+        return ""
+    txt = re.sub(r"<[^>]+>", " ", m.group(1))
+    return re.sub(r"\s+", " ", txt).strip()
+
+
+def results_rows(site):
+    """Finished matches the build itself lists on /results/."""
+    fp = os.path.join(site, "results", "index.html")
+    if not os.path.isfile(fp):
+        return []
+    h = read(fp)
+    rows = []
+    for row in re.findall(r"<tr>([\s\S]*?)</tr>", h):
+        cells = re.findall(r"<td[^>]*>([\s\S]*?)</td>", row)
+        if len(cells) < 3:
+            continue
+        pair = re.sub(r"<[^>]+>", "", cells[0])
+        pair = re.sub(r"\s+", " ", pair).strip()
+        score = re.sub(r"<[^>]+>", "", cells[2]).strip()
+        league = re.sub(r"<[^>]+>", "", cells[1]).strip()
+        if " - " in pair and score:
+            rows.append((pair, league, score))
+    return rows
+
+
+def match_enrich(site):
+    """Give every match page a context block built from this build's data.
+
+    Numbers only: each team's league record and top scorer from its own team
+    page, plus any previous meeting the build's results table already lists.
+    A team with no page, or a fixture with no previous meeting, simply gets
+    that line left out.
+    """
+    rows = results_rows(site)
+    open_m, close_m = "<!--gz-match-context-->", "<!--/gz-match-context-->"
+    done = 0
+    base = os.path.join(site, "matches")
+    if not os.path.isdir(base):
+        return 0
+    for slug in os.listdir(base):
+        fp = os.path.join(base, slug, "index.html")
+        if not os.path.isfile(fp) or not in_scope(slug):
+            continue
+        h = read(fp)
+        teams = re.findall(r'<a href="/teams/([^"/]+)/">([^<]+)</a>', h)
+        if len(teams) < 2:
+            continue
+        parts = []
+        names = []
+        for tslug, tname in teams[:2]:
+            tname = tname.strip()
+            names.append(tname)
+            summ = team_summary(site, tslug)
+            if summ:
+                parts.append("<p>%s</p>" % summ)
+        if len(parts) < 2:
+            continue
+        a, b = names[0], names[1]
+        for pair, league, score in rows:
+            if a in pair and b in pair:
+                parts.append("<p>آخر مواجهة بين الفريقين في بيانات الموقع: %s — %s (%s).</p>"
+                             % (pair, score, league))
+                break
+        parts.append("<p>كل الأرقام هنا مأخوذة من جداول الترتيب والنتائج المبنية في نفس "
+                     "تحديث الموقع، وتتغيّر معه.</p>")
+        block = ('<div class="panel" id="gz-match-context">%s<h3>سياق الفريقين قبل المباراة</h3>%s%s</div>'
+                 % (open_m, "".join(parts), close_m))
+        h = re.sub(re.escape(open_m) + r"[\s\S]*?" + re.escape(close_m), "", h)
+        if "</main>" in h:
+            h = h.replace("</main>", block + "</main>", 1)
+        elif "</body>" in h:
+            h = h.replace("</body>", block + "</body>", 1)
+        else:
+            continue
+        write(fp, h)
+        done += 1
+    print("matchscope: context block on %d match pages" % done)
+    return done
+
+
 def hub_text(site):
     """Put real sentences on the homepage and the match centre.
 
@@ -291,7 +391,9 @@ def main():
     if not os.path.isdir(SITE):
         print("matchscope: no site directory, skipped")
         return 0
+    match_enrich(SITE)
     marked = 0
+    unmarked = 0
     addable = []
     for root, dirs, files in os.walk(SITE):
         if "index.html" not in files:
@@ -320,6 +422,10 @@ def main():
                 marked += 1
             continue
         if is_match:
+            h2 = drop_noindex(h)
+            if h2 != h:
+                write(full, h2)
+                unmarked = unmarked + 1
             addable.append(url_of(rel))
     sm_path = os.path.join(SITE, "sitemap.xml")
     dropped = added = kept = 0
@@ -415,8 +521,8 @@ def main():
     hubs = hub_text(SITE)
     live_links(SITE)
     print("matchscope: hub text on %d pages" % hubs)
-    print("matchscope: %d pages set to noindex, %d match pages qualify, sitemap %d kept (%d dropped, %d added), %d old urls redirected"
-          % (marked, len(addable), kept, dropped, added, len(rules)))
+    print("matchscope: %d pages set to noindex, %d back to index, %d match pages qualify, sitemap %d kept (%d dropped, %d added), %d old urls redirected"
+          % (marked, unmarked, len(addable), kept, dropped, added, len(rules)))
     return 0
 
 
