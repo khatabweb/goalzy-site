@@ -34,7 +34,7 @@ BASE = "https://goalzy.kw4s.com"
 MIN_WORDS = 300
 MAX_ADD = 30          # match pages in the sitemap (they are the thinnest pages)
 MAX_TOTAL = 120       # the sitemap stays small on purpose: 80-120 real pages
-QUOTA = {"leagues": 18, "matches": 30, "live": 12, "blog": 34, "en": 14, "clubs": 2}
+QUOTA = {"leagues": 18, "matches": 25, "live": 12, "blog": 40, "en": 12, "clubs": 1}
 CORE_PATHS = ("", "matches", "news", "standings", "scorers", "about",
               "where-to-watch", "fixtures", "results", "blog", "live",
               "en", "en/matches", "en/leagues", "en/news")
@@ -387,6 +387,14 @@ def hub_text(site):
         changed += 1
     return changed
 
+def _entry_date(e):
+    """Newest first: the date in the URL, then lastmod, then nothing."""
+    m = re.search(r"(\d{4}-\d{2}-\d{2})", e["path"])
+    if m:
+        return m.group(1)
+    return e["lm"] or ""
+
+
 def main():
     if not os.path.isdir(SITE):
         print("matchscope: no site directory, skipped")
@@ -483,9 +491,10 @@ def main():
         chosen, count = [], {}
         for grp in order:
             pool = [e for e in entries if bucket(e["path"]) == grp]
-            if grp in ("blog", "en"):
-                pool.sort(key=lambda e: (e["lm"] == "", e["lm"]), reverse=False)
-                pool.sort(key=lambda e: e["lm"], reverse=True)
+            if grp == "blog":
+                pool.sort(key=lambda e: _entry_date(e), reverse=True)
+            elif grp == "en":
+                pool.sort(key=lambda e: _entry_date(e), reverse=True)
             elif grp == "matches":
                 pool.sort(key=rank)
             cap = 999 if grp == "core" else QUOTA.get(grp, 0)
