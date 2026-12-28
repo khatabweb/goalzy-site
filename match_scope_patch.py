@@ -136,6 +136,87 @@ def today_matches():
     return {"all": rows, "finished": finished, "upcoming": upcoming}
 
 
+def esc(t):
+    t = t.replace("&amp;", "&").replace("&quot;", '"').replace("&lt;", "<").replace("&gt;", ">")
+    return (t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+             .replace('"', "&quot;"))
+
+
+def live_entries(site, lang="ar"):
+    """Live pages with a readable label, newest first."""
+    base = os.path.join(site, "en", "live") if lang == "en" else os.path.join(site, "live")
+    if not os.path.isdir(base):
+        return []
+    out = []
+    for slug in sorted(os.listdir(base), reverse=True):
+        fp = os.path.join(base, slug, "index.html")
+        if not os.path.isfile(fp):
+            continue
+        h = read(fp)
+        m = re.search(r"<title>([\s\S]*?)</title>", h)
+        title = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", m.group(1))).strip() if m else slug
+        title = title.split("|")[0].strip() or slug
+        out.append((slug, title))
+    return out
+
+
+def live_links(site):
+    """Put real HTML links to the live pages in the hubs and match pages.
+
+    The live boxes on the hubs are filled by JavaScript, so the built HTML
+    carried one link to /live/ and nothing to the individual live pages.
+    Google never discovered them. Write plain <a> tags into the served HTML.
+    """
+    OPEN, CLOSE = "<!--gz-live-links-->", "<!--/gz-live-links-->"
+    added = 0
+    linked = 0
+    for lang, hubs, head, cta, prefix in (
+        ("ar", [os.path.join(site, "index.html"), os.path.join(site, "matches", "index.html")],
+         "\u0635\u0641\u062d\u0627\u062a \u0627\u0644\u0628\u062b \u0627\u0644\u0645\u0628\u0627\u0634\u0631",
+         "\u0635\u0641\u062d\u0629 \u0627\u0644\u0628\u062b \u0627\u0644\u0645\u0628\u0627\u0634\u0631 \u0644\u0647\u0630\u0647 \u0627\u0644\u0645\u0628\u0627\u0631\u0627\u0629: \u0627\u0644\u0645\u0648\u0639\u062f \u0648\u0627\u0644\u0645\u0644\u0639\u0628 \u0648\u0627\u0644\u0642\u0646\u0627\u0629 \u0627\u0644\u0646\u0627\u0642\u0644\u0629 \u0648\u062a\u0631\u062a\u064a\u0628 \u0627\u0644\u0641\u0631\u064a\u0642\u064a\u0646",
+         "/live/"),
+        ("en", [os.path.join(site, "en", "index.html"), os.path.join(site, "en", "matches", "index.html")],
+         "Live match pages",
+         "Live page for this match: kick-off, venue, broadcaster and the table",
+         "/en/live/"),
+    ):
+        entries = live_entries(site, lang)
+        if not entries:
+            continue
+        items = "".join('<li><a href="%s%s/">%s</a></li>' % (prefix, slug, esc(title))
+                        for slug, title in entries[:12])
+        block = ('%s<nav class="gz-live-links"><h2>%s</h2><ul>%s</ul></nav>%s'
+                 % (OPEN, head, items, CLOSE))
+        for path in hubs:
+            if not os.path.isfile(path):
+                continue
+            h = read(path)
+            h = re.sub(re.escape(OPEN) + r"[\s\S]*?" + re.escape(CLOSE), "", h)
+            m = re.search(r"<!--gz-hub-text-->", h) or re.search(r"<main[^>]*>", h)
+            if not m:
+                continue
+            h = h[:m.start()] + block + h[m.start():]
+            write(path, h)
+            added += 1
+        if lang == "ar":
+            for slug, title in entries:
+                mp = os.path.join(site, "matches", slug, "index.html")
+                if not os.path.isfile(mp):
+                    continue
+                h = read(mp)
+                if 'href="/live/%s/"' % slug in h:
+                    continue
+                m = re.search(r"</h1>", h)
+                if not m:
+                    continue
+                h = (h[:m.end()] + '<p class="live-cta"><a href="/live/%s/">%s</a></p>' % (slug, cta)
+                     + h[m.end():])
+                write(mp, h)
+                linked += 1
+    print("matchscope: live links on %d hubs, %d match pages" % (added, linked))
+    return added
+
+
 def hub_text(site):
     """Put real sentences on the homepage and the match centre.
 
@@ -272,6 +353,7 @@ def main():
             old = io.open(rp, encoding="utf-8").read() if os.path.isfile(rp) else ""
             io.open(rp, "w", encoding="utf-8").write("\n".join(rules) + "\n" + old)
     hubs = hub_text(SITE)
+    live_links(SITE)
     print("matchscope: hub text on %d pages" % hubs)
     print("matchscope: %d pages set to noindex, %d match pages qualify, sitemap -%d +%d, %d old urls redirected"
           % (marked, len(addable), dropped, added, len(rules)))
