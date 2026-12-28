@@ -1,7 +1,4 @@
-[goalzy] مصدر غير متاح: اليوم السابع - رياضة (فشل الاتصال https://www.youm7.com/rss/SectionRss?SectionID=298: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.
-The last 30x error message was:
-Found)
-[goalzy] أخبار جديدة: 4 من 65 عنصرًا (21 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 4 من 65 عنصرًا (23 بعد إزالة التكرار)
 [goalzy] مباريات: 249 — دوريات بجداول: 16
 photos: no P18 for Ephron Mason-Clark (Q27107132)
 summary: beat dumped premier-league-401878736-g1.png (photo=True)
@@ -20,7 +17,10 @@ summary: no report text for ofb7439841, falling back to match facts
 summary: skip ofb7439841 (goals exist but no scoring events in the feed)
 summary: no report text for of6d868146, falling back to match facts
 summary: skip of6d868146 (goals exist but no scoring events in the feed)
-[goalzy] فيديو أصلي: جديد 4، منشور 12
+summary: no report text for of9b5e2c5d, falling back to match facts
+summary: skip of9b5e2c5d (goals exist but no scoring events in the feed)
+summary: no report text for of9d3ee39c, falling back to match facts
+[goalzy] فيديو أصلي: جديد 6، منشور 13
 [goalzy] فيديو: ملخصات رسمية مضمّنة 78 (جديد 0)
 [goalzy] live pages: 20 written of 199 candidate matches (0 skipped: kick-off passed, feed still says not started)
 [goalzy] مدونة: مقالات جديدة []
@@ -39,9 +39,9 @@ summary: skip of6d868146 (goals exist but no scoring events in the feed)
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy] EN: 667 pages, 60 articles, sections ['europe', 'world', 'injuries']
 [goalzy] تم البناء: 80 خبرًا، 249 مباراة، 16 جدولًا
-=== upload step 2026-12-28T19:14:54Z ===
-total 21072
-drwxr-xr-x 2 runner runner   36864 Dec 28 12:07 .
+=== upload step 2026-12-28T20:21:55Z ===
+total 21596
+drwxr-xr-x 2 runner runner   36864 Dec 28 20:19 .
 drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
 -rw-r--r-- 1 runner runner   76106 Dec 19 18:41 bundesliga-401884692.jpg
@@ -70,4 +70,6 @@ drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
 -rw-r--r-- 1 runner runner    1914 Dec 13 12:21 bundesliga-401884701.json
-yt_upload: nothing new to upload (sidecars=206, registry=152, force=-)
+thumb ok 5g_JX4dG6NQ try 1
+uploaded egyptian-league-of9d3ee39c 5g_JX4dG6NQ private Goalzy | جولزي thumb=True
+yt_upload: uploaded 1 of 1
