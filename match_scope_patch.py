@@ -32,7 +32,15 @@ import sys
 SITE = sys.argv[1] if len(sys.argv) > 1 else "site"
 BASE = "https://goalzy.kw4s.com"
 MIN_WORDS = 300
-MAX_ADD = 120
+MAX_ADD = 30          # match pages in the sitemap (they are the thinnest pages)
+MAX_TOTAL = 120       # the sitemap stays small on purpose: 80-120 real pages
+QUOTA = {"leagues": 18, "matches": 30, "live": 12, "blog": 34, "en": 14, "clubs": 2}
+CORE_PATHS = ("", "matches", "news", "standings", "scorers", "about",
+              "where-to-watch", "fixtures", "results", "blog", "live",
+              "en", "en/matches", "en/leagues", "en/news")
+BIG_LEAGUES = ("saudi-league", "egyptian-league", "iraq-stars-league", "uae-league",
+               "qatar-league", "kuwait-league", "morocco-league", "premier-league",
+               "la-liga", "serie-a", "bundesliga", "ligue-1", "champions-league")
 
 KEEP_EXACT = {
     "egyptian-league",
@@ -314,9 +322,11 @@ def main():
         if is_match:
             addable.append(url_of(rel))
     sm_path = os.path.join(SITE, "sitemap.xml")
-    dropped = added = 0
+    dropped = added = kept = 0
     if os.path.isfile(sm_path):
         sm = read(sm_path)
+        head = sm[:sm.find("<url>")] if "<url>" in sm else ""
+        entries = []
         for b in re.findall(r"<url>[\s\S]*?</url>", sm):
             m = re.search(r"<loc>\s*([^<\s]+)\s*</loc>", b)
             if not m:
@@ -326,21 +336,64 @@ def main():
                 continue
             path = u[len(BASE):].strip("/")
             if path.split("/")[0] == "sections":
-                sm = sm.replace(b, "")
                 dropped += 1
                 continue
             fp = os.path.join(SITE, path, "index.html") if path else os.path.join(SITE, "index.html")
             if os.path.isfile(fp) and has_noindex(read(fp)):
-                sm = sm.replace(b, "")
                 dropped += 1
-        for u in addable:
-            if added >= MAX_ADD:
-                break
-            if "<loc>%s</loc>" % u in sm:
                 continue
-            sm = sm.replace("</urlset>", "  <url><loc>%s</loc></url>\n</urlset>" % u, 1)
+            lm = re.search(r"<lastmod>([^<]*)</lastmod>", b)
+            entries.append({"path": path, "block": b, "lm": lm.group(1) if lm else ""})
+        seen = set(e["path"] for e in entries)
+        for u in addable:
+            path = u[len(BASE):].strip("/")
+            if path in seen:
+                continue
+            seen.add(path)
+            entries.append({"path": path, "block": "  <url><loc>%s</loc></url>" % u, "lm": ""})
             added += 1
-        write(sm_path, sm)
+
+        def bucket(path):
+            if path in CORE_PATHS:
+                return "core"
+            seg = path.split("/")[0]
+            if seg == "en":
+                return "en"
+            if seg in ("leagues", "matches", "live", "blog", "clubs"):
+                return seg
+            return "other"
+
+        def rank(e):
+            b = bucket(e["path"])
+            if b == "matches":
+                slug = e["path"].split("/")[-1]
+                big = 0 if any(slug.startswith(x) for x in BIG_LEAGUES) else 1
+                return (0, big, 0)
+            if b in ("blog", "en"):
+                return (0, 0, e["lm"] and 0 or 1)
+            return (0, 0, 0)
+
+        order = ["core", "leagues", "matches", "live", "blog", "en", "clubs", "other"]
+        chosen, count = [], {}
+        for grp in order:
+            pool = [e for e in entries if bucket(e["path"]) == grp]
+            if grp in ("blog", "en"):
+                pool.sort(key=lambda e: (e["lm"] == "", e["lm"]), reverse=False)
+                pool.sort(key=lambda e: e["lm"], reverse=True)
+            elif grp == "matches":
+                pool.sort(key=rank)
+            cap = 999 if grp == "core" else QUOTA.get(grp, 0)
+            for e in pool:
+                if len(chosen) >= MAX_TOTAL:
+                    break
+                if count.get(grp, 0) >= cap:
+                    break
+                chosen.append(e)
+                count[grp] = count.get(grp, 0) + 1
+        kept = len(chosen)
+        dropped += len(entries) - kept
+        body = "\n".join(e["block"] for e in chosen)
+        write(sm_path, head + body + "\n</urlset>\n")
     # Old URLs Search Console still reports as 404: point them at a real page
     # instead of leaving the 404 in place. A path that exists in this build is
     # never redirected, so a live page cannot be shadowed by a stale list.
@@ -362,8 +415,8 @@ def main():
     hubs = hub_text(SITE)
     live_links(SITE)
     print("matchscope: hub text on %d pages" % hubs)
-    print("matchscope: %d pages set to noindex, %d match pages qualify, sitemap -%d +%d, %d old urls redirected"
-          % (marked, len(addable), dropped, added, len(rules)))
+    print("matchscope: %d pages set to noindex, %d match pages qualify, sitemap %d kept (%d dropped, %d added), %d old urls redirected"
+          % (marked, len(addable), kept, dropped, added, len(rules)))
     return 0
 
 
