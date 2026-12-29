@@ -1,5 +1,12 @@
-[goalzy] أخبار جديدة: 4 من 65 عنصرًا (25 بعد إزالة التكرار)
-[goalzy] مباريات: 267 — دوريات بجداول: 16
+[goalzy] أخبار جديدة: 4 من 65 عنصرًا (24 بعد إزالة التكرار)
+[goalzy] مباريات: 269 — دوريات بجداول: 16
+summary: beat dumped premier-league-401879190-g1.png (photo=False)
+summary: beat dumped premier-league-401879190-g2.png (photo=True)
+summary: beat dumped premier-league-401879190-g3.png (photo=True)
+summary: beat dumped premier-league-401879190-g4.png (photo=True)
+summary: beat dumped premier-league-401879190-g5.png (photo=True)
+summary: beat dumped premier-league-401879186-g1.png (photo=True)
+summary: beat dumped premier-league-401879186-g2.png (photo=True)
 summary: no report text for ofb7439841, falling back to match facts
 summary: skip ofb7439841 (goals exist but no scoring events in the feed)
 summary: no report text for of6d868146, falling back to match facts
@@ -7,16 +14,12 @@ summary: skip of6d868146 (goals exist but no scoring events in the feed)
 summary: no report text for of9b5e2c5d, falling back to match facts
 summary: skip of9b5e2c5d (goals exist but no scoring events in the feed)
 summary: no report text for of9d3ee39c, falling back to match facts
-summary: no report text for of0f297096, falling back to match facts
-summary: skip of0f297096 (goals exist but no scoring events in the feed)
-summary: no report text for of757786cc, falling back to match facts
-summary: skip of757786cc (goals exist but no scoring events in the feed)
 summary: no report text for of443312ca, falling back to match facts
-[goalzy] فيديو أصلي: جديد 6، منشور 14
+[goalzy] فيديو أصلي: جديد 6، منشور 17
 [goalzy] فيديو: ملخصات رسمية مضمّنة 78 (جديد 0)
 [goalzy] live pages: 20 written of 199 candidate matches (0 skipped: kick-off passed, feed still says not started)
-[goalzy] مدونة: مقالات جديدة []
-[goalzy] مدونة: 36 مقال منشور
+[goalzy] مدونة: مقالات جديدة ['bundesliga-table-analysis-2026-12-30']
+[goalzy] مدونة: 37 مقال منشور
 [goalzy] EN pages skipped (incomplete translation): 2
 [goalzy]   /: arabic left ['مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy', 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعالمية. مجاني وبلا إعلانات، ويُحدَّث تلقائيًا كل 3 ساعات.', 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy']
 [goalzy]   /news/Turkish-Airlines-backed-Pyramids-half-marathon-draws-record-d4b930e3/: arabic left ['لا توجد أخبار ذات صلة بعد.']
@@ -29,39 +32,43 @@ summary: no report text for of443312ca, falling back to match facts
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعال'  e.g. 'مواعيد المباريات بتوقيت القاهرة، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية وا'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
-[goalzy] EN: 687 pages, 60 articles, sections ['europe', 'world', 'transfers', 'injuries']
-[goalzy] تم البناء: 80 خبرًا، 267 مباراة، 16 جدولًا
-=== upload step 2026-12-29T21:19:56Z ===
-total 19328
-drwxr-xr-x 2 runner runner  49152 Dec 29 21:17 .
-drwxr-xr-x 5 runner runner   4096 Dec 21 12:37 ..
--rw-r--r-- 1 runner runner    270 Dec 19 18:41 bundesliga-401884692.caption.txt
--rw-r--r-- 1 runner runner  76106 Dec 19 18:41 bundesliga-401884692.jpg
--rw-r--r-- 1 runner runner   1410 Dec 19 18:41 bundesliga-401884692.json
--rw-r--r-- 1 runner runner    332 Dec 22 10:20 bundesliga-401884693.caption.txt
--rw-r--r-- 1 runner runner  76709 Dec 22 10:20 bundesliga-401884693.jpg
--rw-r--r-- 1 runner runner   1941 Dec 22 10:20 bundesliga-401884693.json
--rw-r--r-- 1 runner runner    270 Dec 22 08:21 bundesliga-401884694.caption.txt
--rw-r--r-- 1 runner runner  75626 Dec 22 08:21 bundesliga-401884694.jpg
--rw-r--r-- 1 runner runner   2425 Dec 22 08:21 bundesliga-401884694.json
--rw-r--r-- 1 runner runner    238 Dec 19 18:41 bundesliga-401884695.caption.txt
--rw-r--r-- 1 runner runner  79143 Dec 19 18:41 bundesliga-401884695.jpg
--rw-r--r-- 1 runner runner   1806 Dec 19 18:41 bundesliga-401884695.json
--rw-r--r-- 1 runner runner    282 Dec 20 12:34 bundesliga-401884696.caption.txt
--rw-r--r-- 1 runner runner  77077 Dec 20 12:34 bundesliga-401884696.jpg
--rw-r--r-- 1 runner runner   2114 Dec 20 12:34 bundesliga-401884696.json
--rw-r--r-- 1 runner runner    315 Dec 22 06:21 bundesliga-401884697.caption.txt
--rw-r--r-- 1 runner runner  79555 Dec 22 06:21 bundesliga-401884697.jpg
--rw-r--r-- 1 runner runner   1842 Dec 22 06:21 bundesliga-401884697.json
--rw-r--r-- 1 runner runner    324 Dec 20 14:21 bundesliga-401884698.caption.txt
--rw-r--r-- 1 runner runner  88189 Dec 20 14:21 bundesliga-401884698.jpg
--rw-r--r-- 1 runner runner   2066 Dec 20 14:21 bundesliga-401884698.json
--rw-r--r-- 1 runner runner    296 Dec 20 10:21 bundesliga-401884700.caption.txt
--rw-r--r-- 1 runner runner  83340 Dec 20 10:21 bundesliga-401884700.jpg
--rw-r--r-- 1 runner runner   1897 Dec 20 10:21 bundesliga-401884700.json
--rw-r--r-- 1 runner runner    273 Dec 13 12:21 bundesliga-401884701.caption.txt
--rw-r--r-- 1 runner runner  77169 Dec 13 12:21 bundesliga-401884701.jpg
--rw-r--r-- 1 runner runner   1914 Dec 13 12:21 bundesliga-401884701.json
-thumb ok E0AtmQCqAWs try 1
-uploaded egyptian-league-of443312ca E0AtmQCqAWs private Goalzy | جولزي thumb=True
-yt_upload: uploaded 1 of 1
+[goalzy] EN: 690 pages, 60 articles, sections ['europe', 'world', 'transfers', 'injuries']
+[goalzy] تم البناء: 80 خبرًا، 269 مباراة، 16 جدولًا
+=== upload step 2026-12-29T22:22:13Z ===
+total 22060
+drwxr-xr-x 2 runner runner   53248 Dec 29 22:19 .
+drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
+-rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
+-rw-r--r-- 1 runner runner   76106 Dec 19 18:41 bundesliga-401884692.jpg
+-rw-r--r-- 1 runner runner    1410 Dec 19 18:41 bundesliga-401884692.json
+-rw-r--r-- 1 runner runner     332 Dec 22 10:20 bundesliga-401884693.caption.txt
+-rw-r--r-- 1 runner runner   76709 Dec 22 10:20 bundesliga-401884693.jpg
+-rw-r--r-- 1 runner runner    1941 Dec 22 10:20 bundesliga-401884693.json
+-rw-r--r-- 1 runner runner     270 Dec 22 08:21 bundesliga-401884694.caption.txt
+-rw-r--r-- 1 runner runner   75626 Dec 22 08:21 bundesliga-401884694.jpg
+-rw-r--r-- 1 runner runner    2425 Dec 22 08:21 bundesliga-401884694.json
+-rw-r--r-- 1 runner runner     238 Dec 19 18:41 bundesliga-401884695.caption.txt
+-rw-r--r-- 1 runner runner   79143 Dec 19 18:41 bundesliga-401884695.jpg
+-rw-r--r-- 1 runner runner    1806 Dec 19 18:41 bundesliga-401884695.json
+-rw-r--r-- 1 runner runner     282 Dec 20 12:34 bundesliga-401884696.caption.txt
+-rw-r--r-- 1 runner runner   77077 Dec 20 12:34 bundesliga-401884696.jpg
+-rw-r--r-- 1 runner runner    2114 Dec 20 12:34 bundesliga-401884696.json
+-rw-r--r-- 1 runner runner     315 Dec 22 06:21 bundesliga-401884697.caption.txt
+-rw-r--r-- 1 runner runner   79555 Dec 22 06:21 bundesliga-401884697.jpg
+-rw-r--r-- 1 runner runner    1842 Dec 22 06:21 bundesliga-401884697.json
+-rw-r--r-- 1 runner runner     324 Dec 20 14:21 bundesliga-401884698.caption.txt
+-rw-r--r-- 1 runner runner   88189 Dec 20 14:21 bundesliga-401884698.jpg
+-rw-r--r-- 1 runner runner    2066 Dec 20 14:21 bundesliga-401884698.json
+-rw-r--r-- 1 runner runner     296 Dec 20 10:21 bundesliga-401884700.caption.txt
+-rw-r--r-- 1 runner runner   83340 Dec 20 10:21 bundesliga-401884700.jpg
+-rw-r--r-- 1 runner runner    1897 Dec 20 10:21 bundesliga-401884700.json
+-rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
+-rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
+-rw-r--r-- 1 runner runner    1914 Dec 13 12:21 bundesliga-401884701.json
+thumb ok pnac-QdKAEI try 1
+uploaded premier-league-401879190 pnac-QdKAEI private Goalzy | جولزي thumb=True
+thumb ok s3O1N1R5anQ try 1
+uploaded premier-league-401879186 s3O1N1R5anQ private Goalzy | جولزي thumb=True
+thumb ok 8lNG_EvU_sc try 1
+uploaded premier-league-401879192 8lNG_EvU_sc private Goalzy | جولزي thumb=True
+yt_upload: uploaded 3 of 3
