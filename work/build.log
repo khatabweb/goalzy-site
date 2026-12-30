@@ -1,6 +1,6 @@
-[goalzy] أخبار جديدة: 4 من 65 عنصرًا (24 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 4 من 65 عنصرًا (23 بعد إزالة التكرار)
 [goalzy] مباريات: 269 — دوريات بجداول: 16
-summary: beat dumped premier-league-401879190-g1.png (photo=False)
+summary: beat dumped premier-league-401879190-g1.png (photo=True)
 summary: beat dumped premier-league-401879190-g2.png (photo=True)
 summary: beat dumped premier-league-401879190-g3.png (photo=True)
 summary: beat dumped premier-league-401879190-g4.png (photo=True)
@@ -14,11 +14,17 @@ summary: skip of6d868146 (goals exist but no scoring events in the feed)
 summary: no report text for of9b5e2c5d, falling back to match facts
 summary: skip of9b5e2c5d (goals exist but no scoring events in the feed)
 summary: no report text for of9d3ee39c, falling back to match facts
+summary: no report text for of0f297096, falling back to match facts
+summary: skip of0f297096 (goals exist but no scoring events in the feed)
+summary: no report text for of757786cc, falling back to match facts
+summary: skip of757786cc (goals exist but no scoring events in the feed)
 summary: no report text for of443312ca, falling back to match facts
+summary: no report text for ofd594f7cc, falling back to match facts
+summary: skip ofd594f7cc (goals exist but no scoring events in the feed)
 [goalzy] فيديو أصلي: جديد 6، منشور 17
 [goalzy] فيديو: ملخصات رسمية مضمّنة 78 (جديد 0)
 [goalzy] live pages: 20 written of 199 candidate matches (0 skipped: kick-off passed, feed still says not started)
-[goalzy] مدونة: مقالات جديدة ['bundesliga-table-analysis-2026-12-30']
+[goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 37 مقال منشور
 [goalzy] EN pages skipped (incomplete translation): 2
 [goalzy]   /: arabic left ['مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy', 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعالمية. مجاني وبلا إعلانات، ويُحدَّث تلقائيًا كل 3 ساعات.', 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy']
@@ -34,8 +40,8 @@ summary: no report text for of443312ca, falling back to match facts
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy] EN: 690 pages, 60 articles, sections ['europe', 'world', 'transfers', 'injuries']
 [goalzy] تم البناء: 80 خبرًا، 269 مباراة، 16 جدولًا
-=== upload step 2026-12-29T22:22:13Z ===
-total 22060
+=== upload step 2026-12-30T00:22:05Z ===
+total 22100
 drwxr-xr-x 2 runner runner   53248 Dec 29 22:19 .
 drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
@@ -65,10 +71,4 @@ drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
 -rw-r--r-- 1 runner runner    1914 Dec 13 12:21 bundesliga-401884701.json
-thumb ok pnac-QdKAEI try 1
-uploaded premier-league-401879190 pnac-QdKAEI private Goalzy | جولزي thumb=True
-thumb ok s3O1N1R5anQ try 1
-uploaded premier-league-401879186 s3O1N1R5anQ private Goalzy | جولزي thumb=True
-thumb ok 8lNG_EvU_sc try 1
-uploaded premier-league-401879192 8lNG_EvU_sc private Goalzy | جولزي thumb=True
-yt_upload: uploaded 3 of 3
+yt_upload: nothing new to upload (sidecars=211, registry=157, force=-)
