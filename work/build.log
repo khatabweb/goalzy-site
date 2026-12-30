@@ -1,10 +1,13 @@
-[goalzy] أخبار جديدة: 4 من 65 عنصرًا (17 بعد إزالة التكرار)
+[goalzy] مصدر غير متاح: اليوم السابع - رياضة (فشل الاتصال https://www.youm7.com/rss/SectionRss?SectionID=298: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.
+The last 30x error message was:
+Found)
+[goalzy] أخبار جديدة: 4 من 65 عنصرًا (20 بعد إزالة التكرار)
 [goalzy] مباريات: 269 — دوريات بجداول: 16
 summary: beat dumped premier-league-401879190-g1.png (photo=True)
 summary: beat dumped premier-league-401879190-g2.png (photo=True)
-summary: beat dumped premier-league-401879190-g3.png (photo=False)
-summary: beat dumped premier-league-401879190-g4.png (photo=False)
-summary: beat dumped premier-league-401879190-g5.png (photo=False)
+summary: beat dumped premier-league-401879190-g3.png (photo=True)
+summary: beat dumped premier-league-401879190-g4.png (photo=True)
+summary: beat dumped premier-league-401879190-g5.png (photo=True)
 summary: beat dumped premier-league-401879186-g1.png (photo=True)
 summary: beat dumped premier-league-401879186-g2.png (photo=True)
 summary: no report text for of0f297096, falling back to match facts
@@ -33,8 +36,8 @@ summary: skip ofd594f7cc (goals exist but no scoring events in the feed)
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy] EN: 690 pages, 60 articles, sections ['europe', 'world', 'transfers', 'injuries']
 [goalzy] تم البناء: 80 خبرًا، 269 مباراة، 16 جدولًا
-=== upload step 2026-12-30T14:21:25Z ===
-total 21536
+=== upload step 2026-12-30T16:22:04Z ===
+total 21624
 drwxr-xr-x 2 runner runner   36864 Dec 30 10:20 .
 drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
