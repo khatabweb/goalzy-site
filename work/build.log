@@ -1,5 +1,5 @@
-[goalzy] أخبار جديدة: 4 من 65 عنصرًا (25 بعد إزالة التكرار)
-[goalzy] مباريات: 269 — دوريات بجداول: 16
+[goalzy] أخبار جديدة: 4 من 65 عنصرًا (26 بعد إزالة التكرار)
+[goalzy] مباريات: 277 — دوريات بجداول: 16
 summary: beat dumped premier-league-401879190-g1.png (photo=True)
 summary: beat dumped premier-league-401879190-g2.png (photo=True)
 summary: beat dumped premier-league-401879190-g3.png (photo=True)
@@ -7,18 +7,34 @@ summary: beat dumped premier-league-401879190-g4.png (photo=True)
 summary: beat dumped premier-league-401879190-g5.png (photo=True)
 summary: beat dumped premier-league-401879186-g1.png (photo=True)
 summary: beat dumped premier-league-401879186-g2.png (photo=True)
-summary: no report text for of0f297096, falling back to match facts
-summary: skip of0f297096 (goals exist but no scoring events in the feed)
-summary: no report text for of757786cc, falling back to match facts
-summary: skip of757786cc (goals exist but no scoring events in the feed)
+summary: beat dumped premier-league-401878730-g1.png (photo=True)
+summary: beat dumped premier-league-401878730-g2.png (photo=True)
+summary: beat dumped premier-league-401878730-g3.png (photo=True)
+summary: beat dumped premier-league-401878730-g4.png (photo=True)
+summary: beat dumped premier-league-401879193-g1.png (photo=False)
+summary: beat dumped premier-league-401879193-g2.png (photo=True)
+summary: beat dumped premier-league-401879191-g1.png (photo=True)
+summary: beat dumped premier-league-401879191-g2.png (photo=True)
+summary: beat dumped premier-league-401879191-g3.png (photo=True)
+summary: beat dumped premier-league-401879188-g1.png (photo=True)
+summary: beat dumped premier-league-401879188-g2.png (photo=True)
+summary: beat dumped premier-league-401879187-g1.png (photo=True)
+summary: beat dumped premier-league-401879187-g2.png (photo=True)
+summary: beat dumped premier-league-401879187-g3.png (photo=True)
+summary: beat dumped premier-league-401879187-g4.png (photo=True)
+summary: beat dumped premier-league-401879194-g1.png (photo=True)
+summary: beat dumped premier-league-401879194-g2.png (photo=True)
+summary: beat dumped premier-league-401879194-g3.png (photo=True)
+summary: beat dumped premier-league-401879194-g4.png (photo=True)
+summary: beat dumped premier-league-401879194-g5.png (photo=True)
+summary: beat dumped premier-league-401879194-g6.png (photo=True)
+summary: beat dumped premier-league-401879194-g7.png (photo=True)
 summary: no report text for of443312ca, falling back to match facts
-summary: no report text for ofd594f7cc, falling back to match facts
-summary: skip ofd594f7cc (goals exist but no scoring events in the feed)
-[goalzy] فيديو أصلي: جديد 3، منشور 17
+[goalzy] فيديو أصلي: جديد 6، منشور 23
 [goalzy] فيديو: ملخصات رسمية مضمّنة 78 (جديد 0)
 [goalzy] live pages: 20 written of 199 candidate matches (0 skipped: kick-off passed, feed still says not started)
-[goalzy] مدونة: مقالات جديدة []
-[goalzy] مدونة: 37 مقال منشور
+[goalzy] مدونة: مقالات جديدة ['ligue-1-table-analysis-2026-12-31']
+[goalzy] مدونة: 38 مقال منشور
 [goalzy] EN pages skipped (incomplete translation): 2
 [goalzy]   /: arabic left ['مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy', 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعالمية. مجاني وبلا إعلانات، ويُحدَّث تلقائيًا كل 3 ساعات.', 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy']
 [goalzy]   /news/Turkish-Airlines-backed-Pyramids-half-marathon-draws-record-d4b930e3/: arabic left ['لا توجد أخبار ذات صلة بعد.']
@@ -31,11 +47,11 @@ summary: skip ofd594f7cc (goals exist but no scoring events in the feed)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعال'  e.g. 'مواعيد المباريات بتوقيت القاهرة، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية وا'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
-[goalzy] EN: 690 pages, 60 articles, sections ['europe', 'world', 'transfers', 'injuries']
-[goalzy] تم البناء: 80 خبرًا، 269 مباراة، 16 جدولًا
-=== upload step 2026-12-30T20:21:29Z ===
-total 21628
-drwxr-xr-x 2 runner runner   36864 Dec 30 10:20 .
+[goalzy] EN: 699 pages, 60 articles, sections ['europe', 'world', 'transfers', 'injuries']
+[goalzy] تم البناء: 80 خبرًا، 277 مباراة، 16 جدولًا
+=== upload step 2026-12-30T22:23:08Z ===
+total 28504
+drwxr-xr-x 2 runner runner   36864 Dec 30 22:21 .
 drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
 -rw-r--r-- 1 runner runner   76106 Dec 19 18:41 bundesliga-401884692.jpg
@@ -64,4 +80,10 @@ drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
 -rw-r--r-- 1 runner runner    1914 Dec 13 12:21 bundesliga-401884701.json
-yt_upload: nothing new to upload (sidecars=211, registry=157, force=-)
+thumb ok TdJMg8aE6GM try 1
+uploaded premier-league-401879194 TdJMg8aE6GM private Goalzy | جولزي thumb=True
+thumb ok y8HYmb9nmnE try 1
+uploaded premier-league-401879187 y8HYmb9nmnE private Goalzy | جولزي thumb=True
+thumb ok _Mj8u2DwMBU try 1
+uploaded premier-league-401878730 _Mj8u2DwMBU private Goalzy | جولزي thumb=True
+yt_upload: uploaded 3 of 3
