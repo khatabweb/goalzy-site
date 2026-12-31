@@ -332,6 +332,33 @@ def match_enrich(site):
     return done
 
 
+def day_blocks(site):
+    """Finished matches per day, from the day tabs the build wrote on the homepage."""
+    fp = os.path.join(site, "index.html")
+    if not os.path.isfile(fp):
+        return {}
+    h = read(fp)
+    parts = re.split(r'<div class="hm-day" data-day="(\d{4}-\d{2}-\d{2})"', h)
+    out = {}
+    for i in range(1, len(parts) - 1, 2):
+        day, chunk = parts[i], parts[i + 1]
+        rows = []
+        for attrs, body in re.findall(r'<a class="mc-m"([^>]*)>([\s\S]*?)</a>', chunk):
+            m = re.search(r'title="([^"]+)"', attrs)
+            sc = re.search(r'class="mc-sc">([^<]*)<', body)
+            if not (m and sc):
+                continue
+            pair = re.sub(r"^\s*فريق\s+", "", m.group(1).strip())
+            score = sc.group(1).strip()
+            if not score:
+                continue
+            row = (pair, score)
+            if row not in rows:
+                rows.append(row)
+        out[day] = rows
+    return out
+
+
 def hub_text(site):
     """Put real sentences on the homepage and the match centre.
 
@@ -370,6 +397,17 @@ def hub_text(site):
         parts.append("مباريات لسه ما بدأتش: %s." % up)
     parts.append("كل مباراة ليها صفحة بالتفاصيل: المواعيد والملعب والترتيب وآخر خمس نتائج للفريقين، "
                  "والصفحات بتتحدّث مع كل بناء كل ساعتين.")
+    # Yesterday's results: the one part of this block that is new every day.
+    blocks = day_blocks(site)
+    yd = d - datetime.timedelta(days=1)
+    yrows = blocks.get(yd.isoformat()) or []
+    if yrows:
+        yday = "%s %d %s" % (DAYS_AR[yd.weekday()], yd.day, MONTHS_AR[yd.month - 1])
+        shown = "، ".join("%s %s" % (pair, score) for pair, score in yrows[:6])
+        goals = sum(len(re.findall(r"\d+", score)) and sum(int(x) for x in re.findall(r"\d+", score)) or 0
+                    for _pair, score in yrows)
+        parts.append("أمس %s: %d مباراة انتهت، ومجموع أهدافها %d. أبرزها: %s."
+                     % (yday, len(yrows), goals, shown))
     block = "<p>" + "</p><p>".join(parts) + "</p>"
     marker = "<!--gz-hub-text-->"
     changed = 0
