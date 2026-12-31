@@ -1,4 +1,7 @@
-[goalzy] أخبار جديدة: 4 من 65 عنصرًا (20 بعد إزالة التكرار)
+[goalzy] مصدر غير متاح: اليوم السابع - رياضة (فشل الاتصال https://www.youm7.com/rss/SectionRss?SectionID=298: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.
+The last 30x error message was:
+Found)
+[goalzy] أخبار جديدة: 4 من 65 عنصرًا (12 بعد إزالة التكرار)
 [goalzy] مباريات: 277 — دوريات بجداول: 16
 summary: beat dumped premier-league-401879190-g1.png (photo=True)
 summary: beat dumped premier-league-401879190-g2.png (photo=True)
@@ -7,7 +10,7 @@ summary: beat dumped premier-league-401879190-g4.png (photo=True)
 summary: beat dumped premier-league-401879190-g5.png (photo=True)
 summary: beat dumped premier-league-401879186-g1.png (photo=True)
 summary: beat dumped premier-league-401879186-g2.png (photo=True)
-summary: beat dumped premier-league-401878730-g1.png (photo=False)
+summary: beat dumped premier-league-401878730-g1.png (photo=True)
 summary: beat dumped premier-league-401878730-g2.png (photo=True)
 summary: beat dumped premier-league-401878730-g3.png (photo=True)
 summary: beat dumped premier-league-401878730-g4.png (photo=True)
@@ -20,7 +23,7 @@ summary: beat dumped premier-league-401879188-g1.png (photo=True)
 summary: beat dumped premier-league-401879188-g2.png (photo=True)
 summary: beat dumped premier-league-401879187-g1.png (photo=True)
 summary: beat dumped premier-league-401879187-g2.png (photo=True)
-summary: beat dumped premier-league-401879187-g3.png (photo=False)
+summary: beat dumped premier-league-401879187-g3.png (photo=True)
 summary: beat dumped premier-league-401879187-g4.png (photo=True)
 summary: beat dumped premier-league-401879194-g1.png (photo=True)
 summary: beat dumped premier-league-401879194-g2.png (photo=True)
@@ -33,10 +36,7 @@ summary: beat dumped premier-league-401879189-g1.png (photo=True)
 summary: beat dumped premier-league-401879189-g2.png (photo=True)
 summary: beat dumped premier-league-401879189-g3.png (photo=True)
 summary: beat dumped premier-league-401879189-g4.png (photo=True)
-summary: no report text for of443312ca, falling back to match facts
-summary: no report text for ofd594f7cc, falling back to match facts
-summary: skip ofd594f7cc (goals exist but no scoring events in the feed)
-[goalzy] فيديو أصلي: جديد 1، منشور 24
+[goalzy] فيديو أصلي: جديد 0، منشور 24
 [goalzy] فيديو: ملخصات رسمية مضمّنة 78 (جديد 0)
 [goalzy] live pages: 20 written of 199 candidate matches (0 skipped: kick-off passed, feed still says not started)
 [goalzy] مدونة: مقالات جديدة []
@@ -51,11 +51,11 @@ summary: skip ofd594f7cc (goals exist but no scoring events in the feed)
 [goalzy]   RESIDUAL 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات'  e.g. 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعال'  e.g. 'مواعيد المباريات بتوقيت القاهرة، النتائج المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية وا'
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
-[goalzy] EN: 699 pages, 60 articles, sections ['europe', 'world', 'injuries']
+[goalzy] EN: 698 pages, 60 articles, sections ['europe', 'world']
 [goalzy] تم البناء: 80 خبرًا، 277 مباراة، 16 جدولًا
-=== upload step 2026-12-31T09:37:29Z ===
-total 29828
-drwxr-xr-x 2 runner runner   53248 Dec 31 00:21 .
+=== upload step 2026-12-31T10:23:29Z ===
+total 29388
+drwxr-xr-x 2 runner runner   53248 Dec 31 10:21 .
 drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
 -rw-r--r-- 1 runner runner   76106 Dec 19 18:41 bundesliga-401884692.jpg
