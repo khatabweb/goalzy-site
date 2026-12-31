@@ -22,21 +22,21 @@ summary: beat dumped premier-league-401879194-g4.png (photo=True)
 summary: beat dumped premier-league-401879194-g5.png (photo=True)
 summary: beat dumped premier-league-401879194-g6.png (photo=True)
 summary: beat dumped premier-league-401879194-g7.png (photo=True)
-summary: beat dumped premier-league-401879189-g1.png (photo=True)
-summary: beat dumped premier-league-401879189-g2.png (photo=True)
+summary: beat dumped premier-league-401879189-g1.png (photo=False)
+summary: beat dumped premier-league-401879189-g2.png (photo=False)
 summary: beat dumped premier-league-401879189-g3.png (photo=True)
 summary: beat dumped premier-league-401879189-g4.png (photo=True)
 summary: beat dumped saudi-league-401900844-g1.png (photo=True)
 summary: beat dumped saudi-league-401900844-g2.png (photo=True)
 summary: beat dumped saudi-league-401900844-g3.png (photo=True)
-[goalzy] فيديو أصلي: جديد 1، منشور 25
+[goalzy] فيديو أصلي: جديد 0، منشور 25
 [goalzy] فيديو: ملخصات رسمية مضمّنة 78 (جديد 0)
 [goalzy] live pages: 20 written of 199 candidate matches (0 skipped: kick-off passed, feed still says not started)
 [goalzy] مدونة: مقالات جديدة []
 [goalzy] مدونة: 38 مقال منشور
 [goalzy] EN pages skipped (incomplete translation): 2
 [goalzy]   /: arabic left ['مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy', 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، وأخبار الكرة العربية والعالمية. مجاني وبلا إعلانات، ويُحدَّث تلقائيًا كل 3 ساعات.', 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy']
-[goalzy]   /news/Is-ONeill-losing-his-magic-touch-Scottish-Premiership-key-qu-f3f088a7/: arabic left ['لا توجد أخبار ذات صلة بعد.']
+[goalzy]   /news/EFL-preview-New-year-new-beginnings-e7397240/: arabic left ['لا توجد أخبار ذات صلة بعد.']
 [goalzy]   RESIDUAL 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'  e.g. 'مباريات اليوم ونتائج المباريات المباشرة وترتيب الدوريات | Goalzy'
 [goalzy]   RESIDUAL 'مباريات اليوم Cairo and Riyadh time: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، و'  e.g. 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، '
 [goalzy]   RESIDUAL 'مباريات اليوم Cairo and Riyadh time: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، و'  e.g. 'مباريات اليوم بتوقيت القاهرة والرياض: مواعيد المباريات ونتائجها المباشرة، ترتيب الدوريات والهدافين، '
@@ -48,9 +48,9 @@ summary: beat dumped saudi-league-401900844-g3.png (photo=True)
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy] EN: 698 pages, 60 articles, sections ['europe', 'world', 'transfers']
 [goalzy] تم البناء: 80 خبرًا، 277 مباراة، 16 جدولًا
-=== upload step 2026-12-31T15:12:07Z ===
-total 27900
-drwxr-xr-x 2 runner runner   53248 Dec 31 15:10 .
+=== upload step 2026-12-31T16:22:23Z ===
+total 27852
+drwxr-xr-x 2 runner runner   40960 Dec 31 15:10 .
 drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
 -rw-r--r-- 1 runner runner   76106 Dec 19 18:41 bundesliga-401884692.jpg
@@ -79,6 +79,4 @@ drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
 -rw-r--r-- 1 runner runner    1914 Dec 13 12:21 bundesliga-401884701.json
-thumb ok E0WcVDMYeYA try 1
-uploaded saudi-league-401900844 E0WcVDMYeYA private Goalzy | جولزي thumb=True
-yt_upload: uploaded 1 of 1
+yt_upload: nothing new to upload (sidecars=219, registry=165, force=-)
