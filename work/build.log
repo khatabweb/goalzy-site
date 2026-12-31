@@ -1,4 +1,4 @@
-[goalzy] أخبار جديدة: 4 من 65 عنصرًا (24 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 4 من 65 عنصرًا (20 بعد إزالة التكرار)
 [goalzy] مباريات: 277 — دوريات بجداول: 16
 summary: beat dumped premier-league-401879190-g1.png (photo=True)
 summary: beat dumped premier-league-401879190-g2.png (photo=True)
@@ -28,7 +28,7 @@ summary: beat dumped premier-league-401879194-g3.png (photo=True)
 summary: beat dumped premier-league-401879194-g4.png (photo=True)
 summary: beat dumped premier-league-401879194-g5.png (photo=True)
 summary: beat dumped premier-league-401879194-g6.png (photo=True)
-summary: beat dumped premier-league-401879194-g7.png (photo=True)
+summary: beat dumped premier-league-401879194-g7.png (photo=False)
 summary: beat dumped premier-league-401879189-g1.png (photo=True)
 summary: beat dumped premier-league-401879189-g2.png (photo=True)
 summary: beat dumped premier-league-401879189-g3.png (photo=True)
@@ -57,8 +57,8 @@ summary: skip ofd594f7cc (goals exist but no scoring events in the feed)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 699 pages, 60 articles, sections ['europe', 'world', 'injuries']
 [goalzy] تم البناء: 80 خبرًا، 277 مباراة، 16 جدولًا
-=== upload step 2026-12-31T01:12:12Z ===
-total 29860
+=== upload step 2026-12-31T02:22:05Z ===
+total 29832
 drwxr-xr-x 2 runner runner   53248 Dec 31 00:21 .
 drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
@@ -88,6 +88,4 @@ drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
 -rw-r--r-- 1 runner runner    1914 Dec 13 12:21 bundesliga-401884701.json
-thumb ok oM4wu-iyYDc try 1
-uploaded premier-league-401879193 oM4wu-iyYDc private Goalzy | جولزي thumb=True
-yt_upload: uploaded 1 of 1
+yt_upload: nothing new to upload (sidecars=218, registry=164, force=-)
