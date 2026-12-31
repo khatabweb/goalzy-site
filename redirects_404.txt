@@ -49,3 +49,17 @@
 /reports/uefa.champions-401915371/  /matches/  301
 /reports/uefa.champions-401915372/  /matches/  301
 /scoreboard/  /matches/  301
+/en/matches/egyptian-league-of748c95fd/  /en/leagues/egyptian-league/  301
+/en/matches/la-liga-401882786/  /en/leagues/la-liga/  301
+/en/matches/ligue-1-401876372/  /en/leagues/ligue-1/  301
+/matches/argentine-league-401937453/  /leagues/argentine-league/  301
+/matches/bundesliga-401884711/  /leagues/bundesliga/  301
+/matches/caf-confederation-cup-401932101/  /leagues/caf-confederation-cup/  301
+/matches/champions-league-401915365/  /leagues/champions-league/  301
+/matches/champions-league-401915372/  /leagues/champions-league/  301
+/matches/egyptian-league-ofd5bbc66d/  /leagues/egyptian-league/  301
+/matches/egyptian-league-ofee516aa8/  /leagues/egyptian-league/  301
+/matches/ligue-1-401876385/  /leagues/ligue-1/  301
+/matches/primeira-liga-401885375/  /leagues/primeira-liga/  301
+/matches/primeira-liga-401885376/  /leagues/primeira-liga/  301
+/reports/fra.1-401876376/  /matches/  301
