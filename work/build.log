@@ -1,4 +1,4 @@
-[goalzy] أخبار جديدة: 4 من 65 عنصرًا (15 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 4 من 65 عنصرًا (10 بعد إزالة التكرار)
 [goalzy] مباريات: 279 — دوريات بجداول: 16
 summary: beat dumped premier-league-401878730-g1.png (photo=True)
 summary: beat dumped premier-league-401878730-g2.png (photo=True)
@@ -27,7 +27,7 @@ summary: beat dumped premier-league-401879189-g2.png (photo=True)
 summary: beat dumped premier-league-401879189-g3.png (photo=True)
 summary: beat dumped premier-league-401879189-g4.png (photo=True)
 summary: beat dumped saudi-league-401900844-g1.png (photo=True)
-summary: beat dumped saudi-league-401900844-g2.png (photo=False)
+summary: beat dumped saudi-league-401900844-g2.png (photo=True)
 summary: beat dumped saudi-league-401900844-g3.png (photo=True)
 photos: no P18 for Elton Acolatse (Q15785927)
 photos: no P18 for Coba da Costa (Q129167815)
@@ -42,6 +42,8 @@ summary: beat dumped saudi-league-401900843-g2.png (photo=True)
 summary: beat dumped saudi-league-401900843-g3.png (photo=False)
 summary: beat dumped saudi-league-401900843-g4.png (photo=False)
 [goalzy] فيديو أصلي: جديد 0، منشور 20
+[goalzy] فيديو: تعذّر جلب خلاصة Premier League: HTTP Error 503: Service Unavailable
+[goalzy] فيديو: تعذّر جلب خلاصة LALIGA EA SPORTS: HTTP Error 503: Service Unavailable
 [goalzy] فيديو: تعذّر جلب خلاصة Bundesliga: HTTP Error 503: Service Unavailable
 [goalzy] فيديو: تعذّر جلب خلاصة Serie A: HTTP Error 503: Service Unavailable
 [goalzy] فيديو: ملخصات رسمية مضمّنة 78 (جديد 0)
@@ -62,9 +64,9 @@ summary: beat dumped saudi-league-401900843-g4.png (photo=False)
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy] EN: 701 pages, 60 articles, sections ['europe', 'world', 'transfers']
 [goalzy] تم البناء: 80 خبرًا، 279 مباراة، 16 جدولًا
-=== upload step 2027-01-01T06:22:21Z ===
-total 30132
-drwxr-xr-x 2 runner runner   36864 Dec 31 20:21 .
+=== upload step 2027-01-01T07:12:24Z ===
+total 30184
+drwxr-xr-x 2 runner runner   53248 Dec 31 20:21 .
 drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
 -rw-r--r-- 1 runner runner   76106 Dec 19 18:41 bundesliga-401884692.jpg
