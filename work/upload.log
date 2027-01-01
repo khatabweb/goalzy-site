@@ -1,5 +1,5 @@
-total 22612
-drwxr-xr-x 2 runner runner   53248 Jan  1 12:19 .
+total 24196
+drwxr-xr-x 2 runner runner   36864 Jan  1 16:20 .
 drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
 -rw-r--r-- 1 runner runner   76106 Dec 19 18:41 bundesliga-401884692.jpg
@@ -28,4 +28,8 @@ drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     273 Dec 13 12:21 bundesliga-401884701.caption.txt
 -rw-r--r-- 1 runner runner   77169 Dec 13 12:21 bundesliga-401884701.jpg
 -rw-r--r-- 1 runner runner    1914 Dec 13 12:21 bundesliga-401884701.json
-yt_upload: nothing new to upload (sidecars=221, registry=167, force=-)
+thumb ok yADGkL7Sze0 try 1
+uploaded saudi-league-401900838 yADGkL7Sze0 private Goalzy | جولزي thumb=True
+thumb ok 5Vhr5rk_lDE try 1
+uploaded saudi-league-401900845 5Vhr5rk_lDE private Goalzy | جولزي thumb=True
+yt_upload: uploaded 2 of 2
