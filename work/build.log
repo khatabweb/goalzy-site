@@ -1,34 +1,7 @@
-[goalzy] مصدر غير متاح: اليوم السابع - رياضة (فشل الاتصال https://www.youm7.com/rss/SectionRss?SectionID=298: <urlopen error [Errno -5] No address associated with hostname>)
-[goalzy] أخبار جديدة: 4 من 65 عنصرًا (16 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 4 من 65 عنصرًا (17 بعد إزالة التكرار)
 [goalzy] مباريات: 279 — دوريات بجداول: 16
-summary: beat dumped premier-league-401878730-g1.png (photo=True)
-summary: beat dumped premier-league-401878730-g2.png (photo=True)
-summary: beat dumped premier-league-401878730-g3.png (photo=True)
-summary: beat dumped premier-league-401878730-g4.png (photo=True)
-summary: beat dumped premier-league-401879193-g1.png (photo=False)
-summary: beat dumped premier-league-401879193-g2.png (photo=True)
-summary: beat dumped premier-league-401879191-g1.png (photo=True)
-summary: beat dumped premier-league-401879191-g2.png (photo=True)
-summary: beat dumped premier-league-401879191-g3.png (photo=True)
-summary: beat dumped premier-league-401879188-g1.png (photo=True)
-summary: beat dumped premier-league-401879188-g2.png (photo=True)
-summary: beat dumped premier-league-401879187-g1.png (photo=True)
-summary: beat dumped premier-league-401879187-g2.png (photo=True)
-summary: beat dumped premier-league-401879187-g3.png (photo=True)
-summary: beat dumped premier-league-401879187-g4.png (photo=True)
-summary: beat dumped premier-league-401879194-g1.png (photo=True)
-summary: beat dumped premier-league-401879194-g2.png (photo=True)
-summary: beat dumped premier-league-401879194-g3.png (photo=True)
-summary: beat dumped premier-league-401879194-g4.png (photo=True)
-summary: beat dumped premier-league-401879194-g5.png (photo=True)
-summary: beat dumped premier-league-401879194-g6.png (photo=True)
-summary: beat dumped premier-league-401879194-g7.png (photo=True)
-summary: beat dumped premier-league-401879189-g1.png (photo=True)
-summary: beat dumped premier-league-401879189-g2.png (photo=True)
-summary: beat dumped premier-league-401879189-g3.png (photo=True)
-summary: beat dumped premier-league-401879189-g4.png (photo=True)
 summary: beat dumped saudi-league-401900844-g1.png (photo=True)
-summary: beat dumped saudi-league-401900844-g2.png (photo=False)
+summary: beat dumped saudi-league-401900844-g2.png (photo=True)
 summary: beat dumped saudi-league-401900844-g3.png (photo=True)
 photos: no P18 for Elton Acolatse (Q15785927)
 photos: no P18 for Coba da Costa (Q129167815)
@@ -61,9 +34,9 @@ summary: beat dumped saudi-league-401900843-g4.png (photo=False)
 [goalzy]   RESIDUAL 'لا توجد أخبار ذات صلة بعد.'  e.g. 'لا توجد أخبار ذات صلة بعد.'
 [goalzy] EN: 701 pages, 60 articles, sections ['europe', 'world', 'transfers']
 [goalzy] تم البناء: 80 خبرًا، 279 مباراة، 16 جدولًا
-=== upload step 2027-01-01T10:22:14Z ===
-total 30148
-drwxr-xr-x 2 runner runner   53248 Dec 31 20:21 .
+=== upload step 2027-01-01T12:21:25Z ===
+total 22612
+drwxr-xr-x 2 runner runner   53248 Jan  1 12:19 .
 drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
 -rw-r--r-- 1 runner runner   76106 Dec 19 18:41 bundesliga-401884692.jpg
