@@ -1,16 +1,10 @@
 [goalzy] مصدر غير متاح: اليوم السابع - رياضة (فشل الاتصال https://www.youm7.com/rss/SectionRss?SectionID=298: HTTP Error 503: Service Unavailable)
-[goalzy] أخبار جديدة: 4 من 65 عنصرًا (9 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 2 من 65 عنصرًا (13 بعد إزالة التكرار)
 [goalzy] مباريات: 281 — دوريات بجداول: 16
 summary: beat dumped premier-league-401879182-g1.png (photo=True)
 summary: beat dumped premier-league-401879182-g2.png (photo=True)
 summary: beat dumped premier-league-401879182-g3.png (photo=True)
 summary: beat dumped premier-league-401879182-g4.png (photo=True)
-photos: no P18 for Elton Acolatse (Q15785927)
-photos: no P18 for Coba da Costa (Q129167815)
-summary: beat dumped saudi-league-401900842-g1.png (photo=False)
-summary: beat dumped saudi-league-401900842-g2.png (photo=True)
-summary: beat dumped saudi-league-401900842-g3.png (photo=False)
-summary: beat dumped saudi-league-401900842-g4.png (photo=True)
 photos: no P18 for Ahmed Sharahili (Q22131829)
 photos: no P18 for Mohammed Al Aqel (Q108496721)
 summary: beat dumped saudi-league-401900843-g1.png (photo=True)
@@ -27,10 +21,6 @@ summary: beat dumped saudi-league-401900838-g4.png (photo=False)
 photos: no P18 for Sultan Mandash (Q22340706)
 summary: beat dumped saudi-league-401900840-g1.png (photo=False)
 [goalzy] فيديو أصلي: جديد 0، منشور 21
-[goalzy] فيديو: تعذّر جلب خلاصة Premier League: HTTP Error 503: Service Unavailable
-[goalzy] فيديو: تعذّر جلب خلاصة LALIGA EA SPORTS: HTTP Error 503: Service Unavailable
-[goalzy] فيديو: تعذّر جلب خلاصة Bundesliga: HTTP Error 503: Service Unavailable
-[goalzy] فيديو: تعذّر جلب خلاصة Serie A: HTTP Error 503: Service Unavailable
 [goalzy] فيديو: ملخصات رسمية مضمّنة 78 (جديد 0)
 [goalzy] live pages: 20 written of 202 candidate matches (0 skipped: kick-off passed, feed still says not started)
 [goalzy] مدونة: مقالات جديدة []
@@ -47,9 +37,9 @@ summary: beat dumped saudi-league-401900840-g1.png (photo=False)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 705 pages, 60 articles, sections ['europe', 'world', 'transfers']
 [goalzy] تم البناء: 80 خبرًا، 281 مباراة، 16 جدولًا
-=== upload step 2027-01-02T06:42:17Z ===
-total 24988
-drwxr-xr-x 2 runner runner   57344 Jan  2 06:20 .
+=== upload step 2027-01-02T08:22:19Z ===
+total 23976
+drwxr-xr-x 2 runner runner   57344 Jan  2 08:20 .
 drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
 -rw-r--r-- 1 runner runner   76106 Dec 19 18:41 bundesliga-401884692.jpg
