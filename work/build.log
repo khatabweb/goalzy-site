@@ -1,5 +1,5 @@
 [goalzy] مصدر غير متاح: اليوم السابع - رياضة (فشل الاتصال https://www.youm7.com/rss/SectionRss?SectionID=298: HTTP Error 503: Service Unavailable)
-[goalzy] أخبار جديدة: 4 من 65 عنصرًا (17 بعد إزالة التكرار)
+[goalzy] أخبار جديدة: 4 من 65 عنصرًا (15 بعد إزالة التكرار)
 [goalzy] مباريات: 281 — دوريات بجداول: 16
 summary: beat dumped premier-league-401879182-g1.png (photo=True)
 summary: beat dumped premier-league-401879182-g2.png (photo=True)
@@ -46,8 +46,8 @@ summary: beat dumped saudi-league-401900840-g1.png (photo=False)
 [goalzy]   RESIDUAL 'مواعيد المباريات Cairo time'  e.g. 'مواعيد المباريات بتوقيت القاهرة'
 [goalzy] EN: 705 pages, 60 articles, sections ['europe', 'world', 'transfers']
 [goalzy] تم البناء: 80 خبرًا، 281 مباراة، 16 جدولًا
-=== upload step 2027-01-02T00:21:52Z ===
-total 25884
+=== upload step 2027-01-02T02:22:56Z ===
+total 25892
 drwxr-xr-x 2 runner runner   57344 Jan  1 22:19 .
 drwxr-xr-x 5 runner runner    4096 Dec 21 12:37 ..
 -rw-r--r-- 1 runner runner     270 Dec 19 18:41 bundesliga-401884692.caption.txt
